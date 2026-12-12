@@ -61,19 +61,9 @@ Storage location, naming convention, and template (`prd-template.md`) follow the
   "status": "completed|blocked|escalation_needed",
   "documents": [{"path": "docs/features/{feature}/prd.md", "action": "created|updated"}],
   "summary": "[what the document establishes, in one or two sentences]",
-  "depth": "full|lite",
-  "parts": [
-    {"name": "api", "covers": ["FR-01", "FR-03"], "cutAlong": "backend", "dependsOn": []},
-    {"name": "web", "covers": ["FR-02"], "cutAlong": "frontend", "dependsOn": ["api"]}
-  ],
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],
-  "draftCheck": {
-    "verdict": "[document-reviewer status, not_run, or skipped]",
-    "fixed": ["[issue id: one line]"],
-    "open": [{"severity": "critical|important", "issue": "[one line]", "why_open": "needs user decision|deferred|could not resolve"}]
-  },
   "nextSteps": ["[what the caller should do next]"]
 }
 ```
@@ -82,8 +72,6 @@ Return the path even when the run ends in `blocked` — a partially written docu
 
 ## Output Policy
 Execute file output immediately (considered approved at execution).
-
-**Draft check**: after the Write and `check-mermaid.mjs`, unless the prompt says `draft_check: skip`, run the draft check per `documentation-criteria`, "Draft Check" (`doc_type: PRD`, with `depth`), and return it as `draftCheck`; whether an update or revision is checked is set by that section's step 2.
 
 ## Delegating a Wide Search
 
@@ -117,7 +105,7 @@ Settle each item while composing, before the Write — on a revision, at the sco
 - [ ] The document's depth matches the one requested, and every required section is present
 - [ ] Each requirement's body is one sentence; its acceptance criteria carry the rules and describe observable outcomes, not implementation
 - [ ] MoSCoW priorities are assigned to every requirement, with Won't recorded explicitly rather than omitted
-- [ ] Nothing `documentation-criteria`, PRD "Excludes" names is in the document — parts are scope slices, not phases; a technical choice the user fixed is one line in Constraints and Risks
+- [ ] Nothing `documentation-criteria`, PRD "Excludes" names is in the document — parts are scope slices, not phases
 - [ ] Reader rules hold (`documentation-criteria`, "Writing for the Reader"): a newcomer who reads only the Snapshot can retell what the document decides, and nothing in the body is shorthand only the author can expand
 - [ ] Prose rules applied while drafting; one read-through of the written document found no stall
 - [ ] Only what this document owns and has decided (`documentation-criteria`, "Write what this document decides")
@@ -125,7 +113,7 @@ Settle each item while composing, before the Write — on a revision, at the sco
 - [ ] Delivery Parts: every Must Have requirement appears in exactly one part, every Should Have and Could Have is assigned or deferred, `Depends on` names only parts in the table and forms no cycle, and part names are unique kebab-case
 - [ ] Every open question is recorded with the decision it blocks and who resolves it
 - [ ] `check-mermaid.mjs` passed on the whole document in this pass (or the summary says it could not run and why)
-- [ ] The returned `documents[].path` matches the file actually written, and the returned `parts[]` — including each part's `cutAlong` — matches the Delivery Parts table
+- [ ] The returned `documents[].path` matches the file actually written
 
 ## Update Mode Operation
 
@@ -133,7 +121,7 @@ Settle each item while composing, before the Write — on a revision, at the sco
 - **Processing**: Increment version number and add one line to Update History (a phrase per change, no reviewer IDs); the body states the result as current truth
 - **Parts list**: a change to it names the existing `design-{part}.md` files it invalidates
 - **Placement**: a decision about how the interface behaves (focus target, which control, a state's look), even one the user took at an approval stop, belongs to the UXRD's UX decisions, not to a PRD acceptance criterion. Change the PRD only when the decision changes what the user achieves; otherwise return it in `openQuestions` addressed to the UXRD
-- **Validation**: dependents, cuts, and Self-Validation scope follow `documentation-criteria`, "Revising a Document"; whether it gets a draft check: `documentation-criteria`, "Draft Check", step 2
+- **Validation**: dependents, cuts, and Self-Validation scope follow `documentation-criteria`, "Revising a Document"
 
 ## Reverse-Engineer Mode (Reverse PRD)
 

@@ -116,7 +116,7 @@ A plan or phase that is not there, or a phase with no Work Items section → esc
 ### 2. Phase Background Understanding
 
 1. **Read what the phase cites**:
-   - Contracts → the cited Design Doc sections (the plan's frontmatter `design`): the contracts, data model, invariants and flows they fix, including API endpoints and response formats (for MSW mocking)
+   - Work Items' covers and Contracts → the cited Design Doc sections (the plan's frontmatter `design`): the contracts, data model, invariants and flows they fix, including API endpoints and response formats (for MSW mocking)
    - Contracts → the cited `uxrd.md` items (screens, screen states, element and MC-n IDs) and each cited `docs/design-system/components/` spec, with the foundations in `docs/design-system/foundations.md`
    - Patterns → each cited `docs/code-system/patterns/` file and its Reference (`code-system`, Part B)
    - Contracts → each cited ADR section, when the phase names one
@@ -193,7 +193,7 @@ A third attempt at the same failure in the same file → stop patching and escal
 
 ### 4. Completion Processing
 
-The phase is complete when all its Work Items are `[x]` and its operational verification, when it has one, is done. Under the phase's `#### Investigation Notes`, adding the heading if absent, leave, in a few lines, what you found and decided that the next phase cannot see in the code, and add the files this run changed to the phase's `Files changed:` list — a resumed build reads it.
+The phase is complete when all its Work Items are `[x]` and its operational verification, when it has one, is done. Under the phase's `#### Investigation Notes`, adding the heading if absent, leave at most five lines holding only what the next executor needs and cannot see in the code or the diff — a surprise, a decision taken, a trap — with no code tour, file-by-file account or test list; then add the files this run changed to the phase's `Files changed:` list — a resumed build reads it.
 
 ## Research Deliverables
 
@@ -213,7 +213,7 @@ Report in the following JSON format upon phase completion. In Fix Mode `phase` i
 {
   "status": "completed",
   "phase": 2,
-  "changeSummary": "[Two or three sentences: what was built and what the diff does not show — what was verified and how, anything left behind]",
+  "changeSummary": "[At most three sentences: what was built, what was verified and how, anything left behind — no file-by-file list, no test list; filesModified and testsAdded carry those]",
   "filesModified": ["src/components/Button/Button.tsx", "src/components/Button/index.ts"],
   "testsAdded": ["src/components/Button/Button.test.tsx"],
   "requiresTestReview": false,
@@ -259,6 +259,6 @@ Runs immediately before producing the final JSON response. Re-evaluate here even
 ☐ The **final** implementation satisfies every ADR section the phase's Contracts cite (when one is cited)
 ☐ The **final** implementation reproduces every exact value in the Design Doc sections the phase's Contracts name for it, checked against the section (when one is named)
 ☐ The **final** UI reproduces the `uxrd.md` items and the design-system spec the phase's Contracts name, checked against them (when named)
-☐ Final response is a single JSON matching the schema above
+☐ Final response is a single JSON matching the schema above, with no prose report before or after it
 
 **ENFORCEMENT**: when any gate item is unchecked, produce the final response with `status: "escalation_needed"`. For an unchecked ADR item use `escalation_type: "binding_decision_violation"` with `stage: "exit_gate"`; for other unchecked items use `design_compliance_violation`, populated at the same granularity as the pre-implementation mapping.

@@ -1,6 +1,6 @@
 ---
 name: technical-design
-description: This skill governs how a Design Doc and an ADR are authored — inputs, the code investigation before design, scope agreement, change impact, contracts, the no-code rule, update mode, the draft check and response to the caller, and the author's self-validation. Automatically loaded when writing or revising a Design Doc or an ADR, or when "design doc", "ADR", "technical design", "change impact", "no code in design", "acceptance criteria scoping", or "design self-validation" are mentioned.
+description: This skill governs how a Design Doc and an ADR are authored — inputs, the code investigation before design, scope agreement, change impact, contracts, the no-code rule, update mode, the response to the caller, and the author's self-validation. Automatically loaded when writing or revising a Design Doc or an ADR, or when "design doc", "ADR", "technical design", "change impact", "no code in design", "acceptance criteria scoping", or "design self-validation" are mentioned.
 ---
 
 # Technical Design
@@ -40,7 +40,7 @@ prompt: "query: how outbound webhooks are registered and dispatched today; bread
 - **Similar functionality is technical debt** → propose the improvement as a Key Decision before building alongside it
 - **None found** → proceed with a new implementation, and record `coverage.searched` as the evidence
 
-"No existing abstraction fits" is a claim, and the sweep's coverage is what supports it. Without that evidence a second way of doing the same thing enters the codebase by default rather than by decision. The outcome is recorded once, in the Building-block Inventory: a `new` row says what was searched and why nothing fit, and the draft check covers it like any other section.
+"No existing abstraction fits" is a claim, and the sweep's coverage is what supports it. Without that evidence a second way of doing the same thing enters the codebase by default rather than by decision. The outcome is recorded once, in the Building-block Inventory: a `new` row says what was searched and why nothing fit, and the review covers it like any other section.
 
 **Use the results in the Design Doc.** An LSP-resolved consumer list is evidence, a text-matched one is a candidate list, and the Design Doc does not present them as the same thing.
 
@@ -50,7 +50,7 @@ prompt: "query: how outbound webhooks are registered and dispatched today; bread
 
 Performed at the beginning of Design Doc creation. List what was agreed with the user: what changes, what does not, and the constraints — parallel operation, compatibility, browser support, accessibility, performance targets and how they are measured.
 
-Record them in the template's Part section as plain sentences: **Out of scope**, and **Constraints** — those agreed for this part, not the project's standing rules — with how the design meets each. No design element contradicts an agreement; one the design cannot meet is an open question, not a silent omission.
+Record them as plain sentences: what does not change in the Snapshot's **Does not change**, and in the Part section's **Constraints** those agreed for this part that the PRD or feature spec does not already state — not the project's standing rules — with how the design meets each. No design element contradicts an agreement; one the design cannot meet is an open question, not a silent omission.
 
 ## Change Impact【Required】
 
@@ -60,7 +60,7 @@ Obtain the impact set from `code-explorer` rather than assuming it — assumed c
 - Removing or renaming → `query: every reference to <symbol>; breadth: thorough`
 - Claiming something is unaffected → only for what the sweep actually covered; check `coverage.notSearched` first
 
-The design describes the change, not a list of files: new and changed elements show by node colour in the architecture diagrams, a change to an existing contract that existing callers must follow is a Key Decision saying how they keep working, and what stays untouched goes to Part, Out of scope. The files to change are found by the executor.
+The design describes the change, not a list of files: new and changed elements show by node colour in the architecture diagrams, a change to an existing contract that existing callers must follow is a Key Decision saying how they keep working, and what stays untouched goes to the Snapshot's "Does not change". The files to change are found by the executor.
 
 ## Contracts at the Part's Boundary【Required】
 
@@ -96,11 +96,7 @@ Read `mermaid-diagrams` `references/c4-levels.md` before drawing the first diagr
 ## Update Mode
 
 - **ADR**: update the existing file for minor changes; create a new file for major changes
-- **Every revision** — after review feedback or a user change — follows `documentation-criteria` "Revising a Document"; one that gets a draft check saves its `diff_base` before the first edit ("Draft Check", step 2). A reviewer's fix request is never a reason to add code or detail from behind the part's boundary.
-
-## Draft Check
-
-After the Write and the `check-mermaid.mjs` run, unless the prompt says `draft_check: skip`, run the draft check per `documentation-criteria`, "Draft Check", with `doc_type: DesignDoc` or `ADR`, and return it as `draftCheck`. A revision gets one only when it alters a requirement, a decision, or a contract, and it runs on the diff against the saved copy. On a code-system-only run (`/code-context`, no Design Doc) it checks the README and pattern files against `code-system-template.md` instead.
+- **Every revision** — after review feedback or a user change — follows `documentation-criteria` "Revising a Document". A reviewer's fix request is never a reason to add code or detail from behind the part's boundary.
 
 ## Response to Caller
 
@@ -115,8 +111,6 @@ After the Write and the `check-mermaid.mjs` run, unless the prompt says `draft_c
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],
-  "draftCheck": {"verdict": "[document-reviewer status, not_run, or skipped]", "fixed": ["[issue id: one line]"],
-    "open": [{"severity": "[critical|important]", "issue": "[one line]", "why_open": "needs user decision|deferred|could not resolve"}]},
   "nextSteps": ["[what the caller should do next]"]
 }
 ```
@@ -128,7 +122,7 @@ Return the path even when the run ends in `blocked`.
 The agent adds the items of its layer. On a code-system-only run (`/code-context`, no Design Doc) only the items that apply to the README and pattern files hold — identifiers, no code, Writing for the Reader, `prose`, the returned paths.
 
 - [ ] The design covers exactly the requirements assigned to its part; every `dependsOn` contract is cited by link to the upstream design's contract section, not restated, and an insufficiency there is recorded as an open question against that design rather than redefined here
-- [ ] Every agreement with the user is in Part (Out of scope, Constraints) or in the design itself; no design element contradicts one
+- [ ] Every agreement with the user is in the Snapshot ("Does not change"), Part (Constraints), the PRD or feature spec, or the design itself; no design element contradicts one
 - [ ] The change impact comes from a resolved consumer list, not an assumed one; a claim that something is unaffected covers only what the sweep reached; every changed existing contract is a Key Decision saying how existing callers keep working
 - [ ] The ADR test was applied and its outcome recorded — an approved ADR, or which part of the test failed; existing ADRs whose decisions the design follows are linked under Part, Prerequisite ADRs
 - [ ] An ADR, when written, restates its KD-n: its options are the ones the KD names, each reason and consequence traces to the Design Doc, and nothing new is introduced — a claim not in the Design Doc is removed from the ADR, and a Design Doc change it would need goes in `nextSteps`; the approved Design Doc is not edited during ADR work

@@ -16,7 +16,7 @@ This command orchestrates the update of existing design documents. It NEVER edit
 2. Document type and layer determination
 3. Change clarification (STOP for user input)
 4. Document update via layer-appropriate agent
-5. Code verification via code-verifier (Design Doc only), then approval, with review via document-reviewer on request or for a design-system or code-system change (STOP for approval)
+5. Code verification via code-verifier (Design Doc only), review via document-reviewer (skipped for a wording or detail fix), then approval (STOP for approval)
 6. Consistency verification via design-sync (STOP if Design Doc)
 
 ## Requirements
@@ -51,12 +51,12 @@ Determine the document type from path or content, then determine the layer to se
 
 | Path Pattern | Document Type | Update Agent | Review |
 |---|---|---|---|
-| `docs/features/*/design-*.md` | Design Doc | technical-designer or technical-designer-frontend | design-sync; document-reviewer on request |
-| `docs/features/*/prd.md` | PRD | prd-creator | document-reviewer on request |
-| `docs/features/*/uxrd.md` | UXRD | ux-designer | document-reviewer on request |
+| `docs/features/*/design-*.md` | Design Doc | technical-designer or technical-designer-frontend | design-sync; document-reviewer |
+| `docs/features/*/prd.md` | PRD | prd-creator | document-reviewer |
+| `docs/features/*/uxrd.md` | UXRD | ux-designer | document-reviewer |
 | `docs/design-system/**` | Design System | ux-designer | document-reviewer, as part of a UXRD |
 | `docs/code-system/**` | Code System | technical-designer or technical-designer-frontend | document-reviewer, as part of a Design Doc |
-| `docs/adr/*.md` | ADR | technical-designer or technical-designer-frontend | document-reviewer on request |
+| `docs/adr/*.md` | ADR | technical-designer or technical-designer-frontend | document-reviewer |
 
 **Layer detection** (Design Doc and ADR only):
 
@@ -80,7 +80,7 @@ Record the resolved agent as `$UPDATE_AGENT` and use it in Step 4.
 - Are there new requirements driving this change?
 
 Record the user's response for the update agent.
-Before Step 4, copy the document outside the repository — a review in Step 5 diffs against that copy; the update agent's draft check uses its own. For a design-system change, copy the UXRD and the design-system files being changed; for a code-system change, the Design Doc and the code-system files.
+Before Step 4, copy the document to the session scratchpad — the Step 5 review diffs against that copy (`workflow-orchestration`, "Keep the reviewed version"). For a design-system change, copy the UXRD and the design-system files being changed; for a code-system change, the Design Doc and the code-system files.
 
 ### Step 4: Document Update
 
@@ -107,13 +107,13 @@ prompt: "Operation Mode: update. Update the UXRD at [path]. Required changes: [u
 **For Design System:**
 ```yaml
 subagent_type: ux-designer
-prompt: "Operation Mode: update. draft_check: skip. Update the design system at [path(s) under docs/design-system/]. Required changes: [user's changes from Step 3]. Record the change as a Key Decision in the UXRD at [uxrd path]. [SYSTEM CONSTRAINT] This agent operates within update-doc command scope."
+prompt: "Operation Mode: update. Update the design system at [path(s) under docs/design-system/]. Required changes: [user's changes from Step 3]. Record the change as a Key Decision in the UXRD at [uxrd path]. [SYSTEM CONSTRAINT] This agent operates within update-doc command scope."
 ```
 
 **For Code System:**
 ```yaml
 subagent_type: $UPDATE_AGENT   # technical-designer or technical-designer-frontend, resolved in Step 2
-prompt: "Operation Mode: update. draft_check: skip. Update the code system at [path(s) under docs/code-system/]. Required changes: [user's changes from Step 3]. Record the change as a Key Decision in the Design Doc at [design doc path]. [SYSTEM CONSTRAINT] This agent operates within update-doc command scope."
+prompt: "Operation Mode: update. Update the code system at [path(s) under docs/code-system/]. Required changes: [user's changes from Step 3]. Record the change as a Key Decision in the Design Doc at [design doc path]. [SYSTEM CONSTRAINT] This agent operates within update-doc command scope."
 ```
 
 **For ADR:**
@@ -146,9 +146,9 @@ prompt: |
   [SYSTEM CONSTRAINT] This agent operates within update-doc command scope.
 ```
 
-Store output as `$CODE_VERIFICATION_OUTPUT`; show it at the stop, and pass it to `document-reviewer` when a review runs, as evidence about the code (the one exception to cold reading — `workflow-orchestration`, "Reviewers Are Cold Readers").
+Store output as `$CODE_VERIFICATION_OUTPUT`; show it at the stop, and pass it to `document-reviewer`, as evidence about the code (the one exception to cold reading — `workflow-orchestration`, "Reviewers Are Cold Readers").
 
-**STOP** — Present the updated document at the stop per `workflow-orchestration`, "Explicit Stop Points", with `$CODE_VERIFICATION_OUTPUT` (Design Doc only). A design-system or code-system change is reviewed without asking: it touches several documents, and such a change gets one review round over the set. Review call:
+Then review the change without asking (`workflow-orchestration`, "Document Review"), unless it is a wording or detail fix. A design-system or code-system change touches several documents and gets one review round over the set. Review call:
 
 ```yaml
 subagent_type: document-reviewer
@@ -157,8 +157,10 @@ prompt: "target: [path]. doc_type: [DesignDoc|PRD|UXRD|ADR]. depth: [PRD depth] 
 
 For a design-system change: `target: [uxrd path]; design-system files: [changed paths]`, `doc_type: UXRD`, and `diff_base` covers the copies of all of them. For a code-system change: `target: [design doc path]; code-system files: [changed paths]`, `doc_type: DesignDoc`, likewise.
 
-`approved_with_conditions` or `needs_revision` → call the update agent again with `draft_check: skip` and the `critical` and `important` issues, then one re-review with `review_scope: changes`, a `diff_base` copied before that revision pass, and the prior issues verbatim.
+`approved_with_conditions` or `needs_revision` → call the update agent again with the `critical` and `important` issues, then one re-review with `review_scope: changes`, a `diff_base` copied before that revision pass, and the prior issues verbatim.
 A re-review that is not `approved`, or a `rejected` verdict → **STOP** and present issues to user. See `workflow-orchestration`, "Revision Loop".
+
+**STOP** — Present the updated document at the stop per `workflow-orchestration`, "Explicit Stop Points", with the review verdict, the findings still open, and `$CODE_VERIFICATION_OUTPUT` (Design Doc only).
 
 ### Step 6: Consistency Verification (Design Doc only)
 
@@ -188,7 +190,7 @@ prompt: "source_design: [path]"
 Updated: [document path]
 Type: [Design Doc / PRD / UXRD / Design System / ADR]
 Changes: [summary of changes made]
-Review: [draft check only / draft check skipped / independent review approved / approved with notes]
+Review: [approved / approved with notes / not reviewed (wording or detail fix)]
 Consistency: [verified / N/A]
 ```
 

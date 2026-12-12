@@ -83,7 +83,7 @@ Report them as `adrSignals[]`; an empty list is a valid result.
 ### Clarifying Determination Rationale
 Specify the following in output:
 - Rationale for scale determination: every axis with its level, and the deciding axis
-- Reason why each document is mandatory/not required
+- Whether a UXRD is required, and why
 - The ADR signals found (if any)
 
 ## Part Proposal
@@ -115,7 +115,7 @@ Please provide the following information in natural language:
 
 ## Output Format
 
-**JSON format is mandatory.**
+**JSON format is mandatory.** The reply is this JSON object only — no prose before or after it — and carries no field the schema below does not name. Free-text fields hold one or two sentences; list items one line each.
 
 ```json
 {
@@ -150,25 +150,8 @@ Please provide the following information in natural language:
     }
   ],
   "requiredDocuments": {
-    "prd": {
-      "required": true,
-      "depth": "full|lite",
-      "mode": "create|update|reverse-engineer",
-      "reason": "always required; depth follows scale"
-    },
-    "uxrd": {
-      "required": true,
-      "reason": "Frontend/UI work detected - UX requirements needed"
-    },
-    "designDoc": {
-      "required": true,
-      "reason": "Scale determination: Mandatory for medium scale and above"
-    },
-    "workPlan": {
-      "required": true,
-      "mode": "full|simplified",
-      "reason": "Based on scale determination"
-    }
+    "prd": { "mode": "create|update|reverse-engineer" },
+    "uxrd": { "required": true, "reason": "the UXRD condition that applies, or why none does" }
   },
   "adrSignals": ["signal the designer must test against the three-part test, or an empty list"],
   "technicalConsiderations": {
@@ -202,6 +185,7 @@ Please provide the following information in natural language:
 **Field descriptions**:
 - `scaleRationale.decidingAxis`: the axis that set the scale; the orchestrator states it to the user when it is not `files`
 - `confidence`: "confirmed" if scale is certain, "provisional" if questions remain
+- `requiredDocuments`: only what scale does not already fix — PRD depth, Design Doc and plan follow from `scale` and are not repeated here
 - `parts`: proposed part split, at least one entry, at every scale a proposal — `prd-creator` refines it into the PRD's Delivery Parts, which the user approves
 - `scopeDependencies`: Questions whose answers may change the scale determination (include only if confidence is provisional)
 - `questions`: Items requiring user confirmation before proceeding

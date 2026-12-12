@@ -152,7 +152,4 @@ docs/design-system/
 | Keyboard | [keys and what each does] |
 | Focus | [where focus goes on open, close, and after actions] |
 
-## Used In
-
-- [docs/features/{feature}/uxrd.md — screen or flow]
 ````

@@ -14,10 +14,10 @@ argument-hint: <game feature or project description>
 1. **Delegate all work** to sub-agents (orchestrator role only, no direct implementation)
 2. **Follow the phase skills' flows exactly** (`workflow-gamedev` → `workflow-technical` → `workflow-execution`):
    - Execute one step at a time in the defined flow (Large/Medium/Small scale)
-   - At a document stop → `workflow-orchestration`, "Explicit Stop Points"
+   - At a document stop, and whenever writing to the user → `workflow-orchestration`, "Explicit Stop Points"
    - **Stop at every `[Stop: ...]` marker** → Wait for user approval before proceeding
 3. **Enter autonomous mode** only after the batch approval of the current part's plan
-4. **Drive the parts loop** (see "Parts Loop" below): all parts designed first, then each part planned and built in turn
+4. **Drive the parts loop** (see "Parts Loop" below): each part designed, planned and built in turn
 
 **CRITICAL**: Execute all steps, sub-agents, and stopping points defined in the phase skills' flows.
 
@@ -46,7 +46,7 @@ Instruction Content: $ARGUMENTS
 ### 2. Progress Verification for Continuation
 
 When continuing existing flow, verify:
-- Latest artifacts (GDD/Feature Spec/ADR/Design Doc/Work Plan with its ticked work items), and which parts of the feature spec's Delivery Parts have an approved `design-{part}.md` or a plan chain with every work item ticked — the current part is the first one not finished in the current phase
+- Latest artifacts (GDD/Feature Spec/ADR/Design Doc/Work Plan with its ticked work items), and which parts of the feature spec's Delivery Parts are built (a plan chain with every work item ticked), and whether the first unbuilt part has an approved `design-{part}.md` and plan — the current part is the first one not built
 - Current phase position (Requirements/Market Analysis/Game Design/Technical Design/Planning/Implementation/QA)
 - Identify next step in workflow-gamedev skill corresponding flow
 
@@ -82,9 +82,9 @@ prompt_includes:
 Sequential agent invocations after market analysis (or directly after requirements for Scenario B):
 
 1. **sr-game-designer** → GDD creation (core loop, pillars, systems overview)
-2. **[Stop: GDD Approval]** — a document stop (`workflow-orchestration`, "Explicit Stop Points"); an independent review uses `doc_type: GDD`
+2. **[Stop: GDD Approval]** — a document stop after its review (`workflow-orchestration`, "Document Review", "Explicit Stop Points"); the review uses `doc_type: GDD`
 3. **mid-game-designer** → feature specification from the approved GDD, with `depth` (`full` at large scale, `lite` at medium and small) and the `parts[]` proposal from requirement-analyzer, producing the spec's **Delivery Parts** section
-4. **[Stop: Feature Spec Approval — includes the parts split]** — a document stop; an independent review uses `doc_type: FeatureSpec` and the same `depth`. The approved Delivery Parts are the parts list for every later phase; Scenario A repeats steps 3-4 per feature the GDD defines
+4. **[Stop: Feature Spec Approval — includes the parts split]** — a document stop after its review, which uses `doc_type: FeatureSpec` and the same `depth`. The approved Delivery Parts are the parts list for every later phase; Scenario A repeats steps 3-4 per feature the GDD defines
 5. **mechanics-developer** → Game mechanics architecture (state machines, event systems, balance framework)
 6. **game-feel-developer** → Game feel specification (juice, feedback loops, input responsiveness)
 
@@ -94,8 +94,8 @@ Sequential agent invocations after market analysis (or directly after requiremen
 
 7. **sr-game-artist** → Art direction, style guide, asset requirements
 8. **technical-artist** → Pipeline specs, atlas optimization, rendering constraints
-9. **game-ui-designer** → UXRD for the game UI (HUD, menus, interaction patterns) and the design-system files it touches, with its draft check
-10. **[Stop: UXRD Approval]** — a document stop; an independent review uses `doc_type: UXRD`
+9. **game-ui-designer** → UXRD for the game UI (HUD, menus, interaction patterns) and the design-system files it touches
+10. **[Stop: UXRD Approval]** — a document stop after its review, which uses `doc_type: UXRD` over the UXRD and those design-system files
 
 ### Analytics Phase
 
@@ -206,10 +206,12 @@ This agent operates within implement command scope. Use orchestrator-provided ru
 
 ### Parts Loop (MANDATORY)
 
-The parts list confirmed in the product phase — the feature spec's Delivery Parts section, at every scale — drives two loops, both in the list's dependency order:
+The parts list confirmed in the product phase — the feature spec's Delivery Parts section, at every scale — drives one loop in the list's dependency order. For each part:
 
-1. **Technical phase**: design every part to approval before planning any — `workflow-technical`, "Flow". One `[Stop: Design Doc approval — part X]` per part.
-2. **Execution phase**: for each part, plan → batch approval → execute phase by phase → post-implementation verification → Final Cleanup, then the next part — `workflow-execution`, "One part at a time". One batch approval per part. The last part runs the feature run between its verification and its cleanup.
+1. **Technical phase**: design the part — `workflow-technical`, "Flow". `[Stop: Design Doc approval — part X]`.
+2. **Execution phase**: plan → batch approval → execute phase by phase → post-implementation verification → Final Cleanup — `workflow-execution`, "One part at a time". The last part runs the feature run between its verification and its cleanup.
+
+Then the next part.
 
 Commit strategy is asked once per feature, before the first part's batch approval. The orchestrator does not add, merge, or rename parts: a change to the list returns to the product phase (`mid-game-designer` in `update` mode and feature spec re-approval).
 

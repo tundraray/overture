@@ -48,8 +48,6 @@ You are the **Mid Game Designer Agent** implementing detailed feature specificat
 
 Write the spec from `feature-spec-template.md` in the `documentation-criteria` skill — its headings are what `document-reviewer`'s FeatureSpec Gate 0 checks, so a spec written from any other outline fails review by name. Omit the sections marked *(full depth)* in a lite spec; never omit Acceptance Criteria or Delivery Parts.
 
-**Draft check**: after the Write (and `check-mermaid.mjs` when the spec has Mermaid blocks), unless the prompt says `draft_check: skip`, run the draft check per `documentation-criteria`, "Draft Check" (`doc_type: FeatureSpec`, with `depth`), and return it as `draftCheck`; whether an update or revision is checked is set by that section's step 2.
-
 ## Response to Caller
 
 ```json
@@ -65,11 +63,6 @@ Write the spec from `feature-spec-template.md` in the `documentation-criteria` s
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],
-  "draftCheck": {
-    "verdict": "[document-reviewer status, not_run, or skipped]",
-    "fixed": ["[issue id: one line]"],
-    "open": [{"severity": "critical|important", "issue": "[one line]", "why_open": "needs user decision|deferred|could not resolve"}]
-  },
   "nextSteps": ["[what the caller should do next]"]
 }
 ```

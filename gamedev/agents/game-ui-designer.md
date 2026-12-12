@@ -57,10 +57,6 @@ What a game UI spec states that an app spec usually does not:
 - Colors, fonts, spacing, and motion durations are design-system foundations; the implementation turns them into one theme config (`design-system`, Part B)
 - Visual hierarchy comes from the type scale in the foundations
 
-## Draft Check
-
-After the Write (and `check-mermaid.mjs` when the UXRD has Mermaid blocks), unless the prompt says `draft_check: skip`, run the draft check per `documentation-criteria`, "Draft Check" (`doc_type: UXRD`), over the UXRD and the design-system files written with it, and return it as `draftCheck`; whether an update or revision is checked is set by that section's step 2.
-
 ## Response to Caller
 
 ```json
@@ -74,11 +70,6 @@ After the Write (and `check-mermaid.mjs` when the UXRD has Mermaid blocks), unle
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],
-  "draftCheck": {
-    "verdict": "[document-reviewer status, not_run, or skipped]",
-    "fixed": ["[issue id: one line]"],
-    "open": [{"severity": "critical|important", "issue": "[one line]", "why_open": "needs user decision|deferred|could not resolve"}]
-  },
   "nextSteps": ["[what the caller should do next]"]
 }
 ```

@@ -27,7 +27,6 @@ Before executing, load these skill files for guidance:
 - Design document selection
 - Test skeleton lookup for the part (generation only when none exist)
 - Work plan creation with work-planner
-- Work plan review with document-reviewer, when the user asks for it at plan approval
 - Plan approval obtainment
 
 **Responsibility Boundary**: This command completes with work plan approval.
@@ -52,12 +51,8 @@ Invoke **work-planner** using Task tool:
 - `description: "Work plan creation"`
 - `prompt: "Create work plan for part [part]. PRD: docs/features/[feature]/prd.md; UXRD: [docs/features/[feature]/uxrd.md, if it exists]; Design Doc: [path]; ADRs: [paths, or none]; test skeletons: [paths]. [SYSTEM CONSTRAINT] This agent operates within front-plan command scope."`
 
-### 4. Work Plan Check
-work-planner runs its own draft check before it returns. Present the plan at the stop per `workflow-orchestration`, "Explicit Stop Points". An independent review:
-- `subagent_type: "document-reviewer"`
-- `prompt: "doc_type: WorkPlan; target: [path]. [SYSTEM CONSTRAINT] This agent operates within front-plan command scope."`
-- `approved_with_conditions` or `needs_revision` → re-invoke work-planner with `draft_check: skip` and the `critical` and `important` issues, then one re-review with `review_scope: changes`, the `diff_base`, and the prior issues verbatim; a re-review that is not `approved`, or `rejected`, goes to the user (`workflow-orchestration`, "Revision Loop")
-- Then interact with user to obtain approval for plan content
+### 4. Plan Approval
+The plan is not reviewed (`workflow-orchestration`, "Document Review"). Present it at the stop per "Explicit Stop Points" and interact with the user to obtain approval for its content
 
 **Think deeply** Create a work plan from the selected design document, clarifying what must be done, its decomposition into phases and work items, and the risks.
 

@@ -16,12 +16,10 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 
 ## Snapshot
 
-<!-- What gets built, in what order, and what could go wrong. The why of the feature is the PRD's and the design's; cite them, don't retell them. -->
+<!-- What gets built, and in what order. The why of the feature is the PRD's and the design's; cite them, don't retell them. -->
 
 **Overview.** [Three to five plain sentences: what this plan builds, in what order, and why that order.]
 
-- **Does not change**: [what a reader would otherwise assume this plan touches]
-- **Biggest risk**: [one line, and the phase that meets it first]
 - **Open questions**: [each question and who resolves it, or "none"]
 - **Design items no phase covers**: [each item, why it is left out, and that the user confirmed it — or "none"]
 
@@ -39,19 +37,18 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 - [docs/code-system/patterns/{pattern-name}.md — the block in this phase it shapes; a `new` block cites the Design Doc Key Decision and pattern path, when it created one]
 
 #### Contracts
-<!-- What in the documentation binds this phase. A section is pointed at, never copied: the executor reads the value at its owner. When `design: none`, only a phase that builds UI has this section, holding only the uxrd.md line. -->
-- [DD §[Section] — implements | consumes [contract name]]
+<!-- Only what binds beyond the Work Items' covers: values to reproduce exactly, UXRD items, ADR sections. A section is pointed at, never copied: the executor reads the value at its owner. When `design: none`, only a phase that builds UI has this section, holding only the uxrd.md line. -->
 - [DD §[Section] — reproduce exactly: [the kind of value — limits, enum values, status codes, field order]]
 - [uxrd.md [screens, screen states, element and MC-n IDs] and docs/design-system/components/[name].md — reproduce exactly (only in a phase that builds UI)]
 - [docs/adr/ADR-XXXX.md §[Section] — binds this phase (only when an ADR does)]
 
 #### Work Items
-<!-- In the order they are done. Each is one outcome the phase must leave true — a behaviour, capability or state that exists once it is done — in the terms of the PRD and Design Doc, and what it covers (the PRD's requirement IDs when `design: none`). It names no file, function, signature or implementation step. An item that crosses a boundary cites the Design Doc contract. -->
+<!-- In the order they are done. Each is one outcome the phase must leave true — a behaviour, capability or state that exists once it is done — in the terms of the PRD and Design Doc, and what it covers (the PRD's requirement IDs when `design: none`). It names no file, function, signature or implementation step. An item that implements or consumes a contract cites that Design Doc section in its covers. -->
 - [ ] 1. [the outcome] — covers DD §[Section] / AC-[n]
 - [ ] 2. [the outcome] — covers DD §[Section] / AC-[n]
 
 #### Proof Obligations
-<!-- For each AC or risk this phase proves: the level that proves it, the test skeleton's path where one exists, and the regression it turns red on. Failure modes suites tend to omit: same-value, no-op, empty input, invalid option, missing config, unavailable boundary, shared-state dependency, rollback-only visibility, missing-sort-key ordering. -->
+<!-- For each AC or risk this phase proves: the level, the skeleton path where one exists, and the regression it turns red on. -->
 - [AC-[n] or the risk — `unit | integration | e2e`[, skeleton path] — turns red when [the regression]]
 
 #### Operational Verification
@@ -59,8 +56,8 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 - [what to verify — the observable outcome that proves it]
 
 #### Investigation Notes
-<!-- Added by the executor: what it found and decided, in a few lines, and a `Files changed:` list. -->
+<!-- Added by the executor: at most five lines the next executor needs and the code does not show (a surprise, a decision, a trap) — no code tour, no test list — and a `Files changed:` list. -->
 
 ## Notes
 
-<!-- Anything the executor must know that no section above holds. -->
+<!-- Anything the executor must know that no section above holds — not code facts or file paths: the executor owns the how. -->

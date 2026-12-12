@@ -14,10 +14,10 @@ argument-hint: <feature description>
 1. **Delegate all work** to sub-agents (orchestrator role only, no direct implementation)
 2. **Follow the phase skills' flows exactly** (`workflow-product` → `workflow-technical` → `workflow-execution`):
    - Execute one step at a time in the defined flow (Large/Medium/Small scale)
-   - At a document stop → `workflow-orchestration`, "Explicit Stop Points"
+   - At a document stop, and whenever writing to the user → `workflow-orchestration`, "Explicit Stop Points"
    - **Stop at every `[Stop: ...]` marker** → Wait for user approval before proceeding
 3. **Enter autonomous mode** only after the batch approval of the current part's plan
-4. **Drive the parts loop** (see "Parts Loop" below): all parts designed first, then each part planned and built in turn
+4. **Drive the parts loop** (see "Parts Loop" below): each part designed, planned and built in turn
 
 **CRITICAL**: Execute all steps, sub-agents, and stopping points defined in the phase skills' flows.
 
@@ -48,7 +48,7 @@ Instruction Content: $ARGUMENTS
 When continuing existing flow, verify:
 - Latest artifacts (PRD/ADR/Design Doc/Work Plan with its ticked work items)
 - Current phase position (Requirements/Design/Planning/Implementation/QA)
-- The parts list (the PRD's "Delivery Parts" section), which parts have an approved `design-{part}.md`, and which are built (every work item of their plans ticked) — the current part is the first one not finished in the current phase
+- The parts list (the PRD's "Delivery Parts" section), which parts are built (every work item of their plans ticked), and whether the first unbuilt part has an approved `design-{part}.md` and plan — the current part is the first one not built
 - Identify the next step in the current phase skill's flow
 
 ### 3. Scope Change Detection
@@ -127,10 +127,12 @@ This agent operates within implement command scope. Use orchestrator-provided ru
 
 ### Parts Loop (MANDATORY)
 
-The parts list confirmed in the product phase — the PRD's Delivery Parts section, at every scale — drives two loops, both in the list's dependency order:
+The parts list confirmed in the product phase — the PRD's Delivery Parts section, at every scale — drives one loop in the list's dependency order. For each part:
 
-1. **Technical phase**: design every part to approval before planning any — `workflow-technical`, "Flow". One `[Stop: Design Doc approval — part X]` per part.
-2. **Execution phase**: for each part, plan → batch approval → execute phase by phase → post-implementation verification → Final Cleanup, then the next part — `workflow-execution`, "One part at a time". One batch approval per part. The last part runs the feature run between its verification and its cleanup.
+1. **Technical phase**: design the part — `workflow-technical`, "Flow". `[Stop: Design Doc approval — part X]`.
+2. **Execution phase**: plan → batch approval → execute phase by phase → post-implementation verification → Final Cleanup — `workflow-execution`, "One part at a time". The last part runs the feature run between its verification and its cleanup.
+
+Then the next part.
 
 Commit strategy is asked once per feature, before the first part's batch approval. The orchestrator does not add, merge, or rename parts: a change to the list returns to the product phase (`prd-creator` in `update` mode and PRD re-approval).
 

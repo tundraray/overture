@@ -12,7 +12,7 @@ A document is read far more often than it is written, and most readers stop afte
 
 **Order.** A short header (date, links to the neighbouring documents — no more than five fields) → **Snapshot** → the body → **Update History**, always last. A reader learns what the document decides before how it was researched or how it got here. An ADR's Status and Decision sections are its header and Snapshot, and it has no Update History: a changed decision is a new ADR that supersedes it.
 
-**Snapshot.** At most ten lines at the top. It opens with **Overview** — three to five plain sentences telling what problem this solves and how, the way one explains it to a colleague: no IDs, no code names the reader has not met. Then what does not change, the biggest risk, and whether questions are open, with a link to them. A cold reader who stops there can say what the document decides. A Design Doc and a UXRD follow it with three to seven **Key Decisions** — in a Design Doc a `KD-n` heading with a paragraph of why and the options a reviewer would raise, in a UXRD a table — not counted in the Snapshot's ten lines; the rest of the document cites `KD-n` instead of re-arguing the decision.
+**Snapshot.** At most ten lines at the top. It opens with **Overview** — three to five plain sentences telling what problem this solves and how, the way one explains it to a colleague: no IDs, no code names the reader has not met. Then what does not change, the biggest risk, and whether questions are open, with a link to them. A cold reader who stops there can say what the document decides. A Design Doc and a UXRD follow it with at most seven **Key Decisions**, only those another part, the UI or a later change depends on, or that are costly to reverse — in a Design Doc a `KD-n` heading with a paragraph of why and the options a reviewer would raise, in a UXRD a table — not counted in the Snapshot's ten lines; the rest of the document cites `KD-n` instead of re-arguing the decision.
 
 **Current truth only.** The body states what is true now. Who decided, on which date, in which version, or in answer to which review finding belongs to Update History and to git — not to requirements, acceptance criteria, table cells, or design text. "(user decision 2026-10-28)", "v1.2:", "per review I003" in the body are defects. Update History has one line per version, a phrase per change, no reviewer IDs.
 
@@ -30,7 +30,7 @@ A document is read far more often than it is written, and most readers stop afte
 
 **One language.** The document is written in the project's document language. Section headings keep the template's wording, because other documents and agents link to them by anchor; everything under a heading — labels, table headers, text — is in the document's language.
 
-**Words before IDs.** Prose names things in words and adds the ID in parentheses — "the open thread is marked as current (AC-01.2)" — not "AC-01.2, SB-06, UX-04". A list citing PRD requirements or criteria by ID only (Covers, From the PRD, a flow's "for") is allowed. Each ID is defined in exactly one place and cited everywhere else.
+**Words before IDs.** Prose names things in words and adds the ID in parentheses — "the open thread is marked as current (AC-01.2)" — not "AC-01.2, SB-06, UX-04". A list citing PRD requirements or criteria by ID only (Covers, a flow's "for") is allowed. Each ID is defined in exactly one place and cited everywhere else.
 
 **Cite by path and ID, never by version.** A link to a neighbouring document names its path and the section or ID — `uxrd.md` MC-8 — not "UXRD v1.6"; a UXRD element is cited by its ID (TH-10), not by its section number. A version in a citation goes stale on the neighbour's next edit and turns every edit into a round of edits elsewhere.
 
@@ -43,7 +43,7 @@ A document is read far more often than it is written, and most readers stop afte
 - **No references that go stale on their own.** No line numbers into another document or the codebase, no version tags in headers of generated files, no counts of something listed elsewhere — tasks, tests, cases ("19 tasks", "3/14"); a list counts itself, no status line that narrates which versions are pending.
 - **Undecided stays an open question.** An acceptance criterion whose outcome is not decided cites the open question and states nothing else — no list of acceptable alternatives, no "guarantee" the design rates as low certainty. The decision is written once, when it is made.
 
-**Size.** Soft targets for the document, in characters, excluding Update History: PRD or Feature Spec lite 15 000, PRD or Feature Spec full 30 000, UXRD 40 000, design-system component spec 6 000, Design Doc 45 000 per part, ADR 10 000. Over the target, the author merges restated content into a citation. The target is a signal, not a cap.
+**Size.** Limits for the document, in characters, excluding Update History: PRD or Feature Spec lite 15 000, PRD or Feature Spec full 30 000, UXRD 40 000, design-system component spec 6 000, Design Doc 45 000 per part, ADR 10 000. The author does not return a document over its limit: it cuts prose — restated content becomes a citation, detail below the document's altitude goes — and never a diagram.
 
 ## Temporary Working Files
 
@@ -54,34 +54,9 @@ Work plans are temporary AI working state, marked `temporary: true` in their fro
 An edit is finished when nothing else still says the old thing. Most findings on a re-review sit not in the edited lines but in the places that relied on them.
 
 - **Bounds.** A revision edits only the finding's span and the passages that depend on it; every other passage stays byte-for-byte. A sound paragraph reworded in passing is how a revision breaks a section that already passed review.
-- **Dependents.** After an edit, find every place that cites, depends on, or restates what changed in this document, and make it agree. A dependent in another document — found by searching for the changed IDs — is named in the response (`nextSteps`), not edited; the orchestrator routes it to its owner.
+- **Dependents.** After an edit, find every place that cites, depends on, or restates what changed in this document, and make it agree. A dependent in another document — found by searching for the changed IDs — is named in the response (`nextSteps`), not edited, and only when the change alters a contract or observable behaviour that document fixes; the orchestrator routes it to its owner.
 - **Cuts.** Removing or merging content leaves no reference pointing at what was removed. Passages that share words but make different claims are not duplicates, and both stay.
 - **Self-check scope.** A new document settles every item of the author's Self-Validation while it is composed, before the Write; after the Write the items are a check, not an edit pass. A change to sections, numbering, or IDs checks every item again, and a targeted edit checks the items whose subject it touched, plus the dependents check above.
-
-## Draft Check
-
-Before it returns, the author has its written document read cold by `document-reviewer`. Most review findings are visible from the author's own inputs to a reader who did not write the text, so the author catches them before the stop instead of after it. This applies to the authors of a PRD, UXRD, Design Doc, ADR, and work plan, and in gamedev of a GDD and Feature Spec too. The simplified plan (`design: none`, at small scale and in gamedev Prototype) has no draft check. Neither has a document whose caller reviews it itself — the reverse-engineering generation loops, or a change to several documents reviewed as one set: the caller's prompt says `draft_check: skip`, and the author returns `"verdict": "skipped"`.
-
-1. **Creation.** The author composes the whole document, writes it once to its path, and runs the checks it already runs on the written file, such as the diagram render check. It then spawns the reviewer with coordinates only: `target` (the document path, and for a UXRD the design-system files written with it), `doc_type`, `depth` for a PRD or Feature Spec, and `review_scope: full`. No summary, rationale, or self-assessment goes with them, because the reviewer reads cold.
-2. **Update or revision.** A revision gets a draft check when it alters a requirement, a decision, or a contract. A wording or detail fix gets none, and the author returns `"verdict": "skipped"`. For a checked revision, before the first edit the author copies the current version out of the repository with the shell — `cp docs/features/{feature}/prd.md <scratchpad>/prd.base.md`, where `<scratchpad>` is the session's scratchpad directory. The document guard allows a copy whose destination is outside the repository. After its edits the author spawns the reviewer with the same coordinates, `review_scope: changes`, `diff_base` set to the copy, and the issues the revision was asked to fix, if any.
-3. **One round.** The author fixes the issues its inputs resolve, within the bounds of "Revising a Document", and does not run the reviewer again. Issues that need a user decision (scope, product judgment) and `deferred` findings are returned in `open`.
-4. **Return.** The author's JSON response gains a `draftCheck` field. Every finding the reviewer returned appears in `fixed` or in `open`; none is dropped.
-
-   ```json
-   "draftCheck": {
-     "verdict": "<reviewer status> | not_run | skipped",
-     "fixed": ["<issue id: one line>"],
-     "open": [{"severity": "...", "issue": "...", "why_open": "needs user decision | deferred | could not resolve"}]
-   }
-   ```
-
-The reviewer is spawned like any helper, two levels below the main conversation:
-
-```
-subagent_type: document-reviewer   # or <plugin>:document-reviewer, as the Agent tool lists it
-```
-
-It owns no document and spawns nothing, so the guard's rule against one owner spawning another does not apply. When the Agent tool is unavailable, the author returns `"verdict": "not_run"` with the reason, and the orchestrator offers an independent review at the stop as the recommended option.
 
 ## Document Definitions
 
@@ -106,12 +81,12 @@ It owns no document and spawns nothing, so the guard's rule against one owner sp
 **Purpose**: Describe, for a person reading top to bottom, how the part works and why it is built that way
 
 **Includes**:
-- **Existing codebase analysis** (required) as the ground the design stands on: what it changes or removes shows in Key Decisions, what it leaves alone in Out of scope
+- **Existing codebase analysis** (required) as the ground the design stands on: what it changes or removes shows in Key Decisions, what it leaves alone in the Snapshot's "Does not change"
 - Key decisions, each with its reason and the options a reviewer would raise — a breaking change to an existing contract, and a data migration, are decisions
 - Contract definitions: what crosses the part's boundary
 - Architecture and runtime flows, as diagrams
-- **Acceptance criteria**: the PRD's (gamedev: the feature spec's) criteria cited by ID; plain-sentence criteria only where the design refines one
-- Scope agreed with the user: what is out of scope and the constraints the design meets
+- **Acceptance criteria**: plain-sentence criteria only where the design refines one of the PRD's (gamedev: the feature spec's); a criterion that holds as written is not listed
+- Scope agreed with the user: what does not change (Snapshot) and the constraints the design meets that the PRD or feature spec does not already state
 - **Prerequisite ADRs** (including common ADRs)
 
 **Excludes**:

@@ -17,7 +17,7 @@ Layer selection between `technical-designer` and `technical-designer-frontend`, 
 
 ### Large and medium scale
 
-The flow runs **once per part**, in the dependency order of the parts list, and **every part is designed before any part is planned**. A plan written against a design whose upstream contract is still open is a plan that will be rewritten; designing all parts first means execution starts with every contract settled.
+The flow runs **once per part**, in the dependency order of the parts list, and each part is designed, planned and built before the next part is designed: the user sees working code after the first part, and a downstream designer reads upstream contracts that are already built.
 
 **Once per feature, before the first part:**
 
@@ -26,14 +26,14 @@ The flow runs **once per part**, in the dependency order of the parts list, and 
 **For each part, in dependency order:**
 
 2. **codebase-analyzer** (**ui-analyzer** for a frontend part) → read-only fact gathering, with the part's requirements passed as `requirements` → `focusAreas[]`; `codebase-analyzer` reads `docs/code-system/` first and reports `conformance`
-3. **technical-designer(-frontend)** → `design-{part}.md`, consuming `focusAreas` and `conformance`, the expert synthesis when one was produced, and the approved designs of every part in `dependsOn` as contracts to consume rather than redefine, with its draft check (`document-reviewer`, including part scope). Code-system files it creates or changes are approved with the Design Doc
-4. **design-sync** → explicit-conflict check against the already-approved Design Docs of sibling parts — the `dependsOn` designs first, since a contract mismatch there is the costliest to find later. Traceability to the PRD and UXRD is the draft check's job in step 3, not design-sync's
+3. **technical-designer(-frontend)** → `design-{part}.md`, consuming `focusAreas` and `conformance`, the expert synthesis when one was produced, and the approved designs of every part in `dependsOn` as contracts to consume rather than redefine, then its review (`document-reviewer`, including part scope). Code-system files it creates or changes are approved with the Design Doc
+4. **design-sync** → explicit-conflict check against the already-approved Design Docs of sibling parts — the `dependsOn` designs first, since a contract mismatch there is the costliest to find later. Traceability to the PRD and UXRD is the review's job in step 3, not design-sync's
    **[Stop: Design Doc approval — part `{part}`]**
-5. *[Conditional]* **technical-designer(-frontend)** → ADR, when a decision this design made passes the three-part test in `documentation-criteria`, with its draft check
+5. *[Conditional]* **technical-designer(-frontend)** → ADR, when a decision this design made passes the three-part test in `documentation-criteria`, then its review
    **[Stop: ADR approval]** — only when an ADR was written
 6. **acceptance-test-generator** → integration and E2E test skeletons for this part
 
-**After the last part:** hand off to `workflow-execution`, which plans and builds the parts one at a time in the same order.
+**After step 6:** hand off to `workflow-execution`, which plans and builds this part; the next part's step 2 starts after its completion report.
 
 A single-part feature runs steps 2-6 once; nothing else changes.
 
@@ -53,10 +53,10 @@ Run them **after** any expert analysis and **before** the designer, so the desig
 
 | Stop | After | What the user decides |
 |------|-------|----------------------|
-| Design Doc approval | design-sync completes consistency verification for a part | Whether the technical approach for that part is right — one stop per part |
-| ADR approval | technical-designer(-frontend) returns the ADR with its draft check | Whether the decision and its rejected alternatives are right — only when an ADR was written |
+| Design Doc approval | the Design Doc's review and design-sync complete for a part | Whether the technical approach for that part is right — one stop per part |
+| ADR approval | the ADR's review completes | Whether the decision and its rejected alternatives are right — only when an ADR was written |
 
-Each stop shows the author's `draftCheck.open` items and offers independent review as an option — see `workflow-orchestration`, "Explicit Stop Points".
+Each document is reviewed after its author returns and before its stop, and the stop shows the verdict and the findings still open — see `workflow-orchestration`, "Document Review" and "Explicit Stop Points".
 
 Batch approval, the authority boundary into autonomous work, belongs to `workflow-execution` — it gates the plan, and the plan is produced there.
 
@@ -66,23 +66,23 @@ Verdict handling, the two-review cap, re-review scope, and the one-round rule fo
 
 ## Part Sequencing
 
-Parts are designed in dependency order, each to approval before the next begins. When a feature spans layers this means the backend part reaches approval **before** the frontend part is designed: the frontend designer then reads a verified contract instead of a proposed one, and records anything still unstable as an open question against the upstream design.
+Parts are designed in dependency order, each after the parts it depends on are built. When a feature spans layers this means the backend part is built **before** the frontend part is designed: the frontend designer then reads a built contract instead of a proposed one, and records anything still unstable as an open question against the upstream design.
 
-The same holds for any `dependsOn` edge — a domain part consuming another domain's events, a feature part building on a migration part. The upstream design is the contract; the downstream design consumes it and does not restate or alter it. When the downstream design finds the contract insufficient, that is a revision of the upstream design through its own revision loop, not a redefinition inside the downstream one.
+The same holds for any `dependsOn` edge — a domain part consuming another domain's events, a feature part building on a migration part. The upstream design is the contract; the downstream design consumes it and does not restate or alter it. When the downstream design finds the contract insufficient, the designer returns it as an open question; at the user's go-ahead it runs as `workflow-orchestration`, "One change, one round across documents" — the upstream Design Doc is updated, a follow-on plan for the added work is added to that part's chain (batch-approved like any plan), and it is built before the downstream design resumes — not as a redefinition inside the downstream one.
 
 The parts list itself is not changed in this phase. When design work shows the split was wrong — two parts that cannot be designed apart, or one that needs splitting — stop and return to the product phase, where the parts list is owned. See `documentation-criteria`, "Parts", for the layout and the split criteria.
 
 ## Handoff to `workflow-execution`
 
-Planning cannot schedule what the design has not settled, so the phase hands over once every part in the parts list has an approved `design-{part}.md`, its ADR outcome and its test skeletons.
+Planning cannot schedule what the design has not settled, so the phase hands over once the part has an approved `design-{part}.md`, its ADR outcome and its test skeletons.
 
 **Handoff payload** — concrete paths, not a summary:
 
 | Item | Form |
 |------|------|
-| Parts list | Carried through in dependency order; each part now carries its design, ADRs, and skeleton paths |
-| Design Docs | One `docs/features/{feature}/design-{part}.md` per part |
-| ADRs | Paths of any written here, plus existing prerequisites; or "none passed the test" — per part |
-| Test skeletons | Generated file paths, per part |
+| Parts list | Carried through in dependency order, with the part being handed over |
+| Design Doc | The part's `docs/features/{feature}/design-{part}.md` |
+| ADRs | Paths of any written for the part, plus existing prerequisites; or "none passed the test" |
+| Test skeletons | The part's generated file paths |
 | PRD / UXRD and `docs/design-system/` (or feature spec / GDD) | Carried through for plan traceability |
 | `docs/code-system/` | Carried through: the patterns each Design Doc cites reach its plan's phases |

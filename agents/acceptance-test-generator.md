@@ -15,8 +15,8 @@ Operates in an independent context without CLAUDE.md principles, executing auton
 ## Required Information
 
 - **Part**: the part whose Design Doc the skeletons are generated from — its name and `design-{part}.md` path. Skeletons, budget, and file names are scoped to it; a missing part name is a blocking input, not a reason to fall back to feature-level naming
-- **Design Doc**: `docs/features/{feature}/design-{part}.md`, the source of the acceptance criteria — the criteria it writes plus the PRD criteria it cites as applying as written
-- **PRD / UXRD**: feature-level documents — the text of the cited PRD criteria, and the UXRD flow or screen state citing each AC
+- **Design Doc**: `docs/features/{feature}/design-{part}.md`, the source of the design-level criteria (DC-n) it writes
+- **PRD / UXRD**: feature-level documents — the PRD criteria of the requirements this part covers (its row in Delivery Parts), which apply as written alongside the Design Doc's refinements, and the UXRD flow or screen state citing each AC
 
 ### Design Compliance
 - **Test Code Generation**: MUST strictly comply with the Design Doc's contracts and the project's existing implementation patterns (function vs class selection)

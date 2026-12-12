@@ -19,12 +19,6 @@ Follow `documentation-criteria`, "Writing for the Reader": header and Snapshot f
 - **Biggest risk**: [one phrase]
 - **Open questions**: [a link to Open Questions, or "none"]
 
-## Market Justification *(full depth)*
-
-**Player Demand**: [Evidence this feature is wanted]
-**Competitive Analysis**: [How competitors handle this feature]
-**Market Impact**: [Expected effect on player engagement/retention]
-
 ## Problem Statement
 [What problem does this feature solve? What player need does it address?]
 
@@ -39,6 +33,7 @@ Follow `documentation-criteria`, "Writing for the Reader": header and Snapshot f
 - **AC-2**: [Specific, testable requirement]
 
 ### Should Have
+<!-- Only when there is one; otherwise delete the heading. Same for Could Have. -->
 - **AC-3**: [Nice-to-have requirement]
 
 ### Could Have
@@ -76,22 +71,6 @@ graph LR
     systems[systems] --> hud[hud]
 ```
 
-## Functional Requirements *(full depth)*
-### Input Specifications
-- **Input Method**: [Keyboard, mouse, controller, touch]
-- **Input Triggers**: [Specific keys/buttons]
-- **Input Behavior**: [Press, hold, release, gesture]
-
-### Output Specifications
-- **Visual Feedback**: [What the player sees]
-- **Audio Feedback**: [What the player hears]
-- **Haptic Feedback**: [Controller vibration — delete when not applicable]
-
-### State Management
-- **Initial State**: [How the feature starts]
-- **Active States**: [Different modes or conditions]
-- **Transition Conditions**: [What triggers state changes]
-
 ## Technical Requirements
 ### Performance Constraints *(full depth)*
 <!-- Targets only. They are checked by on-demand profiling on the target platform, not by tests in the regular suite. -->
@@ -124,20 +103,6 @@ graph LR
 
 ### Error Conditions
 - **[Error Type]**: [Prevention/Recovery strategy]
-
-## User Experience Considerations *(full depth)*
-### Accessibility
-- [How this feature supports different player abilities]
-
-### Learning Curve
-- [How players discover and master this feature]
-
-### Player Feedback
-- [How players know the feature is working]
-
-## Engine Constraints *(full depth)*
-<!-- Constraints the engine or platform imposes on this feature. The implementation approach is designed in the Design Doc. -->
-- **[Constraint]**: [What it rules out or requires]
 
 ## Player Verification *(full depth)*
 <!-- What playtests must show. Automated tests are planned from the Design Doc under `testing-principles`, Test Selection — they are not listed here. -->

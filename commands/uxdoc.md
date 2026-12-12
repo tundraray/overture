@@ -38,7 +38,7 @@ Requirements → requirement-analyzer → [Stop: Scope & UX requirements confirm
 **Included in this command**:
 - Requirement analysis with requirement-analyzer (focused on UX scope)
 - UXRD creation with ux-designer
-- Independent review with document-reviewer, when the user asks for it at the UXRD stop
+- Review of the UXRD with document-reviewer after ux-designer returns
 
 **Excluded from this command**:
 - PRD creation — the UXRD cites the PRD, so an approved `prd.md` must exist; if it does not, use `/design` or `/implement`
@@ -91,9 +91,7 @@ prompt: "Create UXRD based on the following confirmed requirements: [requirement
 
 ### 3. Document Review Phase
 
-ux-designer runs its own draft check before it returns. Present the UXRD, with the design-system files it reported in `documents[]`, at the stop per `workflow-orchestration`, "Explicit Stop Points".
-
-When the user picks independent review, submit the UXRD together with those design-system files:
+After ux-designer returns, review the UXRD together with the design-system files it reported in `documents[]` (`workflow-orchestration`, "Document Review"; `review_scope: full` for a new UXRD, `changes` with the `diff_base` for an update):
 
 ```yaml
 subagent_type: document-reviewer
@@ -108,12 +106,12 @@ prompt: "target: [document path]; design-system files: [paths from documents[], 
      ```yaml
      subagent_type: ux-designer
      description: "UXRD revision"
-     prompt: "Update UXRD at [path] to address the following review issues: [issues from document-reviewer]. Operation mode: update. draft_check: skip. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope. Revise UXRD to address reviewer feedback."
+     prompt: "Update UXRD at [path] to address the following review issues: [issues from document-reviewer]. Operation mode: update. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope. Revise UXRD to address reviewer feedback."
      ```
   3. Re-run document-reviewer once with `review_scope: changes`, the `diff_base`, and the prior issues verbatim
   4. A re-review that is not `approved` goes to the user (revise again / accept with rationale recorded / abort) — see `workflow-orchestration`, "Revision Loop"
 
-**[STOP]**: Present the UXRD, with the design-system files it created or changed, to user for final approval.
+**[STOP]**: Present the UXRD, with the design-system files it created or changed, the review verdict and the findings still open, to user for final approval (`workflow-orchestration`, "Explicit Stop Points").
 
 An existing Design Doc of the feature is updated through `/update-doc` after UXRD approval.
 
@@ -121,7 +119,7 @@ An existing Design Doc of the feature is updated through `/update-doc` after UXR
 
 - [ ] Executed requirement-analyzer and confirmed UX scope
 - [ ] Created UXRD with ux-designer (appropriate operation mode)
-- [ ] Presented the draft check's verdict (`skipped` and `not_run` included) and `open` items; an independent review, when chosen, had its `critical` and `important` issues resolved or accepted by the user
+- [ ] Reviewed the UXRD; its `critical` and `important` issues resolved or accepted by the user
 - [ ] Obtained user approval for UXRD
 
 ## Output Example

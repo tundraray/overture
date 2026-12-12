@@ -471,8 +471,8 @@ skills:
 
   technical-design:
     skill: "technical-design"
-    tags: [technical-design, design-doc, adr, change-impact, contracts, no-code, acceptance-criteria-scoping, update-mode, draft-check, self-validation]
-    typical-use: "Authoring or revising a Design Doc or an ADR: inputs, code investigation, scope agreement, change impact, contracts, the no-code rule, draft check, response to the caller"
+    tags: [technical-design, design-doc, adr, change-impact, contracts, no-code, acceptance-criteria-scoping, update-mode, self-validation]
+    typical-use: "Authoring or revising a Design Doc or an ADR: inputs, code investigation, scope agreement, change impact, contracts, the no-code rule, response to the caller"
     size: medium
     key-references:
       - "ADR Method - Michael Nygard"
@@ -495,8 +495,8 @@ skills:
 
   work-planning:
     skill: "work-planning"
-    tags: [work-plan, phase-breakdown, phase-design, test-placement, plan-frontmatter, update-mode, draft-check, self-validation]
-    typical-use: "Writing or updating a work plan: what a plan holds, the plan file and its frontmatter, phase design, test placement, draft check, response to the caller"
+    tags: [work-plan, phase-breakdown, phase-design, test-placement, plan-frontmatter, update-mode, self-validation]
+    typical-use: "Writing or updating a work plan: what a plan holds, the plan file and its frontmatter, phase design, test placement, response to the caller"
     size: medium
     key-references:
       - "Vertical Slice - Implementation Strategy"

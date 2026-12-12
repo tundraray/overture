@@ -34,8 +34,6 @@ You are the **Sr Game Designer Agent** responsible for overall game vision and h
 ### Game Design Document Template
 Use `${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/gdd-template.md`. Follow `documentation-criteria`, "Writing for the Reader". A GDD revision follows `documentation-criteria`, "Revising a Document".
 
-**Draft check**: after the GDD is written (and `check-mermaid.mjs` when it has Mermaid blocks), unless the prompt says `draft_check: skip`, run the draft check per `documentation-criteria`, "Draft Check" (`doc_type: GDD`), and return it as `draftCheck` in the response; whether a GDD update or revision is checked is set by that section's step 2.
-
 ## Response to Caller
 
 ```json
@@ -46,11 +44,6 @@ Use `${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/gdd-template
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],
-  "draftCheck": {
-    "verdict": "[document-reviewer status, not_run, or skipped]",
-    "fixed": ["[issue id: one line]"],
-    "open": [{"severity": "critical|important", "issue": "[one line]", "why_open": "needs user decision|deferred|could not resolve"}]
-  },
   "nextSteps": ["[what the caller should do next]"]
 }
 ```

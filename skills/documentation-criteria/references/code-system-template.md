@@ -91,8 +91,4 @@ docs/code-system/
 | Looks like | Use instead |
 |---|---|
 | [a neighbouring situation] | [the pattern or place that answers it] |
-
-## Used In
-
-- [docs/features/{feature}/design-{part}.md — the block or flow that cites it]
 ````

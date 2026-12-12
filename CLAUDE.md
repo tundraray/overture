@@ -30,14 +30,14 @@ Scale is the highest level any of five axes triggers in `requirement-analyzer` (
 - **Medium (typically 3-5 files)**: PRD (lite) → [UXRD] → Design Doc per part → Work Plan per part → Implementation → Review
 - **Large (typically 6+ files)**: PRD (full) → [UXRD] → Design Doc per part → Work Plan per part → Implementation → Review
 
-All parts are designed before any is planned; then parts are planned and built one at a time, in dependency order.
+Parts go one at a time, in dependency order: each is designed, planned and built before the next is designed.
 
 ### Parts
 
 A **part** is an independently designable slice of a feature (`api`, `web`, `billing`, `migration`). The split is a product decision: proposed by `requirement-analyzer`, refined into the PRD's "Delivery Parts" section by `prd-creator`, and confirmed by the user at PRD approval before any design begins — at every scale, since the PRD always exists. Each part gets its own `design-{part}.md` and plan chain under `{part}/`.
 
-- All parts are designed first, in dependency order, each to its own approval stop
-- Then each part is planned and built in turn, each with its own batch approval
+- Each part in turn, in dependency order: design → its approval stop → plan → batch approval → build
+- A later design that needs an earlier, built part's contract changed goes back to that part's owners as one change across documents
 - Every Must Have requirement belongs to exactly one part; `dependsOn` is acyclic; one part is the common case
 - Changing the parts list goes back to the product phase — never done by a designer or the orchestrator
 
@@ -53,15 +53,15 @@ Progressive document creation based on complexity:
 
 Autonomous flow halts at (once per feature unless stated):
 - After requirement-analyzer (confirm requirements and scale)
-- After prd-creator returns the PRD with its draft check (including the Delivery Parts split; every scale)
-- After ux-designer returns the UXRD with its draft check (when the work has a UI surface)
-- After design-sync verifies a part's Design Doc (once per part)
-- After technical-designer returns the ADR with its draft check (only when an ADR was written, after that part's design)
-- After the planner returns a part's work plan with its draft check (batch approval, once per part; at small scale and in gamedev Prototype the simplified plan is not reviewed)
+- After the PRD is written and reviewed (including the Delivery Parts split; every scale)
+- After the UXRD is written and reviewed (when the work has a UI surface)
+- After a part's Design Doc is reviewed and design-sync verifies it (once per part)
+- After the ADR is written and reviewed (only when an ADR was written, after that part's design)
+- After the planner returns a part's work plan (batch approval, once per part; plans, the simplified plan included, are not reviewed)
 
-At each document stop the orchestrator states the draft-check verdict, shows the author's `draftCheck.open` items and offers independent review (a cold `document-reviewer` run) as an option, never the default; it is the recommended option only when the draft check should have run and did not (`draftCheck.verdict: not_run`). A revision that changes no requirement, decision or contract deliberately skips the draft check (`skipped`).
+Authors never run `document-reviewer`; review is a separate orchestrator step after the author returns (`workflow-orchestration`, "Document Review"): one cold `document-reviewer` run per new document (`review_scope: full`) or per revision that alters a requirement, decision or contract (`review_scope: changes`), once over the set when several documents were written together. At each document stop the orchestrator shows the reviewer's verdict and the findings still open.
 
-After a part's batch approval: full autonomy until that part's completion report or an escalation; the next part starts with its own plan and batch approval.
+After a part's batch approval: full autonomy until that part's completion report or an escalation; the next part starts with its own design and batch approval.
 
 ### Phase Cycle and Test Cadence
 
@@ -84,7 +84,7 @@ Ask user before implementation phase:
 
 ### Document Revision Flow
 
-An orchestrator-run `document-reviewer` (independent review picked by the user, or the one review round over a multi-document change) that does not return `approved` follows `workflow-orchestration`, "Revision Loop": the owner named in `revision_agent` fixes the `critical` and `important` issues, one re-review with `review_scope: changes` follows, and anything still open goes to the user.
+A `document-reviewer` run that does not return `approved` follows `workflow-orchestration`, "Revision Loop": the owner named in `revision_agent` fixes the `critical` and `important` issues, one re-review with `review_scope: changes` follows, and anything still open goes to the user.
 
 **CRITICAL**: Orchestrator NEVER edits documents directly — always delegate to agents.
 
@@ -136,12 +136,12 @@ Skills contain structured guidance used by agents:
 - **workflow-orchestration**: Shared mechanics — agent invocation, response contracts, delegation boundary, conflict precedence, file ownership
 - **workflow-product**: Product phase — requirement analysis, PRD, UXRD, ending at UXRD approval
 - **workflow-technical**: Technical phase — codebase fact gathering, Design Doc, conditional ADR, test skeletons, ending at Design Doc approval
-- **workflow-execution**: Planning and execution — work plan, draft check, batch approval, the phase cycle, commit strategies, post-implementation verification, the feature's full run, auto-stop triggers. Parameterized by planner agent.
+- **workflow-execution**: Planning and execution — work plan, batch approval, the phase cycle, commit strategies, post-implementation verification, the feature's full run, auto-stop triggers. Parameterized by planner agent.
 - **workflow-gamedev** (gamedev only): Replaces workflow-product — scenario detection, development modes, GDD, game design disciplines. Reuses workflow-technical unchanged.
-- **documentation-criteria**: Which documents each scale needs, their definitions, storage and parts, templates; `references/authoring-rules.md` holds the rules every author and reviewer follows — Writing for the Reader, Revising a Document, Draft Check
-- **technical-design**: The part `technical-designer` and `technical-designer-frontend` share — investigation, contracts, ADR process, update mode, draft check, response to caller
+- **documentation-criteria**: Which documents each scale needs, their definitions, storage and parts, templates; `references/authoring-rules.md` holds the rules every author and reviewer follows — Writing for the Reader, Revising a Document
+- **technical-design**: The part `technical-designer` and `technical-designer-frontend` share — investigation, contracts, ADR process, update mode, response to caller
 - **code-system**: The project code system in `docs/code-system/` — architecture style, layer map, module boundaries, pattern catalogue; designing it, building to it, reviewing against it
-- **work-planning**: The part `work-planner` and `gamedev-work-planner` share — the plan file, phase design, test placement, draft check, response to caller, update mode
+- **work-planning**: The part `work-planner` and `gamedev-work-planner` share — the plan file, phase design, test placement, response to caller, update mode
 - **mermaid-diagrams**: How every document diagram is drawn and checked — C1–C4 levels (drawn per task) and runtime flow diagrams for the Design Doc, palette, redraw test, path animation, `check-mermaid.mjs` render check
 - **coding-principles**: Language-agnostic code quality standards
 - **testing-principles**: Test Selection (which tests earn their place), TDD practices, test patterns
@@ -178,12 +178,11 @@ Reviewers are the one exception to the `status` enum: `document-reviewer` return
   "documents": [{"path": "docs/features/auth/prd.md", "action": "created|updated"}],
   "summary": "...",
   "openQuestions": [...],
-  "draftCheck": {"verdict": "...", "fixed": [...], "open": [...]},
   "nextSteps": [...]
 }
 ```
 
-`draftCheck` comes from each author that runs a draft check (see `documentation-criteria`, "Draft Check"). The document goes to disk; the response carries its **path**, not its contents. A caller that receives the document inline pays for it twice — once when the agent wrote it, again in its own context — and still has no path to hand to the next agent.
+The document goes to disk; the response carries its **path**, not its contents. A caller that receives the document inline pays for it twice — once when the agent wrote it, again in its own context — and still has no path to hand to the next agent.
 
 **A document written without a returned path is invisible to the flow.** The orchestrator's revision loops key on `status`, and its handoffs key on `documents[].path`; an agent that writes a file and returns prose breaks both.
 

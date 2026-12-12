@@ -10,13 +10,13 @@
 
 **Overview.** [Three to five plain sentences: the problem this part solves, what it adds or changes, and how it works in outline — as you would explain it to a colleague who has not followed the feature. No IDs, no code names the reader has not met.]
 
-- **Does not change**: [the one or two things a reader would otherwise assume change]
+- **Does not change**: [the one or two behaviours, components or data a reader would otherwise assume this part changes]
 - **Biggest risk**: [one line, or "none above low"]
 - **Open questions**: [a link to Open Questions, or "none"]
 
 ### Key Decisions
 
-<!-- Answers: why is it built this way and not another? Three to seven decisions a reviewer would argue about. -->
+<!-- Answers: why is it built this way and not another? At most seven, and only decisions another part, the UI or a later change depends on, or that are costly to reverse — an internal choice the code shows is not one. The heading states the decision. -->
 
 #### KD-1: [what was decided, in one sentence]
 
@@ -24,21 +24,19 @@
 
 ## Terms
 
-<!-- When applicable: the document leans on five or more words a cold reader may not know. -->
+<!-- When applicable: the document leans on five or more words a cold reader may not know that the PRD and the upstream designs do not already define. -->
 
 - **[word]** — [what it means in this design, in a few plain words]
 
 ## Part
 
-<!-- Answers: what does this part leave alone, and what must the design respect? -->
+<!-- Answers: what must the design respect? What it leaves alone is the Snapshot's "Does not change". -->
 
 - **Prerequisite ADRs**: [a link to each existing ADR this design follows], or "none"
 
-**Out of scope**
-
-- [existing behaviour, component, or data this part leaves as it is, in a sentence]
-
 **Constraints**
+
+<!-- Only agreements not already stated in the PRD or feature spec. -->
 
 - [each constraint agreed for this part — parallel operation, backward compatibility, performance measurement — in a sentence, with how the design meets it; the project's standing rules stay in project-context and the code system]
 
@@ -56,11 +54,10 @@ Follows the [code system](../../code-system/README.md).
 
 ## Acceptance Criteria
 
-<!-- Answers: what must be true when this part is done? -->
+<!-- Answers: what must be true when this part is done, beyond the PRD? Only design-level refinements (DC-n) of the PRD criteria this part covers; a requirement whose criteria hold as written gets no subsection and is not listed. -->
 
 ### [Requirement ID]: [short name]
 
-- From the PRD: [the IDs of the criteria that hold as written — AC-01.1, AC-01.2]
 - When a user signs in with valid credentials, they land on the dashboard (DC-1).
 - When the credentials are wrong, the sign-in form shows the invalid-credentials message (`uxrd.md` MC-2) and the user stays on it (DC-2).
 

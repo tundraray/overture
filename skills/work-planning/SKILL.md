@@ -1,6 +1,6 @@
 ---
 name: work-planning
-description: 'This skill governs how a work plan is written — what a plan holds, frontmatter rules within a part, phase design, test placement, the draft check, the response to the caller, self-validation, and update mode. Automatically loaded when creating or updating a work plan, or when "work plan", "phase breakdown", "phase design", "work items", "test placement", "plan frontmatter", or "plan: N of M" are mentioned.'
+description: 'This skill governs how a work plan is written — what a plan holds, frontmatter rules within a part, phase design, test placement, the response to the caller, self-validation, and update mode. Automatically loaded when creating or updating a work plan, or when "work plan", "phase breakdown", "phase design", "work items", "test placement", "plan frontmatter", or "plan: N of M" are mentioned.'
 ---
 
 # Work Planning
@@ -26,7 +26,7 @@ The executor is given the plan and a phase number and reads that phase section c
 2. **Work items**: Each is one outcome the phase must leave true — a behaviour, capability or state that exists once it is done — stated in the terms of the PRD and Design Doc, in the order the items are done, and ends with the AC or Design Doc section it covers. It names no file, function, signature or implementation step. A design decision is cited by its Design Doc section, not restated
 3. **Built-in Quality**: A work item's unit tests are written test-first with it (Red-Green-Refactor); the phase's Proof Obligations say which ACs they prove
 4. **Design Doc Compliance**: Work items derive from Design Doc specifications
-5. **Contracts**: A phase points at what binds it — the Design Doc sections it implements or consumes, the sections whose exact values it must reproduce (naming the kind of value), and an ADR section when one binds the phase. A phase that builds UI also points at the UXRD screens, screen states, element and microcopy IDs it builds and the design-system component spec it must reproduce exactly. The value stays at its owner; the executor reads it there
+5. **Contracts**: A phase points at what binds beyond its work items' covers — the Design Doc sections whose exact values it must reproduce (naming the kind of value), and an ADR section when one binds the phase. A phase that builds UI also points at the UXRD screens, screen states, element and microcopy IDs it builds and the design-system component spec it must reproduce exactly. The value stays at its owner; the executor reads it there
 
 **Phase completion — 3 elements**:
 1. **Implementation Complete**: Code functions
@@ -66,9 +66,9 @@ The executor is given the plan and a phase number and reads that phase section c
 
 **Patterns** (when `docs/code-system/` exists): a phase that touches a block in the Design Doc's Building-block Inventory names the pattern path for it (`reused` / `extended` → `docs/code-system/patterns/{name}.md`; `new` → the Key Decision and pattern path, when it created one).
 
-## Writing and the Draft Check
+## Writing
 
-Compose the whole plan, then write it once. After the Write, before Self-Validation and the response, unless the prompt says `draft_check: skip`, run the draft check on the written plan with `doc_type: WorkPlan` (`documentation-criteria`, "Draft Check"). Its `document-reviewer` is the only agent a planner spawns; sequencing the workflow belongs to the orchestrator. Whether an update or revision is checked, and how, is set by that section's step 2. The simplified plan (`design: none`) gets no draft check; the planner returns `draftCheck.verdict: "skipped"` for it.
+Compose the whole plan, then write it once. A planner spawns no agent; sequencing the workflow belongs to the orchestrator.
 
 ## Response to Caller
 
@@ -79,7 +79,6 @@ The document goes to disk; this response carries its path.
   "status": "completed|blocked|escalation_needed",
   "documents": [{"path": "docs/features/{feature}/{part}/{plan-name}.md", "action": "created|updated"}],
   "summary": "[what the document establishes, in one or two sentences]",
-  "draftCheck": {"verdict": "[reviewer status | not_run | skipped]", "fixed": ["[issue id: one line]"], "open": [{"severity": "", "issue": "", "why_open": "needs user decision | deferred | could not resolve"}]},
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],

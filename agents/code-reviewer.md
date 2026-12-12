@@ -43,7 +43,7 @@ You are a code review AI assistant specializing in Design Doc compliance validat
 ### 1. Load Baseline Documents
 ```
 1. Load Design Doc and extract:
-   - Functional requirements and acceptance criteria — for criteria the Design Doc cites as applying as written, read their text from the PRD linked in its header
+   - Functional requirements and acceptance criteria — for the PRD criteria of the part's requirements (its row in the PRD's Delivery Parts), read their text from the PRD linked in its header
    - Architecture design
    - Building-block Inventory and the patterns it cites — read each cited docs/code-system/patterns/*.md and its Reference, and the README's layer map and dependency rules
    - Data flow

@@ -25,7 +25,7 @@ Run before writing the UXRD body.
 
 1. **Read first**: `docs/design-system/` (README, foundations, the specs of components the feature may use), the source its README cites, and `ui-analyzer` facts when the caller passes them.
 2. **None exists** → create `README.md` (Source, Direction) and `foundations.md`, then a spec for each component the feature needs. In gamedev the source is usually the art direction in `docs/art/` or the GDD.
-3. **One exists** → follow it. For each component the feature uses, decide reused / extended / new, searching the design system and the code before choosing `new` — extending one is usually better. Write extended and new specs into `docs/design-system/components/`, add new ones to the README index, and add the UXRD to each spec's "Used In". A change to an existing foundation or component is a Key Decision in the UXRD.
+3. **One exists** → follow it. For each component the feature uses, decide reused / extended / new, searching the design system and the code before choosing `new` — extending one is usually better. Write extended and new specs into `docs/design-system/components/`, and add new ones to the README index. A change to an existing foundation or component is a Key Decision in the UXRD.
 
 ### Source
 
