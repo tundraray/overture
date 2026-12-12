@@ -76,7 +76,6 @@ Settle each item while composing, before the Write — on a revision, at the sco
 - [ ] The spec's depth matches the one requested, and every section the depth requires is present
 - [ ] Every acceptance criterion is specific and testable, with a MoSCoW placement
 - [ ] Reader rules hold (`documentation-criteria`, "Writing for the Reader")
-- [ ] Prose rules applied while drafting; one read-through of the written document found no stall
 - [ ] When the document has Mermaid blocks, `check-mermaid.mjs` passed on the whole document in this pass (or the summary says it could not run and why)
 - [ ] Only what this document owns and has decided (`documentation-criteria`, "Write what this document decides")
 - [ ] Delivery Parts: every Must Have AC appears in exactly one part, every Should Have and Could Have is assigned or deferred, `Depends on` names only parts in the table and forms no cycle, part names are unique kebab-case, and no part is a game stage

@@ -6,7 +6,7 @@ temporary: true                   # AI working file — see documentation-criter
 ---
 
 <!--
-Temporary AI working file — not in git, deleted after the feature ships. It must state exactly what the documentation states; nothing else is judged.
+Temporary AI working file — not in git, deleted after the feature ships. It owns the order of work and cites the documentation for what is built; it is judged only by consistency with what it cites.
 Text inside these comments is guidance for the author; it is not copied into the document.
 When the part has more than one plan, the frontmatter also carries `plan: N of M` and, after the first plan, `depends-on: [previous plan filename]`.
 A section with nothing to put in it is left out; every phase has Work Items. Headings stay as written, in any plan language: the executor finds sections by them.
@@ -18,7 +18,7 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 
 <!-- What gets built, and in what order. The why of the feature is the PRD's and the design's; cite them, don't retell them. -->
 
-**Overview.** [Three to five plain sentences: what this plan builds, in what order, and why that order.]
+**Overview.** [Three to five plain sentences: the order of the phases and why that order.]
 
 - **Open questions**: [each question and who resolves it, or "none"]
 - **Design items no phase covers**: [each item, why it is left out, and that the user confirmed it — or "none"]
@@ -43,7 +43,7 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 - [docs/adr/ADR-XXXX.md §[Section] — binds this phase (only when an ADR does)]
 
 #### Work Items
-<!-- In the order they are done. Each is one outcome the phase must leave true — a behaviour, capability or state that exists once it is done — in the terms of the PRD and Design Doc, and what it covers (the PRD's requirement IDs when `design: none`). It names no file, function, signature or implementation step. An item that implements or consumes a contract cites that Design Doc section in its covers. -->
+<!-- In the order they are done. Each is one outcome the phase must leave true — a behaviour, capability or state that exists once it is done — named in a few words in the terms of the PRD and Design Doc, and what it covers; the cited section holds the substance (the PRD's requirement IDs when `design: none`). It names no file, function, signature or implementation step. An item that implements or consumes a contract cites that Design Doc section in its covers. -->
 - [ ] 1. [the outcome] — covers DD §[Section] / AC-[n]
 - [ ] 2. [the outcome] — covers DD §[Section] / AC-[n]
 

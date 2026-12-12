@@ -8,7 +8,7 @@
 
 <!-- Answers: what is this, why is it needed, and what could go wrong? At most ten lines. -->
 
-**Overview.** [Three to five plain sentences: the problem this part solves, what it adds or changes, and how it works in outline — as you would explain it to a colleague who has not followed the feature. No IDs, no code names the reader has not met.]
+**Overview.** [Three to five plain sentences: what this part adds or changes, and how it works in outline. The user problem is the PRD's: cite it, don't retell it. No code names the reader has not met.]
 
 - **Does not change**: [the one or two behaviours, components or data a reader would otherwise assume this part changes]
 - **Biggest risk**: [one line, or "none above low"]
@@ -24,7 +24,7 @@
 
 ## Terms
 
-<!-- When applicable: the document leans on five or more words a cold reader may not know that the PRD and the upstream designs do not already define. -->
+<!-- When applicable: the document leans on five or more words a reader may not know that the PRD and the upstream designs do not already define. -->
 
 - **[word]** — [what it means in this design, in a few plain words]
 
@@ -54,12 +54,11 @@ Follows the [code system](../../code-system/README.md).
 
 ## Acceptance Criteria
 
-<!-- Answers: what must be true when this part is done, beyond the PRD? Only design-level refinements (DC-n) of the PRD criteria this part covers; a requirement whose criteria hold as written gets no subsection and is not listed. -->
+<!-- Answers: what must be true when this part is done, beyond the PRD? Only design-level refinements (DC-n) of the PRD criteria this part covers, each holding only what the PRD criterion does not say; a requirement whose criteria hold as written gets no subsection and is not listed. -->
 
 ### [Requirement ID]: [short name]
 
-- When a user signs in with valid credentials, they land on the dashboard (DC-1).
-- When the credentials are wrong, the sign-in form shows the invalid-credentials message (`uxrd.md` MC-2) and the user stays on it (DC-2).
+- When the credentials are wrong, the sign-in form shows the invalid-credentials message (`uxrd.md` MC-2) and the user stays on it (DC-1).
 
 ## Design
 

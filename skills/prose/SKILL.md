@@ -1,11 +1,11 @@
 ---
 name: prose
-description: 'This skill governs how a PRD, UXRD, design system, Design Doc, ADR, GDD, or Feature Spec reads — the whole document read top to bottom as its reader meets it, then the sentence-level pass: cutting noise, plain sentences (P1–P5, T1–T5), the R-coded catalogue of AI-writing tells, canonical technical terms in non-English prose, and asking instead of guessing. Automatically loaded when writing, revising, or reviewing a document''s prose, or when "tighten this", "make this clearer", "reads like a robot", "de-jargon", "канцелярит", "читается как робот", "сделай понятнее", or "AI tells" are mentioned.'
+description: 'This skill governs how a PRD, UXRD, design system, Design Doc, ADR, GDD, or Feature Spec reads — the whole document read top to bottom as its reader meets it, then the sentence-level pass: cutting noise, plain sentences (P1–P5, T1–T5), the R-coded catalogue of AI-writing tells, canonical technical terms in non-English prose, and asking instead of guessing. Automatically loaded when drafting a document''s sentences, or when the user asks for an edit with "tighten this", "make this clearer", "reads like a robot", "de-jargon", "канцелярит", "читается как робот", "сделай понятнее", or "AI tells" are mentioned.'
 ---
 
 # Prose
 
-`documentation-criteria` "Writing for the Reader" decides what a document says and in what order: the cold reader, the Snapshot, current truth only, short units, sentences rather than telegrams, terms, one language, words before IDs. This skill decides how it reads: whether a person can read it through and get what they came for, and how each sentence reads on the way. It restates none of those rules; where a check depends on one, it cites it.
+`documentation-criteria` "Writing for the Reader" decides what a document says and in what order: the reader, the Snapshot, current truth only, short units, plain sentences, terms, one language, cite never retell. This skill decides how it reads: whether a person can read it through and get what they came for, and how each sentence reads on the way. It restates none of those rules; where a check depends on one, it cites it.
 
 ## Applicability
 
@@ -13,12 +13,13 @@ description: 'This skill governs how a PRD, UXRD, design system, Design Doc, ADR
 - **Never edited**: tables' identifiers, diagrams, code, IDs, file paths, quoted text, UI strings owned by a UXRD or design system.
 - **Instruction text is exempt**: rules, checklists, and gate wording inside prompts and templates, and the labels a template prescribes (bold item labels such as **Authentication & Authorization**). A negative rule (`never X`) is a specification, not a voice problem.
 - **Not applied to temporary AI working files** — work plans (`documentation-criteria`).
+- **Never a pass over text already written**, unless the user asks for one. An author applies 1.1–1.3 to the sentences it drafts; on a revision, text it was not asked to change stays as it is (`documentation-criteria`, "Revising a Document"). Document review checks meaning, not wording, and does not use this skill.
 
 ## 1. The editing pass
 
 The pass starts and ends with the whole document as its reader meets it (1.0). In between, sentences are edited until they clear the exit checks (1.3) and no `R1`–`R25` tell from [references/ai-tells.md](references/ai-tells.md) survives. Clean sentences in a document nobody can read through are still a failed pass.
 
-An author writing a document does not run this as a pass over a finished draft. 1.1–1.3 shape each sentence as it is drafted, and 1.0 runs once on the written document as a check. The pass as described here is for reviewing and revising text already written.
+An author writing a document does not run this as a pass: 1.1–1.3 shape each sentence as it is drafted. The pass as described here runs only on text the user asked to have edited.
 
 ### 1.0 Read it as its reader
 
@@ -34,8 +35,7 @@ A document is a product, and its user is the person who opens it. Before editing
 Mark every place where that reader stalls:
 
 - they must skip a block to keep going, or read it twice to understand it;
-- a name, term, or ID arrives before it is explained (`documentation-criteria` "Terms", "Words before IDs");
-- they must open another document or the code to understand this sentence, rather than to go deeper;
+- a name, term, or ID arrives before it is explained (`documentation-criteria` "Terms", "Cite, never retell");
 - a table or diagram cannot be read without the prose, or the prose only retells the diagram;
 - the same thing is said twice, or two sections disagree;
 - they reach the end and cannot say what they came for.
@@ -72,9 +72,8 @@ The rewritten span is the smallest one that carries the defect: a clause, a sent
 
 ### 1.5 Output
 
-- **Writing or revising a document**: the edited text is the output; no defect list unless asked.
-- **Reviewing**: one finding per failing span, in the calling agent's own output contract: the problem in one line, the code (`R7`, `T2`, `P2`), and the corrected span at 1.4 granularity. The caller's contract sets severity.
-- **Both**: unclear text goes out as a separate question (section 4.2). A structural problem (a flow narrated instead of drawn, code threaded through prose, a section in the wrong place) is reported, never silently fixed while editing sentences.
+- The edited text is the output; no defect list unless asked.
+- Unclear text goes out as a separate question (section 4.2). A structural problem (a flow narrated instead of drawn, code threaded through prose, a section in the wrong place) is reported, never silently fixed while editing sentences.
 
 ## 2. Canonical terms
 
@@ -90,7 +89,7 @@ A term that names a real artifact is reproduced character for character in prose
 
 ## 3. Rule sets
 
-`P1`–`P5` cut what is wrong; `T1`–`T5` give the surviving text its shape. When a `T`-rule and the cold-reader test conflict, comprehension wins: keep the clause the reader needs and split the sentence.
+`P1`–`P5` cut what is wrong; `T1`–`T5` give the surviving text its shape. When a `T`-rule and the reader's comprehension conflict, comprehension wins: keep the clause the reader needs and split the sentence.
 
 ### 3.1 P1–P5: cut the noise
 
@@ -125,7 +124,7 @@ A term that names a real artifact is reproduced character for character in prose
 Triggers: a referent with no antecedent, an undefined term, an unparseable claim, an implied but absent fact ("much faster" with no baseline), a contradiction.
 
 - Name what is unclear and ask the specific question: `Data Model ¶2 — "the consumer retries" — which consumer?`
-- Writing in the main conversation → ask the user. Reviewing as a subagent → return the question as an issue at the unclear span, its suggestion naming what must be answered.
+- Writing in the main conversation → ask the user. Working as a subagent → return the question in the response's open questions.
 - Never close by guessing.
 
 ### 4.3 Where each document leans

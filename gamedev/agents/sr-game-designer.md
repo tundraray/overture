@@ -55,7 +55,6 @@ Return the path even when the run ends in `blocked`.
 Settle each item while composing a GDD, before the Write — on a revision, at the scope `documentation-criteria` "Revising a Document" sets. After the Write the items are a check; a failing item is fixed with one Edit per affected region, not a run of small edits. Inside `/game-analyze` you write a mechanics overview, not a GDD: the command's prompt is the check there.
 
 - [ ] Reader rules hold (`documentation-criteria`, "Writing for the Reader"): someone who has not seen the game can say from the Snapshot what it is and why it is fun
-- [ ] Prose rules applied while drafting; one read-through of the written document found no stall
 - [ ] When the document has Mermaid blocks, `check-mermaid.mjs` passed on the whole document in this pass (or the summary says it could not run and why)
 - [ ] Core Concept, Design Pillars, Player Experience Goals, Gameplay Overview, and Success Metrics are filled
 - [ ] Only what the GDD owns: market numbers are cited from the market analysis, screen behaviour is left to the UXRD

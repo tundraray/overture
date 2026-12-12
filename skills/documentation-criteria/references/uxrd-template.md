@@ -12,7 +12,7 @@ Reader rules: documentation-criteria, "Writing for the Reader".
 
 ## Snapshot
 
-**Overview.** [Three to five plain sentences: the user need this interface answers, what the user sees and does, and which screens and surfaces it covers. No IDs.]
+**Overview.** [Three to five plain sentences: what the user sees and does, and which screens and surfaces it covers. The user need is the PRD's: cite it, don't retell it.]
 
 - **Does not change**: [the one or two surfaces a reader would otherwise assume change]
 - **Biggest UX risk**: [one line]

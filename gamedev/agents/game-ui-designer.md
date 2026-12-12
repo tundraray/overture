@@ -81,7 +81,6 @@ Return the paths even when the run ends in `blocked`.
 Settle each item while composing, before the Write — on a revision, at the scope `documentation-criteria` "Revising a Document" sets. After the Write the items are a check; a failing item is fixed with one Edit per affected region, not a run of small edits.
 
 - [ ] Reader rules hold (`documentation-criteria`, "Writing for the Reader")
-- [ ] Prose rules applied while drafting; one read-through of the written document found no stall
 - [ ] When the document has Mermaid blocks, `check-mermaid.mjs` passed on the whole document in this pass (or the summary says it could not run and why)
 - [ ] Only what this document owns and has decided (`documentation-criteria`, "Write what this document decides")
 - [ ] Every acceptance criterion of the feature spec that touches the UI is cited by a flow or a screen state; one this document does not deliver is reported in `openQuestions` with the reason

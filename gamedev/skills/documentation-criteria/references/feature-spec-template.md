@@ -11,7 +11,7 @@ Follow `documentation-criteria`, "Writing for the Reader": header and Snapshot f
 
 <!-- At most ten lines. -->
 
-**Overview.** [three to five plain sentences — what the player is missing today, what the feature gives them, and how it plays, told to a colleague who has not seen the GDD]
+**Overview.** [three to five plain sentences — what the player is missing today, what the feature gives them, and how it plays; the game's concept, pillars and loops are the GDD's: cite them, don't retell them]
 
 - **Does not change**: [the one or two things a reader would otherwise assume change]
 - **Parts**: [part names]
@@ -20,7 +20,7 @@ Follow `documentation-criteria`, "Writing for the Reader": header and Snapshot f
 - **Open questions**: [a link to Open Questions, or "none"]
 
 ## Problem Statement
-[What problem does this feature solve? What player need does it address?]
+[What problem does this feature solve? What player need does it address? A GDD pillar or loop it serves is cited by section heading, not retold.]
 
 ## User Stories
 - **As a [player type]**, I want **[action/capability]** so that **[benefit/value]**
@@ -73,7 +73,7 @@ graph LR
 
 ## Technical Requirements
 ### Performance Constraints *(full depth)*
-<!-- Targets only. They are checked by on-demand profiling on the target platform, not by tests in the regular suite. -->
+<!-- Targets only, and only those this feature adds to the GDD's game-wide targets, which are cited. They are checked by on-demand profiling on the target platform, not by tests in the regular suite. -->
 - **Frame budget**: [e.g., 60 fps on the target platform]
 - **Memory ceiling**: [MB]
 - **Rendering cost**: [draw call or GPU budget]

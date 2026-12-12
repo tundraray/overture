@@ -12,7 +12,7 @@
 
 ## Context
 
-[The background a cold reader needs: the problem, the current state, and the constraints the options had to meet]
+[The problem, the current state, and the constraints the options had to meet; the feature itself is the linked Design Doc's]
 
 ## Options Considered
 

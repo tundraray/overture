@@ -119,19 +119,18 @@ Return the path even when the run ends in `blocked`.
 
 ## Self-Validation [BLOCKING — before output]
 
-The agent adds the items of its layer. On a code-system-only run (`/code-context`, no Design Doc) only the items that apply to the README and pattern files hold — identifiers, no code, Writing for the Reader, `prose`, the returned paths.
+The agent adds the items of its layer. On a code-system-only run (`/code-context`, no Design Doc) only the items that apply to the README and pattern files hold — identifiers, no code, Writing for the Reader, the returned paths.
 
 - [ ] The design covers exactly the requirements assigned to its part; every `dependsOn` contract is cited by link to the upstream design's contract section, not restated, and an insufficiency there is recorded as an open question against that design rather than redefined here
 - [ ] Every agreement with the user is in the Snapshot ("Does not change"), Part (Constraints), the PRD or feature spec, or the design itself; no design element contradicts one
 - [ ] The change impact comes from a resolved consumer list, not an assumed one; a claim that something is unaffected covers only what the sweep reached; every changed existing contract is a Key Decision saying how existing callers keep working
 - [ ] The ADR test was applied and its outcome recorded — an approved ADR, or which part of the test failed; existing ADRs whose decisions the design follows are linked under Part, Prerequisite ADRs
-- [ ] An ADR, when written, restates its KD-n: its options are the ones the KD names, each reason and consequence traces to the Design Doc, and nothing new is introduced — a claim not in the Design Doc is removed from the ADR, and a Design Doc change it would need goes in `nextSteps`; the approved Design Doc is not edited during ADR work
+- [ ] An ADR, when written, records the decision of its KD-n: its options are the ones the KD names, each reason and consequence traces to the Design Doc, and nothing new is introduced — a claim not in the Design Doc is removed from the ADR, and a Design Doc change it would need goes in `nextSteps`; the approved Design Doc is not edited during ADR work
 - [ ] An identifier the prose names crosses the part's boundary and is spelled exactly; an existing internal name appears on a diagram, in the text under it, or in the Building-block Inventory; a name for code not yet written is the implementer's
 - [ ] No code: the document passes No Code in Design Docs and ADRs
 - [ ] `check-mermaid.mjs` passed on the whole document in this pass (or the summary says it could not run and why)
 - [ ] Cold read: from the Overview alone, a reader who has not followed the feature can say what this part does and how it works in outline
 - [ ] `documentation-criteria` "Writing for the Reader" holds
-- [ ] `prose` rules applied while drafting; one read-through of the written document as its reader found no stall
 - [ ] Snapshot, Key Decisions and acceptance criteria match the body; no absolute (never, always, atomic, exactly once) is narrowed by a Risk, an Open Question or a failure path in the runtime flows
 - [ ] On a revision, every place that depends on what changed agrees with it, and no cut left a reference to removed content (`documentation-criteria` "Revising a Document")
 - [ ] The returned `documents[].path` matches the file actually written

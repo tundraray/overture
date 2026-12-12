@@ -26,7 +26,7 @@ Reader rules: documentation-criteria, "Writing for the Reader".
 
 ## Background
 
-<!-- What exists today, why now, and the context a reader needs to judge the problem. The Overview already states the problem; do not restate it. Market context, when needed, is a sentence here with its source linked. -->
+<!-- What exists today and why now — only what the Overview does not say. Market context, an existing feature or document is linked, not retold. -->
 
 [What exists today and why this is needed now]
 

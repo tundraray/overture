@@ -106,8 +106,7 @@ Settle each item while composing, before the Write — on a revision, at the sco
 - [ ] Each requirement's body is one sentence; its acceptance criteria carry the rules and describe observable outcomes, not implementation
 - [ ] MoSCoW priorities are assigned to every requirement, with Won't recorded explicitly rather than omitted
 - [ ] Nothing `documentation-criteria`, PRD "Excludes" names is in the document — parts are scope slices, not phases
-- [ ] Reader rules hold (`documentation-criteria`, "Writing for the Reader"): a newcomer who reads only the Snapshot can retell what the document decides, and nothing in the body is shorthand only the author can expand
-- [ ] Prose rules applied while drafting; one read-through of the written document found no stall
+- [ ] Reader rules hold (`documentation-criteria`, "Writing for the Reader"): a newcomer who reads only the Snapshot can retell what the document decides
 - [ ] Only what this document owns and has decided (`documentation-criteria`, "Write what this document decides")
 - [ ] On a revision: every place that depends on the change agrees with it, and nothing points at removed content (`documentation-criteria`, "Revising a Document")
 - [ ] Delivery Parts: every Must Have requirement appears in exactly one part, every Should Have and Could Have is assigned or deferred, `Depends on` names only parts in the table and forms no cycle, and part names are unique kebab-case

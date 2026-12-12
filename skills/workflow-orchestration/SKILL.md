@@ -238,7 +238,7 @@ Shared by every phase, for every `document-reviewer` run the orchestrator makes 
 | `needs_revision` | the `critical` and `important` issues only | yes, `review_scope: changes` |
 | `rejected` | none — straight to the user | — |
 
-The reviewer's `deferred` list and its `minor` issues never go to the owner on the orchestrator's initiative. It is shown at the gate's stop point as one short list, and the user picks which to apply: one owner pass, no re-review unless the user asks for one.
+The reviewer's `deferred` list never goes to the owner on the orchestrator's initiative. It is shown at the gate's stop point as one short list, and the user picks which to apply: one owner pass, no re-review unless the user asks for one.
 
 **Round cap.** At most two reviews per document per gate: the first review and one re-review. A re-review that is not `approved` stops the loop. Put it to the user via `AskUserQuestion` with the outstanding issues in plain words and three options:
 - **Revise again** — one more owner pass with the user's instruction passed verbatim, then one more re-review
