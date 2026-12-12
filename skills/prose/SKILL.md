@@ -23,7 +23,7 @@ An author writing a document does not run this as a pass: 1.1–1.3 shape each s
 
 ### 1.0 Read it as its reader
 
-A document is a product, and its user is the person who opens it. Before editing a sentence, and again when done, read the whole document top to bottom as that person: without the conversation that produced it, without opening the code, in the document's language.
+Before editing a sentence, and again when done, read the whole document top to bottom as that person: without the conversation that produced it, without opening the code, in the document's language.
 
 | Document | Who opens it | What they came for |
 |---|---|---|
@@ -44,7 +44,6 @@ A stall is a finding at the place it happens. The fix is usually a cut or a move
 
 ### 1.1 Cut
 
-- Read the whole passage first, then cut.
 - Remove AI tells per [references/ai-tells.md](references/ai-tells.md); every finding names its `R`-code.
 - Apply `P1`–`P5` (section 3.1); the word lists and techniques are in [references/sentence-craft.md](references/sentence-craft.md).
 - The cut's output feeds 1.2: a span the cut left ambiguous is restated there.

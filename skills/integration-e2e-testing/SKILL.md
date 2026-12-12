@@ -87,20 +87,6 @@ The test runner or framework in the project determines the appropriate file exte
 | Reproducibility | Date/random dependency, varying results |
 | Readability | Test name doesn't match verification content |
 
-## Quality Standards
-
-### Required
-- Each test verifies one behavior
-- Clear AAA (Arrange-Act-Assert) structure
-- No test interdependencies
-- Deterministic execution
-
-### Prohibited
-- Testing implementation details
-- Multiple behaviors per test
-- Shared mutable state
-- Time-dependent assertions without mocking
-
 ## Property-Based Testing
 
 When and how to write a property test is defined in `testing-principles`, "Property-Based Testing". A property test counts as unit-level proof, not against the integration budget.

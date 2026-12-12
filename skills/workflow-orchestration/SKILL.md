@@ -56,7 +56,7 @@ Assign work based on each subagent's responsibilities:
 
 **What to delegate to task-executor**:
 - One plan phase: implementation and test addition, test-first
-- The unit tests it writes and those of the modules it touches, one typecheck of the touched package, and the phase's Operational Verification; the integration and e2e files it writes first run in the feature run
+- The unit tests it writes and those of the modules it touches, and the phase's Operational Verification; the integration and e2e files it writes first run in the feature run
 - Do not delegate quality assurance
 
 **What to delegate to quality-fixer**:

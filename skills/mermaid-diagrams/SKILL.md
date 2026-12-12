@@ -5,8 +5,6 @@ description: This skill governs how Mermaid diagrams in PRD, UXRD, Design Doc, a
 
 # Mermaid Diagrams
 
-A diagram in a design document is read twice: by a human who must understand the change without reading the prose, and by the next agent, which re-reads the document token by token. Both are served by the same thing — few boxes, short labels, one direction of flow, a colour that means the same in every diagram. A diagram that has to be explained in a paragraph has failed at its one job.
-
 **In scope**: every Mermaid block in a document produced by the overture flow. The C1–C4 levels and runtime flows apply to the Design Doc and are specified in [references/c4-levels.md](references/c4-levels.md).
 
 ## 1. Rendering target
@@ -30,7 +28,7 @@ A diagram is good when it can be redrawn from memory at a whiteboard in two minu
 - **Node budget.** A C-level diagram keeps its level's budget in `references/c4-levels.md`; any other flowchart ≤ 10 nodes. Over the limit → split into two diagrams (write side / read side), never shrink the font.
 - **Label length.** A node is a name plus at most one short role line (`threads<br/>owns the thread list`). Field lists, file paths, method names, and sentences go into tables or prose. Edge labels are 1–4 domain words.
 - **No step codes** (`W1`, `R1`, `S3`) anywhere — not on edges, not in prose. When order matters, the step number sits in the node: `1 · ThreadsController`.
-- **Single flow direction** per diagram, the main path on a straight line, side effects off to the side, no crossing edges on the main path. If the layout engine crosses them, reorder the nodes in the source (section 7).
+- **Single flow direction** per diagram, the main path on a straight line, side effects off to the side. Declare nodes in main-path order in the source so the main path reads straight; invisible links (`a ~~~ b`) fix the order when needed.
 - **Sequential calls are a numbered chain**, never a star fanning out of one node — a star reads as parallel branches.
 - **Shared points make one diagram.** Pictures that share a node (the same service, store, or component) are one path and become one diagram, vertical when it is long. Pictures that share nothing stay separate, and so do two independent entry points (an event that writes, a request that reads), each drawn with the shared store.
 - **Shapes carry meaning only:** box = service or component, cylinder `[( )]` = data store, stadium `([ ])` = external system or person, diamond = decision, stadium with `▶` = entry. No decorative shapes.
@@ -171,7 +169,7 @@ Every message line in the rendered SVG carries `class="messageLine0|1"` and `dat
 | UML `classDiagram` for C4; ASCII box art for a flow or structure | fails the redraw test / not rendered. A UXRD wireframe sketch in a plain text block is the one place ASCII layout is allowed |
 | C4 element-type tags in labels (`[Container]`, `[Component]`, `[Person]`) | noise; the level is in the title |
 
-**Layout workarounds (11.16.1)**: dagre pushes a node with several incoming edges to the far end — pin the layout with invisible links (`a ~~~ b`) and declaration order. `flowchart RL` mirrors a data-flow diagram so a system keeps its side across levels.
+`flowchart RL` mirrors a data-flow diagram so a system keeps its side across levels.
 
 ## 8. Render check
 
@@ -186,9 +184,9 @@ node check-mermaid.mjs <doc.md> <outdir>
 - It extracts every Mermaid block (including indented ones), renders SVG and PNG, and fails on a syntax error.
 - It lints the source against section 7 and checks that every path flowchart has scoped keyframes and an animated class on its path edges.
 - For every sequence diagram it prints `order · data-id · from→to · delay · keyframe · text` and fails on a message without an animation rule, a rule hitting no message, delays not strictly increasing, a reply with no earlier request, or a message sent by a store (a participant declared `@{ "type": "database" }`). It warns when runtime flows differ in journey shape.
-- It warns on the part of the redraw test it can count: a flowchart over its node budget (the C-level is read from the title), a node label over two lines, an edge label over four words. Warnings feed the PNG review; they do not fail the check.
+- It warns on the part of the redraw test it can count: a flowchart over its node budget (the C-level is read from the title), a node label over two lines, an edge label over four words. Warnings do not fail the check.
 
-**Run it before declaring a document done**, and look at the PNG of at least one C-level diagram and one runtime flow. When it cannot run (no `node`/`npm`, no network for the first install), say so in the response summary — never report diagrams as checked when they were not.
+**Run it before declaring a document done**, and look at the PNG of at least one C-level diagram and one runtime flow: it renders and says what the text says. When it cannot run (no `node`/`npm`, no network for the first install), say so in the response summary — never report diagrams as checked when they were not.
 
 ## 9. Revisions
 

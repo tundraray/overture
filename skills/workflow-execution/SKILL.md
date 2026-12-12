@@ -122,7 +122,7 @@ flowchart TD
     FIX_QF -->|escalation_needed| U
 ```
 
-The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items test-first and ticks them in the plan. It runs only the unit tests it writes and the unit test files of the modules it touches, plus one typecheck of the touched package; the integration and e2e files the phase calls for are written and left for the feature run. Never commit on `stub_detected`: a stub can pass every other check while implementing nothing.
+The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items test-first and ticks them in the plan. It runs only the unit tests it writes and the unit test files of the modules it touches — no typecheck, lint, format or build (the gate's and the feature run's); the integration and e2e files the phase calls for are written and left for the feature run. Never commit on `stub_detected`: a stub can pass every other check while implementing nothing.
 
 ### Commit execution by strategy
 
@@ -130,8 +130,8 @@ The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items tes
 
 | Scope | When | What runs |
 |-------|------|-----------|
-| `phase` | After every plan phase, and after a verification fix | Static checks plus the unit test files of what changed. The orchestrator passes `changedFiles`: the union of `filesModified` and `testsAdded` from the executor run being gated |
-| `feature` | Once, at the end of the feature — "The Feature Run" | The whole unit suite, integration, e2e, coverage |
+| `phase` | After every plan phase, and after a verification fix | Static checks (typecheck, lint, format, unused code) plus the unit test files of what changed — no build. The orchestrator passes `changedFiles`: the union of `filesModified` and `testsAdded` from the executor run being gated |
+| `feature` | Once, at the end of the feature — "The Feature Run" | Static checks, the build, the whole unit suite, integration, e2e, coverage |
 
 | Strategy | quality-fixer | Commit |
 |----------|---------------|--------|
@@ -173,7 +173,7 @@ After cycle 2, escalate every remaining finding.
 
 ## The Feature Run
 
-Once per feature, after the last part's post-implementation verification and its fix cycle and before that part's Final Cleanup, `quality-fixer` runs with `scope: feature`: the whole unit suite, integration, e2e, and coverage. The integration and e2e test files written during implementation execute here for the first time. The last part is the one whose plan chain is finished while every other part in the parts list is already built — every work item of its plans ticked.
+Once per feature, after the last part's post-implementation verification and its fix cycle and before that part's Final Cleanup, `quality-fixer` runs with `scope: feature`: static checks, the build, the whole unit suite, integration, e2e, and coverage. The integration and e2e test files written during implementation execute here for the first time. The last part is the one whose plan chain is finished while every other part in the parts list is already built — every work item of its plans ticked.
 
 - `approved: true` → commit per strategy: the run's fixes, or under `per-feature` the feature's one commit; under `manual` the changes stay in the working tree until the user asks
 - `stub_detected` → `task-executor` Fix Mode with `incompleteImplementations`, then the feature run again

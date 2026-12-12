@@ -21,19 +21,7 @@ A default template is bundled with the plugin at **[skills-index.yaml](${CLAUDE_
 
 ### 1. Understand Task Essence
 
-Identify the fundamental purpose beyond surface-level work:
-
-| Surface Work | Fundamental Purpose |
-|--------------|---------------------|
-| "Fix this bug" | Problem solving, root cause analysis |
-| "Implement this feature" | Feature addition, value delivery |
-| "Refactor this code" | Quality improvement, maintainability |
-| "Update this file" | Change management, consistency |
-
-**Key Questions:**
-- What problem are we really solving?
-- What is the expected outcome?
-- What could go wrong if we approach this superficially?
+Record the fundamental purpose beyond the surface request (`essence`).
 
 ### 2. Estimate Task Scale
 
@@ -48,10 +36,6 @@ File count is one signal, not the deciding rule — a two-file change that break
 | Decision risk (`decisionRisk`) | Existing pattern applies directly | One bounded technical decision; complex logic (3+ interacting state variables, 5+ coordinated async operations) or a new pattern | Architecture, security, compliance, or irreversible operational decision |
 
 Record which axis determined the final scale in `scaleRationale.decidingAxis`. A high file count caused only by mechanical generated-file updates may be reduced when repository evidence proves the change has one behavior and one verification path — record that evidence.
-
-**Scale affects skill priority:**
-- Larger scale → process/documentation skills more important
-- Smaller scale → implementation skills more focused
 
 ### 3. Identify Task Type
 
@@ -73,16 +57,7 @@ When multiple types apply, return the primary type that owns the requested outco
 
 ### 4. Tag-Based Skill Matching
 
-Extract relevant tags from task description and match against the project-local `skills-index.yaml`:
-
-```yaml
-Task: "Implement user authentication with tests"
-Extracted tags: [implementation, testing, security]
-Matched skills:
-  - coding-principles (implementation, security)
-  - testing-principles (testing)
-  - ai-development-guide (implementation)
-```
+Extract relevant tags from task description and match against the project-local `skills-index.yaml`.
 
 ### 5. Implicit Relationships
 
@@ -90,9 +65,6 @@ Consider hidden dependencies:
 
 | Task Involves | Also Include |
 |---------------|--------------|
-| Error handling | debugging, testing |
-| New features | design, implementation, documentation |
-| Performance | profiling, optimization, testing |
 | Frontend | typescript-rules, typescript-testing |
 | API/Integration | integration-e2e-testing |
 
@@ -133,13 +105,6 @@ selectedSkills:
 
 When estimated file count or a material contract/boundary decision is unknown, classify it as `unknown` and use the highest scale supported by observed evidence. When an unknown could raise the scale **and** would change the required workflow, stop and request the exact repository evidence or user decision needed — silently assuming the lower scale skips the documents that the higher scale requires.
 
-## Skill Selection Priority
-
-1. **Essential** - Directly related to task type
-2. **Quality** - Testing and quality assurance
-3. **Process** - Workflow and documentation
-4. **Supplementary** - Reference and best practices
-
 ## Metacognitive Question Design
 
 Generate 3-5 questions according to task nature:
@@ -157,14 +122,3 @@ Generate 3-5 questions according to task nature:
 | operations | Blast radius, observability during the change, recovery procedure |
 | security | Trust boundaries, input sources, what an attacker gains from each failure |
 | skill | Whether the knowledge is project-specific or general, and what triggers it at runtime |
-
-## Warning Patterns
-
-Detect and flag these patterns:
-
-| Pattern | Warning | Mitigation |
-|---------|---------|------------|
-| Large change at once | High risk | Split into phases |
-| Behaviour without a test | Quality risk | Follow TDD for behaviour that passes Test Selection |
-| Immediate fix on error | Root cause missed | Pause, analyze |
-| Coding without plan | Scope creep | Plan first |

@@ -14,7 +14,6 @@ This skill governs the clarity of LLM-facing output — prompts, handoffs, and g
 1. **Use positive, executable instructions**
    - State what the next agent should do.
    - Convert quality policies into positive criteria.
-   - Example: "Preserve existing public API behavior across the documented compatibility cases."
 
 2. **Make vague instructions concrete**
    - Replace subjective terms with observable conditions, paths, commands, schemas, examples, or decision rules.
@@ -42,8 +41,6 @@ This skill governs the clarity of LLM-facing output — prompts, handoffs, and g
 
 ## Rewrite Patterns
 
-Use these rewrites before treating a prompt or handoff as complete.
-
 | Ambiguous form | Rewrite as |
 |---|---|
 | `optional` used as an unresolved choice | Required, omitted, or required only under a named condition |
@@ -55,15 +52,3 @@ Use these rewrites before treating a prompt or handoff as complete.
 | `placeholder` | Exact temporary value/behavior, allowed dependencies, and verification expectation |
 | `TBD` used as a placeholder for required information | A blocking unresolved item stating the required input and escalation condition (and owner when known) |
 | `appropriate` / `proper` | A measurable criterion or checklist |
-
-## Handoff Checklist
-
-Before sending a prompt or artifact to another agent, verify:
-
-- [ ] The target action is explicit.
-- [ ] Required input paths and source artifacts are named.
-- [ ] Accepted decisions and constraints are stated once, without alternate wording.
-- [ ] Output format or expected status fields are specified.
-- [ ] Success criteria are observable.
-- [ ] Ambiguous expressions have been rewritten or marked as unresolved.
-- [ ] The next agent can complete its scope with explicit choices, decision rules, or blocking unresolved items.

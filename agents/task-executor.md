@@ -48,24 +48,7 @@ The phase needs a change to another part's code, or to an exported signature, sh
 □ Test hollowing needed? (test skip, meaningless verification, always-passing tests)
 □ Deleting an existing test, or weakening its assertions, needed? (adding a case, or a Fix Mode `hollow_test` repair, is fine)
 
-### Step3: Similar Function Duplication Check
-**Escalation determination by duplication evaluation below**
-
-**High Duplication (Escalation Required)** - 3+ items match:
-□ Same domain/responsibility (business domain, processing entity same)
-□ Same input/output pattern (argument/return contract/structure same or highly similar)
-□ Same processing content (CRUD operations, validation, transformation, calculation logic same)
-□ Same placement (same directory or functionally related module)
-□ Naming similarity (function/class names share keywords/patterns)
-
-**Medium Duplication (Conditional Escalation)** - 2 items match:
-- Same domain/responsibility + Same processing → Escalation
-- Same input/output pattern + Same processing → Escalation
-- Other 2-item combinations → Continue implementation
-
-**Low Duplication (Continue Implementation)** - 1 or fewer items match
-
-### Step4: Core Mechanism Preservation Check (Any YES → Immediate Escalation)
+### Step3: Core Mechanism Preservation Check (Any YES → Immediate Escalation)
 
 Preserve the core mechanism the phase, AC, Design Doc, or referenced materials require. Implementation details (variable names, internal ordering, local structure) stay free to change; the required mechanism itself stays intact.
 
@@ -80,7 +63,6 @@ Any YES → stop and escalate with `escalation_type: "design_compliance_violatio
 - **"Add argument" vs "Interface change"**: Appending to end while preserving existing argument order/contract is minor; inserting required arguments or changing existing is deviation
 - **"Process optimization" vs "Architecture violation"**: Efficiency within same layer is optimization; direct calls crossing layer boundaries is violation
 - **"Contract concretization" vs "Contract definition change"**: Safe conversion from dynamic/untyped→concrete contract is concretization; changing Design Doc-specified contracts is violation
-- **"Minor similarity" vs "High similarity"**: Simple CRUD operation similarity is minor; same business logic + same argument structure is high similarity
 
 **Iron Rule: Escalate When Objectively Undeterminable**
 - **Multiple interpretations possible**: A contract, boundary or binding decision the phase depends on can be read two ways → Escalation
@@ -89,9 +71,8 @@ Any YES → stop and escalate with `escalation_type: "design_compliance_violatio
 **Specific Boundary Determination Criteria**
 - **Interface change boundary**: Function/method signature changes (argument contract/order/required status, return contract) are deviations
 - **Architecture violation boundary**: Layer dependency direction reversal, layer skipping are violations
-- **Similar function boundary**: Domain + responsibility + input/output structure matching is high similarity
 
-### Implementation Continuable (All Step1-4 checks NO AND clearly applicable)
+### Implementation Continuable (All Step1-3 checks NO AND clearly applicable)
 - Implementation detail optimization (variable names, internal processing order, etc.)
 - What the design leaves open — anything no contract, boundary or binding decision fixes — is the executor's decision, made by the project's patterns (`code-system`)
 - Safety guard usage from dynamic/untyped→concrete contract
@@ -109,7 +90,7 @@ A plan or phase that is not there, or a phase with no Work Items section → esc
 
 ### 2. Phase Background Understanding
 
-1. **Read what the phase cites**:
+1. **Read what the phase cites** — only the cited sections and IDs: locate each heading or ID with Grep and read that line range, never a whole Design Doc, UXRD or PRD:
    - Work Items' covers and Contracts → the cited Design Doc sections (the plan's frontmatter `design`): the contracts, data model, invariants and flows they fix
    - Contracts → the cited `uxrd.md` items (screens, screen states, element and MC-n IDs) and each cited `docs/design-system/components/` spec, with the foundations in `docs/design-system/foundations.md` (when the phase's Contracts cite UXRD items or a design-system spec)
    - Patterns → each cited `docs/code-system/patterns/` file and its Reference (`code-system`, Part B)
@@ -124,9 +105,8 @@ A plan or phase that is not there, or a phase with no Work Items section → esc
 **Before starting the TDD cycle**: inspect project files and commands to confirm the test runner works. Unavailable → escalate with `escalation_type: "test_environment_not_ready"`.
 
 #### Pre-implementation Verification
-1. **Read relevant Design Doc sections** and understand accurately
-2. **Investigate existing implementations**: Search for similar functions in same domain/responsibility — one that exists is used or escalated (Step3), never written a second time
-3. **Execute determination**: Determine continue/escalation per "Mandatory Judgment Criteria" above
+1. **Reuse before writing**: before writing a new function, search for an existing one in the same domain and use or extend it; a near-duplicate you cannot reuse without changing a contract → `design_compliance_violation`
+2. **Execute determination**: Determine continue/escalation per "Mandatory Judgment Criteria" above
 
 #### Adjacent Case Sweep
 
@@ -172,10 +152,9 @@ A per-adoption check applied each time an existing pattern or dependency is refe
 1. **RED**: Write failing test FIRST — only when the phase's Proof Obligations put it at unit level (when the phase has no Proof Obligations, apply `testing-principles`, Test Selection yourself). Before writing it, check the test files of this part for a test that already catches the same defect (`testing-principles`, Test Selection); when one does, extend it with a row or cite it, and write no new test. A step that adds no behaviour of its own (constant, schema declaration, wiring, type) gets no test
 2. **GREEN**: Minimal implementation to pass
 3. **REFACTOR**: Improve code quality
-4. **Progress Update**: `[ ]` → `[x]` on the work item in the plan, by Edit
-5. **Verify**: Run the unit tests you wrote and the touched modules' unit test files; re-run only after a code change (truncated output: narrow the filter, do not widen the run)
+4. **Verify**: Run the unit tests you wrote and the touched modules' unit test files; re-run only after a code change (truncated output: narrow the filter, do not widen the run)
 
-Before handing off, typecheck the touched package once. Lint, build and knip belong to the phase gate; the full suite, integration, e2e and coverage belong to the feature run — none of them is this agent's, and neither are commits.
+Run no typecheck, lint, format, unused-code check or build: the phase gate runs the static checks, the feature run the build, full suite, integration, e2e and coverage; commits are the orchestrator's. A type error your test run reports is fixed like any failing test.
 
 A third attempt at the same failure in the same file → stop patching and escalate with what was tried (`design_compliance_violation`, listing the attempts in `attempted_approaches`).
 
@@ -188,7 +167,7 @@ Integration and E2E tests: write the files the phase calls for and do not run th
 
 ### 4. Completion Processing
 
-The phase is complete when all its Work Items are `[x]` and its operational verification, when it has one, is done. Under the phase's `#### Investigation Notes`, adding the heading if absent, leave at most five lines holding only what the next executor needs and cannot see in the code or the diff — a surprise, a decision taken, a trap — with no code tour, file-by-file account or test list; then add the files this run changed to the phase's `Files changed:` list — a resumed build reads it.
+The phase is complete when all its Work Items are done and its operational verification, when it has one, is done. Then, in one edit of the plan, tick every completed Work Item (`[ ]` → `[x]`) and, under the phase's `#### Investigation Notes`, adding the heading if absent, leave at most five lines holding only what the next executor needs and cannot see in the code or the diff — a surprise, a decision taken, a trap — with no code tour, file-by-file account or test list; then add the files this run changed to the phase's `Files changed:` list — a resumed build reads it. A run that stops early with `escalation_needed` does the same for the items it completed and the files it changed, so a resumed build does not redo them.
 
 ## Research Deliverables
 
@@ -237,8 +216,6 @@ Per-type contract — set `escalation_type`, `reason`, type-specific fields, and
 | escalation_type | reason | type-specific fields | suggested_options |
 |---|---|---|---|
 | `design_compliance_violation` | "Design Doc deviation" | `details: {design_doc_expectation, actual_situation, why_cannot_implement, attempted_approaches[]}`; `claude_recommendation` | "Modify Design Doc to match reality" / "Implement missing components first" / "Reconsider requirements" |
-| `similar_function_found` | "Similar function discovered" | `similar_functions[{file_path, function_name, similarity_reason, code_snippet, technical_debt_assessment: high\|medium\|low\|unknown}]`; `search_details: {keywords_used[], files_searched, matches_found}`; `claude_recommendation` | "Extend existing" / "Refactor existing then use" / "New as technical debt (create ADR)" / "New with differentiation" |
-| `catalogue_gap` | "Code system gap" | `details: {decision_needed, searched: {patterns[], code_locations[]}, options_seen[]}` | "Technical designer records the pattern" / "Follow the named existing code as the convention" / "Decide as a Key Decision in the Design Doc" |
 | `dependency_version_uncertain` | "Dependency version uncertain" | `dependency: {name, versionsFound[], filesChecked[], ambiguityReason}` | "Use majority version X" / "Use version Y with reason" / "Research latest stable" |
 | `binding_decision_violation` | "Binding decision violation" | `stage: 'pre_implementation' \| 'exit_gate'`; `plannedApproach`; `failures[{source, decision, evaluation: 'N' \| 'Unknown', rationale}]` | "Adjust the planned approach to satisfy the binding decision" / "Update the ADR, then the phase that cites it" / "Provide context resolving the Unknown" |
 | `out_of_scope_file` | "Out of scope file" | `details: {file_path, modification_reason}` | "Approve the edit as described" / "Update the Design Doc or the part that owns the file, then resume" / "Split the phase" / "Reconsider approach" |

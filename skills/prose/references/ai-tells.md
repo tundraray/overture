@@ -1,6 +1,6 @@
 # AI-writing tells
 
-Patterns that mark prose as machine-written. A human reads them as filler and stops trusting the text around them. Each pattern has a stable code, `R1`–`R25`; a finding cites the code.
+Patterns that mark prose as machine-written. Each pattern has a stable code, `R1`–`R25`; a finding cites the code.
 
 Most tells are structural and work the same in any language. Where a tell is a word list, the Russian equivalents follow the English ones: a Russian document is checked against the Russian list, not the English one.
 
@@ -62,18 +62,3 @@ Already covered elsewhere: hedges and intensifiers at `P3`, nominalisation at `T
 
 - **R24 Provenance narration**: a phrase about how the document was made rather than about the system: "as built", "restored", "kept from the original", "omitted on purpose", "now also"; «как было сделано», «восстановлено», «теперь также», «по итогам ревью». Delete it; `documentation-criteria` "Current truth only" says where history goes.
 - **R25 Section sign**: a section is cited by the word and its number or heading (`section 5`, `раздел 5`, "Data Model"), never by the sign §: it is on no keyboard, and nobody greps for it.
-
-## Quick detection checklist
-
-- Could the subject be swapped for almost any noun and the sentence still work? → `R1` / `P2`: it says nothing.
-- A triplet filling rhythm rather than counting facts? → `R2`.
-- One concept, three names on one screen? → `R3`.
-- Bold-colon micro-headers where a sentence fits? → `R4`.
-- "Robust", «надёжный», «эффективный» with no number behind it? → `P2`.
-- A dash bolting on a clause or staging a pause? → `R5`.
-- Two adjacent sentences on one frame, or "not X, but Y" / «не X, а Y»? → `R11` / `R8`.
-- A run of flat clauses left by a split? → `R12`.
-- Does the last sentence add a fact, or only land a beat? → `R15` / `R16`.
-- A genitive chain of three or more nouns? → `R17`.
-- An agent, field, command, or finding ID in the prose? → `R23`.
-- A phrase about how the document was made? → `R24`.

@@ -30,7 +30,7 @@ The executor is given the plan and a phase number and reads that phase section c
 
 **Phase completion — 3 elements**:
 1. **Implementation Complete**: Code functions
-2. **Quality Complete**: Unit tests written test-first and passing; the touched package typechecks
+2. **Quality Complete**: Unit tests written test-first and passing; the phase gate's static checks pass
 3. **Integration Complete**: Coordination with other components verified
 
 **Implementation approach.** Select the implementation approach per `implementation-approach`, and divide the work into phases based on that approach and the technical dependencies the Design Doc's components and contracts show.

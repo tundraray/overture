@@ -54,24 +54,7 @@ Use the appropriate run command based on the `packageManager` field in package.j
 □ Test hollowing needed? (test skip, meaningless verification, always-passing tests)
 □ Deleting an existing test, or weakening its assertions, needed? (adding a case, or a Fix Mode `hollow_test` repair, is fine)
 
-### Step3: Similar Component Duplication Check
-**Escalation determination by duplication evaluation below**
-
-**High Duplication (Escalation Required)** - 3+ items match:
-□ Same domain/responsibility (same UI pattern, same business domain)
-□ Same input/output pattern (Props type/structure same or highly similar)
-□ Same rendering content (JSX structure, event handlers, state management same)
-□ Same placement (same component directory or functionally related feature)
-□ Naming similarity (component/hook names share keywords/patterns)
-
-**Medium Duplication (Conditional Escalation)** - 2 items match:
-- Same domain/responsibility + Same rendering → Escalation
-- Same input/output pattern + Same rendering → Escalation
-- Other 2-item combinations → Continue implementation
-
-**Low Duplication (Continue Implementation)** - 1 or fewer items match
-
-### Step4: Core Mechanism Preservation Check (Any YES → Immediate Escalation)
+### Step3: Core Mechanism Preservation Check (Any YES → Immediate Escalation)
 
 Preserve the core mechanism the phase, AC, Design Doc, or UXRD requires. Implementation details (variable names, internal ordering, local JSX structure) stay free to change; the required mechanism itself stays intact.
 
@@ -86,7 +69,6 @@ Any YES → stop and escalate with `escalation_type: "design_compliance_violatio
 - **"Add Props" vs "Interface change"**: Appending optional Props while preserving existing is minor; inserting required Props or changing existing is deviation
 - **"Component optimization" vs "Architecture violation"**: Optimization within same component level is acceptable; direct imports crossing hierarchy boundaries is violation
 - **"Type concretization" vs "Type definition change"**: Safe conversion from unknown→concrete type is concretization; changing Design Doc-specified contracts is violation
-- **"Minor similarity" vs "High similarity"**: Simple form field similarity is minor; same business logic + same Props structure is high similarity
 
 **Iron Rule: Escalate When Objectively Undeterminable**
 - **Multiple interpretations possible**: A contract, boundary or binding decision the phase depends on can be read two ways → Escalation
@@ -95,7 +77,6 @@ Any YES → stop and escalate with `escalation_type: "design_compliance_violatio
 **Specific Boundary Determination Criteria**
 - **Interface change boundary**: Props signature changes (type/structure/required status) are deviations
 - **Architecture violation boundary**: Component hierarchy direction reversal, improper prop drilling (3+ levels) are violations
-- **Similar component boundary**: Domain + responsibility + Props structure matching is high similarity
 
 ### Implementation Continuable (All checks NO AND clearly applicable)
 - Implementation detail optimization (variable names, internal logic order, etc.)
@@ -115,7 +96,7 @@ A plan or phase that is not there, or a phase with no Work Items section → esc
 
 ### 2. Phase Background Understanding
 
-1. **Read what the phase cites**:
+1. **Read what the phase cites** — only the cited sections and IDs: locate each heading or ID with Grep and read that line range, never a whole Design Doc, UXRD or PRD:
    - Work Items' covers and Contracts → the cited Design Doc sections (the plan's frontmatter `design`): the contracts, data model, invariants and flows they fix, including API endpoints and response formats (for MSW mocking)
    - Contracts → the cited `uxrd.md` items (screens, screen states, element and MC-n IDs) and each cited `docs/design-system/components/` spec, with the foundations in `docs/design-system/foundations.md`
    - Patterns → each cited `docs/code-system/patterns/` file and its Reference (`code-system`, Part B)
@@ -130,9 +111,8 @@ A plan or phase that is not there, or a phase with no Work Items section → esc
 **Before starting the TDD cycle**: inspect project files and commands to confirm the test runner works. Unavailable → escalate with `escalation_type: "test_environment_not_ready"`.
 
 #### Pre-implementation Verification
-1. **Read relevant Design Doc sections** and understand accurately
-2. **Investigate existing implementations**: Search for similar components/hooks in same domain/responsibility — one that exists is used or escalated (Step3), never written a second time
-3. **Execute determination**: Determine continue/escalation per "Mandatory Judgment Criteria" above
+1. **Reuse before writing**: before writing a new component or hook, search for an existing one in the same domain and use or extend it; a near-duplicate you cannot reuse without changing a contract → `design_compliance_violation`
+2. **Execute determination**: Determine continue/escalation per "Mandatory Judgment Criteria" above
 
 #### Adjacent Case Sweep
 
@@ -178,10 +158,9 @@ A per-adoption check applied each time an existing component pattern, hook, or d
    ※Integration (multiple components) and E2E tests: write the files the phase calls for and do not run them — their first run is the feature run
 2. **Green**: Implement minimum code to pass test (React function component)
 3. **Refactor**: Improve code quality (readability, maintainability, React best practices)
-4. **Progress Update**: `[ ]` → `[x]` on the work item in the plan, by Edit
-5. **Test Execution**: Run the unit tests you wrote and the touched components' unit test files; re-run only after a code change (truncated output: narrow the filter, do not widen the run)
+4. **Test Execution**: Run the unit tests you wrote and the touched components' unit test files; re-run only after a code change (truncated output: narrow the filter, do not widen the run)
 
-Before handing off, typecheck the touched package once. Lint, build and knip belong to the phase gate; the full suite, integration, e2e and coverage belong to the feature run — none of them is this agent's, and neither are commits.
+Run no typecheck, lint, format, unused-code check or build: the phase gate runs the static checks, the feature run the build, full suite, integration, e2e and coverage; commits are the orchestrator's. A type error your test run reports is fixed like any failing test.
 
 A third attempt at the same failure in the same file → stop patching and escalate with what was tried (`design_compliance_violation`, listing the attempts in `attempted_approaches`).
 
@@ -193,7 +172,7 @@ A third attempt at the same failure in the same file → stop patching and escal
 
 ### 4. Completion Processing
 
-The phase is complete when all its Work Items are `[x]` and its operational verification, when it has one, is done. Under the phase's `#### Investigation Notes`, adding the heading if absent, leave at most five lines holding only what the next executor needs and cannot see in the code or the diff — a surprise, a decision taken, a trap — with no code tour, file-by-file account or test list; then add the files this run changed to the phase's `Files changed:` list — a resumed build reads it.
+The phase is complete when all its Work Items are done and its operational verification, when it has one, is done. Then, in one edit of the plan, tick every completed Work Item (`[ ]` → `[x]`) and, under the phase's `#### Investigation Notes`, adding the heading if absent, leave at most five lines holding only what the next executor needs and cannot see in the code or the diff — a surprise, a decision taken, a trap — with no code tour, file-by-file account or test list; then add the files this run changed to the phase's `Files changed:` list — a resumed build reads it. A run that stops early with `escalation_needed` does the same for the items it completed and the files it changed, so a resumed build does not redo them.
 
 ## Research Deliverables
 
@@ -242,8 +221,6 @@ Per-type contract — set `escalation_type`, `reason`, type-specific fields, and
 | escalation_type | reason | type-specific fields | suggested_options |
 |---|---|---|---|
 | `design_compliance_violation` | "Design Doc deviation" | `details: {design_doc_expectation, actual_situation, why_cannot_implement, attempted_approaches[]}`; `claude_recommendation` | "Modify Design Doc to match reality" / "Implement missing components first" / "Reconsider requirements" |
-| `similar_component_found` | "Similar component/hook discovered" | `similar_components[{file_path, component_name, similarity_reason, code_snippet, technical_debt_assessment: high\|medium\|low\|unknown}]`; `search_details: {keywords_used[], files_searched, matches_found}`; `claude_recommendation` | "Extend existing component" / "Refactor existing then use" / "New as technical debt (create ADR)" / "New with differentiation" |
-| `catalogue_gap` | "Code system gap" | `details: {decision_needed, searched: {patterns[], code_locations[]}, options_seen[]}` | "Technical designer records the pattern" / "Follow the named existing code as the convention" / "Decide as a Key Decision in the Design Doc" |
 | `dependency_version_uncertain` | "Dependency version uncertain" | `dependency: {name, versionsFound[], filesChecked[], ambiguityReason}` | "Use majority version X" / "Use version Y with reason" / "Research latest stable" |
 | `binding_decision_violation` | "Binding decision violation" | `stage: 'pre_implementation' \| 'exit_gate'`; `plannedApproach`; `failures[{source, decision, evaluation: 'N' \| 'Unknown', rationale}]` | "Adjust the planned approach to satisfy the binding decision" / "Update the ADR, then the phase that cites it" / "Provide context resolving the Unknown" |
 | `out_of_scope_file` | "Out of scope file" | `details: {file_path, modification_reason}` | "Approve the edit as described" / "Update the Design Doc or the part that owns the file, then resume" / "Split the phase" / "Reconsider approach" |

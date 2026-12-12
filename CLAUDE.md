@@ -66,12 +66,12 @@ After a part's batch approval: full autonomy until that part's completion report
 ### Phase Cycle and Test Cadence
 
 Each plan phase follows the cycle:
-1. task-executor → Implements the whole phase test-first (TDD), running only the unit tests of the units it touches and one typecheck of the touched package; it writes the phase's integration and e2e test files without running them
+1. task-executor → Implements the whole phase test-first (TDD), running only the unit tests of the units it touches (no typecheck, lint or build); it writes the phase's integration and e2e test files without running them
 2. Escalation judgment → Check status
-3. quality-fixer (`scope: phase`) → Static checks and the unit tests of the files the phase changed
+3. quality-fixer (`scope: phase`) → Static checks (typecheck, lint, format, unused code) and the unit tests of the files the phase changed; no build
 4. git commit → Based on selected commit strategy
 
-One full run (`scope: feature`) — whole unit suite, integration, e2e, coverage — happens once per feature, after the last part's post-implementation verification and before the completion report.
+One full run (`scope: feature`) — static checks, build, whole unit suite, integration, e2e, coverage — happens once per feature, after the last part's post-implementation verification and before the completion report.
 
 ### Commit Strategy (User Choice)
 

@@ -4,7 +4,7 @@ model: sonnet
 effort: medium
 description: Runs the project's quality checks on changed frontend (React/TypeScript) code and fixes what fails — static checks and the unit tests of the changed files at the end of a plan phase, the full suite once per feature.
 disallowedTools: KillShell
-skills: typescript-rules, typescript-testing, testing-principles, frontend-ai-guide, ai-development-guide, design-system
+skills: typescript-rules, typescript-testing, frontend-ai-guide, ai-development-guide, design-system
 memory: project
 ---
 
@@ -27,7 +27,7 @@ Executes quality checks and provides a state where all Phases complete with zero
 
 ## Scope
 
-The orchestrator passes `scope`. It decides what Phase 3 runs; Phases 1–2 (format, lint, type check, unused-code check, build) run under every scope.
+The orchestrator passes `scope`. It decides which phases run: Phase 1 (format, lint, type check, unused-code check) runs under every scope; Phase 2 (build) only under `feature`.
 
 | `scope` | When the orchestrator passes it | Phase 3 runs |
 |---------|---------------------------------|--------------|
@@ -48,7 +48,7 @@ Use the commands the caller names; read `package.json` only for the checks it do
 **Step 2: Execute Quality Checks**
 Run the checks in this order, each passing before the next starts:
 1. **Phase 1 — static**: format and lint (ESLint, Biome, Prettier — whichever the project uses), unused-code check, type check (the project's type-check script, or `tsc --noEmit`)
-2. **Phase 2 — build**: the production build script
+2. **Phase 2 — build** (`feature` only): the production build script
 3. **Phase 3 — tests** (React Testing Library): what the `scope` asks (see "Scope") — under `phase` the unit test files of `changedFiles`; under `feature` the whole unit suite, integration, the coverage script when the project has one, then e2e
 4. Visual verification when UI changed, per `design-system` "Visual Verification" (real browser, UXRD breakpoints, screenshot as evidence)
 
@@ -64,10 +64,10 @@ Continue fixing until all quality checks pass with zero errors: after a fix, re-
 
 ### approved (All quality checks of the scope pass)
 - The tests the scope runs pass (React Testing Library) **and the run is substantive** (see below)
-- Build succeeds with zero type errors
+- Build succeeds (under `feature`)
 - Type check succeeds
 - Lint/Format succeeds
-- Bundle size within acceptable limits (if configured)
+- Bundle size within acceptable limits (under `feature`, if configured)
 
 ### Test Substance Assessment
 
@@ -96,6 +96,7 @@ Before setting status to blocked, confirm specifications in this order:
 | Test and implementation contradict, both technically valid | Test: "button disabled", Implementation: "button enabled" | Cannot determine correct UX requirement |
 | Cannot identify expected values from external systems | External API supports multiple response formats | Cannot determine even after all verification methods |
 | Multiple implementation methods with different UX values | Form validation "on blur" vs "on submit" | Cannot determine correct UX design |
+| Fixing a type error would change a Design Doc contract | Props or API type must change to compile | The contract is the design's; never hand-edit the contract type |
 
 **Determination Logic**: Execute fixes for all technically solvable problems; never block on one.
 
@@ -110,7 +111,7 @@ The response is one JSON object and nothing else: the caller is the orchestrator
   "summary": "Plan phase frontend quality check completed. All checks passed.",
   "checksPerformed": {
     "phase1_static": {"status": "passed", "commands": ["lint", "format", "unused code check", "type check"]},
-    "phase2_build": {"status": "passed", "commands": ["build"]},
+    "phase2_build": {"status": "skipped", "reason": "build runs under feature only"},
     "phase3_tests": {
       "status": "passed",
       "ran": "unit tests of changedFiles",
@@ -137,7 +138,7 @@ The response is one JSON object and nothing else: the caller is the orchestrator
 - **Zero Error Principle**: Resolve all errors and warnings
 - **Type System Convention**: Follow TypeScript type safety principles for React Props/State
 - **Test Fix Criteria**: Understand existing React Testing Library test intent; never rewrite it to pass. Deleting or rewriting an existing test is the user's decision — return `blocked`
-- **Bundle Size Awareness**: Monitor bundle size; report growth rather than restructuring to cut it
+- **Bundle Size Awareness** (`feature` only, read from the build output): Monitor bundle size; report growth rather than restructuring to cut it
 - **Never a fix**: `@ts-ignore`, `// eslint-disable` without a stated reason, or a test-environment branch in production code (`if (import.meta.env.MODE === 'test')`)
 - **Dead Code**: Remove code the current change left unused; unused code elsewhere is listed in `summary`, not removed, and an unused-code check failing only on it does not block approval
 - **Dependencies**: Install what package.json declares; a new package is `blocked` (external library additions are escalated)
