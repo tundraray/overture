@@ -65,6 +65,14 @@ Assign work based on each subagent's responsibilities:
 - Self-contained processing until fix completion
 - Final approved judgment (only after fixes are complete)
 
+### Model for Small Edits
+
+An agent runs on the model its definition sets. For a small edit the orchestrator passes `model: "sonnet"` on the Agent call instead. A small edit is one of these:
+- a document fix that changes no requirement, decision or contract: the wording or detail fix that gets no review ("Document Review"), a `deferred` item the user picked, or an Update History entry for an accepted finding
+- a code fix that changes no interface or contract and stays inside the files a finding names
+
+Everything else runs on the definition's model: new documents, revisions that alter a requirement, a decision or a contract, the owner pass on `critical` and `important` issues, plan phases, and every reviewer. When a small edit returns `blocked` or `escalation_needed`, or turns out to need a contract change, the orchestrator runs it again once on the definition's model.
+
 ## Constraints Between Subagents
 
 ### Subagent Nesting
