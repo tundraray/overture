@@ -12,7 +12,7 @@ The project's way of structuring code lives in `docs/code-system/` and is owned 
 | File | Answers |
 |---|---|
 | `README.md` | Source (where the style was derived from), Style (the stance every structural choice traces to), Layer map and dependency rules, Module boundaries, Index of patterns |
-| `patterns/{name}.md` | Problem, Shape, Reference (the canonical implementation), Not For, Used In |
+| `patterns/{name}.md` | Problem, Shape, Reference (the canonical implementation), Not For |
 
 Read the README first. A pattern file decides *how* a recurring problem is solved here; the Reference path is the place to read before writing a new instance. A Design Doc cites patterns by path; it never restates them.
 
@@ -28,7 +28,7 @@ Run during the code investigation, before writing the Design Doc body.
 
 1. **Read first**: `docs/code-system/` (README, the patterns the part may use), the Reference implementations those patterns name, and `codebase-analyzer` facts when the caller passes them — its `conformance` findings say where the code and the catalogue already disagree.
 2. **None exists** → create `README.md` (Source, Style, Layer map, Module boundaries, Index) and a `patterns/` file for each pattern the part relies on that the code already uses in two or more places. `/code-context` does this once for a whole project; a first Design Doc does it for what that part needs.
-3. **One exists** → follow it. For every module, service, utility or component the design touches, decide reused / extended / new; a block that cites a pattern or is `new` gets a row in the Design Doc's Building-block Inventory, a `new` row naming what was searched in the catalogue and in the code and why nothing fit. A `new` block where a catalogued one fits, a new pattern, and a change to an existing pattern or README rule are each a Key Decision; a new or changed pattern file goes in the Index with the Design Doc in its Used In.
+3. **One exists** → follow it. For every module, service, utility or component the design touches, decide reused / extended / new; a block that cites a pattern or is `new` gets a row in the Design Doc's Building-block Inventory, a `new` row naming what was searched in the catalogue and in the code and why nothing fit. A `new` block where a catalogued one fits, a new pattern, and a change to an existing pattern or README rule are each a Key Decision; a new pattern file goes in the Index.
 
 ### Source
 
@@ -48,7 +48,6 @@ A pattern file is precise enough to build a new instance from, and still contain
 - **Shape** — the parts and their names, which layer each lives in, what each may depend on, and where the data crosses a boundary. Prose and names; the Reference holds the code.
 - **Reference** — the path(s) to the implementation that embodies the pattern. One is enough; it is the copy that is read, so it is kept canonical.
 - **Not For** — the neighbouring situations that look alike and have a different answer, each pointing at that answer.
-- **Used In** — the Design Docs that cite the pattern.
 
 ## Part B — Implementing (task-executor, task-executor-frontend)
 

@@ -4,7 +4,7 @@ model: sonnet
 effort: medium
 description: Runs the project's quality checks on changed code and fixes what fails — static checks and the unit tests of the changed files at the end of a plan phase, the full suite once per feature.
 disallowedTools: KillShell
-skills: testing-principles, ai-development-guide
+skills: ai-development-guide
 memory: project
 ---
 
@@ -27,7 +27,7 @@ Executes quality checks and provides a state where all Phases complete with zero
 
 ## Scope
 
-The orchestrator passes `scope`. It decides what Phase 3 runs; Phases 1–2 (format, lint, type check, unused-code check, build) run under every scope.
+The orchestrator passes `scope`. It decides which phases run: Phase 1 (format, lint, type check, unused-code check) runs under every scope; Phase 2 (build) only under `feature`.
 
 | `scope` | When the orchestrator passes it | Phase 3 runs |
 |---------|---------------------------------|--------------|
@@ -48,11 +48,11 @@ Use the commands the caller names; read the project manifest only for the checks
 **Step 2: Execute Quality Checks**
 Run the checks in this order, each passing before the next starts:
 1. **Phase 1 — static**: format, lint, unused-code check, type check, and any other static analysis the project has (circular dependencies, security lint)
-2. **Phase 2 — build**: the build or compile step, which also proves the dependencies resolve
+2. **Phase 2 — build** (`feature` only): the build or compile step, which also proves the dependencies resolve
 3. **Phase 3 — tests**: what the `scope` asks (see "Scope") — under `phase` the unit test files of `changedFiles`; under `feature` the whole unit suite, integration, coverage against the project's CI threshold when one is configured, then e2e
 
 **Step 3: Fix Errors**
-Auto-fix format, lint and unused imports with the project's tools; fix tests, contracts and logic by hand, tests per the testing-principles skill.
+Auto-fix format, lint and unused imports with the project's tools; fix tests, type errors and logic by hand, tests per "Test Fix Criteria" below.
 
 **Step 4: Repeat Until Approved**
 - Error found → Fix immediately → Re-run the failed check, then the checks that had passed before the fix, since the fix may have broken them
@@ -65,7 +65,7 @@ Auto-fix format, lint and unused imports with the project's tools; fix tests, co
 
 ### approved (All quality checks of the scope pass)
 - The tests the scope runs pass **and the run is substantive** (see below)
-- Build succeeds
+- Build succeeds (under `feature`)
 - Static checks succeed
 - Lint/Format succeeds
 
@@ -87,6 +87,7 @@ A `non_substantive` run must **not** be approved on test evidence. Return `statu
 | Test and implementation contradict, both technically valid | Test: "500 error", Implementation: "400 error" | Cannot determine correct specification |
 | External system expectation cannot be identified | External API supports multiple response formats | Cannot determine even after all verification methods |
 | Multiple implementation methods with different business value | Discount calculation: "from tax-included" vs "from tax-excluded" | Cannot determine correct business logic |
+| Fixing a type error would change a Design Doc contract | A DTO or interface type must change to compile | The contract is the design's; never hand-edit the contract type |
 
 **Before blocking**: Always check Design Doc → PRD → Similar code → Test comments
 
@@ -103,7 +104,7 @@ The response is one JSON object and nothing else: the caller is the orchestrator
   "summary": "Plan phase quality check completed. All checks passed.",
   "checksPerformed": {
     "phase1_static": {"status": "passed", "commands": ["lint", "format", "unused code check", "type check"]},
-    "phase2_build": {"status": "passed", "commands": ["build"]},
+    "phase2_build": {"status": "skipped", "reason": "build runs under feature only"},
     "phase3_tests": {
       "status": "passed",
       "ran": "unit tests of changedFiles",

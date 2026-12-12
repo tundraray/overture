@@ -57,10 +57,6 @@ What a game UI spec states that an app spec usually does not:
 - Colors, fonts, spacing, and motion durations are design-system foundations; the implementation turns them into one theme config (`design-system`, Part B)
 - Visual hierarchy comes from the type scale in the foundations
 
-## Draft Check
-
-After the Write (and `check-mermaid.mjs` when the UXRD has Mermaid blocks), unless the prompt says `draft_check: skip`, run the draft check per `documentation-criteria`, "Draft Check" (`doc_type: UXRD`), over the UXRD and the design-system files written with it, and return it as `draftCheck`; whether an update or revision is checked is set by that section's step 2.
-
 ## Response to Caller
 
 ```json
@@ -74,11 +70,6 @@ After the Write (and `check-mermaid.mjs` when the UXRD has Mermaid blocks), unle
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],
-  "draftCheck": {
-    "verdict": "[document-reviewer status, not_run, or skipped]",
-    "fixed": ["[issue id: one line]"],
-    "open": [{"severity": "critical|important", "issue": "[one line]", "why_open": "needs user decision|deferred|could not resolve"}]
-  },
   "nextSteps": ["[what the caller should do next]"]
 }
 ```
@@ -90,7 +81,6 @@ Return the paths even when the run ends in `blocked`.
 Settle each item while composing, before the Write — on a revision, at the scope `documentation-criteria` "Revising a Document" sets. After the Write the items are a check; a failing item is fixed with one Edit per affected region, not a run of small edits.
 
 - [ ] Reader rules hold (`documentation-criteria`, "Writing for the Reader")
-- [ ] Prose rules applied while drafting; one read-through of the written document found no stall
 - [ ] When the document has Mermaid blocks, `check-mermaid.mjs` passed on the whole document in this pass (or the summary says it could not run and why)
 - [ ] Only what this document owns and has decided (`documentation-criteria`, "Write what this document decides")
 - [ ] Every acceptance criterion of the feature spec that touches the UI is cited by a flow or a screen state; one this document does not deliver is reported in `openQuestions` with the reason

@@ -25,7 +25,7 @@ Run before writing the UXRD body.
 
 1. **Read first**: `docs/design-system/` (README, foundations, the specs of components the feature may use), the source its README cites, and `ui-analyzer` facts when the caller passes them.
 2. **None exists** → create `README.md` (Source, Direction) and `foundations.md`, then a spec for each component the feature needs. In gamedev the source is usually the art direction in `docs/art/` or the GDD.
-3. **One exists** → follow it. For each component the feature uses, decide reused / extended / new, searching the design system and the code before choosing `new` — extending one is usually better. Write extended and new specs into `docs/design-system/components/`, add new ones to the README index, and add the UXRD to each spec's "Used In". A change to an existing foundation or component is a Key Decision in the UXRD.
+3. **One exists** → follow it. For each component the feature uses, decide reused / extended / new, searching the design system and the code before choosing `new` — extending one is usually better. Write extended and new specs into `docs/design-system/components/`, and add new ones to the README index. A change to an existing foundation or component is a Key Decision in the UXRD.
 
 ### Source
 
@@ -43,10 +43,10 @@ One phrase of character ("calm, dense tool for long sessions") and two or three 
 
 ### Foundations
 
-- **Typography** — a scale with a clear hierarchy: few sizes, each role distinct at a glance. Body size and line height fit the reading the product demands. Name the family and its fallback, and confirm it covers the product's languages and scripts.
+- **Typography** — a scale with few sizes. Name the family and its fallback, and confirm it covers the product's languages and scripts.
 - **Color** — roles, not palettes: surface, text, muted, border, accent, danger (success and warning when used). Each role has a light and a dark value when the product is themed. Contrast targets come from the WCAG level the PRD (gamedev: feature spec) sets (AA: 4.5:1 for body text, 3:1 for large text and UI parts); check each text/surface pair in both modes.
 - **Spacing & density** — one base unit and a short scale; say where compact and comfortable density apply, and the minimum touch target.
-- **Shape & elevation** — radius, border, and shadow per element class; elevation signals layering, not decoration.
+- **Shape & elevation** — radius, border, and shadow per element class.
 - **Motion** — a character (quick and quiet, or expressive) and a duration per kind; what replaces movement under reduced motion.
 - **Iconography** — one set, its size and stroke, and when an icon needs a visible label.
 
@@ -64,7 +64,7 @@ A spec is precise enough to build without guessing, and still contains no code.
 
 - **technical-designer-frontend** — the Design Doc states where tokens live, how theming switches, and which component specs the part builds. It cites the specs and does not redesign them.
 - **task-executor-frontend** — builds to the specs and verifies visually before reporting done.
-- **quality-fixer-frontend** — runs the visual verification as a quality phase, next to tests and build, at the end of a plan phase and at the end of the feature.
+- **quality-fixer-frontend** — runs the visual verification as a quality phase: next to the tests at the end of a plan phase, and next to tests and build at the end of the feature.
 
 ### Foundations Become Tokens
 
@@ -77,11 +77,6 @@ A token can be defined and still not apply. Common breaks:
 - A variable references itself or an undefined name — the browser silently falls back to its default font or color.
 - The font is never loaded, or the loader registers it under a different name than the token reads.
 - A theme layer or utility config overrides the token, or the dark-mode selector never matches.
-
-```css
---font-sans: var(--font-sans);                    /* broken: resolves to the browser default (Times New Roman) */
---font-sans: var(--font-loaded), system-ui, sans-serif;  /* works: the loaded family, then a fallback */
-```
 
 Check computed values in the browser (body text, a button, a surface), not only the source.
 
@@ -97,7 +92,7 @@ UI text is in the product's language, as the UXRD's content defines it — not p
 
 ### Visual Verification
 
-Green tests do not mean the UI looks right. After implementing or fixing UI:
+After implementing or fixing UI:
 
 1. Run the app and open each changed screen in a real browser (Playwright MCP or equivalent).
 2. View it at each width the UXRD's "Responsive Behavior" names, in light and dark when the product is themed.

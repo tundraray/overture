@@ -1,11 +1,11 @@
 ---
 name: documentation-criteria
-description: This skill should be used when the user asks to "create a PRD", "write a UXRD", "write an ADR", "create a design doc", "make a work plan", "update the design system", or "revise a document", or needs guidance on document templates, writing a document for a cold reader, creation criteria, or determining which documents are required for a given change scope.
+description: This skill should be used when the user asks to "create a PRD", "write a UXRD", "write an ADR", "create a design doc", "make a work plan", "update the design system", or "revise a document", or needs guidance on document templates, writing a document for its reader, creation criteria, or determining which documents are required for a given change scope.
 ---
 
 # Documentation Creation Criteria
 
-Read [authoring-rules.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/authoring-rules.md) before writing, revising, or reviewing any document. It holds Writing for the Reader, Revising a Document, and Draft Check.
+Read [authoring-rules.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/authoring-rules.md) before writing, revising, or reviewing any document. It holds Writing for the Reader and Revising a Document.
 
 ## Templates
 
@@ -63,7 +63,7 @@ Deep nesting, a function used in several places, adding a state to an existing m
 
 ## Detailed Document Definitions
 
-**One fact, one document.** Each fact has exactly one home — the document whose definition (below, or in `references/authoring-rules.md`) includes it. A later document cites an earlier one by ID (`UC-2`, `AC-01.3`, `FR-05`, `KD-3`) and never retells it: a retold requirement drifts from its source at the first revision of either, and the reviewer cannot tell which copy is meant. The chain is PRD (what the user achieves) → UXRD (what the user sees and does) → Design Doc (how the system does it); the design system, shared by every feature, holds how the interface looks and how each component works.
+**One fact, one document.** Each document owns its content, and no other document retells it, even briefly — it cites it by path and ID (`UC-2`, `AC-01.3`, `FR-05`, `KD-3`, `uxrd.md` MC-8; `references/authoring-rules.md`, "Cite, never retell"). The PRD owns what the user gets and why — requirements and acceptance criteria; the UXRD how the interface looks and behaves, its exact copy included; the Design Doc how the part is built and what crosses its boundaries, exact contract values included; an ADR one costly decision, carrying the reasoning of the Design Doc KD-n it records (the one sanctioned duplicate); the work plan the order of work; the design system and the code system the project-wide components and patterns. A section that refines a fact another document owns holds only the refinement and the cited ID. A retold fact drifts from its source at the first revision of either, and every wording change then becomes edits and re-reviews in the documents that retold it.
 
 ### PRD (Product Requirements Document)
 
@@ -88,7 +88,7 @@ Deep nesting, a function used in several places, adding a state to an existing m
 A lite PRD is a short document, not a sketchy one: every requirement it lists still carries an acceptance criterion and a MoSCoW priority, and every Must Have belongs to a part. An existing PRD is updated rather than duplicated, at whatever depth it already has.
 
 **Excludes**:
-- **How the system does it** (→Design Doc) — field and schema lists, storage technology, protocols, library choices and versions, file paths, process and recovery mechanics; an inventory of existing dependencies (→the design's codebase analysis). A requirement states the capability and its observable outcome; a technical choice the user fixed as a product decision is one line in Constraints and Risks
+- **How the system does it** (→Design Doc) — field and schema lists, storage technology, protocols, library choices and versions, file paths, process and recovery mechanics; an inventory of existing dependencies (→the design's codebase analysis). A requirement states the capability and its observable outcome; a technical choice the user fixed is one line in the PRD's Constraints; a choice the author would make goes to the Design Doc
 - Technical selection rationale (→ADR)
 - **Implementation phases** (→Work Plan) — a part is a slice of *what* is built; a phase is a step in *when* it is built. Parts belong in the PRD, phases do not.
 - **Work breakdown** (→Work Plan)
@@ -121,7 +121,7 @@ A lite PRD is a short document, not a sketchy one: every requirement it lists st
 **Includes**:
 - `README.md`: the source (brand book, external design system, or defined here), the direction in one phrase with references, and an index
 - `foundations.md`: typography, color roles for light and dark, spacing and density, shape and elevation, motion, iconography
-- `components/{component-name}.md`: purpose, anatomy, variants and sizes, states, content rules, accessibility, and the UXRDs it is used in
+- `components/{component-name}.md`: purpose, anatomy, variants and sizes, states, content rules, and accessibility
 
 **Excludes**:
 - Feature flows, screens, and copy (→UXRD)
@@ -136,7 +136,7 @@ A lite PRD is a short document, not a sketchy one: every requirement it lists st
 
 **Includes**:
 - `README.md`: the source (derived from the code, a reference architecture, or defined here), the style in one paragraph, the layer map with its dependency rule, the module boundaries, and an index
-- `patterns/{pattern-name}.md`: problem, shape, the reference implementation's path, what it is not for, and the Design Docs it is used in
+- `patterns/{pattern-name}.md`: problem, shape, the reference implementation's path, and what it is not for
 
 **Excludes**:
 - Feature-specific wiring, contracts, and flows (→Design Doc)

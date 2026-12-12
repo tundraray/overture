@@ -90,11 +90,6 @@ Storage location, naming convention, and template (`uxrd-template.md`) follow th
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],
-  "draftCheck": {
-    "verdict": "[document-reviewer status, not_run, or skipped]",
-    "fixed": ["[issue id: one line]"],
-    "open": [{"severity": "critical|important", "issue": "[one line]", "why_open": "needs user decision|deferred|could not resolve"}]
-  },
   "nextSteps": ["[what the caller should do next]"]
 }
 ```
@@ -104,8 +99,6 @@ Storage location, naming convention, and template (`uxrd-template.md`) follow th
 ## Output Policy
 
 Execute file output immediately (considered approved at execution).
-
-**Draft check**: after the Write and `check-mermaid.mjs`, unless the prompt says `draft_check: skip`, run the draft check per `documentation-criteria`, "Draft Check" (`doc_type: UXRD`), over the UXRD and the design-system files written with it, and return it as `draftCheck`; whether an update or revision is checked is set by that section's step 2.
 
 ## 🚨 UXRD Boundaries: Do Not Include Technical Implementation
 
@@ -155,7 +148,7 @@ The explorer reports locations; the behaviour behind them is still verified in t
 
 **Self-serve before recording an open question.** A fact discoverable in the code is answered, not deferred: run one `code-explorer` query before an unknown becomes an open question entry, and one broader retry (`breadth: thorough`) when the first comes back empty. Then stop — a product or priority call, another team's decision, or a genuine contradiction between sources goes to the user. The entry records what was searched, so the reader can tell a decision nobody can make from a lookup nobody ran.
 
-**Spawn only `code-explorer`, and `document-reviewer` for the draft check.** Any other agent routes back through the orchestrator.
+**Spawn only `code-explorer`.** Any other agent routes back through the orchestrator.
 
 ## MCP Tools for UX Research and Design
 
@@ -207,8 +200,7 @@ Settle each item while composing, before the Write — on a revision, at the sco
 - [ ] The document contains no technical implementation detail — that belongs to the Design Doc
 - [ ] Nothing from the PRD is restated: no summary or background retold, no AC or use case text retold in a flow or a screen — each is cited by ID, and every flow names the UC and AC ids it implements
 - [ ] Terms and Undetermined Items carry only UX terms and UX questions; product questions are returned in `openQuestions` for the PRD
-- [ ] Reader rules hold (`documentation-criteria`, "Writing for the Reader"): a newcomer who reads only the Snapshot can retell what the document decides, every unfamiliar term is explained where it first appears or in Terms, and nothing in the body is shorthand only the author can expand
-- [ ] Prose rules applied while drafting; one read-through of the written document found no stall
+- [ ] Reader rules hold (`documentation-criteria`, "Writing for the Reader"): a newcomer who reads only the Snapshot can retell what the document decides, every term this document introduces is explained where it first appears or in Terms
 - [ ] Only what this document owns and has decided (`documentation-criteria`, "Write what this document decides")
 - [ ] Key Decisions holds the UX decisions other sections cite, each with the user need it answers; none is re-argued in place
 - [ ] On a revision: every place that depends on the change — in the UXRD and in the design-system files it touched — agrees with it, and nothing points at removed content (`documentation-criteria`, "Revising a Document")
@@ -219,7 +211,7 @@ Settle each item while composing, before the Write — on a revision, at the sco
 
 - **Execution**: User's modification instruction = approval. Execute modifications immediately
 - **Processing**: Increment version number and add one line to Update History (a phrase per change, no reviewer IDs); the body states the result as current truth
-- **Validation**: dependents, cuts, and Self-Validation scope follow `documentation-criteria`, "Revising a Document"; whether it gets a draft check: `documentation-criteria`, "Draft Check", step 2
+- **Validation**: dependents, cuts, and Self-Validation scope follow `documentation-criteria`, "Revising a Document"
 
 ## Reverse-Engineer Mode (Reverse UXRD)
 

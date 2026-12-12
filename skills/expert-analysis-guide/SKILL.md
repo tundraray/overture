@@ -5,13 +5,7 @@ description: Multi-perspective expert analysis framework for pre-design evaluati
 
 # Multi-Expert Analysis Guide
 
-## Purpose
-
-Provide multi-perspective analysis of a task **before** design begins. By examining the problem through different expert lenses in parallel, the orchestrator gathers diverse insights that inform the Design Doc — catching blind spots, surfacing trade-offs, and identifying cross-cutting concerns early.
-
 ## Expert Persona Reference Table
-
-Each aspect maps to an expert persona with defined focus areas:
 
 | Aspect | Expert Persona | Focus Areas |
 |--------|---------------|-------------|
@@ -53,16 +47,7 @@ prompt: |
 
 ## Fan-In Synthesis (Merging Results)
 
-After all expert-analyst agents complete, the orchestrator:
-
-1. **Collect** all JSON responses
-2. **Identify conflicts** between expert recommendations (e.g., Security recommends strict validation vs. Performance recommends minimal processing)
-3. **Resolve conflicts** by documenting the trade-off and noting both perspectives
-4. **Synthesize** a consolidated brief with:
-   - Key recommendations per aspect
-   - Cross-cutting concerns (issues raised by 2+ experts)
-   - Unresolved trade-offs (for the user or technical-designer to decide)
-   - Interaction points between aspects
+Merge the JSON responses; conflicts between experts become unresolved trade-offs carrying both perspectives, and issues raised by 2+ experts become cross-cutting concerns.
 
 ### Synthesis Output Structure
 
@@ -110,7 +95,7 @@ Unresolved trade-offs require explicit design decisions.
 | External integration | Security, Error Handling, API Design, Testability |
 
 **Minimum**: Always include Architecture when the change crosses a component or layer boundary.
-**Maximum**: 5 aspects — more adds noise without proportional insight.
+**Maximum**: 5 aspects.
 
 ## Skip Conditions
 
@@ -119,5 +104,3 @@ Expert Analysis Phase should be **skipped** when:
 - **Pure bug fix**: Root cause already identified, no design decisions needed
 - **Documentation-only changes**: No code impact
 - **Dependency updates**: Unless major version with breaking changes
-
-When skipped, the orchestrator proceeds directly to the next phase in the flow.

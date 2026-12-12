@@ -15,6 +15,7 @@ argument-hint: <feature description>
 2. **Follow the `workflow-product` and `workflow-technical` flows exactly**, in that order
    - **Stop at every `[Stop: ...]` marker** → Wait for user approval before proceeding
 3. **Scope**: Complete when every part in the PRD's Delivery Parts has an approved `design-{part}.md`
+   - Run on its own, this command designs the parts back to back, so a downstream design consumes upstream contracts that are approved but not yet built; `/implement` builds each part before designing the next (`workflow-technical`, "Flow")
 
 **CRITICAL**: NEVER skip prd-creator, design-sync, acceptance-test-generator, or a stopping point defined in the skill flows.
 
@@ -46,7 +47,7 @@ Requirements → requirement-analyzer → [Stop: requirement confirmation]
              acceptance-test-generator → test skeletons for the part
 ```
 
-Each author runs its own draft check before it returns. Each document stop runs as `workflow-orchestration`, "Explicit Stop Points", describes.
+After each author returns, this command reviews the document before its stop (`workflow-orchestration`, "Document Review"; a Design Doc is reviewed before design-sync). Each document stop runs as "Explicit Stop Points" describes.
 
 A PRD is written at every scale (`full` at large, `lite` at medium and small) — it is where the Delivery Parts live, and the parts list is the only source of part names. `cutAlong: frontend` routes a part to `technical-designer-frontend` and `ui-analyzer`; anything else to `technical-designer` and `codebase-analyzer`. Small scale ends after PRD approval: there is no Design Doc, and `/create-plan` or `/implement` continue from the lite PRD.
 
@@ -58,7 +59,7 @@ A PRD is written at every scale (`full` at large, `lite` at medium and small) �
 - UXRD creation with ux-designer when the work has a UI surface, creating or extending `docs/design-system/` with it
 - Fact gathering with codebase-analyzer / ui-analyzer, per part
 - Design Doc creation with technical-designer(-frontend), per part, creating or extending `docs/code-system/` with it
-- Independent review with document-reviewer, when the user asks for it at a stop
+- Review of each document with document-reviewer after its author returns, with the Revision Loop
 - Design Doc consistency verification with design-sync, per part
 - ADR creation only when a decision the design made passes the three-part test in `documentation-criteria`
 - Test skeleton generation with acceptance-test-generator, per part
@@ -92,8 +93,8 @@ design-sync detects explicit conflicts between Design Docs only; traceability to
 **Conflict Resolution Flow** (`workflow-orchestration`, "Revision Loop" — one fix round, then the user):
 - **IF conflicts found**:
   1. Call the `revision_agent` named on each conflict — normally technical-designer(-frontend) in `update` mode — with the conflict details. A conflict with a `dependsOn` design is fixed in this design, which consumes the upstream contract as written; if the upstream contract itself must change, ask the user
-  2. Re-run design-sync once to verify resolution; the revising author's draft check covers the diff
-  3. Conflicts or `draftCheck.open` items remaining → stop and present them to the user
+  2. Re-run design-sync once to verify resolution; a fix that altered a contract also gets its `review_scope: changes` review ("Document Review")
+  3. Conflicts or open review findings remaining → stop and present them to the user
 - **IF no conflicts**: Present the clean verification result and proceed to the Design Doc approval stop
 
 ## Completion Criteria

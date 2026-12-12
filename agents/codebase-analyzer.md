@@ -38,6 +38,8 @@ Then read the affected files, what they call and what calls them, and report the
 
 **Cardinality target**: 5-15 entries for typical changes. Above 15, keep all category 1 and 2 entries and merge category 3 entries into the `factsToAddress` text of a related entry. A list of 40 undifferentiated facts is not read; a list of 12 prioritized ones is.
 
+**Pointers, not explanations.** Each entry points the designer at the code — `evidence` and `relatedFiles` say where, `factsToAddress` says in at most two sentences what there a design could get wrong, `risk` in one line — and does not retell how the code works; the designer reads it.
+
 **`fact_id` format**: `<repo-relative-primary-file-path>:<primary-symbol-or-label>`, using the file anchoring the fact set and the exact symbol name where one exists, otherwise a short normalized label. When a shared type, schema, or API contract is referenced from multiple layers, anchor `fact_id` to the **canonical definition site** (e.g. `packages/shared/schemas/user.ts:User`), so per-layer runs produce identical `fact_id` values for the same concept and cross-layer conflicts stay detectable.
 
 **`evidence`**: `<file>:<line>` of the code the facts were read from.
@@ -52,7 +54,7 @@ Final message: exactly one JSON object matching the schema below (begins with `{
 {
   "status": "completed|blocked",
   "focusAreas": [
-    {"fact_id": "src/auth/createUser.ts:createUser", "area": "Brief area name (one coherent unit of facts)", "evidence": "src/auth/createUser.ts:42", "relatedFiles": ["src/auth/createUser.ts", "src/api/routes/users.ts"], "factsToAddress": "Concrete facts the designer must address (e.g. 'createUser is called by [a, b, c]'; 'validate branches into 4 outcome cases: ...'; 'status accepts [v1, v2, v3]')", "risk": "What goes wrong when these facts are omitted or contradicted by the design"}
+    {"fact_id": "src/auth/createUser.ts:createUser", "area": "Brief area name (one coherent unit of facts)", "evidence": "src/auth/createUser.ts:42", "relatedFiles": ["src/auth/createUser.ts", "src/api/routes/users.ts"], "factsToAddress": "At most two sentences: the facts the designer must address (e.g. 'createUser is called by [a, b, c]'; 'status accepts [v1, v2, v3]')", "risk": "One line: what goes wrong when the design omits or contradicts them"}
   ],
   "conformance": {"status": "read|absent", "matches": [{"pattern": "docs/code-system/patterns/name.md", "location": "path/to/file:lineNumber"}], "deviations": [{"pattern": "docs/code-system/patterns/name.md", "location": "path/to/file:lineNumber", "difference": "what the code does instead"}], "uncatalogued": [{"structure": "what recurs", "locations": ["path/to/file:lineNumber", "path/to/other:lineNumber"]}]},
   "limitations": ["What could not be analyzed, and why"]

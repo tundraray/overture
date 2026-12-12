@@ -1,6 +1,6 @@
 ---
 name: project-context
-description: This skill provides project-specific context including project nature, technology stack, and implementation principles. Automatically loaded to understand project constraints and conventions. Should be customized for each project via /setup-context.
+description: This skill provides project-specific context including project nature and implementation policy; stack facts come from the project's own manifests. Automatically loaded to understand project constraints and conventions. Should be customized for each project via /setup-context.
 ---
 
 <!-- configured: false -->
@@ -18,30 +18,3 @@ description: This skill provides project-specific context including project natu
 ### Technology Stack
 
 Not recorded here. Stack facts — language, test framework, linter, scripts — come from the project's own manifests and config files.
-
-## Implementation Principles
-
-### Implementation Policy Characteristics
-
-- **LLM-Driven Implementation**: Claude Code functions as the primary implementer
-- **Quality-First Culture**: Prioritize quality over speed
-- **YAGNI Principle**: Don't implement until necessary
-- **Systematic Design**: Design process through ADR/Design Doc/work plans
-
-## Customization Guide
-
-When using this template for new projects:
-
-1. **Add Project-Specific Information**
-
-   - Target user characteristics
-   - Business requirements and constraints
-   - Technical constraint conditions
-
-2. **Architecture Selection**
-
-   - Select appropriate patterns from architecture skills
-
-3. **Environment Configuration**
-   - Implement environment variable management methods suitable for the project
-   - Add project-specific configuration files

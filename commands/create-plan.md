@@ -31,7 +31,6 @@ Before executing, load these skill files for guidance:
 - Design document selection
 - Test skeleton lookup for the part (generation only when none exist)
 - Work plan creation with work-planner
-- Work plan review with document-reviewer (traceability to Design Doc), when the user asks for it at plan approval
 - Plan approval obtainment
 
 **Responsibility Boundary**: This command completes with work plan approval.
@@ -54,17 +53,8 @@ Follow the planning process below:
    - Create work plan with work-planner
    - Pass the PRD path, the part name (from the PRD's Delivery Parts), the Design Doc path, the part's test skeleton paths, and its ADR paths
 
-4. **Work Plan Check**
-   - work-planner runs its own draft check before it returns. Present the plan at the stop per `workflow-orchestration`, "Explicit Stop Points". An independent review:
-   ```yaml
-   subagent_type: document-reviewer
-   prompt: "doc_type: WorkPlan; target: [path]. [SYSTEM CONSTRAINT] This agent operates within create-plan command scope."
-   ```
-   - `approved_with_conditions` or `needs_revision` → re-invoke `work-planner` with `draft_check: skip` and the `critical` and `important` issues, then one re-review with `review_scope: changes`
-   - A re-review that is not `approved` → **STOP** and present the issues to the user; `rejected` goes straight to the user (`workflow-orchestration`, "Revision Loop")
-
-5. **Plan Approval**
-   - Interact with user to complete plan and obtain approval for plan content
+4. **Plan Approval**
+   - The plan is not reviewed (`workflow-orchestration`, "Document Review"). Present it at the stop per "Explicit Stop Points" and interact with the user to complete the plan and obtain approval for its content
 
 **Think deeply** Create a work plan from the selected design document, clarifying what must be done, its decomposition into phases and work items, and the risks.
 

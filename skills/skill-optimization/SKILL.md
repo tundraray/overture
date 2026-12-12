@@ -13,28 +13,13 @@ description: Optimization patterns and grading system for skill quality assessme
 
 Convert prohibitions into actionable instructions. Agents follow positive directives more reliably than avoiding negatives.
 
-```
-BAD:  "Don't use any in TypeScript"
-GOOD: "Use explicit types: unknown for external data, generics for reusable code, union types for variants"
-```
-
 **BP-2: Vague-to-Specific Conversion**
 
 Replace ambiguous guidance with measurable criteria.
 
-```
-BAD:  "Write clean functions"
-GOOD: "Every external input passes schema validation at the boundary; domain functions receive only typed values"
-```
-
 **BP-3: Missing Output Format Specification**
 
 Every skill used by an agent that produces structured output MUST define the expected format.
-
-```
-BAD:  "Report the findings"
-GOOD: "Output JSON: { status, findings: [{category, severity, location, remediation}], summary }"
-```
 
 ### P2 High — Should fix for production-quality skills
 
@@ -42,28 +27,13 @@ GOOD: "Output JSON: { status, findings: [{category, severity, location, remediat
 
 Content should flow from general principles to specific patterns. Use consistent heading hierarchy.
 
-```
-BAD:  Mixed tips, rules, and examples in random order
-GOOD: Principle → When to apply → Pattern → Example → Anti-pattern
-```
-
 **BP-5: Missing Context Provision**
 
 State when and why a rule applies, not just what the rule is.
 
-```
-BAD:  "Use Result type for error handling"
-GOOD: "Use Result type when: crossing service boundaries, parsing external input, operations with expected failure modes. Skip for: internal logic with guaranteed preconditions."
-```
-
 **BP-6: Complex-to-Decomposed**
 
 Break complex multi-part rules into discrete, independently applicable items.
-
-```
-BAD:  "Handle errors properly with logging, user notification, and recovery"
-GOOD: Three separate sections: "Error Logging" (what/when/format), "User Notification" (messages/severity), "Error Recovery" (retry/fallback/escalation)
-```
 
 ### P3 Enhancement — Nice to have for polish
 
@@ -71,19 +41,9 @@ GOOD: Three separate sections: "Error Logging" (what/when/format), "User Notific
 
 Provide examples that cover both success and failure paths, not just happy paths.
 
-```
-BAD:  Only showing successful validation
-GOOD: Show validation success AND common validation failure scenarios
-```
-
 **BP-8: Missing Escalation Criteria**
 
 Define when the agent should stop and escalate to the user instead of continuing.
-
-```
-BAD:  No mention of edge cases or uncertainty handling
-GOOD: "Escalate when: security implications unclear, performance impact >10%, breaking change to public API"
-```
 
 ## Editing Principles
 

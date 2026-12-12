@@ -26,19 +26,13 @@ Reader rules: documentation-criteria, "Writing for the Reader".
 
 ## Background
 
-<!-- What exists today, why now, and the context a reader needs to judge the problem. The Overview already states the problem; do not restate it. Market context, when needed, is a sentence here with its source linked. -->
+<!-- What exists today and why now — only what the Overview does not say. Market context, an existing feature or document is linked, not retold. -->
 
 [What exists today and why this is needed now]
 
 ## Users and Use Cases
 
-### Users
-
-- **[User type]** — [who they are, and what matters to them in this feature]
-
-### Use Cases
-
-<!-- One per user goal, not one per requirement: who, what they achieve, the outcome, and why it matters to them — no interface elements (buttons, menus, keys) and no system internals; the UXRD draws the path through the screens and later documents cite these IDs. -->
+<!-- No separate user list: each use case names its user. One per user goal, not one per requirement: who, what they achieve, the outcome, and why it matters to them — no interface elements (buttons, menus, keys) and no system internals; the UXRD draws the path through the screens and later documents cite these IDs. -->
 
 - **UC-1**: [user] [achieves what] → [outcome], so that [value]
 - **UC-2**: [user] [achieves what] → [outcome], so that [value]
@@ -119,7 +113,7 @@ graph LR
 
 ## Success Criteria
 
-<!-- When applicable: the feature has an outcome that can be measured after release. Acceptance criteria prove the feature works; success criteria prove it was worth building. -->
+<!-- When applicable: the feature has an outcome that can be measured after release. Acceptance criteria prove the feature works; success criteria prove it was worth building — never restate an acceptance criterion here. -->
 
 - [what is measured] — [target], read from [where], by [when]
 
@@ -129,7 +123,7 @@ graph LR
 
 ### Constraints
 
-- [a limit the solution must respect — business, legal, a deadline, or a technical choice the user fixed as a product decision — in a sentence]
+- [a limit the solution must respect — business, legal, a deadline, or a technical choice the user fixed — in a sentence; design choices belong to the Design Doc]
 
 ### Assumptions and Risks
 

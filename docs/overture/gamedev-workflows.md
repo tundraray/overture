@@ -303,7 +303,7 @@ The executor implements one plan phase per run, test-first, running only the uni
 
 **Cycle for each phase**:
 
-1. **task-executor** implements the phase's work items test-first, following the Design Doc and the phase section of the work plan, and typechecks the touched package
+1. **task-executor** implements the phase's work items test-first, following the Design Doc and the phase section of the work plan
 2. **Escalation check** — if the phase requires design deviations (interface changes, new dependencies, layer violations), execution stops and escalates to the user
 3. **quality-fixer** — static checks and the unit tests of the changed files. If anything fails, it fixes the issues automatically. If fixes fail, the phase loops back to task-executor
 4. **git commit** — on success, the work is committed (strategy chosen by user: per-phase by default, or per-feature, manual)

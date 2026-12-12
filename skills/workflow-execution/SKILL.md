@@ -26,7 +26,7 @@ Substitute the domain's agent wherever this skill says **`{planner}`**. Nothing 
 
 ### One part at a time
 
-Planning and execution run **per part**, in the dependency order of the parts list: plan the first part, take its batch approval, build it through its completion report, then plan the next. The whole feature was designed before this phase began, so every contract a part consumes is settled; building in order adds that the upstream part's *code* exists too, for the downstream executor to build on.
+Planning and execution run **per part**, in the dependency order of the parts list: the part just designed is planned, takes its batch approval and is built through its completion report; then the next part is designed (`workflow-technical`, "Flow"). Every part a plan depends on is built, so the executor builds on code that exists.
 
 Commit strategy is asked once, in the first part's batch approval, and holds for the feature. Batch approval is taken per part: it approves one plan, and one plan covers one part.
 
@@ -35,17 +35,15 @@ Commit strategy is asked once, in the first part's batch approval, and holds for
 Run for the current part, then repeat for the next part in the list:
 
 1. **`{planner}`** → work plan at `docs/features/{feature}/{part}/{plan-name}.md`, carrying, when the part has more than one plan, the frontmatter that positions it within its part (`plan: N of M`, `depends-on`), and incorporating the part's test skeleton paths
-2. **`{planner}`'s draft check** — `document-reviewer`, run by the planner on the plan it wrote (`documentation-criteria`, "Draft Check"); the orchestrator runs no plan review of its own
+   **[Stop: batch approval — part `{part}`]** — shows the plan path; the plan is not reviewed (`workflow-orchestration`, "Document Review"). At the first part the same question asks the commit strategy ("Commit Strategy Selection")
 
-   **[Stop: batch approval — part `{part}`]** — shows the plan path and the planner's `draftCheck.open` items, and offers independent review as an option; when the user picks it, `workflow-orchestration`, "Revision Loop" applies before approval. At the first part the same question asks the commit strategy ("Commit Strategy Selection")
-
-3. The phase cycle, post-implementation verification, and Final Cleanup below, for this part. Its completion report names the next part in the list; the last part runs the feature run before its cleanup, and its report closes the feature
+2. The phase cycle, post-implementation verification, and Final Cleanup below, for this part. Its completion report names the next part in the list; the last part runs the feature run before its cleanup, and its report closes the feature
 
 ### Batch approval is the authority boundary
 
 Everything before it is reviewed by a human; everything after runs autonomously until completion or escalation. Do not reach it with an unresolved question — after it, no one is asked again.
 
-Small scale, and gamedev Prototype mode at any scale, skips step 2: `{planner}` writes a simplified plan with `design: none` whose work items cite the lite PRD's requirements (the lite feature spec on the gamedev path), batch approval is taken, and the loop runs. The parts list has one entry.
+Small scale, and gamedev Prototype mode at any scale: `{planner}` writes a simplified plan with `design: none` whose work items cite the lite PRD's requirements (the lite feature spec on the gamedev path), batch approval is taken, and the loop runs. The parts list has one entry.
 
 ## Resolving the Plan to Execute
 
@@ -124,7 +122,7 @@ flowchart TD
     FIX_QF -->|escalation_needed| U
 ```
 
-The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items test-first and ticks them in the plan. It runs only the unit tests it writes and the unit test files of the modules it touches, plus one typecheck of the touched package; the integration and e2e files the phase calls for are written and left for the feature run. Never commit on `stub_detected`: a stub can pass every other check while implementing nothing.
+The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items test-first and ticks them in the plan. It runs only the unit tests it writes and the unit test files of the modules it touches — no typecheck, lint, format or build (the gate's and the feature run's); the integration and e2e files the phase calls for are written and left for the feature run. Never commit on `stub_detected`: a stub can pass every other check while implementing nothing.
 
 ### Commit execution by strategy
 
@@ -132,8 +130,8 @@ The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items tes
 
 | Scope | When | What runs |
 |-------|------|-----------|
-| `phase` | After every plan phase, and after a verification fix | Static checks plus the unit test files of what changed. The orchestrator passes `changedFiles`: the union of `filesModified` and `testsAdded` from the executor run being gated |
-| `feature` | Once, at the end of the feature — "The Feature Run" | The whole unit suite, integration, e2e, coverage |
+| `phase` | After every plan phase, and after a verification fix | Static checks (typecheck, lint, format, unused code) plus the unit test files of what changed — no build. The orchestrator passes `changedFiles`: the union of `filesModified` and `testsAdded` from the executor run being gated |
+| `feature` | Once, at the end of the feature — "The Feature Run" | Static checks, the build, the whole unit suite, integration, e2e, coverage |
 
 | Strategy | quality-fixer | Commit |
 |----------|---------------|--------|
@@ -162,7 +160,7 @@ The phase cycle checks each phase in isolation. It cannot detect drift between t
 
 **`test-auditor` is advisory, never a gate.** Its findings are never dispatched to `task-executor`: deleting or merging an existing test is the user's decision. A `bloated` verdict goes into the completion report as a table of `merge` / `drop` / `move` rows with their reasons, plus the `gaps` list, and the user decides which to apply.
 
-`drift` means the code moved past the document (code-verifier: "document update needed") — it goes to the completion report, not to the executor.
+`drift` means the code moved past the document (code-verifier: "document update needed") — it goes to the completion report, not to the executor. A document is updated for it only under `workflow-orchestration`, "One change, one round across documents".
 
 **Candidate patterns.** The completion report lists, under one heading, code-verifier's `drift` whose `classification` begins `architectural:` and code-reviewer's `candidatePatterns`. The user confirms which become catalogue entries; each confirmed one goes to the technical designer through `/update-doc` (code system) after the completion report, outside the autonomous run. A candidate is not a defect: it is never dispatched to Fix Mode, and nothing in the run writes to `docs/code-system/`.
 
@@ -175,7 +173,7 @@ After cycle 2, escalate every remaining finding.
 
 ## The Feature Run
 
-Once per feature, after the last part's post-implementation verification and its fix cycle and before that part's Final Cleanup, `quality-fixer` runs with `scope: feature`: the whole unit suite, integration, e2e, and coverage. The integration and e2e test files written during implementation execute here for the first time. The last part is the one whose plan chain is finished while every other part in the parts list is already built — every work item of its plans ticked.
+Once per feature, after the last part's post-implementation verification and its fix cycle and before that part's Final Cleanup, `quality-fixer` runs with `scope: feature`: static checks, the build, the whole unit suite, integration, e2e, and coverage. The integration and e2e test files written during implementation execute here for the first time. The last part is the one whose plan chain is finished while every other part in the parts list is already built — every work item of its plans ticked.
 
 - `approved: true` → commit per strategy: the run's fixes, or under `per-feature` the feature's one commit; under `manual` the changes stay in the working tree until the user asks
 - `stub_detected` → `task-executor` Fix Mode with `incompleteImplementations`, then the feature run again
@@ -231,4 +229,4 @@ The run ends with a completion report; reporting completion over an unverified i
 - Last part: the feature run's result. Any other part: that the feature run is still to come
 - Acceptance criteria proven only against mocks (no real-dependency check yet) and any verification deferred to another part
 - Candidate patterns and architectural drift under one heading, for the user to confirm into the code system — or that there were none
-- The next plan in the part's chain, or the next part to plan — its `dependsOn` parts are now built, not only designed
+- The next plan in the part's chain, or the next part to design

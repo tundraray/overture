@@ -9,190 +9,64 @@ description: This skill provides technical decision criteria, anti-pattern detec
 
 Immediately stop and reconsider design when detecting the following patterns:
 
-### Code Quality Anti-patterns
-1. **Writing similar code 3 or more times** - Violates Rule of Three
-2. **Multiple responsibilities mixed in a single file** - Violates Single Responsibility Principle (SRP)
-3. **Defining same content in multiple files** - Violates DRY principle
-4. **Making changes without checking dependencies** - Potential for unexpected impacts
-5. **Disabling code with comments** - Should use version control
-6. **Error suppression** - Hiding problems creates technical debt
-7. **Bypassing safety mechanisms (type systems, validation, contracts)** - Circumventing language's correctness guarantees
+1. Writing similar code 3 or more times (Rule of Three)
+2. Multiple responsibilities mixed in a single file
+3. Defining the same content in multiple files
+4. Making changes without checking dependencies
+5. Disabling code with comments
+6. Error suppression
+7. Bypassing safety mechanisms (type systems, validation, contracts)
 
-### Design Anti-patterns
-- **"Make it work for now" thinking** - Accumulation of technical debt
-- **Patchwork implementation** - Unplanned additions to existing code
-- **Optimistic implementation of uncertain technology** - Designing unknown elements assuming "it'll probably work"
-- **Symptomatic fixes** - Surface-level fixes that don't solve root causes
-- **Unplanned large-scale changes** - Lack of incremental approach
+Also: "make it work for now" patches, symptomatic fixes that leave the root cause, and building on uncertain technology assumed to work.
 
 ## Fail-Fast Fallback Design Principles
 
-### Core Principle
-Prioritize primary code reliability over fallback implementations. In distributed systems, excessive fallback mechanisms can mask errors and make debugging difficult.
+- **Prohibit unconditional fallbacks**: do not return default values on errors; failures stay visible, and re-thrown errors keep the original as cause
+- **Fallbacks only with explicit Design Doc approval**, with the business justification stated, the error logged with full context, and the fallback's activation monitored
+- **Infrastructure layer** always throws upward and makes no business decisions; **application layer** makes business-driven error decisions and implements fallbacks only when requirements specify them
+- Log an error once, where it is finally handled
 
-### Implementation Guidelines
-
-#### Default Approach
-- **Prohibit unconditional fallbacks**: Do not automatically return default values on errors
-- **Make failures explicit**: Errors should be visible and traceable
-- **Preserve error context**: Include original error information when re-throwing
-
-#### When Fallbacks Are Acceptable
-- **Only with explicit Design Doc approval**: Document why fallback is necessary
-- **Business-critical continuity**: When partial functionality is better than none
-- **Graceful degradation paths**: Clearly defined degraded service levels
-
-#### Layer Responsibilities
-- **Infrastructure Layer**:
-  - Always throw errors upward
-  - No business logic decisions
-  - Provide detailed error context
-
-- **Application Layer**:
-  - Make business-driven error handling decisions
-  - Implement fallbacks only when specified in requirements
-  - Log all fallback activations for monitoring
-
-### Error Masking Detection
-
-**Review Triggers** (require design review):
-- Writing 3rd error handler in the same feature
-- Multiple error handling blocks in single function/method
-- Nested error handling structures
-- Error handlers that return default values without logging
-
-**Before Implementing Any Fallback**:
-1. Verify Design Doc explicitly defines this fallback
-2. Document the business justification
-3. Ensure error is logged with full context
-4. Add monitoring/alerting for fallback activation
-
-### Implementation Pattern
-
-**Core principle**: Make errors explicit with full context. Never hide errors with silent fallbacks.
-
-```
-❌ AVOID: Silent fallback that hides errors
-    <handle error>:
-        return DEFAULT_VALUE  // Error hidden, debugging impossible
-
-✅ PREFERRED: Explicit failure with context
-    <handle error>:
-        <propagate error with context>  // Re-throw with cause, return Error, return error tuple
-    // Logged once, where the error is finally handled
-```
-
-**Adaptation**: Use language-appropriate error handling (exceptions, Result types, error tuples, etc.)
+**Review triggers** (require design review): a 3rd error handler in the same feature; several or nested error handling blocks in one function; a handler that returns a default value without logging.
 
 ## Rule of Three - Criteria for Code Duplication
 
-How to handle duplicate code based on Martin Fowler's "Refactoring":
+1st occurrence: inline. 2nd: note the pattern. 3rd: commonalize.
 
-| Duplication Count | Action | Reason |
-|-------------------|--------|--------|
-| 1st time | Inline implementation | Cannot predict future changes |
-| 2nd time | Consider future consolidation | Pattern beginning to emerge |
-| 3rd time | Implement commonalization | Pattern established |
-
-### Criteria for Commonalization
-
-**Cases for Commonalization**
-- Business logic duplication
-- Complex processing algorithms
-- Areas likely requiring bulk changes
-- Validation rules
-
-**Cases to Avoid Commonalization**
-- Accidental matches (coincidentally same code)
-- Possibility of evolving in different directions
-- Significant readability decrease from commonalization
-- Simple helpers in test code
-
-### Implementation Example
-
-```
-// ❌ Immediate commonalization on 1st duplication
-validateUserEmail(email) { /* ... */ }
-validateContactEmail(email) { /* ... */ }
-
-// ✅ Commonalize on 3rd occurrence with context parameter
-validateEmail(email, context) { /* ... */ }
-// context: 'user' | 'contact' | 'admin'
-```
-
-**Adaptation**: Use appropriate abstraction for your codebase (functions, classes, modules, configuration)
+Commonalize business logic, complex algorithms, validation rules and areas likely to need bulk changes. Do not commonalize accidental matches, code likely to evolve in different directions, cases where readability drops, or simple test helpers.
 
 ## Common Failure Patterns and Avoidance Methods
 
 ### Pattern 1: Error Fix Chain
-**Symptom**: Fixing one error causes new errors
-**Cause**: Surface-level fixes without understanding root cause
-**Avoidance**: Identify root cause with 5 Whys before fixing
+Fixing one error causes new ones because the fix was surface-level. **Avoidance**: identify the root cause (5 Whys) before fixing.
 
 ### Pattern 2: Circumventing Correctness Guarantees
-**Symptom**: Bypassing safety mechanisms (type systems, validation, contracts)
-**Cause**: Impulse to avoid correctness errors
-**Avoidance**: Use language-appropriate safety mechanisms (static checking, runtime validation, contracts, assertions). For functions with clear invariants, consider property-based testing to automatically discover edge cases.
+Bypassing type systems, validation or contracts to silence an error. **Avoidance**: use the language's safety mechanisms (static checking, runtime validation, contracts, assertions); for clear invariants, consider a property test.
 
 ### Pattern 3: Implementation Without Sufficient Testing
-**Symptom**: Many bugs after implementation
-**Cause**: Ignoring Red-Green-Refactor process
 **Avoidance**: Start each behaviour change with a failing test (`testing-principles`, Test Selection)
 
 ### Pattern 4: Ignoring Technical Uncertainty
-**Symptom**: Frequent unexpected errors when introducing new technology
-**Cause**: Assuming "it should work according to official documentation" without prior investigation
-**Avoidance**: Treat a behaviour you have not verified as an assumption — state it, and prove it with minimal verification code before building on it
+Assuming "it should work according to official documentation" without investigation. **Avoidance**: Treat a behaviour you have not verified as an assumption — state it, and prove it with minimal verification code before building on it
 
 ### Pattern 5: Insufficient Existing Code Investigation
 **Symptom**: Duplicate implementations, architecture inconsistency, integration failures
-**Cause**: Insufficient understanding of existing code before implementation
 **Avoidance Methods**:
 - Before implementation, always search for similar functionality (using domain, responsibility, configuration patterns as keywords)
 - Similar functionality found → Use that implementation (do not create new implementation)
-- Similar functionality is technical debt → escalate; whether to reuse or replace it is a design decision
+- Similar functionality cannot be reused or extended without changing a contract → escalate as `design_compliance_violation`; otherwise reuse or extend it, even when it is imperfect
 - No similar functionality exists → Implement new functionality following existing design philosophy
 - At design time these decisions are recorded in the Design Doc's Key Decisions
 
 ## Debugging Techniques
 
-### 1. Error Analysis Procedure
-1. Read error message (first line) accurately
-2. Focus on first and last of stack trace
-3. Identify first line where your code appears
-
-### 2. 5 Whys - Root Cause Analysis
-```
-Example:
-Symptom: Build error
-Why1: Contract definitions don't match → Why2: Interface was updated
-Why3: Dependency change → Why4: Package update impact
-Why5: Major version upgrade with breaking changes
-Root cause: Inappropriate version specification in dependency manifest
-```
-
-### 3. Minimal Reproduction Code
-To isolate problems, attempt reproduction with minimal code:
-- Remove unrelated parts
-- Replace external dependencies with mocks
-- Create minimal configuration that reproduces problem
+- Read the first line of the error and the first line of the stack trace that is your code
+- 5 Whys until the root cause, not the symptom, is named
+- Isolate with a minimal reproduction: remove unrelated parts, mock external dependencies
 
 ## Situations Requiring Technical Decisions
 
-### Timing of Abstraction
-- Extract patterns after writing concrete implementation 3 times
-- Be conscious of YAGNI, implement only currently needed features
-- Prioritize current simplicity over future extensibility
-
-### Performance vs Readability
-- Prioritize readability unless clear bottleneck exists
-- Measure before optimizing (don't guess, measure)
-- Document reason with comments when optimizing
-
-### Granularity of Contracts and Interfaces
-- Overly detailed contracts reduce maintainability
-- Design interfaces that appropriately express domain
-- Use abstraction mechanisms to reduce duplication
+- **Abstraction**: extract after the 3rd concrete implementation; implement only what is needed now (YAGNI)
+- **Performance vs readability**: readability unless a measured bottleneck exists; an optimization carries a comment saying why
 
 ## Implementation Completeness Assurance
 

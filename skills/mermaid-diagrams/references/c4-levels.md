@@ -39,7 +39,7 @@ Every level carries a frontmatter `title:` of the form `"C2 · Containers — <s
 - Top to bottom: caller and entry node on top, the container's components inside a boundary subgraph named after the container in call order, stores and external systems in the bottom row with nothing below them.
 - Another container is one black node; its inside is drawn in its own subsection.
 - A component the flow does not touch is not drawn.
-- Under the diagram, a sentence per component whose job is not obvious from its name — "`ThreadsService` checks that the user owns the thread before listing, renaming, or deleting it". No field tables and no per-component interface or dependency lists: what a component offers is in Contract Definitions.
+- Under the diagram, only what the picture cannot show: a sentence for a component whose job is not obvious from its name — "`ThreadsService` checks that the user owns the thread before listing, renaming, or deleting it" — and nothing for the rest. No file paths, hook or function names, field tables, or per-component interface or dependency lists: what a component offers is in Contract Definitions.
 
 ## C4 · Code flow
 

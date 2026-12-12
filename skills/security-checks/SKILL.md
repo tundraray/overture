@@ -15,16 +15,6 @@ These patterns have low false-positive rates and rarely change. Apply consistent
 
 **Search patterns**: String literals matching `password`, `secret`, `api_key`, `token`, `apiKey`, `API_KEY`, `Bearer`, `Basic` followed by base64-like strings, AWS access key patterns (`AKIA...`), private key headers (`-----BEGIN`).
 
-```
-BAD:  const API_KEY = "sk-abc123def456";
-BAD:  password: "admin123"
-BAD:  Authorization: "Bearer eyJhbGciOiJIUzI1NiIs..."
-
-GOOD: const API_KEY = process.env.API_KEY;
-GOOD: password: config.get("db.password")
-GOOD: Authorization: `Bearer ${getToken()}`
-```
-
 **Severity**: Critical (always blocked)
 
 ### 2. SQL Injection
@@ -32,14 +22,6 @@ GOOD: Authorization: `Bearer ${getToken()}`
 **Detection**: User input concatenated into SQL queries instead of parameterized queries.
 
 **Search patterns**: String concatenation or template literals containing SQL keywords (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `WHERE`) with variable interpolation.
-
-```
-BAD:  db.query(`SELECT * FROM users WHERE id = ${userId}`);
-BAD:  db.query("SELECT * FROM users WHERE name = '" + name + "'");
-
-GOOD: db.query("SELECT * FROM users WHERE id = $1", [userId]);
-GOOD: db.query("SELECT * FROM users WHERE name = ?", [name]);
-```
 
 **Severity**: Critical
 
@@ -49,33 +31,13 @@ GOOD: db.query("SELECT * FROM users WHERE name = ?", [name]);
 
 **Search patterns**: `innerHTML`, `dangerouslySetInnerHTML`, `document.write`, `eval()` with user-controlled input, template literals in HTML context without sanitization.
 
-```
-BAD:  element.innerHTML = userInput;
-BAD:  <div dangerouslySetInnerHTML={{__html: userComment}} />
-
-GOOD: element.textContent = userInput;
-GOOD: <div>{userComment}</div>   // React escapes text content
-GOOD: <div dangerouslySetInnerHTML={{__html: DOMPurify.sanitize(userHtml)}} />   // only when HTML must render
-```
-
 **Severity**: High
 
 ### 4. Path Traversal
 
 **Detection**: User input used in file system paths without sanitization.
 
-**Search patterns**: `fs.readFile`, `fs.writeFile`, `path.join`, `path.resolve` with user-controlled segments, presence of `../` in path inputs without validation.
-
-```
-BAD:  fs.readFile(path.join(uploadsDir, req.params.filename));
-BAD:  const file = `./data/${userInput}`;
-
-GOOD: const safeName = path.basename(req.params.filename);
-      fs.readFile(path.join(uploadsDir, safeName));
-GOOD: const resolved = path.resolve(allowedDir, userInput);
-      if (resolved.startsWith(allowedDir + path.sep)) { fs.readFile(resolved); }
-      // a bare startsWith(allowedDir) also admits a sibling such as /data-evil
-```
+**Search patterns**: `fs.readFile`, `fs.writeFile`, `path.join`, `path.resolve` with user-controlled segments, presence of `../` in path inputs without validation. A containment check written as a bare `resolved.startsWith(allowedDir)` also admits a sibling such as `/data-evil`; it needs `allowedDir + path.sep`.
 
 **Severity**: High
 
@@ -85,14 +47,6 @@ GOOD: const resolved = path.resolve(allowedDir, userInput);
 
 **Search patterns**: `JSON.parse` on external input without schema validation, `eval()` for data parsing, `unserialize` on user data, YAML loaded with an unsafe loader (PyYAML `yaml.load` without `SafeLoader`, js-yaml before v4 `load`; use `yaml.safe_load` / js-yaml v4 `load`).
 
-```
-BAD:  const data = JSON.parse(req.body);
-      processOrder(data.orderId, data.amount);
-
-GOOD: const data = orderSchema.parse(JSON.parse(req.body));
-      processOrder(data.orderId, data.amount);
-```
-
 **Severity**: High
 
 ### 6. Weak Cryptography
@@ -101,13 +55,7 @@ GOOD: const data = orderSchema.parse(JSON.parse(req.body));
 
 **Search patterns**: `MD5`, `SHA1` used for password hashing or security tokens, `DES`, `3DES`, `RC4` for encryption, `ECB` mode, symmetric keys below 128 bits.
 
-```
-BAD:  crypto.createHash("md5").update(password).digest("hex");
-BAD:  crypto.createCipheriv("aes-128-ecb", key, null);
-
-GOOD: await bcrypt.hash(password, 12);
-GOOD: crypto.createCipheriv("aes-256-gcm", key, iv);
-```
+**Fix**: passwords with bcrypt (cost 12) or argon2; encryption with `aes-256-gcm` and a fresh IV.
 
 **Severity**: High (passwords), Medium (other uses)
 
@@ -117,15 +65,6 @@ GOOD: crypto.createCipheriv("aes-256-gcm", key, iv);
 
 **Search patterns**: `fetch`, `axios`, `http.get`, `request` with user-provided URL or hostname, URL construction from user input without allowlist validation.
 
-```
-BAD:  const response = await fetch(req.query.url);
-BAD:  const data = await axios.get(`http://${userHost}/api`);
-
-GOOD: if (ALLOWED_HOSTS.includes(new URL(url).hostname)) {
-        const response = await fetch(url);
-      }
-```
-
 **Severity**: High
 
 ### 8. Open Redirects
@@ -134,13 +73,7 @@ GOOD: if (ALLOWED_HOSTS.includes(new URL(url).hostname)) {
 
 **Search patterns**: `res.redirect`, `window.location`, `location.href` with user input, `returnUrl`, `redirectTo`, `next` parameters used directly.
 
-```
-BAD:  res.redirect(req.query.returnUrl);
-BAD:  window.location.href = params.get("next");
-
-GOOD: const url = new URL(req.query.returnUrl, APP_ORIGIN);
-      if (url.origin === APP_ORIGIN) res.redirect(url.toString());
-```
+**Fix**: resolve the target against the app's own origin (`new URL(target, APP_ORIGIN)`) and redirect only when `url.origin === APP_ORIGIN`. A naive `startsWith('/')` check lets `//evil.com` through.
 
 **Severity**: Medium
 
@@ -171,14 +104,6 @@ These patterns require awareness of current threats. Use WebSearch to verify lat
 - Keys in `.env` files committed to repository
 - Environment variables prefixed with `NEXT_PUBLIC_`, `VITE_`, `REACT_APP_` containing secrets
 
-```
-BAD:  // client-side file
-      const STRIPE_SECRET = "sk_live_abc123";
-
-GOOD: // server-side only, never exposed to client
-      const STRIPE_SECRET = process.env.STRIPE_SECRET_KEY;
-```
-
 **Severity**: Critical (production keys), High (development keys)
 
 ### 11. JWT Misconfigurations
@@ -186,19 +111,6 @@ GOOD: // server-side only, never exposed to client
 **Detection**: Insecure JWT implementation patterns.
 
 **Search patterns**: `algorithm: "none"`, `algorithms: ["HS256", "none"]`, missing `expiresIn`, symmetric secrets < 256 bits, `verify: false`, missing audience/issuer validation.
-
-```
-BAD:  jwt.sign(payload, "secret123");
-BAD:  jwt.verify(token, secret, { algorithms: ["HS256", "none"] });
-
-GOOD: jwt.sign(payload, privateKey, {   // RS256 signs with the private key
-        algorithm: "RS256",
-        expiresIn: "1h",
-        audience: "api.example.com",
-        issuer: "auth.example.com"
-      });
-GOOD: jwt.verify(token, publicKey, { algorithms: ["RS256"], audience: "api.example.com", issuer: "auth.example.com" });
-```
 
 **Severity**: Critical (algorithm none), High (weak secret/no expiry)
 

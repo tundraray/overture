@@ -11,7 +11,7 @@ Follow `documentation-criteria`, "Writing for the Reader": header and Snapshot f
 
 <!-- At most ten lines. -->
 
-**Overview.** [three to five plain sentences — what the player is missing today, what the feature gives them, and how it plays, told to a colleague who has not seen the GDD]
+**Overview.** [three to five plain sentences — what the player is missing today, what the feature gives them, and how it plays; the game's concept, pillars and loops are the GDD's: cite them, don't retell them]
 
 - **Does not change**: [the one or two things a reader would otherwise assume change]
 - **Parts**: [part names]
@@ -19,14 +19,8 @@ Follow `documentation-criteria`, "Writing for the Reader": header and Snapshot f
 - **Biggest risk**: [one phrase]
 - **Open questions**: [a link to Open Questions, or "none"]
 
-## Market Justification *(full depth)*
-
-**Player Demand**: [Evidence this feature is wanted]
-**Competitive Analysis**: [How competitors handle this feature]
-**Market Impact**: [Expected effect on player engagement/retention]
-
 ## Problem Statement
-[What problem does this feature solve? What player need does it address?]
+[What problem does this feature solve? What player need does it address? A GDD pillar or loop it serves is cited by section heading, not retold.]
 
 ## User Stories
 - **As a [player type]**, I want **[action/capability]** so that **[benefit/value]**
@@ -39,6 +33,7 @@ Follow `documentation-criteria`, "Writing for the Reader": header and Snapshot f
 - **AC-2**: [Specific, testable requirement]
 
 ### Should Have
+<!-- Only when there is one; otherwise delete the heading. Same for Could Have. -->
 - **AC-3**: [Nice-to-have requirement]
 
 ### Could Have
@@ -76,25 +71,9 @@ graph LR
     systems[systems] --> hud[hud]
 ```
 
-## Functional Requirements *(full depth)*
-### Input Specifications
-- **Input Method**: [Keyboard, mouse, controller, touch]
-- **Input Triggers**: [Specific keys/buttons]
-- **Input Behavior**: [Press, hold, release, gesture]
-
-### Output Specifications
-- **Visual Feedback**: [What the player sees]
-- **Audio Feedback**: [What the player hears]
-- **Haptic Feedback**: [Controller vibration — delete when not applicable]
-
-### State Management
-- **Initial State**: [How the feature starts]
-- **Active States**: [Different modes or conditions]
-- **Transition Conditions**: [What triggers state changes]
-
 ## Technical Requirements
 ### Performance Constraints *(full depth)*
-<!-- Targets only. They are checked by on-demand profiling on the target platform, not by tests in the regular suite. -->
+<!-- Targets only, and only those this feature adds to the GDD's game-wide targets, which are cited. They are checked by on-demand profiling on the target platform, not by tests in the regular suite. -->
 - **Frame budget**: [e.g., 60 fps on the target platform]
 - **Memory ceiling**: [MB]
 - **Rendering cost**: [draw call or GPU budget]
@@ -124,20 +103,6 @@ graph LR
 
 ### Error Conditions
 - **[Error Type]**: [Prevention/Recovery strategy]
-
-## User Experience Considerations *(full depth)*
-### Accessibility
-- [How this feature supports different player abilities]
-
-### Learning Curve
-- [How players discover and master this feature]
-
-### Player Feedback
-- [How players know the feature is working]
-
-## Engine Constraints *(full depth)*
-<!-- Constraints the engine or platform imposes on this feature. The implementation approach is designed in the Design Doc. -->
-- **[Constraint]**: [What it rules out or requires]
 
 ## Player Verification *(full depth)*
 <!-- What playtests must show. Automated tests are planned from the Design Doc under `testing-principles`, Test Selection — they are not listed here. -->

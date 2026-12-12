@@ -56,7 +56,7 @@ Assign work based on each subagent's responsibilities:
 
 **What to delegate to task-executor**:
 - One plan phase: implementation and test addition, test-first
-- The unit tests it writes and those of the modules it touches, one typecheck of the touched package, and the phase's Operational Verification; the integration and e2e files it writes first run in the feature run
+- The unit tests it writes and those of the modules it touches, and the phase's Operational Verification; the integration and e2e files it writes first run in the feature run
 - Do not delegate quality assurance
 
 **What to delegate to quality-fixer**:
@@ -170,15 +170,17 @@ Autonomous execution MUST stop and wait for user input at these points.
 | Phase | Stop Point | Once per | User Action Required |
 |-------|------------|----------|---------------------|
 | Product | After requirement-analyzer completes | feature | Confirm requirements and scale / answer questions |
-| Product | After prd-creator returns the PRD (with its draft check) | feature | Approve PRD, including the Delivery Parts split — every scale |
-| Product | After ux-designer (gamedev: game-ui-designer) returns the UXRD (with its draft check; frontend/UI work) | feature | Approve UXRD, with the design-system files it created or changed |
-| Technical | After design-sync completes consistency verification | part | Approve that part's Design Doc, with the code-system files it created or changed |
-| Technical | After technical-designer(-frontend) returns the ADR (with its draft check; only when an ADR was written) | ADR | Approve ADR |
-| Execution | After the planner returns the work plan (with its draft check; small scale and gamedev Prototype: the simplified plan, which is not reviewed) | part | Batch approval for that part's implementation |
+| Product | After prd-creator returns the PRD and its review ("Document Review") completes | feature | Approve PRD, including the Delivery Parts split — every scale |
+| Product | After ux-designer (gamedev: game-ui-designer) returns the UXRD and its review completes (frontend/UI work) | feature | Approve UXRD, with the design-system files it created or changed |
+| Technical | After the Design Doc's review and design-sync's consistency verification complete | part | Approve that part's Design Doc, with the code-system files it created or changed |
+| Technical | After technical-designer(-frontend) returns the ADR and its review completes (only when an ADR was written) | ADR | Approve ADR |
+| Execution | After the planner returns the work plan (small scale and gamedev Prototype: the simplified plan); plans are not reviewed | part | Batch approval for that part's implementation |
 
-**At a document stop** the orchestrator shows the document path, the draft-check verdict — approved, approved with open items, `skipped` (no draft check ran on this revision) or `not_run` — and the author's `draftCheck.open` items in plain words, and asks: approve, request changes (one owner pass in `mode: update` with the user's instruction verbatim, then the same stop), or independent review — a cold `document-reviewer` run, after which "Revision Loop" applies. No option is preselected; independent review is marked recommended only when `draftCheck.verdict` is `not_run`. `design-sync` before the Design Doc stop stays automatic.
+**At a document stop** the orchestrator shows the document path, the reviewer's verdict, and the findings still open in plain words, and asks: approve, or request changes (one owner pass in `mode: update` with the user's instruction verbatim, reviewed per "Document Review", then the same stop). `design-sync` before the Design Doc stop stays automatic. **At the plan stop** it shows the plan path and asks batch approval.
 
-**After batch approval**: Autonomous execution proceeds without stops until the current part's completion report or an escalation. The next part begins with its own plan and batch approval. `/build` and `/front-build` started on their own take the batch approval as their first question; a plan already approved in this session is not asked again.
+**Talking to the user.** Reply in the user's language. A stop message carries the path, the verdict, the open findings and the question; it does not retell the document. When a subagent returns and the flow continues without a user decision, the orchestrator starts the next step without writing to the user: it writes at stops, escalations and the completion report, or when asked — on a long chain at most a one-line status, never a table of what was done.
+
+**After batch approval**: Autonomous execution proceeds without stops until the current part's completion report or an escalation. The next part begins with its own design, then its plan and batch approval. `/build` and `/front-build` started on their own take the batch approval as their first question; a plan already approved in this session is not asked again.
 
 ## Scale Determination and Document Requirements
 | Scale | Typical file count※5 | PRD | UXRD | ADR | Design Doc | Work Plan |
@@ -214,11 +216,20 @@ One exception: when a document is reviewed against existing code (`reverse-engin
 - description: "Design Doc re-review"
 - prompt: "target: docs/features/[feature]/design-[part].md. doc_type: DesignDoc. review_scope: changes. diff_base: [git ref the first review read, or the copy of that version]. Prior issues (verbatim from the previous verdict): [issues JSON]"
 
+### Document Review
+
+Review is a separate step after authoring: an author writes its document, runs its own checks on the written file (such as the diagram render check), and returns; it never spawns `document-reviewer`. When an author returns a new or materially changed PRD, UXRD (with the design-system files written with it), Design Doc (with its code-system files), ADR, GDD or Feature Spec, the orchestrator runs `document-reviewer` once before that document's stop:
+
+- **New document** — `review_scope: full`.
+- **Revision that alters a requirement, a decision, or a contract** — `review_scope: changes`, `diff_base` the copy kept before the owner pass ("Keep the reviewed version" below). A wording or detail fix gets no review.
+
+The call carries coordinates only ("Reviewers Are Cold Readers"): `target` (the document path, plus the design-system or code-system files written with it), `doc_type`, `depth` for a PRD or Feature Spec, `review_scope`, and `diff_base` when scoped to changes — no summary, rationale, or self-assessment from the author. When one author run writes several documents, or one change touches several ("One change, one round across documents"), the review runs once over the set after all are written. A verdict other than `approved` enters "Revision Loop" as its first review. Work plans, the simplified plan included, are not reviewed.
+
 ### Revision Loop
 
-Shared by every phase, for the reviews the orchestrator runs: an independent review the user picked at a document stop (PRD, GDD, Feature Spec, UXRD with its design-system files, Design Doc with its code-system files, ADR, work plan), and the review round over a set one change touched (below). The author's draft check is not part of this loop. A loop converges only when each round is narrower than the last: a fresh full read after every fix always finds something new, so the loop is bounded by rounds and by scope, never by waiting for a clean report.
+Shared by every phase, for every `document-reviewer` run the orchestrator makes ("Document Review"), and for the review round over a set one change touched (below). A loop converges only when each round is narrower than the last: a fresh full read after every fix always finds something new, so the loop is bounded by rounds and by scope, never by waiting for a clean report.
 
-**What each verdict sends to the owner** (`revision_agent`, `mode: update`; a pass a re-review follows carries `draft_check: skip`, since the re-review is the check):
+**What each verdict sends to the owner** (`revision_agent`, `mode: update`):
 
 | Verdict | Owner pass | Re-review |
 |---|---|---|
@@ -234,19 +245,19 @@ The reviewer's `deferred` list never goes to the owner on the orchestrator's ini
 - **Accept as is** — the owner records the accepted finding and the user's rationale in the document's Update History (`mode: update`; an ADR has none and records nothing), and the gate advances
 - **Abort** — hold at the current document
 
-**Keep the reviewed version.** Documents are usually uncommitted while under review, so before sending one to its owner the orchestrator copies it to the session scratchpad; that copy is the re-review's `diff_base`.
+**Keep the reviewed version.** Documents are usually uncommitted while under review, so before sending an existing document to its owner for any change — a fix pass or a user's change — the orchestrator copies it (and the design-system or code-system files the change may touch) to the session scratchpad; that copy is the next review's `diff_base`. This is the one `diff_base` mechanism.
 
 **Re-review scope.** A re-review checks the prior issues and the changed text (`document-reviewer` Step 2b); it does not read the whole document cold again.
 
-**One change, one round across documents.** When one decision changes several documents — a user answer at a stop, an escalation during implementation — every affected owner updates its document first, in dependency order (PRD → UXRD + design system → Design Docs + code system → ADR → work plan), with `draft_check: skip` in its prompt. Then one review round runs over the set: one `document-reviewer` call per changed document with `review_scope: changes`, in parallel, plus one `design-sync` when a Design Doc changed. The user approves the set at one stop. A document is not re-reviewed because a neighbour changed; a neighbour's change reaches it only through the update step.
+**One change, one round across documents.** When one decision changes several documents — a user answer at a stop, an escalation during implementation — every affected owner updates its document first, in dependency order (PRD → UXRD + design system → Design Docs + code system → ADR → work plan). Then one review round runs over the set: one `document-reviewer` call per changed document (work plans excepted) with `review_scope: changes`, in parallel, plus one `design-sync` when a Design Doc changed. The user approves the set at one stop. A document is affected only when a contract or observable behaviour it fixes changed — after implementation as before it; it is not updated or re-reviewed because a neighbour changed.
 
-The orchestrator never accepts a reviewer finding on its own authority, and never edits the document to make a finding go away. An author's `draftCheck.open` items are findings too: they go to the user at the stop, never dropped. Only the user's explicit accept advances a gate past an open finding.
+The orchestrator never accepts a reviewer finding on its own authority, and never edits the document to make a finding go away. Every finding is either fixed or goes to the user at the stop; none is dropped. Only the user's explicit accept advances a gate past an open finding.
 
 ## Structured Response Specification
 
-Each subagent replies in JSON. A reply carries the status, the paths written, and what the orchestrator must decide. An agent that writes files returns their paths, and the next agent is handed the path. An agent that cannot write (the reviewers, verifiers and analyzers) returns only the findings the flow acts on, and the orchestrator forwards them as returned, without retyping or restructuring them. An author that runs a draft check (`documentation-criteria`, "Draft Check") also returns `draftCheck` (`verdict`, `fixed`, `open`). The fields the flow keys on:
+Each subagent replies in JSON. A reply carries the status, the paths written, and what the orchestrator must decide. An agent that writes files returns their paths, and the next agent is handed the path. An agent that cannot write (the reviewers, verifiers and analyzers) returns only the findings the flow acts on, and the orchestrator forwards them as returned, without retyping or restructuring them. The fields the flow keys on:
 - **requirement-analyzer**: status, scale, scaleRationale.decidingAxis, confidence, parts, requiredDocuments, scopeDependencies, questions
-- **document authors** (prd-creator, ux-designer, technical-designer(-frontend), the planner): status, documents[].path, draftCheck, openQuestions
+- **document authors** (prd-creator, ux-designer, technical-designer(-frontend), the planner): status, documents[].path, openQuestions
 - **task-executor**: status, filesModified, testsAdded, requiresTestReview
 - **quality-fixer**: status, approved, incompleteImplementations
 - **document-reviewer**: status, revision_agent, issues
@@ -281,10 +292,10 @@ Document generation agents (work-planner, technical-designer, technical-designer
 
 Criteria for timing when to call each agent:
 - **work-planner**: Request structural updates only before execution
-- **technical-designer(-frontend)**: Request updates according to design changes → the designer's draft check covers a change to a requirement, a decision, or a contract; any other revision returns `draftCheck.verdict: "skipped"`, which is normal
-- **prd-creator**: Request updates according to requirement changes → the author's draft check covers the change, on the same condition
-- **ux-designer**: Request updates according to UX/UI requirement changes → the author's draft check covers the change, on the same condition
-- **document-reviewer**: Run by the author as its draft check (`documentation-criteria`, "Draft Check"); by the orchestrator only when the user picks independent review at the stop, and in the review round over a set one change touched
+- **technical-designer(-frontend)**: Request updates according to design changes
+- **prd-creator**: Request updates according to requirement changes
+- **ux-designer**: Request updates according to UX/UI requirement changes
+- **document-reviewer**: Run by the orchestrator after an author returns ("Document Review"), never by an author
 
 ## Workflow Phases
 

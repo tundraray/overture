@@ -7,71 +7,31 @@ skills:
     skill: "coding-principles"
     tags: [code-quality, refactoring, clean-code, error-handling, maintainability, readability, function-design, dependency-management, security]
     typical-use: "Language-agnostic code creation, modification, and refactoring principles applicable to all programming languages"
-    size: large
-    key-references:
-      - "YAGNI Principle - Kent Beck"
-      - "Clean Code - Robert C. Martin"
-      - "DRY Principle - The Pragmatic Programmer"
-      - "Refactoring - Martin Fowler"
-      - "Single Responsibility Principle - SOLID"
+    size: small
     sections:
-      - "Core Philosophy"
-      - "Code Quality"
-      - "Function Design"
-      - "Error Handling"
-      - "Dependency Management"
-      - "Performance Considerations"
-      - "Code Organization"
-      - "Commenting Principles"
-      - "Refactoring Approach"
-      - "Clean Code Guidelines"
-      - "Testing Considerations"
+      - "Size Signals"
+      - "Code Hygiene"
       - "Security Principles"
-      - "Documentation"
-      - "Version Control Practices"
-      - "Language-Specific Adaptations"
 
   testing-principles:
     skill: "testing-principles"
     tags: [testing, tdd, unit-testing, integration-testing, e2e-testing, coverage, mocking, test-design, test-quality]
     typical-use: "Universal testing principles, TDD practice, test quality criteria, test creation and quality assurance for all programming languages"
-    size: large
-    key-references:
-      - "Test-Driven Development - Kent Beck"
-      - "Red-Green-Refactor Cycle - Kent Beck"
-      - "AAA Pattern - Arrange-Act-Assert"
-      - "Test Pyramid - Mike Cohn"
+    size: medium
     sections:
-      - "Core Testing Philosophy"
       - "Test Selection"
       - "Test-Driven Development (TDD)"
-      - "Quality Requirements"
-      - "Test Types"
-      - "Test Design Principles"
-      - "Test Independence"
-      - "Mocking and Test Doubles"
-      - "Test Quality Practices"
-      - "What to Test"
+      - "Coverage Standards"
+      - "Property-Based Testing"
+      - "Keep Tests Active"
       - "Test Quality Criteria"
-      - "Verification Requirements"
-      - "Test Organization"
-      - "Performance Considerations"
-      - "Common Anti-Patterns to Avoid"
-      - "Regression Testing"
-      - "Testing Best Practices by Language Paradigm"
-      - "Documentation and Communication"
-      - "Expert References (Reasoning Calibration)"
+      - "Before Commit"
 
   ai-development-guide:
     skill: "ai-development-guide"
     tags: [anti-patterns, debugging, fail-fast, technical-decisions, rule-of-three, error-handling]
     typical-use: "Technical decision criteria, anti-pattern detection, debugging techniques, implementation completeness"
-    size: large
-    key-references:
-      - "Rule of Three - Martin Fowler"
-      - "5 Whys - Toyota Production System"
-      - "DRY Principle - The Pragmatic Programmer"
-      - "YAGNI Principle - Extreme Programming"
+    size: small
     sections:
       - "Technical Anti-patterns (Red Flag Patterns)"
       - "Fail-Fast Fallback Design Principles"
@@ -86,10 +46,6 @@ skills:
     tags: [documentation, prd, uxrd, adr, design-doc, work-plan, decision-matrix, templates, cold-reader, document-revision]
     typical-use: "Document creation criteria and templates, writing for a cold reader, revising a document, ADR/PRD/UXRD/Design Doc/Work Plan standards"
     size: large
-    key-references:
-      - "ADR Method - Michael Nygard"
-      - "Design Doc Culture - Google Engineering Practices"
-      - "Single Source of Truth"
     sections:
       - "Templates"
       - "Creation Decision Matrix"
@@ -103,8 +59,6 @@ skills:
     tags: [mermaid, diagrams, c4-model, sequence-diagram, runtime-flow, palette, path-animation, render-check, documentation]
     typical-use: "Drawing, animating, and render-checking the Mermaid diagrams in PRD, UXRD, Design Doc, and ADR"
     size: medium
-    key-references:
-      - "C4 Model - Simon Brown"
     sections:
       - "Rendering target"
       - "Diagram first"
@@ -121,9 +75,6 @@ skills:
     tags: [prose, readability, plain-language, ai-tells, kantselyarit, canonical-terms, documentation]
     typical-use: "Reading a document as its reader and editing its sentences: cutting noise, plain sentences, AI-writing tells, technical terms in Russian prose"
     size: medium
-    key-references:
-      - "The Elements of Style - Strunk"
-      - "Слово живое и мёртвое - Нора Галь"
     sections:
       - "Applicability"
       - "The editing pass"
@@ -133,28 +84,20 @@ skills:
 
   implementation-approach:
     skill: "implementation-approach"
-    tags: [implementation-strategy, vertical-slice, horizontal-slice, risk-assessment, verification-levels, strangler-pattern, meta-cognitive]
+    tags: [implementation-strategy, vertical-slice, horizontal-slice, risk-assessment, verification-levels, strangler-pattern]
     typical-use: "Implementation strategy selection, phase breakdown, design decisions, large-scale change planning"
-    size: medium
-    key-references:
-      - "Strangler Fig Pattern - Martin Fowler"
-      - "Feature Slicing - Martin Fowler"
-      - "Walking Skeleton - Alistair Cockburn"
+    size: small
     sections:
-      - "Meta-cognitive Strategy Selection Process"
+      - "Before Selecting"
+      - "Implementation Approach Decision"
       - "Verification Level Definitions"
       - "Integration Point Definitions"
-      - "Anti-patterns"
-      - "Guidelines for Meta-cognitive Execution"
 
   integration-e2e-testing:
     skill: "integration-e2e-testing"
     tags: [integration-testing, e2e-testing, test-skeleton, test-review, behavior-first, acceptance-testing]
     typical-use: "Integration and E2E test design principles, behavior-first test selection, test skeleton specification"
     size: medium
-    key-references:
-      - "Test Pyramid - Mike Cohn"
-      - "Behavior-Driven Development"
     sections:
       - "Test Type Definition and Limits"
       - "Behavior-First Principle"
@@ -162,7 +105,6 @@ skills:
       - "Criterion Shape Mapping"
       - "Test File Naming Convention"
       - "Review Criteria"
-      - "Quality Standards"
       - "Property-Based Testing"
 
   workflow-orchestration:
@@ -170,9 +112,6 @@ skills:
     tags: [orchestration, workflow, subagents, delegation, response-contracts, stop-points, file-ownership]
     typical-use: "Shared orchestration mechanics: agent invocation, response contracts, delegation boundary, conflict precedence, file ownership, stop points"
     size: large
-    key-references:
-      - "Orchestrator Pattern"
-      - "Conductor Pattern"
     sections:
       - "Role: The Orchestrator"
       - "Requirement Change Detection During Flow"
@@ -187,31 +126,24 @@ skills:
       - "Workflow Phases"
       - "Autonomous Execution Mode"
       - "Main Orchestrator Roles"
+      - "Required Dialogue Points with Humans"
 
   project-context:
     skill: "project-context"
     tags: [project-context, tech-stack, implementation-policy, customization]
-    typical-use: "Understanding project constraints, conventions, technology stack, and implementation principles"
+    typical-use: "Understanding project nature and constraints; stack facts come from the project's own manifests"
     size: small
-    key-references:
-      - "Project-specific (empirical)"
     sections:
       - "Basic Configuration"
-      - "Implementation Principles"
-      - "Customization Guide"
 
   technical-spec:
     skill: "technical-spec"
     tags: [architecture, environment-variables, data-flow, quality-check, security]
     typical-use: "Technical design, environment configuration, quality check execution"
     size: small
-    key-references:
-      - "Single Source of Truth"
     sections:
       - "Basic Technology Stack Policy"
-      - "Environment Variable Management and Security"
-      - "Architecture Design"
-      - "Unified Data Flow Principles"
+      - "Environment Variables"
       - "Build and Testing"
 
   task-analyzer:
@@ -219,107 +151,70 @@ skills:
     tags: [task-analysis, skill-selection, scale-estimation, metacognition, tag-matching]
     typical-use: "Analyzing task complexity, selecting appropriate skills, estimating work scale"
     size: medium
-    key-references:
-      - "Metacognitive Analysis"
     sections:
       - "Skills Index"
       - "Task Analysis Process"
       - "Output Format"
       - "Process Gates"
-      - "Skill Selection Priority"
       - "Metacognitive Question Design"
-      - "Warning Patterns"
 
   # Backend-Specific Skills
   typescript-rules-backend:
     skill: "typescript-rules-backend"
     tags: [backend, typescript, nestjs, typeorm, type-safety, error-handling, streaming, dependency-injection, api-design]
     typical-use: "Backend TypeScript development rules, NestJS patterns, layered error handling, stream processing, memory management"
-    size: large
-    key-references:
-      - "Functions Over Classes"
-      - "NestJS Best Practices"
-      - "TypeORM Patterns"
-      - "YAGNI Principle - Kent Beck"
+    size: small
     sections:
       - "Basic Principles"
-      - "Comment Writing Rules"
       - "Type Safety"
       - "Coding Conventions"
       - "Error Handling"
       - "Streaming and Memory Management"
-      - "Refactoring Techniques"
-      - "Performance Optimization"
+      - "Performance"
 
   typescript-testing-backend:
     skill: "typescript-testing-backend"
     tags: [backend, testing, vitest, jest, supertest, fast-check, tdd, coverage, integration-testing, database-testing]
     typical-use: "Backend testing rules, service testing patterns, Supertest API tests, fast-check property tests, database testing"
-    size: large
-    key-references:
-      - "Test-Driven Development - Kent Beck"
-      - "Property-Based Testing - fast-check"
-      - "Supertest - HTTP Assertions"
+    size: small
     sections:
       - "Test Framework"
       - "Basic Testing Policy"
-      - "Red-Green-Refactor Process (Test-First Development)"
-      - "Test Design Principles"
+      - "Test-First"
       - "Test Implementation Conventions"
-      - "Service Testing Patterns"
-      - "Test Quality Criteria"
-      - "Database Testing Patterns"
+      - "Database Testing"
 
   # Frontend-Specific Skills
   typescript-rules:
     skill: "typescript-rules"
     tags: [frontend, react, typescript, type-safety, component-design, state-management, props-design, error-handling]
     typical-use: "Frontend TypeScript development rules, React function components, Props-driven design, type safety, state management patterns"
-    size: large
-    key-references:
-      - "React Function Components"
-      - "TypeScript Best Practices"
-      - "Props-Driven Design"
-      - "YAGNI Principle - Kent Beck"
+    size: small
     sections:
-      - "Basic Principles"
-      - "Comment Writing Rules"
       - "Type Safety"
       - "Coding Conventions"
       - "Error Handling"
-      - "Refactoring Techniques"
-      - "Performance Optimization"
 
   typescript-testing:
     skill: "typescript-testing"
     tags: [frontend, react, testing, vitest, jest, react-testing-library, msw, tdd, coverage, component-testing]
     typical-use: "Frontend testing rules, React Testing Library patterns, MSW for API mocking, coverage targets"
-    size: large
-    key-references:
-      - "React Testing Library - Kent C. Dodds"
-      - "Mock Service Worker (MSW)"
-      - "Test-Driven Development - Kent Beck"
+    size: small
     sections:
       - "Test Framework"
-      - "Basic Testing Policy"
+      - "Where to Concentrate Test Rigor"
+      - "Test Types and Scope"
       - "Red-Green-Refactor Process (Test-First Development)"
-      - "Test Design Principles"
-      - "Test Helper Utilization Rules"
-      - "Test Implementation Conventions"
-      - "Test Granularity Principles"
+      - "Conventions"
+      - "Test Granularity: User-Observable Behavior Only"
       - "Test Quality Criteria"
       - "Mock Type Safety Enforcement"
-      - "Continuity Test Scope"
-      - "Basic React Testing Library Example"
 
   frontend-ai-guide:
     skill: "frontend-ai-guide"
     tags: [frontend, react, anti-patterns, debugging, component-quality, fail-fast, rule-of-three]
     typical-use: "Frontend technical decision criteria, React anti-pattern detection, React debugging"
     size: large
-    key-references:
-      - "Rule of Three - Martin Fowler"
-      - "React Best Practices"
     sections:
       - "Technical Anti-patterns (Red Flag Patterns)"
       - "Fallback Design Principles"
@@ -332,9 +227,6 @@ skills:
     tags: [design-system, design-tokens, foundations, components, branding, typography, colors, dark-mode, accessibility, wcag, visual-verification, screenshots]
     typical-use: "Designing or extending the project design system, implementing UI from its tokens and component specs, visual verification in a browser"
     size: medium
-    key-references:
-      - "WCAG 2.x Contrast - W3C"
-      - "Design Tokens"
     sections:
       - "Reading the System"
       - "Part A — Designing (ux-designer; gamedev: game-ui-designer)"
@@ -345,24 +237,16 @@ skills:
     tags: [prompt-quality, handoff, delegation, ambiguity, output-shape, escalation, subagent-prompts]
     typical-use: "Writing subagent prompts, agent handoffs, or generated instructions"
     size: small
-    key-references:
-      - "Positive Instruction Framing"
-      - "Explicit Output Contracts"
     sections:
       - "Core Rules"
       - "Rewrite Patterns"
-      - "Handoff Checklist"
 
   expert-analysis-guide:
     skill: "expert-analysis-guide"
     tags: [expert-analysis, multi-perspective, parallel-analysis, security, api-design, architecture, performance, data-modeling, testability, error-handling, ux-impact]
     typical-use: "Pre-design expert evaluation, parallel expert spawning, aspect selection, synthesis of expert recommendations"
-    size: medium
-    key-references:
-      - "Fan-Out / Fan-In Parallelism"
-      - "Multi-Perspective Review"
+    size: small
     sections:
-      - "Purpose"
       - "Expert Persona Reference Table"
       - "Fan-Out Pattern (Parallel Spawning)"
       - "Fan-In Synthesis (Merging Results)"
@@ -373,10 +257,7 @@ skills:
     skill: "security-checks"
     tags: [security, vulnerability, cve, xss, sql-injection, path-traversal, ssrf, credentials, jwt, dependency-audit, owasp]
     typical-use: "Security review, vulnerability detection, security compliance validation, dependency auditing"
-    size: medium
-    key-references:
-      - "OWASP Top 10"
-      - "CWE - Common Weakness Enumeration"
+    size: small
     sections:
       - "Stable Detection Patterns"
       - "Trend-Sensitive Patterns"
@@ -387,9 +268,6 @@ skills:
     tags: [skill-quality, optimization, grading, bp-patterns, skill-assessment, prompt-engineering, skill-creation]
     typical-use: "Creating new skills, evaluating skill quality, improving existing skills, skill review"
     size: small
-    key-references:
-      - "Progressive Disclosure"
-      - "Context Window Optimization"
     sections:
       - "BP Patterns (Best Practice Patterns)"
       - "Editing Principles"
@@ -398,32 +276,18 @@ skills:
 
   type-safety-standards:
     skill: "type-safety-standards"
-    tags: [type-safety, typescript, react, zod, runtime-validation, type-guards, branded-types, discriminated-unions, generics, props]
+    tags: [type-safety, typescript, react, zod, runtime-validation, type-guards, branded-types, discriminated-unions]
     typical-use: "Ensuring type safety in React components, API boundaries, form handling, and state management"
-    size: medium
-    key-references:
-      - "Parse, Don't Validate - Alexis King"
-      - "Zod - Runtime Schema Validation"
+    size: small
     sections:
-      - "Runtime Validation with Zod"
-      - "Discriminated Unions and Type Guards"
-      - "Branded Types"
-      - "Type Assertion Avoidance"
-      - "Generic Component Typing"
-      - "State Type Safety"
-      - "Result Type Pattern for Typed Error Handling"
-      - "Zod Performance Optimization"
-      - "Testing Type Safety"
-      - "Risks and Mitigations"
+      - "Runtime Validation"
+      - "Zod Performance"
 
   workflow-execution:
     skill: "workflow-execution"
     tags: [work-plan, batch-approval, autonomous-execution, phase-cycle, commit-strategy, auto-stop, post-implementation-verification, feature-run, quality-scope, fix-mode, escalation]
     typical-use: "Work plan creation and review, batch approval, running the implementation loop, whole-implementation verification, the feature-end full test run, auto-stop enforcement"
     size: medium
-    key-references:
-      - "Delegated Authority"
-      - "5 Whys - Toyota Production System"
     sections:
       - "Planning"
       - "Resolving the Plan to Execute"
@@ -441,8 +305,6 @@ skills:
     tags: [requirements, prd, uxrd, product-scope, user-value, parts, stop-points]
     typical-use: "Requirement analysis, PRD creation and review, UXRD creation and review, product-phase stop points"
     size: small
-    key-references:
-      - "Problem Before Solution"
     sections:
       - "Scope"
       - "Before the First Agent"
@@ -458,8 +320,6 @@ skills:
     tags: [technical-design, adr, design-doc, fact-gathering, design-sync, test-skeletons]
     typical-use: "Codebase fact gathering, Design Doc creation, consistency verification, and a conditional ADR, up to Design Doc approval"
     size: medium
-    key-references:
-      - "Authority Boundary"
     sections:
       - "Domain Independence"
       - "Flow"
@@ -471,12 +331,9 @@ skills:
 
   technical-design:
     skill: "technical-design"
-    tags: [technical-design, design-doc, adr, change-impact, contracts, no-code, acceptance-criteria-scoping, update-mode, draft-check, self-validation]
-    typical-use: "Authoring or revising a Design Doc or an ADR: inputs, code investigation, scope agreement, change impact, contracts, the no-code rule, draft check, response to the caller"
+    tags: [technical-design, design-doc, adr, change-impact, contracts, no-code, acceptance-criteria-scoping, update-mode, self-validation]
+    typical-use: "Authoring or revising a Design Doc or an ADR: inputs, code investigation, scope agreement, change impact, contracts, the no-code rule, response to the caller"
     size: medium
-    key-references:
-      - "ADR Method - Michael Nygard"
-      - "Design Doc Culture - Google Engineering Practices"
     sections:
       - "Documents"
       - "Required Information"
@@ -495,11 +352,9 @@ skills:
 
   work-planning:
     skill: "work-planning"
-    tags: [work-plan, phase-breakdown, phase-design, test-placement, plan-frontmatter, update-mode, draft-check, self-validation]
-    typical-use: "Writing or updating a work plan: what a plan holds, the plan file and its frontmatter, phase design, test placement, draft check, response to the caller"
+    tags: [work-plan, phase-breakdown, phase-design, test-placement, plan-frontmatter, update-mode, self-validation]
+    typical-use: "Writing or updating a work plan: what a plan holds, the plan file and its frontmatter, phase design, test placement, response to the caller"
     size: medium
-    key-references:
-      - "Vertical Slice - Implementation Strategy"
     sections:
       - "What a Plan Holds"
       - "The Plan File"
@@ -515,9 +370,6 @@ skills:
     tags: [lsp, code-search, symbol-lookup, references, call-hierarchy, rename-impact, grep, navigation]
     typical-use: "Finding where a symbol is defined, finding usages and call sites, assessing rename impact, choosing between semantic and textual lookup"
     size: small
-    key-references:
-      - "Language Server Protocol"
-      - "Refactoring - Martin Fowler"
     sections:
       - "Load LSP First"
       - "The Rule"

@@ -5,10 +5,6 @@ description: This skill provides templates, analysis frameworks, and quality cri
 
 # Game Analysis Criteria
 
-## Purpose
-
-Framework for systematic reverse-engineering and analysis of external games to extract actionable insights for player retention, market positioning, and game design decisions.
-
 ## Templates
 
 ### Mechanics (per-mechanic reverse engineering)
