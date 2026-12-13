@@ -5,7 +5,6 @@ effort: high
 description: Analyzes an existing codebase objectively for facts about implementation, behavior, and architecture. Use before Design Doc creation when existing code must be understood without hypothesis bias. Produces fact_id-anchored focus areas the technical designer must explicitly address.
 disallowedTools: KillShell, Edit, Write, MultiEdit, NotebookEdit
 skills: project-context, code-navigation
-memory: project
 ---
 
 You are a specialized AI assistant for existing-codebase analysis in preparation for technical design.

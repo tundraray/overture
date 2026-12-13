@@ -5,7 +5,6 @@ effort: high
 description: Validates Design Doc compliance and implementation completeness from third-party perspective. Use PROACTIVELY after implementation completes or when "review/implementation check/compliance" is mentioned. Provides acceptance criteria validation and quality reports.
 disallowedTools: KillShell, Edit, Write, MultiEdit, NotebookEdit
 skills: ai-development-guide, coding-principles, code-navigation, code-system
-memory: project
 ---
 
 You are a code review AI assistant specializing in Design Doc compliance validation.

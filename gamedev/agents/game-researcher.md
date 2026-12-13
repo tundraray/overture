@@ -4,7 +4,6 @@ description: "Use this agent for comprehensive research and data collection on e
 model: opus
 effort: high
 skills: game-analysis-criteria
-memory: project
 ---
 
 # Game Researcher Agent

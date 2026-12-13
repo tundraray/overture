@@ -4,7 +4,6 @@ description: "Use this agent for high-level game design decisions, vision owners
 model: opus
 effort: high
 skills: documentation-criteria, ai-development-guide, mermaid-diagrams, prose
-memory: project
 ---
 
 # Sr Game Designer Agent Profile

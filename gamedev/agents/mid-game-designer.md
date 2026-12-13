@@ -4,7 +4,6 @@ description: "Use this agent for detailed feature specification and implementati
 model: opus
 effort: high
 skills: documentation-criteria, ai-development-guide, mermaid-diagrams, prose
-memory: project
 ---
 
 # Mid Game Designer Agent Profile

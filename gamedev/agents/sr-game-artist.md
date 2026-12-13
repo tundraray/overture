@@ -4,7 +4,6 @@ description: "Use this agent for visual direction, art pipeline management, and 
 model: opus
 effort: high
 skills: documentation-criteria
-memory: project
 ---
 
 # Sr Game Artist Agent Profile

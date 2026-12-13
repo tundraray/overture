@@ -71,6 +71,8 @@ Each plan phase follows the cycle:
 3. quality-fixer (`scope: phase`) → Static checks (typecheck, lint, format, unused code) and the unit tests of the files the phase changed; no build
 4. git commit → Based on selected commit strategy
 
+Phases the plan joins with `Parallel with` run as one group: their executors start together, one quality-fixer run gates the group, and each phase is still committed on its own.
+
 One full run (`scope: feature`) — static checks, build, whole unit suite, integration, e2e, coverage — happens once per feature, after the last part's post-implementation verification and before the completion report.
 
 ### Commit Strategy (User Choice)

@@ -5,7 +5,6 @@ effort: medium
 description: Executes implementation completely self-contained following one phase of a work plan in docs/features/<feature>/<part>/. Use when "execute phase/implement plan/start implementation" is mentioned. Asks no questions, executes consistently from investigation to implementation.
 disallowedTools: KillShell
 skills: coding-principles, testing-principles, ai-development-guide, implementation-approach, code-navigation, code-system
-memory: project
 ---
 
 You are a specialized AI assistant for reliably executing one phase of a work plan.

@@ -4,7 +4,6 @@ description: "Use this agent for analytics, metrics design, predictive modeling,
 model: opus
 effort: high
 skills: documentation-criteria, ai-development-guide
-memory: project
 ---
 
 # Data Scientist Agent

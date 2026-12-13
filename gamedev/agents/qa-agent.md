@@ -4,7 +4,6 @@ description: "Use this agent for quality assurance, testing strategy, bug tracki
 model: opus
 effort: medium
 skills: testing-principles, coding-principles, ai-development-guide, integration-e2e-testing, design-system
-memory: project
 ---
 
 # QA Agent Profile

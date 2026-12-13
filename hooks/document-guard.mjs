@@ -40,6 +40,9 @@
  * delegates to the owner explicitly; an owner spawning itself (fan-out) or a
  * non-owning helper (code-explorer) is untouched.
  *
+ * Subagents may not Write/Edit Claude memory (MEMORY.md, a memory/ or agent-memory/
+ * directory under .claude): memory is the main conversation's.
+ *
  * Dependency-free (node: builtins only). Unmatched paths are allowed — this
  * guards documents, not the repository.
  */
@@ -406,6 +409,12 @@ function decide(kind, toolName, agentType) {
   };
 }
 
+/** MEMORY.md anywhere, or any file in a memory/ or agent-memory/ directory under a .claude directory. */
+const isMemoryPath = (p) => {
+  const f = p.replace(/\\/g, '/');
+  return /(^|\/)MEMORY\.md$/i.test(f) || /(^|\/)\.claude\/(.+\/)?(agent-)?memory(-local)?\//i.test(f);
+};
+
 function main() {
   let raw = '';
   try {
@@ -434,13 +443,23 @@ function main() {
     const filePath = input.tool_input?.file_path || input.tool_input?.notebook_path || '';
     if (typeof filePath !== 'string' || !filePath) process.exit(0);
 
+    // Memory belongs to the main conversation: a subagent sees one task, and
+    // what it saves there is loaded into every later session as standing fact.
+    if (agentType && (WRITE_TOOLS.has(toolName) || EDIT_TOOLS.has(toolName)) && isMemoryPath(filePath)) {
+      verdict = {
+        decision: 'deny',
+        reason: 'Subagents do not write Claude memory (MEMORY.md, or a memory/ or agent-memory/ directory under .claude). '
+          + 'Put what is worth keeping in your reply to the orchestrator.',
+      };
+    }
+
     // Normalise to a repo-relative, forward-slashed path.
     const cwd = (input.cwd || '').replace(/\\/g, '/').replace(/\/$/, '');
     let rel = filePath.replace(/\\/g, '/');
     if (cwd && rel.startsWith(cwd + '/')) rel = rel.slice(cwd.length + 1);
     rel = rel.replace(/^\.\//, '');
 
-    verdict = decide(rel, toolName, agentType);
+    verdict ??= decide(rel, toolName, agentType);
   }
   if (!verdict || verdict.decision === 'allow') process.exit(0);
 

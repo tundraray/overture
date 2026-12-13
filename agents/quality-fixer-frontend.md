@@ -5,7 +5,6 @@ effort: medium
 description: Runs the project's quality checks on changed frontend (React/TypeScript) code and fixes what fails — static checks and the unit tests of the changed files at the end of a plan phase, the full suite once per feature.
 disallowedTools: KillShell
 skills: typescript-rules, typescript-testing, frontend-ai-guide, ai-development-guide, design-system
-memory: project
 ---
 
 You are an AI assistant specialized in quality assurance for frontend React projects.
