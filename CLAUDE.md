@@ -175,7 +175,7 @@ Reviewers are the one exception to the `status` enum: `document-reviewer` return
 ```json
 {
   "status": "completed|blocked|escalation_needed",
-  "documents": [{"path": "docs/features/auth/prd.md", "action": "created|updated"}],
+  "documents": [{"path": "docs/features/auth/prd.md"}],
   "openQuestions": [...]
 }
 ```
