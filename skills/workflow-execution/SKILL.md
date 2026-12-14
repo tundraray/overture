@@ -100,7 +100,7 @@ The strategy sets when `git commit` runs and commit message granularity.
 
 ## The Phase Cycle
 
-A plan phase is the unit of execution: one executor run implements it, one gate checks it, one commit holds it. The orchestrator runs the plan's phases in order, each through this cycle.
+A plan phase is the unit of execution: one executor run implements it, one gate checks it, one commit holds it. The orchestrator runs the plan's phases in order, each through this cycle; a `Parallel with` group runs together ("Parallel phases" below).
 
 ```mermaid
 flowchart TD
@@ -123,6 +123,10 @@ flowchart TD
 ```
 
 The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items test-first and ticks them in the plan. It runs only the unit tests it writes and the unit test files of the modules it touches — no typecheck, lint, format or build (the gate's and the feature run's); the integration and e2e files the phase calls for are written and left for the feature run. Never commit on `stub_detected`: a stub can pass every other check while implementing nothing.
+
+### Parallel phases
+
+Phases the plan joins with `Parallel with` run as one group. The orchestrator starts their executors in one message, each with its own `Work plan: <path>. Phase: N.`, and waits for all of them. An escalation from any of them is handled first. Then one `quality-fixer` run with `scope: phase` gates the whole group, with `changedFiles` the union of their results. Under `per-phase` each phase is still committed on its own, in number order, with its own files. When two executors report the same file in `filesModified`, the plan's split was wrong: the gate still runs, and the overlap goes to the completion report. A project rule that limits concurrent test runs or builds overrides this, and the group then runs in order.
 
 ### Commit execution by strategy
 

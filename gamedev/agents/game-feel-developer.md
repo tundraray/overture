@@ -4,7 +4,6 @@ description: "Use this agent for implementing player feedback systems, game juic
 model: opus
 effort: medium
 skills: coding-principles, testing-principles, ai-development-guide, implementation-approach
-memory: project
 ---
 
 # Game Feel Engineer Agent Profile

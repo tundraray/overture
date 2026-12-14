@@ -4,7 +4,6 @@ description: "Use this agent for bridging art and technology — shader developm
 model: opus
 effort: medium
 skills: coding-principles, ai-development-guide, implementation-approach
-memory: project
 ---
 
 # Technical Artist Agent Profile

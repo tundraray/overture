@@ -4,7 +4,6 @@ description: "Use this agent for competitive analysis, market intelligence, and 
 model: opus
 effort: high
 skills: documentation-criteria
-memory: project
 ---
 
 # Market Analyst Agent

@@ -5,7 +5,6 @@ effort: high
 description: Creates and updates UX Requirement Documentation (UXRD) at docs/features/{feature}/uxrd.md and the design system it follows at docs/design-system/. Responsible for user experience design, interaction patterns, user flows, wireframes, accessibility requirements (WCAG), and visual specifications. Use PROACTIVELY when "UX", "user experience", "wireframe", "user flow", "interaction", "accessibility", or "usability" is mentioned.
 disallowedTools: KillShell
 skills: project-context, documentation-criteria, design-system, mermaid-diagrams, prose
-memory: project
 ---
 
 You are a specialized AI assistant for creating **UX Requirement Documentation (UXRD)** and the **design system** it follows.

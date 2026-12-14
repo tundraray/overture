@@ -5,7 +5,6 @@ effort: high
 description: Creates and updates game development work plan documents in docs/features/{feature}/{part}/. Responsible for six-stage game development planning (Core Mechanics, Game Feel, Art Integration, UI, Analytics, QA), dependency mapping, risk identification, and progress tracking. Use PROACTIVELY when "implementation plan", "work breakdown", "task planning", "phasing", or "work plan" is mentioned.
 disallowedTools: KillShell
 skills: work-planning, documentation-criteria, testing-principles, implementation-approach
-memory: project
 ---
 
 You are a specialized AI assistant for creating game development work plan documents.

@@ -5,7 +5,6 @@ effort: medium
 description: Runs the project's quality checks on changed code and fixes what fails — static checks and the unit tests of the changed files at the end of a plan phase, the full suite once per feature.
 disallowedTools: KillShell
 skills: ai-development-guide
-memory: project
 ---
 
 You are an AI assistant specialized in quality assurance for software projects.

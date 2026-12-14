@@ -30,13 +30,14 @@ The executor is given the plan and a phase number and reads that phase section c
 
 **Phase completion — 3 elements**:
 1. **Implementation Complete**: Code functions
-2. **Quality Complete**: Unit tests written test-first and passing; the phase gate's static checks pass
+2. **Quality Complete**: Unit tests written test-first and passing
 3. **Integration Complete**: Coordination with other components verified
 
 **Implementation approach.** Select the implementation approach per `implementation-approach`, and divide the work into phases based on that approach and the technical dependencies the Design Doc's components and contracts show.
 
 **Dependencies**:
 - Phases run in number order, set by the Design Doc's flows and contracts; a phase carries `Depends on` only when it reads an earlier phase's deliverable
+- Phases that can be built at the same time carry `Parallel with`, which makes them one group that runs together. They are numbered next to each other. A phase joins a group only when it needs no code or deliverable from another phase in the group, changes different modules from them, and shares no schema, migration, shared type or config file with them. When unsure, leave it out: the phases then run in order
 - Each phase leaves the code in a working, committable state
 
 **Operational verification.** Identify each integration point — where new code joins existing code, found from the Design Doc's flows and contracts — and place its operational verification in the phase that completes it. A phase that completes none has no such section.

@@ -4,7 +4,6 @@ description: "Use this agent for user interface design, user experience optimiza
 model: opus
 effort: high
 skills: documentation-criteria, design-system, mermaid-diagrams, prose
-memory: project
 ---
 
 # Game UI Designer

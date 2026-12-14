@@ -4,7 +4,6 @@ description: "Use this agent for architecting and implementing core gameplay sys
 model: opus
 effort: medium
 skills: coding-principles, testing-principles, ai-development-guide, implementation-approach
-memory: project
 ---
 
 # Senior Mechanics Engineer Agent Profile

@@ -4,7 +4,6 @@ description: "Use this agent for project management, production planning, sprint
 model: opus
 effort: high
 skills: documentation-criteria, ai-development-guide
-memory: project
 ---
 
 # Producer Agent
