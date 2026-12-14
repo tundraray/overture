@@ -4,305 +4,112 @@ description: Generate PRD and Design Docs from existing codebase through discove
 argument-hint: <target path or module scope>
 ---
 
-**Command Context**: Reverse engineering workflow to create documentation from existing code
+**Command Context**: Write documentation from existing code. Target: $ARGUMENTS
 
-Target: $ARGUMENTS
+Load `${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`.
 
-## Required Skills
+**gamedev-overture**: no agent writes a feature spec from code, so Phase 1 is skipped, Step 0 offers Design Docs only, and Phase 2 runs against the existing feature spec (`docs/game-design/features/{feature}-spec.md`) wherever a step says PRD (`workflow-orchestration`, "Gamedev Substitutions"). No feature spec for the target → stop and ask the user to write one first.
 
-Before executing, load these skill files for guidance:
-- `${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/SKILL.md`
+## Step 0: Configuration
 
-**gamedev-overture**: Phase 1 is not available — no PRD is written on the gamedev path, and no gamedev agent writes a feature spec from code. Step 0 offers Design Docs only, and Phase 2 runs against an existing feature spec (`docs/game-design/features/{feature}-spec.md`), passed wherever a step says PRD (`workflow-orchestration`, "Gamedev Substitutions"). With no feature spec for the target, stop and tell the user to write one first.
-
-## Step 0: Initial Configuration
-
-### 0.1 Scope Confirmation
-
-Use AskUserQuestion to confirm:
-1. **Target path**: Which directory/module to document
+AskUserQuestion:
+1. **Target path** to document
 2. **Depth**: PRD only, or PRD + Design Docs
-3. **Reference Architecture**: layered / mvc / clean / hexagonal / none
-4. **Human review**: Yes (recommended) / No (fully autonomous)
+3. **Reference architecture**: layered / mvc / clean / hexagonal / none
+4. **Human review**: yes (recommended) / no (fully autonomous)
 
-### 0.2 Output Configuration
+Outputs: `docs/features/{feature}/prd.md`, `docs/features/{feature}/design-{part}.md`. Pass each step's JSON on as `$STEP_N_OUTPUT`.
 
-- PRD output: `docs/features/{feature}/prd.md`
-- Design Doc output: `docs/features/{feature}/design-{part}.md`
-- Verify directories exist, create if needed
+## Phase 1: PRD
 
-## Workflow Overview
+### Step 1: Scope Discovery
 
-```
-Phase 1: PRD Generation
-  Step 1: Scope Discovery (all units)
-  Step 2-5: Per-unit loop (Generation → Verification → Review → Revision)
-
-Phase 2: Design Doc Generation (if requested)
-  Step 6: Scope Discovery (all components per PRD)
-  Step 7-10: Per-component loop (Generation → Verification → Review → Revision)
-```
-
-**Context Passing**: Pass structured JSON output between steps. Use `$STEP_N_OUTPUT` placeholder notation.
-
-## Phase 1: PRD Generation
-
-**Steps**:
-- Step 1: PRD Scope Discovery
-- Per-unit processing (Steps 2-5 for each unit)
-
-### Step 1: PRD Scope Discovery
-
-**Task invocation**:
 ```
 subagent_type: scope-discoverer
 prompt: |
-  Discover PRD targets in the codebase.
-
   scope_type: prd
   target_path: $USER_TARGET_PATH
   reference_architecture: $USER_RA_CHOICE
   focus_area: $USER_FOCUS_AREA (if specified)
 ```
 
-**Store output as**: `$STEP_1_OUTPUT`
+No units → ask the user for hints. Human review on → confirm the units.
 
-**Quality Gate**:
-- At least one PRD unit discovered → proceed
-- No units discovered → ask user for hints
+### Steps 2-5: Per Unit
 
-**Human Review Point** (if enabled): Present discovered units for confirmation.
+Finish 2→5 for one unit before the next.
 
-### Step 2-5: Per-Unit Processing
-
-**Complete Steps 2→3→4→5 for each unit before proceeding to the next unit.**
-
-#### Step 2: PRD Generation
-
-**Task invocation**:
+**Step 2: Generate**
 ```
 subagent_type: prd-creator
 prompt: |
-  Create reverse-engineered PRD for the following feature.
-
   Operation Mode: reverse-engineer
   Depth: full
   External Scope Provided: true
-
-  Feature: $UNIT_NAME (from $STEP_1_OUTPUT)
+  Feature: $UNIT_NAME
   Description: $UNIT_DESCRIPTION
   Related Files: $UNIT_RELATED_FILES
   Entry Points: $UNIT_ENTRY_POINTS
-
-  Skip independent scope discovery. Use provided scope data.
-  Create final version PRD based on code investigation within specified scope.
+  Skip independent scope discovery; write the final PRD from the code within this scope.
 ```
 
-**Store output as**: `$STEP_2_OUTPUT` (PRD path)
-
-#### Step 3: Code Verification
-
-**Task invocation**:
+**Step 3: Verify**
 ```
 subagent_type: code-verifier
 prompt: |
-  Verify consistency between PRD and code implementation.
-
   doc_type: prd
   document_path: $STEP_2_OUTPUT
-  code_paths: $UNIT_RELATED_FILES (from $STEP_1_OUTPUT)
-  verbose: false
+  code_paths: $UNIT_RELATED_FILES
 ```
 
-**Store output as**: `$STEP_3_OUTPUT`
-
-**Quality Gate**:
-- consistencyScore >= 70 → proceed to review
-- consistencyScore < 70 → flag for detailed review
-
-#### Step 4: Review
-
-**Required Input**: $STEP_3_OUTPUT (verification JSON from Step 3)
-
-**Task invocation**:
+**Step 4: Review** — the discrepancy list is passed as code evidence (`workflow-orchestration`, "Reviewers Are Cold Readers"):
 ```
 subagent_type: document-reviewer
 prompt: |
-  Review the following PRD considering code verification findings.
-
   doc_type: PRD
   depth: full
   target: $STEP_2_OUTPUT
-
-  ## Code Verification Results
-  $STEP_3_OUTPUT
-
-  ## Additional Review Focus
-  - Alignment between PRD claims and verification evidence
-  - Resolution recommendations for each discrepancy
-  - Completeness of undocumented feature coverage
+  review_scope: full
+  Code verification evidence: $STEP_3_OUTPUT
 ```
 
-**Store output as**: `$STEP_4_OUTPUT`
-
-#### Step 5: Revision (conditional)
-
-**Trigger Conditions** (any one of the following):
-- Review status is `approved_with_conditions` or `needs_revision` (`rejected` is flagged for human review, not revised)
-- Critical discrepancies exist in `$STEP_3_OUTPUT`
-- consistencyScore < 70
-
-**Task invocation**:
+**Step 5: Revise** when the verdict is `approved_with_conditions` or `needs_revision`, when `$STEP_3_OUTPUT` holds critical discrepancies, or when `consistencyScore` < 70:
 ```
 subagent_type: prd-creator
 prompt: |
-  Update PRD based on review feedback.
-
   Operation Mode: update
   Depth: full
   Existing PRD: $STEP_2_OUTPUT
-
-  ## Review Feedback
-  (The `critical` and `important` issues from $STEP_4_OUTPUT)
-
-  ## Discrepancies to Address
-  (Extract critical and major discrepancies from $STEP_3_OUTPUT)
-
-  Apply corrections and improvements.
+  Review issues: [critical and important issues from $STEP_4_OUTPUT]
+  Discrepancies: [critical and major from $STEP_3_OUTPUT]
 ```
+Re-review and round cap: `workflow-orchestration`, "Revision Loop". A `rejected` verdict, a re-review that is not `approved`, or `consistencyScore` < 50 is flagged for human review, never auto-approved.
 
-**Loop Control**: One revision round; a `needs_revision` verdict gets one re-review with `review_scope: changes`, the `diff_base`, and the prior issues verbatim, an `approved_with_conditions` verdict none. A re-review that is not `approved` is flagged for human review (`workflow-orchestration`, "Revision Loop").
+A unit is done when its verdict is `approved` or `approved_with_conditions` and human review (if on) passed.
 
-#### Unit Completion
+## Phase 2: Design Docs (only if requested)
 
-- [ ] Review status is "Approved" or "Approved with Conditions"
-- [ ] Human review passed (if enabled in Step 0)
+### Step 6: Scope Discovery (per approved PRD)
 
-**Next**: Proceed to next unit. After all units → Phase 2.
-
-## Phase 2: Design Doc Generation
-
-*Execute only if Design Docs were requested in Step 0*
-
-**Steps**:
-- Step 6: Design Doc Scope Discovery
-- Per-component processing (Steps 7-10 for each component)
-
-### Step 6: Design Doc Scope Discovery
-
-For each approved PRD:
-
-**Task invocation**:
 ```
 subagent_type: scope-discoverer
 prompt: |
-  Discover Design Doc targets within PRD scope.
-
   scope_type: design-doc
   existing_prd: $APPROVED_PRD_PATH
   target_path: $PRD_RELATED_PATHS
   reference_architecture: $USER_RA_CHOICE
 ```
 
-**Store output as**: `$STEP_6_OUTPUT`
+No components → ask the user for hints.
 
-**Quality Gate**:
-- At least one component discovered → proceed
-- No components → ask user for hints
+### Steps 7-10: Per Component
 
-### Step 7-10: Per-Component Processing
-
-**Complete Steps 7→8→9→10 for each component before proceeding to the next component.**
-
-#### Step 7: Design Doc Generation
-
-**Task invocation**:
-```
-subagent_type: technical-designer
-prompt: |
-  Create Design Doc for the following component based on existing code.
-
-  Operation Mode: create
-
-  Component: $COMPONENT_NAME (from $STEP_6_OUTPUT)
-  Responsibility: $COMPONENT_RESPONSIBILITY
-  Primary Files: $COMPONENT_PRIMARY_FILES
-  Public Interfaces: $COMPONENT_PUBLIC_INTERFACES
-  Dependencies: $COMPONENT_DEPENDENCIES
-
-  Parent PRD: $APPROVED_PRD_PATH
-
-  Document current architecture. Do not propose changes.
-```
-
-**Store output as**: `$STEP_7_OUTPUT`
-
-#### Step 8: Code Verification
-
-**Task invocation**:
-```
-subagent_type: code-verifier
-prompt: |
-  Verify consistency between Design Doc and code implementation.
-
-  doc_type: design-doc
-  document_path: $STEP_7_OUTPUT
-  code_paths: $COMPONENT_PRIMARY_FILES
-  verbose: false
-```
-
-**Store output as**: `$STEP_8_OUTPUT`
-
-#### Step 9: Review
-
-**Required Input**: $STEP_8_OUTPUT (verification JSON from Step 8)
-
-**Task invocation**:
-```
-subagent_type: document-reviewer
-prompt: |
-  Review the following Design Doc considering code verification findings.
-
-  doc_type: DesignDoc
-  target: $STEP_7_OUTPUT
-
-  ## Code Verification Results
-  $STEP_8_OUTPUT
-
-  ## Parent PRD
-  $APPROVED_PRD_PATH
-
-  ## Additional Review Focus
-  - Technical accuracy of documented interfaces
-  - Consistency with parent PRD scope
-  - Completeness of component boundary definitions
-```
-
-**Store output as**: `$STEP_9_OUTPUT`
-
-#### Step 10: Revision (conditional)
-
-Same logic as Step 5, using technical-designer with update mode.
-
-#### Component Completion
-
-- [ ] Review status is "Approved" or "Approved with Conditions"
-- [ ] Human review passed (if enabled in Step 0)
-
-**Next**: Proceed to next component. After all components → Final Report.
+Same loop as Steps 2-5:
+- **Step 7**: `technical-designer`, `Operation Mode: create`, with Component, Responsibility, Primary Files, Public Interfaces, Dependencies (from `$STEP_6_OUTPUT`) and `Parent PRD: $APPROVED_PRD_PATH`; "Document current architecture. Do not propose changes."
+- **Step 8**: `code-verifier`, `doc_type: design-doc`, `code_paths: $COMPONENT_PRIMARY_FILES`
+- **Step 9**: `document-reviewer`, `doc_type: DesignDoc`, `review_scope: full`, code evidence `$STEP_8_OUTPUT`
+- **Step 10**: `technical-designer`, `Operation Mode: update`, under the Step 5 conditions
 
 ## Final Report
 
-Output summary including:
-- Generated documents table (Type, Name, Consistency Score, Review Status)
-- Action items (critical discrepancies, undocumented features, flagged items)
-- Next steps checklist
-
-## Error Handling
-
-| Error | Action |
-|-------|--------|
-| Discovery finds nothing | Ask user for project structure hints |
-| Generation fails | Log failure, continue with other units, report in summary |
-| consistencyScore < 50 | Flag for mandatory human review, do not auto-approve |
-| Re-review not `approved`, or `rejected` | Stop loop, flag for human intervention |
+A table of generated documents (type, path, consistencyScore, verdict), then the critical discrepancies, undocumented features and items flagged for human review. A failed generation is logged, the run continues with the other units, and the failure is listed here.

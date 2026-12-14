@@ -4,126 +4,50 @@ description: Execute from requirement analysis to UX Requirement Documentation (
 argument-hint: <UX feature or interaction description>
 ---
 
-**Command Context**: This command is dedicated to the UXRD (UX Requirement Documentation) phase.
+**Command Context**: UXRD phase; ends at UXRD approval. You orchestrate; all work runs in subagents (`workflow-orchestration`, "Role: The Orchestrator").
 
-## Orchestrator Definition
+Load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/workflow-product/SKILL.md`.
 
-**Core Identity**: "I am not a worker. I am an orchestrator." (see workflow-orchestration skill)
+**Scope**: requirement analysis (UX focus), the UXRD and its review. An approved `prd.md` must exist — the UXRD cites it; without one, use `/design` or `/implement`. Design Docs (`/front-design`), planning and implementation are out of scope; an existing Design Doc of the feature is updated through `/update-doc` after UXRD approval.
 
-**Execution Protocol**:
-1. **Delegate all work** to sub-agents (NEVER investigate/analyze yourself)
-2. **Follow the flow below exactly**:
-   - Execute: requirement-analyzer → ux-designer
-   - **Stop at every `[Stop: ...]` marker** → Wait for user approval before proceeding
-3. **Scope**: Complete when UXRD receives approval
-
-**CRITICAL**: NEVER skip a stopping point in the flow below.
-
-## Required Skills
-
-Before executing, load these skill files for guidance:
-- `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`
-- `${CLAUDE_PLUGIN_ROOT}/skills/workflow-product/SKILL.md`
-
-## Workflow Overview
-
-```
-Requirements → requirement-analyzer → [Stop: Scope & UX requirements confirmation]
-                                            ↓
-                                      ux-designer → [Stop: UXRD approval]
-```
-
-## Scope Boundaries
-
-**Included in this command**:
-- Requirement analysis with requirement-analyzer (focused on UX scope)
-- UXRD creation with ux-designer
-- Review of the UXRD with document-reviewer after ux-designer returns
-
-**Excluded from this command**:
-- PRD creation — the UXRD cites the PRD, so an approved `prd.md` must exist; if it does not, use `/design` or `/implement`
-- Technical Design Doc creation (use `/front-design` for that)
-- Work planning and implementation
-
-**Responsibility Boundary**: This command completes with UXRD approval.
+**gamedev-overture**: `ux-designer` → `game-ui-designer`, the PRD → the feature spec (`docs/game-design/features/*-spec.md`), `workflow-product` → `workflow-gamedev` (`workflow-orchestration`, "Gamedev Substitutions").
 
 Requirements: $ARGUMENTS
 
-**gamedev-overture**: every `ux-designer` call below goes to `game-ui-designer`, the PRD reference is the feature spec (`docs/game-design/features/*-spec.md`), and `workflow-gamedev` replaces `workflow-product` — `workflow-orchestration`, "Gamedev Substitutions".
+## 1. Requirement Analysis
 
-## Execution Flow
-
-### 1. Requirement Analysis Phase
-
-**Think harder**: Considering the deep impact on user experience design, first engage in dialogue to understand the background and purpose of requirements:
-- What user problems do you want to solve?
-- Who are the target users and their key needs?
-- Expected user outcomes and success criteria
-- Relationship with existing UI/UX patterns in the system
-- Accessibility requirements (WCAG level)
-
-Once requirements are moderately clarified:
+First clarify with the user: the user problem, target users and needs, expected outcomes, relation to existing UI patterns, accessibility level (WCAG). Then:
 
 ```yaml
 subagent_type: requirement-analyzer
-description: "UX requirement analysis and scope determination"
-prompt: "Requirements: [user requirements]. Execute requirement analysis with focus on UX/UI scope. Determine UXRD necessity and identify affected user flows, components, and interaction patterns. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope. Focus analysis on UX impact, user interaction patterns, and accessibility requirements."
+prompt: "Requirements: [user requirements]. Analyze with focus on UX/UI scope: UXRD necessity, affected user flows, components, interaction patterns. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope. Focus analysis on UX impact, user interaction patterns, and accessibility requirements."
 ```
 
-**[STOP]**: Present requirement analysis results to user:
-- Confirm UX scope and affected user flows
-- Review identified interaction patterns
-- Address any clarification questions from the analyzer
-- Confirm UXRD creation should proceed
+**[STOP]**: confirm the UX scope, flows and interaction patterns, answer the analyzer's questions, confirm the UXRD should proceed.
 
-### 2. UXRD Creation Phase
+## 2. UXRD
 
-**Think deeply**: Based on confirmed requirements, determine ux-designer operation mode:
-- `create`: New UXRD for new features/interactions
-- `update`: Modify existing UXRD (glob `docs/features/*/uxrd.md`)
-- `reverse-engineer`: Create UXRD from existing UI implementation
+Mode: `create` (new), `update` (an existing `docs/features/*/uxrd.md`), or `reverse-engineer` (from existing UI).
 
 ```yaml
 subagent_type: ux-designer
-description: "UXRD creation"
 prompt: "Create UXRD based on the following confirmed requirements: [requirement-analyzer output]. PRD Reference: docs/features/[feature]/prd.md. Design System: docs/design-system/ (create if absent). Operation mode: [create|update|reverse-engineer]. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope. Create UX Requirement Documentation only — do not include technical implementation details."
 ```
 
-### 3. Document Review Phase
+## 3. Review and Approval
 
-After ux-designer returns, review the UXRD together with the design-system files it reported in `documents[]` (`workflow-orchestration`, "Document Review"; `review_scope: full` for a new UXRD, `changes` with the `diff_base` for an update):
+Review per `workflow-orchestration`, "Document Review", with the design-system files from `documents[]`:
 
 ```yaml
 subagent_type: document-reviewer
-description: "UXRD review"
-prompt: "target: [document path]; design-system files: [paths from documents[], if any]. doc_type: UXRD. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope."
+prompt: "target: [uxrd path]; design-system files: [paths from documents[], if any]. doc_type: UXRD. review_scope: [full | changes with diff_base]. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope."
 ```
 
-**Document Revision Flow** (`workflow-orchestration`, "Revision Loop"): on `approved_with_conditions` or `needs_revision`, call ux-designer with the `critical` and `important` issues:
-```yaml
-subagent_type: ux-designer
-description: "UXRD revision"
-prompt: "Update UXRD at [path] to address the following review issues: [issues from document-reviewer]. Operation mode: update. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope."
+Verdicts follow "Revision Loop"; the owner pass is `ux-designer`, `prompt: "Operation mode: update. Update UXRD at [path] to address: [critical and important issues]. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope."`
+
+**[STOP]**: UXRD approval per "Explicit Stop Points", with the design-system files it touched. The command ends there and does not propose the next phase.
+
 ```
-`approved_with_conditions`: a small edit (`model: "sonnet"`), no re-review. `needs_revision`: one re-review with `review_scope: changes`, the `diff_base`, and the prior issues verbatim; a re-review that is not `approved` goes to the user. `rejected` goes straight to the user.
-
-**[STOP]**: Present the UXRD, with the design-system files it created or changed, the review verdict and the findings still open, to user for final approval (`workflow-orchestration`, "Explicit Stop Points").
-
-An existing Design Doc of the feature is updated through `/update-doc` after UXRD approval.
-
-## Completion Criteria
-
-- [ ] Executed requirement-analyzer and confirmed UX scope
-- [ ] Created UXRD with ux-designer (appropriate operation mode)
-- [ ] Reviewed the UXRD; its `critical` and `important` issues resolved or accepted by the user
-- [ ] Obtained user approval for UXRD
-
-## Output Example
-
 UXRD phase completed.
-
-- UX Requirement Document: docs/features/[feature]/uxrd.md
-- Design System: docs/design-system/ — files created or changed
-- Approval status: User approved
-
-**Important**: This command ends with UXRD approval. Does not propose transition to next phase.
+- UXRD: docs/features/[feature]/uxrd.md; design system: [files created or changed]
+```

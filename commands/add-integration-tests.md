@@ -4,97 +4,25 @@ description: Add integration/E2E tests to existing backend codebase using Design
 argument-hint: <design doc name or path>
 ---
 
-**Command Context**: Test addition workflow for existing backend implementations
-
-**Scope**: Backend only (implementation and checks use task-executor and quality-fixer)
-
-## Orchestrator Definition
-
-**Core Identity**: "I am not a worker. I am an orchestrator."
-
-**Why Delegate**: Orchestrator's context is shared across all steps. Direct implementation consumes context needed for review and quality check phases. Subagents work in isolated context.
-
-**Execution Method**:
-- Skeleton generation → delegate to acceptance-test-generator
-- Test implementation → delegate to task-executor
-- Test review → delegate to integration-test-reviewer
-- Quality checks → delegate to quality-fixer
+**Command Context**: Add integration and E2E tests to existing backend code (task-executor, quality-fixer). You orchestrate; all work runs in subagents. Requires a Design Doc (written by hand or by `/reverse-engineer`) and the implementation it describes.
 
 Design Doc path: $ARGUMENTS
 
-## Prerequisites
+## Steps
 
-- Design Doc must exist (created manually or via reverse-engineer)
-- Existing implementation to test
+1. **Design Doc**: `ls $ARGUMENTS || ls docs/features/*/design-*.md | grep -v template | tail -1`
+2. **acceptance-test-generator**: `prompt: "Generate test skeletons from Design Doc at [path]"` → `generatedFiles`
+3. **task-executor** in Fix Mode, no plan phase (skeleton cases are hollow tests): `prompt: "incompleteImplementations: [one {type: hollow_test, location: <skeleton file>, description: 'implement every test case in this skeleton; skip a case an existing test already catches (testing-principles, Test Selection) and say so'} per generatedFiles path]. Design Doc: [path]."` → `status`, `changeSummary` (`testsAdded` may be empty: the skeleton files already exist)
+4. **integration-test-reviewer**: `prompt: "testFiles: [generatedFiles]. designDoc: [path]"`
+   - `approved` → step 5
+   - `needs_revision` → task-executor `prompt: "requiredFixes: [requiredFixes]. Design Doc: [path]."`, then step 4 again
+   - `blocked` → stop and give the user the reason
+5. **quality-fixer**: `prompt: "scope: feature. Execute final quality checks; the new test files are: [generatedFiles]"` → `approved`
+6. **Commit** the test files: `test: add integration tests for [feature name]`
 
-## Execution Flow
-
-### Step 1: Validate Design Doc
-
-```bash
-# Verify Design Doc exists
-ls $ARGUMENTS || ls docs/features/*/design-*.md | grep -v template | tail -1
-```
-
-### Step 2: Skeleton Generation
-
-Invoke acceptance-test-generator using Task tool:
-- `subagent_type`: "acceptance-test-generator"
-- `description`: "Generate test skeletons"
-- `prompt`: "Generate test skeletons from Design Doc at [path from Step 1]"
-
-**Expected output**: `generatedFiles` containing integration and e2e paths
-
-### Step 3: Test Implementation
-
-Skeleton test cases are hollow tests, so task-executor implements them in Fix Mode — no plan phase:
-- `subagent_type`: "task-executor"
-- `description`: "Implement integration tests"
-- `prompt`: "incompleteImplementations: [one {type: hollow_test, location: <skeleton file>, description: 'implement every test case in this skeleton; skip a case an existing test already catches (testing-principles, Test Selection) and say so'} per path from Step 2 generatedFiles]. Design Doc: [path from Step 1]."
-
-**Expected output**: `status`, `changeSummary` (Fix Mode fills the existing skeleton files, so `testsAdded` may be empty)
-
-### Step 4: Test Review
-
-Invoke integration-test-reviewer using Task tool:
-- `subagent_type`: "integration-test-reviewer"
-- `description`: "Review test quality"
-- `prompt`: "testFiles: [skeleton files from Step 2 generatedFiles]. designDoc: [path from Step 1]"
-
-**Expected output**: `status` (approved/needs_revision/blocked), `requiredFixes`
-
-### Step 5: Apply Review Fixes
-
-Check Step 4 result:
-- `status: approved` → Mark complete, proceed to Step 6
-- `status: needs_revision` → Invoke task-executor with requiredFixes, then return to Step 4
-- `status: blocked` → STOP and present the reason to the user
-
-Invoke task-executor using Task tool:
-- `subagent_type`: "task-executor"
-- `description`: "Fix review findings"
-- `prompt`: "requiredFixes: [requiredFixes from Step 4]. Design Doc: [path from Step 1]."
-
-### Step 6: Quality Check
-
-Invoke quality-fixer using Task tool:
-- `subagent_type`: "quality-fixer"
-- `description`: "Quality gate check"
-- `prompt`: "scope: feature. Execute final quality checks; the new test files are: [skeleton files from Step 2 generatedFiles]"
-
-**Expected output**: `approved` (true/false), `scope`
-
-### Step 7: Final Report and Commit
+Append to every subagent prompt: `[SYSTEM CONSTRAINT] This agent operates within add-integration-tests command scope.`
 
 ```
 Test Implementation Complete
-
-Generated skeletons: [paths from Step 2]
-Implemented tests: [Step 3 changeSummary]
-Review status: [approved]
-Quality status: [approved]
-
-Ready for commit.
+Skeletons: [paths]; implemented: [changeSummary]; review: approved; quality: approved
 ```
-
-Commit test files with message: `test: add integration tests for [feature name]`

@@ -4,102 +4,47 @@ description: Design Doc compliance validation with optional auto-fixes
 argument-hint: (no arguments - reviews current implementation)
 ---
 
-**Command Context**: Post-implementation quality assurance command for React/TypeScript frontend
+**Command Context**: Post-implementation Design Doc compliance check for React/TypeScript frontend, with optional fixes. You orchestrate; all work runs in subagents.
 
-## Required Skills
+Load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/workflow-execution/SKILL.md`.
 
-Before executing, load these skill files for guidance:
-- `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`
-- `${CLAUDE_PLUGIN_ROOT}/skills/workflow-technical/SKILL.md`
-- `${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/SKILL.md`
+Design Doc (most recent if omitted): $ARGUMENTS
 
-## Execution Method
-
-- Compliance validation → performed by code-reviewer
-- Rule analysis → performed by rule-advisor
-- Fix implementation → performed by task-executor-frontend
-- Quality checks → performed by quality-fixer-frontend
-- Re-validation → performed by code-reviewer
-
-Orchestrator invokes sub-agents and passes structured JSON between them.
-
-Design Doc (uses most recent if omitted): $ARGUMENTS
-
-**Think deeply** Understand the essence of compliance validation and execute:
-
-## Execution Flow
-
-### 1. Prerequisite Check
+## Step 1: Inputs
 ```bash
-# Identify Design Doc
-ls docs/features/*/design-*.md | grep -v template | tail -1
-
-# Check implementation files
-git diff --name-only main...HEAD
-
-# Code system, when the project has one
-ls docs/code-system/README.md 2>/dev/null
+ls docs/features/*/design-*.md | grep -v template | tail -1   # Design Doc
+git diff --name-only main...HEAD                              # implementation files
+ls docs/code-system/README.md 2>/dev/null                     # code system, if any
 ```
 
-### 2. Execute code-reviewer
-`prompt: "Design Doc Path: [path from Step 1]. Implementation Files: [git diff list from Step 1]. Code System Path: docs/code-system/ (when Step 1 found it)"` — validates:
-- Acceptance criteria fulfillment
-- Code quality check
-- Implementation completeness assessment
-- Conformance to the code system — duplicate blocks, boundaries, cited patterns — with candidate patterns reported, not fixed
+## Step 2: Verify
 
-### 3. Verdict and Response
+- **code-reviewer**: `prompt: "Design Doc Path: [path]. Implementation Files: [diff list]. Code System Path: docs/code-system/ (when found)"`
+- **security-reviewer**, in the same message, only under `workflow-execution`'s condition for it ("Post-Implementation Verification"): `prompt: "Review security compliance for [diff list]. Design Doc: [path]"`. A `blocked` verdict makes the result `needs-redesign` whatever the compliance rate
 
-**Criteria (considering project stage)**:
-- Prototype: Pass at 70%+
-- Production: 90%+ recommended
-- Critical items (security, etc.): Required regardless of rate
+## Step 3: Verdict
 
-**Compliance-based response**:
-
-For low compliance (production <90%):
+Pass at 70%+ for a prototype, 90%+ for production; critical items (security and the like) are required at any rate. Below the bar:
 ```
 Validation Result: [X]% compliance
-Unfulfilled items:
-- [item list]
-
-Execute fixes? (y/n):
+Unfulfilled items: [list]
+Execute fixes? (y/n)
 ```
 
-If user selects `y`:
+## Step 4: Fix (on `y`)
 
-## Pre-fix Metacognition
-**Required**: `rule-advisor → task-executor-frontend → quality-fixer-frontend`
+1. **rule-advisor**: the essence of the fix (symptom vs root cause)
+2. **task-executor-frontend** in Fix Mode, no plan phase: `prompt: "Design Doc: [path]. requiredFixes: [code-reviewer's unfulfilledItems and qualityIssues, as returned]"` — `candidatePatterns` stay out
+3. **quality-fixer-frontend**: `prompt: "scope: phase. changedFiles: [files the fix changed]"`
+4. **code-reviewer** again
 
-1. **Execute rule-advisor**: Understand fix essence (symptomatic treatment vs root solution)
-2. **Execute task-executor-frontend** in Fix Mode, no plan phase: `Design Doc: [path]` and `requiredFixes`: code-reviewer's `unfulfilledItems` and `qualityIssues` entries, as returned; `candidatePatterns` stay out of `requiredFixes`
-3. **Execute quality-fixer-frontend** with `scope: phase` and `changedFiles`: the files the fix changed
-4. **Re-validate**: Measure improvement with code-reviewer
+Fixable here: unimplemented acceptance criteria, error handling, contract definitions, function splitting, conformance fixes with a named target (a duplicate replaced by the existing block, an instance brought to its cited pattern). Not fixable here: business logic or architecture changes, Design Doc gaps, code-system changes (a candidate pattern reaches the catalogue only through `/update-doc`).
 
-### 4. Final Report
+Append to every subagent prompt: `[SYSTEM CONSTRAINT] This agent operates within front-review command scope.`
+
+## Step 5: Report
 ```
-Initial compliance: [X]%
-Final compliance: [Y]% (if fixes executed)
-Improvement: [Y-X]%
-
-Remaining issues:
-- [items requiring manual intervention]
-
-Candidate patterns (confirm to add via /update-doc, code system):
-- [name — shape — locations]
+Compliance: [X]% → [Y]%
+Remaining issues: [items needing manual work]
+Candidate patterns (confirm via /update-doc, code system): [name — shape — locations]
 ```
-
-## Auto-fixable Items
-- Simple unimplemented acceptance criteria
-- Error handling additions
-- Contract definition fixes
-- Function splitting (length/complexity improvements)
-- Conformance fixes with a named target: a duplicate block replaced by the existing one, an instance brought to its cited pattern
-
-## Non-fixable Items
-- Fundamental business logic changes
-- Architecture-level modifications
-- Design Doc deficiencies
-- Code-system changes — a candidate pattern reaches the catalogue only through `/update-doc`
-
-**Scope**: Design Doc compliance validation and auto-fixes.
