@@ -19,37 +19,27 @@ Read [authoring-rules.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/re
 
 ## Creation Decision Matrix
 
-| Condition | Required Documents | Creation Order |
-|-----------|-------------------|----------------|
-| Large scale | PRD (full) → [UXRD] → Design Doc per part → [ADR] → Work Plan per part | After PRD approval |
-| Medium scale | PRD (lite) → [UXRD] → Design Doc per part → [ADR] → Work Plan per part | After PRD approval |
-| Small scale | PRD (lite) → simplified Work Plan | After PRD approval |
+| Scale | Required Documents (`[brackets]`: conditional) |
+|-------|-------------------|
+| Large | PRD (full) → [UXRD] → Design Doc per part → [ADR] → Work Plan per part |
+| Medium | PRD (lite) → [UXRD] → Design Doc per part → [ADR] → Work Plan per part |
+| Small | PRD (lite) → simplified Work Plan |
 
-Documents in `[brackets]` are conditional.
-
-**A PRD is written at every scale.** Its depth varies — `full` at large scale, `lite` at medium and small (see "PRD depth" below) — but the document always exists, so the feature's requirements and its Delivery Parts have one home regardless of how the work was routed.
-
-**Design Docs and work plans are written per part** (see "Parts" under Storage Locations).
-
-**File count is one scale signal, not the deciding rule.** Contract, data, boundary, and decision risk can each raise the scale on their own — a two-file change that breaks a public contract or migrates persisted data is not a small-scale change. Take the scale and its `decidingAxis` from `task-analyzer`'s five-axis assessment ("Estimate Task Scale"), which owns the axes; the highest scale any axis triggers wins.
+A PRD is written at every scale (depth: "PRD depth" below); Design Docs and work plans per part ("Parts" below). The scale and its `decidingAxis` come from `task-analyzer`'s five-axis assessment ("Estimate Task Scale"); file count alone never decides it.
 
 ## ADR Creation Conditions
 
-**An ADR is written after the Design Doc, not before it.** It extracts a decision the design made, so it outlives the feature that produced it. Most features produce none.
+An ADR is written after the Design Doc, extracting a decision the design made; most features produce none.
 
 ### The test
 
-Write an ADR only when **all three** hold:
+Write an ADR only when **all three** hold; otherwise the reasoning stays in the Design Doc:
 
-1. **Costly to reverse** — undoing it later means migrating data, breaking consumers, or coordinated changes across repositories. If a future developer can simply change it, it belongs in the Design Doc.
-2. **Binds beyond this feature** — future unrelated work must comply with it. A choice that constrains only the code in this change is a design detail, not an architecture decision.
-3. **Had real alternatives** — a genuine choice existed and one was taken. When only one option was viable, there is no decision to record; state the constraint in the Design Doc instead.
+1. **Costly to reverse** — undoing it means migrating data, breaking consumers, or coordinated changes across repositories.
+2. **Binds beyond this feature** — future unrelated work must comply with it.
+3. **Had real alternatives** — a genuine choice existed and one was taken; a single viable option is a constraint stated in the Design Doc.
 
-Fail any one → no ADR. Record the reasoning in the Design Doc, where it belongs.
-
-### Signals worth applying the test to
-
-These commonly — not always — meet all three. Treat them as prompts to run the test, not as automatic triggers:
+### Signals worth applying the test to (not automatic triggers)
 
 - **Persistence and data flow**: storage medium changes, a new persisted format, a change in where the system of record lives
 - **Contract shape crossing a boundary**: a schema or API shape other teams or services consume
@@ -57,26 +47,19 @@ These commonly — not always — meet all three. Treat them as prompts to run t
 - **Foundational external dependency**: a framework or platform choice future code will be written against — *not* every library addition
 - **Security or compliance posture**: an authentication model, a data residency or retention decision
 
-### Signals that usually fail the test
-
-Deep nesting, a function used in several places, adding a state to an existing machine, coordinating a few async calls, or adopting a utility library are ordinary design work. They belong in the Design Doc's Key Decisions, which already record what was compared and why.
+Deep nesting, a shared function, a new state in an existing machine, coordinating a few async calls, or adopting a utility library are ordinary design work for the Design Doc's Key Decisions.
 
 ## Detailed Document Definitions
 
-**One fact, one document.** Each document owns its content, and no other document retells it, even briefly — it cites it by path and ID (`UC-2`, `AC-01.3`, `FR-05`, `KD-3`, `uxrd.md` MC-8; `references/authoring-rules.md`, "Cite, never retell"). The PRD owns what the user gets and why — requirements and acceptance criteria; the UXRD how the interface looks and behaves, its exact copy included; the Design Doc how the part is built and what crosses its boundaries, exact contract values included; an ADR one costly decision, carrying the reasoning of the Design Doc KD-n it records (the one sanctioned duplicate); the work plan the order of work; the design system and the code system the project-wide components and patterns. A section that refines a fact another document owns holds only the refinement and the cited ID. A retold fact drifts from its source at the first revision of either, and every wording change then becomes edits and re-reviews in the documents that retold it.
+**One fact, one document.** Each document owns its content, and no other document retells it, even briefly — it cites it by path and ID (`UC-2`, `AC-01.3`, `FR-05`, `KD-3`, `uxrd.md` MC-8; `references/authoring-rules.md`, "Cite, never retell"). The PRD owns what the user gets and why — requirements and acceptance criteria; the UXRD how the interface looks and behaves, its exact copy included; the Design Doc how the part is built and what crosses its boundaries, exact contract values included; an ADR one costly decision, carrying the reasoning of the Design Doc KD-n it records (the one sanctioned duplicate); the work plan the order of work; the design system and the code system the project-wide components and patterns. A section that refines a fact another document owns holds only the refinement and the cited ID.
+
+ADR, Design Doc and Work Plan definitions: `references/authoring-rules.md`, "Document Definitions".
 
 ### PRD (Product Requirements Document)
 
 **Purpose**: Define business requirements and user value
 
-**Includes**:
-- Business requirements and user value
-- Users and use cases
-- Functional requirements, each a capability with an observable outcome and an acceptance criterion, prioritized by MoSCoW; Won't Have records every exclusion with its reason
-- Success criteria — how, after release, the goal is seen to be reached
-- Constraints and risks at product level — constraints, the assumptions the decision rests on, product risks
-- **Delivery Parts** — the partition of the requirements into independently designable slices, each with the requirements it covers and the parts it depends on (see "Parts" below)
-- Part dependency diagram (three or more parts, at either depth)
+**Includes**: business requirements and user value; users and use cases; functional requirements, each a capability with an observable outcome and an acceptance criterion, prioritized by MoSCoW, with every Won't Have exclusion and its reason; success criteria (how, after release, the goal is seen to be reached); product-level constraints, assumptions and risks; **Delivery Parts** ("Parts" below) and, for three or more parts, their dependency diagram.
 
 **PRD depth**:
 
@@ -85,27 +68,20 @@ Deep nesting, a function used in several places, adding a state to an existing m
 | `full` | Large scale | Every template section not marked *when applicable* |
 | `lite` | Medium and small scale | Snapshot, Background, Users and Use Cases, Functional Requirements with MoSCoW and acceptance criteria, Non-Functional Requirements, Delivery Parts, Success Criteria and Constraints and Risks when the feature has any, Undetermined Items while any remain |
 
-A lite PRD is a short document, not a sketchy one: every requirement it lists still carries an acceptance criterion and a MoSCoW priority, and every Must Have belongs to a part. An existing PRD is updated rather than duplicated, at whatever depth it already has.
+In a lite PRD every requirement still carries an acceptance criterion and a MoSCoW priority, and every Must Have belongs to a part. An existing PRD is updated rather than duplicated, at the depth it already has.
 
 **Excludes**:
-- **How the system does it** (→Design Doc) — field and schema lists, storage technology, protocols, library choices and versions, file paths, process and recovery mechanics; an inventory of existing dependencies (→the design's codebase analysis). A requirement states the capability and its observable outcome; a technical choice the user fixed is one line in the PRD's Constraints; a choice the author would make goes to the Design Doc
+- **How the system does it** (→Design Doc) — field and schema lists, storage technology, protocols, library choices and versions, file paths, process and recovery mechanics; an inventory of existing dependencies (→the design's codebase analysis). A requirement states the capability and its observable outcome; a technical choice the user fixed is one line in Constraints; a choice the author would make goes to the Design Doc
 - Technical selection rationale (→ADR)
-- **Implementation phases** (→Work Plan) — a part is a slice of *what* is built; a phase is a step in *when* it is built. Parts belong in the PRD, phases do not.
-- **Work breakdown** (→Work Plan)
+- **Implementation phases and work breakdown** (→Work Plan) — a part is a slice of *what* is built, a phase a step in *when*
 - **How the interface looks and behaves** (→UXRD and the design system) — screen states (loading, empty, error), microcopy, ARIA attributes and focus behaviour, breakpoints, design tokens, animation. The PRD states the observable outcome ("the open thread is marked as current") and, in Non-Functional Requirements, the target level ("WCAG 2.1 AA", "usable from 360 px") — not how either is met
-- **Decisions for the design and ADR signals** (→requirement-analyzer output and the Design Doc) — a list of technical questions the design must settle is not a product requirement
+- **Decisions for the design and ADR signals** (→requirement-analyzer output and the Design Doc)
 
 ### UXRD (UX Requirements Document)
 
 **Purpose**: Specify what the user sees and does for the PRD's requirements that have a user-visible surface. Written when the work has a UI surface, after PRD approval.
 
-**Includes**:
-- AC coverage: each user-visible PRD acceptance criterion cited by ID in the flow or screen state that delivers it
-- Component Inventory: each component this UXRD's screens use, linked to its design-system spec and marked reused, extended, or new
-- User flows through the screens, each citing the PRD use cases it implements
-- Screens: wireframe, placement and behaviour, and the screen's own states (loading, empty, error)
-- Global accessibility rules (focus moves no component spec decides, announcements), responsive behaviour per screen, and the feature's one list of microcopy
-- UX decisions taken here, each with an ID other documents cite — including any change to an existing foundation or component
+**Includes**: each user-visible PRD acceptance criterion cited by ID in the flow or screen state that delivers it; a Component Inventory linking each component to its design-system spec, marked reused, extended, or new; user flows, each citing the PRD use cases it implements; screens with wireframe, placement, behaviour and their own states (loading, empty, error); global accessibility rules (focus moves no component spec decides, announcements), responsive behaviour per screen, and the feature's one list of microcopy; UX decisions with IDs, including any change to an existing foundation or component.
 
 **Excludes**:
 - Summary, background, users, use cases, requirements, and acceptance criteria text (→PRD; cite by ID)
@@ -116,12 +92,9 @@ A lite PRD is a short document, not a sketchy one: every requirement it lists st
 
 ### Design System
 
-**Purpose**: Hold the product's visual language and its reusable components — how they look and work, without code. It lives in `docs/design-system/`, is shared by every feature, and is owned by `ux-designer`.
+**Purpose**: The product's visual language and reusable components — how they look and work, without code. Lives in `docs/design-system/`, shared by every feature, owned by `ux-designer`.
 
-**Includes**:
-- `README.md`: the source (brand book, external design system, or defined here), the direction in one phrase with references, and an index
-- `foundations.md`: typography, color roles for light and dark, spacing and density, shape and elevation, motion, iconography
-- `components/{component-name}.md`: purpose, anatomy, variants and sizes, states, content rules, and accessibility
+**Includes**: `README.md` — the source (brand book, external design system, or defined here), the direction in one phrase with references, an index; `foundations.md` — typography, color roles for light and dark, spacing and density, shape and elevation, motion, iconography; `components/{component-name}.md` — purpose, anatomy, variants and sizes, states, content rules, accessibility.
 
 **Excludes**:
 - Feature flows, screens, and copy (→UXRD)
@@ -132,11 +105,9 @@ A lite PRD is a short document, not a sketchy one: every requirement it lists st
 
 ### Code System
 
-**Purpose**: Hold the project's way of structuring code — its architecture style, layer map, module boundaries, and the canonical pattern for each recurring problem — without code. It lives in `docs/code-system/`, is shared by every feature, and is owned by `technical-designer` and `technical-designer-frontend`. It is created by `/code-context` or by the first Design Doc that needs it, extended through the Design Docs that cite it, and approved and reviewed only as part of such a Design Doc.
+**Purpose**: The project's way of structuring code — architecture style, layer map, module boundaries, and the canonical pattern for each recurring problem — without code. Lives in `docs/code-system/`, shared by every feature, owned by `technical-designer` and `technical-designer-frontend`. Created by `/code-context` or by the first Design Doc that needs it, extended through the Design Docs that cite it, and approved and reviewed only as part of such a Design Doc.
 
-**Includes**:
-- `README.md`: the source (derived from the code, a reference architecture, or defined here), the style in one paragraph, the layer map with its dependency rule, the module boundaries, and an index
-- `patterns/{pattern-name}.md`: problem, shape, the reference implementation's path, and what it is not for
+**Includes**: `README.md` — the source (derived from the code, a reference architecture, or defined here), the style in one paragraph, the layer map with its dependency rule, the module boundaries, an index; `patterns/{pattern-name}.md` — problem, shape, the reference implementation's path, and what it is not for.
 
 **Excludes**:
 - Feature-specific wiring, contracts, and flows (→Design Doc)
@@ -148,7 +119,7 @@ A lite PRD is a short document, not a sketchy one: every requirement it lists st
 
 ## Storage Locations
 
-Documents are grouped **by feature**, not by document type. Everything a feature produces lives under one directory, so the whole record of a change is readable in one place. ADRs, the design system, and the code system are the exceptions: a decision usually outlives and spans features, and every feature shares one design system and one code system, so all three stay global.
+Documents are grouped by feature. ADRs, the design system, and the code system are global.
 
 ```
 docs/
@@ -174,40 +145,15 @@ docs/
                 └── {topic}.md
 ```
 
-| Document | Path | Naming Convention | Template |
-|----------|------|------------------|----------|
-| PRD | `docs/features/{feature}/` | `prd.md` | [prd-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/prd-template.md) |
-| UXRD | `docs/features/{feature}/` | `uxrd.md` | [uxrd-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/uxrd-template.md) |
-| Design System | `docs/design-system/` | `README.md`, `foundations.md`, `components/{component-name}.md` | [design-system-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/design-system-template.md) |
-| Code System | `docs/code-system/` | `README.md`, `patterns/{pattern-name}.md` | [code-system-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/code-system-template.md) |
-| ADR | `docs/adr/` | `ADR-[4-digits]-[title].md` | [adr-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/adr-template.md) |
-| Design Doc | `docs/features/{feature}/` | `design-{part}.md` | [design-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/design-template.md) |
-| Work Plan | `docs/features/{feature}/{part}/` | `YYYYMMDD-{type}-{description}.md` | [plan-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/plan-template.md) |
-| Analysis deliverable | `docs/features/{feature}/{part}/analysis/` | `{topic}.md` | — |
+ADR files are named `ADR-[4-digits]-[title].md`; work plans `YYYYMMDD-{type}-{description}.md`.
 
 ### Parts
 
-A **part** is one independently designable slice of a feature — a short kebab-case name such as `core`, `api`, `checkout-ui`, or `migration`. Every feature has at least one.
+A **part** is one independently designable slice of a feature, named in short kebab-case (`core`, `api`, `checkout-ui`, `migration`); every feature has at least one. `design-{part}.md` states what to build; the directory `{part}/` holds the plans that build it.
 
-`design-{part}.md` and the directory `{part}/` share the part name and are read as a pair — the design states what to build, the directory holds the plans that build it.
+Parts are settled in the product phase, before any design: `requirement-analyzer` proposes `parts[]`, `prd-creator` refines it into the PRD's "Delivery Parts" section — the authoritative record — and the user confirms it at PRD approval. Small scale has one part; medium rarely more than two. The confirmed Delivery Parts section is the **parts list** and the only source of part names: a designer does not invent one, and a plan's `part:` frontmatter names one from it.
 
-#### Where parts are decided
-
-Splitting into parts is a **product-phase decision**: proposed by the model, confirmed by the user, and settled before any design begins.
-
-The decision follows one path at every scale, because a PRD exists at every scale:
-
-| Step | Agent | Record |
-|------|-------|--------|
-| Propose | `requirement-analyzer` | `parts[]` in its analysis — preliminary, shown at the requirement confirmation stop |
-| Refine | `prd-creator` | PRD, "Delivery Parts" section — the authoritative record |
-| Confirm | user | PRD approval stop |
-
-At small scale the proposal is one part and the refinement is a one-row table. At medium scale a split rarely exceeds two parts.
-
-The confirmed Delivery Parts section is the **parts list**. It is handed from phase to phase and is the only source of part names: a designer does not invent one, and a plan's `part:` frontmatter must name one from the list.
-
-#### What a part record carries
+A part record carries:
 
 | Field | Meaning |
 |-------|---------|
@@ -225,21 +171,18 @@ Cut along a seam where the two sides carry different design concerns and meet at
 - **By domain** — two bounded contexts with their own data owners (`billing`, `notifications`)
 - **By release unit** — a data migration that must land before the feature it enables (`migration`, `core`)
 
-Keep **one part** when the requirements share one layer and one domain and a single Design Doc holds them coherently. One part is the common case. Do **not** split by schedule (foundation / core / integration are work-plan phases), by estimated size, or into a part that owns no Must Have requirement.
+Keep **one part** — the common case — when the requirements share one layer and one domain. Do **not** split by schedule (foundation / core / integration are work-plan phases), by estimated size, or into a part that owns no Must Have requirement.
 
 #### Rules
 
-- **One design per part.** When a change needs materially different designs — a service contract and the screen consuming it — those are separate parts, not two documents in one.
-- **Every Must Have requirement belongs to exactly one part.** Should Have and Could Have requirements belong to a part or are explicitly deferred. A requirement in no part is work that silently does not happen; one in two parts is designed twice.
-- **Dependencies are acyclic, and design order is dependency order.** A part is designed only after every part in its `dependsOn` has an approved design, so its designer reads a verified contract rather than a proposed one.
-- **PRD and UXRD sit at feature level.** They describe the feature as a whole; the parts list is a section of the PRD, not a reason to split the PRD. A UI part reads the feature's single `uxrd.md`.
-- **Changing the parts list is a PRD change.** It goes through `prd-creator` in `update` mode and back to the PRD approval stop. Designs of parts the change does not touch stay approved, and an already implemented part is frozen — a change that would alter it is a new feature, not a revision.
+- **Every Must Have requirement belongs to exactly one part.** Should Have and Could Have requirements belong to a part or are explicitly deferred.
+- **Dependencies are acyclic, and design order is dependency order.** A part is designed only after every part in its `dependsOn` has an approved design.
+- **PRD and UXRD sit at feature level**; a UI part reads the feature's single `uxrd.md`.
+- **Changing the parts list is a PRD change** (`prd-creator`, `update` mode, back to the PRD approval stop). Designs of untouched parts stay approved; an implemented part is frozen — altering it is a new feature.
 
 ### Plans within a part
 
-A part may need more than one work plan — a first pass and a hardening pass, for example.
-
-When it does, each plan declares its own position in frontmatter; a part with one plan carries neither `plan` nor `depends-on`:
+When a part has more than one work plan, each declares its position in frontmatter; a single plan carries neither `plan` nor `depends-on`:
 
 ```yaml
 ---
@@ -252,44 +195,26 @@ temporary: true               # required — AI working file (authoring-rules.md
 ---
 ```
 
-The frontmatter is the single source of truth for plan sequencing.
+The frontmatter is the single source of truth for plan sequencing: the part has `M` plans (one when no plan carries `plan:`); the plan that runs now holds an unticked work item and its `depends-on` plans are fully ticked; order follows the `depends-on` chain, never filename sort; the part is done when every work item of every plan is ticked and the file count matches `M`.
 
-| Question | Answer |
-|----------|--------|
-| How many plans should this part have? | the `M` in `plan: N of M`; one when no plan carries it |
-| Which plan runs now? | the one that holds an unticked work item and whose `depends-on` plans are fully ticked |
-| What order? | the `depends-on` chain, not filename sort |
-| Is the part done? | every work item of every plan ticked, and, when plans carry `plan: N of M`, the file count matches `M` |
-
-**Escalate rather than guess** when: the number of plan files disagrees with `M`; or a `depends-on` names a file that does not exist. Each of these means the part's state is ambiguous, and picking one reading silently produces work against the wrong plan.
+**Escalate rather than guess** when the number of plan files disagrees with `M`, or a `depends-on` names a file that does not exist.
 
 ### Resolution globs
 
-| To find | Glob |
-|---------|------|
-| Every PRD | `docs/features/*/prd.md` |
-| Every UXRD | `docs/features/*/uxrd.md` |
-| Every component spec | `docs/design-system/components/*.md` |
-| Every pattern spec | `docs/code-system/patterns/*.md` |
-| Parts list of a feature | `docs/features/{feature}/prd.md`, section "Delivery Parts" |
-| Every Design Doc | `docs/features/*/design-*.md` |
-| Design for one part | `docs/features/{feature}/design-{part}.md` |
-| Every work plan | `docs/features/*/*/*.md` |
-| Plans of one part | `docs/features/{feature}/{part}/*.md` |
-| Every ADR | `docs/adr/ADR-*.md` |
+PRDs `docs/features/*/prd.md` (parts list: its "Delivery Parts" section); UXRDs `docs/features/*/uxrd.md`; Design Docs `docs/features/*/design-*.md`; work plans `docs/features/*/*/*.md` (one part: `docs/features/{feature}/{part}/*.md`); ADRs `docs/adr/ADR-*.md`; component specs `docs/design-system/components/*.md`; pattern specs `docs/code-system/patterns/*.md`.
 
-**Layer determination**: a design's layer is not encoded in its filename. Read the document (React/component/UI signals versus API/data/infrastructure signals) or take it from the part name where the part is layer-defined.
+A design's layer is not in its filename: read the document (React/component/UI versus API/data/infrastructure signals) or take it from a layer-defined part name.
 
 ### Small scale
 
-Small scale produces a lite PRD and a simplified work plan, and no Design Doc. The plan's `design:` frontmatter is therefore `none` with the note `small scale — the PRD is the specification`; `work-planner`'s rule that a plan needs an approved design is exempted at this scale only, and the plan's work items cite PRD requirements instead of Design Doc items.
+Small scale produces a lite PRD and a simplified work plan, and no Design Doc. The plan's `design:` frontmatter is `none` with the note `small scale — the PRD is the specification`; `work-planner`'s rule that a plan needs an approved design is exempted at this scale only, and the plan's work items cite PRD requirements.
 
 ## Diagram Requirements
 
-Required diagrams for each document. Every diagram follows the `mermaid-diagrams` skill (palette, redraw test, path animation, render check):
+Every diagram follows the `mermaid-diagrams` skill (palette, redraw test, path animation, render check):
 
-| Document | Required Diagrams | Purpose |
-|----------|------------------|---------|
-| PRD | Part dependency diagram (three or more parts, either depth) | Clarify the order parts are designed in |
-| ADR | Option comparison diagram (when needed) | Visualize trade-offs |
-| Design Doc | the C1–C4 levels the change touches, at least one (`mermaid-diagrams` `references/c4-levels.md`); a sequence diagram per AC that crosses a container boundary or has a failure path that changes state | Zoom from context to code as far as the change reaches; show each such flow as the running system executes it |
+| Document | Required Diagrams |
+|----------|------------------|
+| PRD | Part dependency diagram (three or more parts, either depth) |
+| ADR | Option comparison diagram (when needed) |
+| Design Doc | The C1–C4 levels the change touches, at least one (`mermaid-diagrams` `references/c4-levels.md`); a sequence diagram per AC that crosses a container boundary or has a failure path that changes state |

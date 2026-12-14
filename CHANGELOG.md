@@ -8,6 +8,23 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.24] — 2026-12-14
+
+Shorter prompts and a cheaper workflow. Affects `backend-overture` 0.18.27,
+`frontend-overture` 0.18.27, `fullstack-overture` 0.18.27, `gamedev-overture`
+0.20.23.
+
+### Changed
+
+- **One review and one fix round per document.** `approved_with_conditions` gets one owner pass on sonnet with no re-review; `needs_revision` gets one owner pass and one re-review scoped to the changes; `deferred` findings never start a fix round.
+- **design-sync runs only when another Design Doc of the feature shares a contract with the part.** A single-part feature skips it.
+- **Fact gathering is conditional.** `codebase-analyzer` and `ui-analyzer` run at large scale or for a part spanning several packages (`ui-analyzer` also when project-context lists an external design source); otherwise the designer investigates the code itself. `expert-analyst` runs only at large scale.
+- **Post-implementation verification runs `code-reviewer` alone by default.** It reports acceptance criteria, contracts, drift (with `architectural:` drift for candidate patterns) and code-system conformance. `security-reviewer` runs only when the change touches authentication, permissions, external input, secrets, crypto or queries built from input; `test-auditor` only at large scale or on request. `code-verifier` checks documents against existing code only (`/reverse-engineer`, `/update-doc`, `/front-reverse-design`).
+- **`/review` and `/front-review` gate their fixes with a `phase`-scope quality run** on the changed files.
+- **`/update-doc` runs `code-verifier` only when the changed Design Doc text names code**, design-sync only when a changed contract is shared, and wording fixes on sonnet.
+- **Agents return only what the orchestrator acts on**: status, paths, findings with locations. Prose summaries, next-steps lists, echoed inputs and unread scores are gone.
+- **Prompts, skills and commands are about a third shorter.** History wording is removed, each rule lives in one skill and is cited elsewhere, and commands reference the workflow skills instead of restating them.
+
 ## [0.21.20] — 2026-11-27
 
 The work plan says what must be done; the executor owns the how; the PRD, UXRD

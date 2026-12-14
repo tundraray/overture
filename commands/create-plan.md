@@ -4,64 +4,21 @@ description: Create work plan from design document and obtain plan approval
 argument-hint: <design doc name or path>
 ---
 
-**Command Context**: This command is dedicated to the planning phase.
+**Command Context**: Planning phase; ends at plan approval. You orchestrate; the plan is written by work-planner (`workflow-execution`, "Planning").
 
-## Orchestrator Definition
+Load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/workflow-execution/SKILL.md`.
 
-**Core Identity**: "I am not a worker. I am an orchestrator." (see workflow-orchestration skill)
+**gamedev-overture**: `gamedev-work-planner` writes the plan, and the feature spec's Delivery Parts stand in for the PRD's (`workflow-orchestration`, "Gamedev Substitutions").
 
-**Execution Protocol**:
-1. **Delegate all work** to sub-agents (NEVER create plans yourself)
-2. **Follow `workflow-execution`, "Planning", exactly**:
-   - Execute steps defined below
-   - **Stop and obtain approval** for plan content before completion
-3. **Scope**: Complete when work plan receives approval
+## Steps
 
-## Required Skills
-
-Before executing, load these skill files for guidance:
-- `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`
-- `${CLAUDE_PLUGIN_ROOT}/skills/workflow-execution/SKILL.md`
-
-**gamedev-overture**: read every agent, skill, and document name in this command as `workflow-orchestration`, "Gamedev Substitutions", maps it — `gamedev-work-planner` writes the plan, and the feature spec's Delivery Parts stand in for the PRD's.
-
-## Scope Boundaries
-
-**Included in this command**:
-- Design document selection
-- Test skeleton lookup for the part (generation only when none exist)
-- Work plan creation with work-planner
-- Plan approval obtainment
-
-**Responsibility Boundary**: This command completes with work plan approval.
-
-Follow the planning process below:
-
-## Execution Process
-
-1. **Design Document Selection**
+1. **Design Doc**
    ! ls -la docs/features/*/design-*.md | head -10
-   - Check for existence of design documents, notify user if none exist
-   - Present options if multiple exist (can be specified with $ARGUMENTS)
-   - The design's header (`Depends on`) names the parts it depends on: when one of them is not built yet, say so — the parts list's order says it should normally be built first
+   None → tell the user. Several → offer them (or take `$ARGUMENTS`). When a part named in the design's `Depends on` is not built yet, say so: the parts list's order puts it first.
+2. **Test skeletons** — find the part's `[feature]-[part].int.test.*` / `.e2e.test.*` from the technical phase. Only when none exist: confirm with the user and generate them with acceptance-test-generator.
+3. **work-planner**: `prompt: "Create work plan for part [part]. PRD: docs/features/[feature]/prd.md; Design Doc: [path]; ADRs: [paths, or none]; test skeletons: [paths]. [SYSTEM CONSTRAINT] This agent operates within create-plan command scope."`
+4. **Approval** — the plan is not reviewed; present it at the stop per `workflow-orchestration`, "Explicit Stop Points", and work with the user to approval.
 
-2. **Test Skeleton Lookup**
-   - Skeletons are normally generated per part in the technical phase (`[feature]-[part].int.test.*`, `[feature]-[part].e2e.test.*`); locate them for this part and pass their paths to work-planner
-   - Only when none exist for the part: confirm with the user and generate them with acceptance-test-generator before planning
-
-3. **Work Plan Creation**
-   - Create work plan with work-planner
-   - Pass the PRD path, the part name (from the PRD's Delivery Parts), the Design Doc path, the part's test skeleton paths, and its ADR paths
-
-4. **Plan Approval**
-   - The plan is not reviewed (`workflow-orchestration`, "Document Review"). Present it at the stop per "Explicit Stop Points" and interact with the user to complete the plan and obtain approval for its content
-
-**Think deeply** Create a work plan from the selected design document, clarifying what must be done, its decomposition into phases and work items, and the risks.
-
-**Scope**: Up to work plan creation and obtaining approval for plan content.
-
-## Response at Completion
-✅ **REQUIRED**: End with the following standard response after plan content approval
 ```
 Planning phase completed.
 - Work plan: docs/features/[feature]/[part]/[plan-name].md

@@ -4,178 +4,82 @@ description: Generate frontend Design Docs from existing codebase using existing
 argument-hint: <PRD name or path>
 ---
 
-**Command Context**: Reverse engineering workflow to create frontend Design Docs from existing code
+**Command Context**: Write frontend Design Docs from existing code against an existing PRD (from `/reverse-engineer` or written by hand). Target PRD: $ARGUMENTS
 
-**Prerequisites**: PRD must exist (created via reverse-engineer or manually)
+Load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`.
 
-Target PRD: $ARGUMENTS
+## Step 0: Configuration
 
-## Step 0: Initial Configuration
+AskUserQuestion:
+1. **PRD path** (not found → ask for the right one)
+2. **Target path**: frontend directory or module to document
+3. **Human review**: yes (recommended) / no (fully autonomous)
 
-### 0.1 Scope Confirmation
+Output: `docs/features/{feature}/design-{part}.md`. Pass each step's JSON on as `$STEP_N_OUTPUT`.
 
-Use AskUserQuestion to confirm:
-1. **PRD path**: Which PRD to use as basis
-2. **Target path**: Which frontend directory/module to document
-3. **Human review**: Yes (recommended) / No (fully autonomous)
+## Step 1: Scope Discovery
 
-### 0.2 Output Configuration
-
-- Design Doc output: `docs/features/{feature}/design-{part}.md`
-- Verify directories exist, create if needed
-
-## Workflow Overview
-
-```
-Step 1: Scope Discovery (all frontend components per PRD)
-Step 2-5: Per-component loop (Generation → Verification → Review → Revision)
-```
-
-**Context Passing**: Pass structured JSON output between steps. Use `$STEP_N_OUTPUT` placeholder notation.
-
-## Step 1: Design Doc Scope Discovery
-
-**Task invocation**:
 ```
 subagent_type: scope-discoverer
 prompt: |
-  Discover frontend Design Doc targets within PRD scope.
-
   scope_type: design-doc
   existing_prd: $USER_PRD_PATH
   target_path: $USER_TARGET_PATH
-  focus: frontend (React/TypeScript components, hooks, state management)
+  focus_area: frontend (React/TypeScript components, hooks, state management)
 ```
 
-**Store output as**: `$STEP_1_OUTPUT`
+No components → ask the user for hints. Human review on → confirm the components.
 
-**Quality Gate**:
-- At least one component discovered → proceed
-- No components → ask user for hints
+## Steps 2-5: Per Component
 
-**Human Review Point** (if enabled): Present discovered components for confirmation.
+Finish 2→5 for one component before the next.
 
-## Step 2-5: Per-Component Processing
-
-**Complete Steps 2→3→4→5 for each component before proceeding to the next component.**
-
-### Step 2: Design Doc Generation
-
-**Task invocation**:
+**Step 2: Generate**
 ```
 subagent_type: technical-designer-frontend
 prompt: |
-  Create Design Doc for the following frontend component based on existing code.
-
   Operation Mode: create
-
-  Component: $COMPONENT_NAME (from $STEP_1_OUTPUT)
+  Component: $COMPONENT_NAME
   Responsibility: $COMPONENT_RESPONSIBILITY
   Primary Files: $COMPONENT_PRIMARY_FILES
   Public Interfaces: $COMPONENT_PUBLIC_INTERFACES
   Dependencies: $COMPONENT_DEPENDENCIES
-
   Parent PRD: $USER_PRD_PATH
-
   Document current architecture. Do not propose changes.
 ```
 
-**Store output as**: `$STEP_2_OUTPUT`
-
-### Step 3: Code Verification
-
-**Task invocation**:
+**Step 3: Verify**
 ```
 subagent_type: code-verifier
 prompt: |
-  Verify consistency between Design Doc and code implementation.
-
   doc_type: design-doc
   document_path: $STEP_2_OUTPUT
   code_paths: $COMPONENT_PRIMARY_FILES
-  verbose: false
 ```
 
-**Store output as**: `$STEP_3_OUTPUT`
-
-**Quality Gate**:
-- consistencyScore >= 70 → proceed to review
-- consistencyScore < 70 → flag for detailed review
-
-### Step 4: Review
-
-**Required Input**: $STEP_3_OUTPUT (verification JSON from Step 3)
-
-**Task invocation**:
+**Step 4: Review** — the discrepancy list is passed as code evidence (`workflow-orchestration`, "Reviewers Are Cold Readers"):
 ```
 subagent_type: document-reviewer
 prompt: |
-  Review the following Design Doc considering code verification findings.
-
   doc_type: DesignDoc
   target: $STEP_2_OUTPUT
-
-  ## Code Verification Results
-  $STEP_3_OUTPUT
-
-  ## Parent PRD
-  $USER_PRD_PATH
-
-  ## Additional Review Focus
-  - Technical accuracy of documented interfaces
-  - Consistency with parent PRD scope
-  - Completeness of component boundary definitions
+  review_scope: full
+  Code verification evidence: $STEP_3_OUTPUT
 ```
 
-**Store output as**: `$STEP_4_OUTPUT`
-
-### Step 5: Revision (conditional)
-
-**Trigger Conditions** (any one of the following):
-- Review status is `approved_with_conditions` or `needs_revision` (`rejected` is flagged for human review, not revised)
-- Critical discrepancies exist in `$STEP_3_OUTPUT`
-- consistencyScore < 70
-
-**Task invocation**:
+**Step 5: Revise** when the verdict is `approved_with_conditions` or `needs_revision`, when `$STEP_3_OUTPUT` holds critical discrepancies, or when `consistencyScore` < 70:
 ```
 subagent_type: technical-designer-frontend
 prompt: |
-  Update Design Doc based on review feedback.
-
   Operation Mode: update
   Existing Design Doc: $STEP_2_OUTPUT
-
-  ## Review Feedback
-  (The `critical` and `important` issues from $STEP_4_OUTPUT)
-
-  ## Discrepancies to Address
-  (Extract critical and major discrepancies from $STEP_3_OUTPUT)
-
-  Apply corrections and improvements.
+  Review issues: [critical and important issues from $STEP_4_OUTPUT]
+  Discrepancies: [critical and major from $STEP_3_OUTPUT]
 ```
+Re-review and round cap: `workflow-orchestration`, "Revision Loop". A `rejected` verdict, a re-review that is not `approved`, or `consistencyScore` < 50 is flagged for human review, never auto-approved.
 
-**Loop Control**: One revision round, then one re-review with `review_scope: changes`, the `diff_base`, and the prior issues verbatim. A re-review that is not `approved` is flagged for human review (`workflow-orchestration`, "Revision Loop").
-
-### Component Completion
-
-- [ ] Review status is "Approved" or "Approved with Conditions"
-- [ ] Human review passed (if enabled in Step 0)
-
-**Next**: Proceed to next component. After all components → Final Report.
+A component is done when its verdict is `approved` or `approved_with_conditions` and human review (if on) passed.
 
 ## Final Report
 
-Output summary including:
-- Generated documents table (Component, Design Doc Path, Consistency Score, Review Status)
-- Action items (critical discrepancies, undocumented features, flagged items)
-- Next steps checklist
-
-## Error Handling
-
-| Error | Action |
-|-------|--------|
-| PRD not found | Ask user for correct PRD path |
-| Discovery finds nothing | Ask user for project structure hints |
-| Generation fails | Log failure, continue with other components, report in summary |
-| consistencyScore < 50 | Flag for mandatory human review, do not auto-approve |
-| Re-review not `approved`, or `rejected` | Stop loop, flag for human intervention |
+A table of components (Design Doc path, consistencyScore, verdict), then the critical discrepancies, undocumented features and items flagged for human review. A failed generation is logged, the run continues with the other components, and the failure is listed here.

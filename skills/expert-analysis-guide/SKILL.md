@@ -9,27 +9,19 @@ description: Multi-perspective expert analysis framework for pre-design evaluati
 
 | Aspect | Expert Persona | Focus Areas |
 |--------|---------------|-------------|
-| Security | Security Architect | Authentication, authorization, data protection, OWASP Top 10, input validation, secrets management |
-| API Design | API Design Expert | Contracts, versioning strategy, error response formats, backward compatibility, pagination |
-| Architecture | Systems Architect | Layer boundaries, coupling analysis, dependency direction, module cohesion, separation of concerns |
-| Performance | Performance Engineer | Query optimization, caching strategy, bottleneck identification, resource management, scalability |
-| Data Modeling | Data Architect | Schema design, migrations, referential integrity, indexing strategy, data lifecycle |
-| Testability | Test Engineer | Test surface area, mockability, edge case identification, integration test boundaries |
-| Error Handling | Reliability Engineer | Failure modes, recovery strategies, observability, circuit breakers, graceful degradation |
-| UX Impact | UX Engineer | User-facing behavior changes, accessibility implications, loading states, error messaging |
+| Security | Security Architect | Authentication, authorization, data protection, OWASP Top 10, input validation, secrets |
+| API Design | API Design Expert | Contracts, versioning, error formats, compatibility, pagination |
+| Architecture | Systems Architect | Layer boundaries, coupling, dependency direction, cohesion |
+| Performance | Performance Engineer | Queries, caching, bottlenecks, resources, scalability |
+| Data Modeling | Data Architect | Schema, migrations, referential integrity, indexes, data lifecycle |
+| Testability | Test Engineer | Test surface, mockability, edge cases, integration test boundaries |
+| Error Handling | Reliability Engineer | Failure modes, recovery, observability, graceful degradation |
+| UX Impact | UX Engineer | User-facing behavior, accessibility, loading states, error messaging |
 
 ## Fan-Out Pattern (Parallel Spawning)
 
-### How the Orchestrator Selects Aspects
+Large scale only (`workflow-technical`, "Flow"). The orchestrator selects **3-5 aspects** (Aspect Selection Heuristics) from the requirements and affected files, and spawns one `expert-analyst` per aspect, **all in a single message** so they run in parallel:
 
-1. Examine the task requirements and affected files
-2. Select **3-5 aspects** most relevant to the task (see Aspect Selection Heuristics)
-3. Spawn one `expert-analyst` agent per selected aspect **in parallel** using the Task tool
-4. Each agent receives: aspect, expertPersona, taskContext, affectedFiles
-
-### Spawning Template
-
-For each selected aspect, the orchestrator calls:
 ```yaml
 subagent_type: expert-analyst
 description: "[Aspect] expert analysis"
@@ -37,50 +29,29 @@ prompt: |
   Aspect: [aspect name]
   Expert Persona: [persona name]
   Task Context: [requirement summary and scope]
-  Affected Files: [list of files from requirement-analyzer]
-  Design Constraints: [any known constraints]
-
-  Analyze the task from your expert perspective. Investigate actual project code, generate options with pros/cons, and provide a recommendation.
+  Affected Files: [files from requirement-analyzer]
+  Design Constraints: [known constraints]
 ```
-
-**All expert-analyst calls MUST be made in a single message** to enable parallel execution.
 
 ## Fan-In Synthesis (Merging Results)
 
-Merge the JSON responses; conflicts between experts become unresolved trade-offs carrying both perspectives, and issues raised by 2+ experts become cross-cutting concerns.
-
-### Synthesis Output Structure
+Merge the JSON responses: conflicts between experts become unresolved trade-offs carrying both perspectives; issues raised by 2+ experts and `interactionPoints` become cross-cutting concerns.
 
 ```yaml
 expertAnalysisSynthesis:
-  aspectsCovered: [list of aspects analyzed]
   keyRecommendations:
     - aspect: "Security"
-      recommendation: "..."
-      confidence: high|medium|low
-    - aspect: "Architecture"
       recommendation: "..."
       confidence: high|medium|low
   crossCuttingConcerns:
     - concern: "..."
       raisedBy: ["Security", "Architecture"]
-      impact: "..."
   unresolvedTradeoffs:
     - tradeoff: "..."
       perspectives: { "Performance": "...", "Security": "..." }
-  interactionPoints:
-    - between: ["API Design", "Data Modeling"]
-      issue: "..."
 ```
 
-### Passing to Technical Designer
-
-The synthesis is included in the technical-designer prompt as additional context:
-```
-Expert Analysis Results: [synthesis JSON]
-Consider these expert perspectives when creating the Design Doc.
-Unresolved trade-offs require explicit design decisions.
-```
+The synthesis goes into every part's technical-designer prompt as `Expert Analysis Results`; each unresolved trade-off needs an explicit design decision.
 
 ## Aspect Selection Heuristics
 
@@ -94,13 +65,8 @@ Unresolved trade-offs require explicit design decisions.
 | Refactoring / restructuring | Architecture, Testability, Error Handling |
 | External integration | Security, Error Handling, API Design, Testability |
 
-**Minimum**: Always include Architecture when the change crosses a component or layer boundary.
-**Maximum**: 5 aspects.
+Include Architecture when the change crosses a component or layer boundary; at most 5 aspects.
 
 ## Skip Conditions
 
-Expert Analysis Phase should be **skipped** when:
-
-- **Pure bug fix**: Root cause already identified, no design decisions needed
-- **Documentation-only changes**: No code impact
-- **Dependency updates**: Unless major version with breaking changes
+Skip expert analysis for a bug fix with a known root cause, documentation-only changes, and dependency updates other than a major version with breaking changes.

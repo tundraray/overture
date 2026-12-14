@@ -7,7 +7,7 @@ description: This skill provides language-agnostic coding principles for maintai
 
 ## Size Signals
 
-Sizes are signals to look again, not limits: past one, consider a split; keep the code as it is when splitting would make it harder to read.
+Sizes are signals, not limits: past one, consider a split unless it hurts readability.
 
 - **Parameters**: 3 or more → group related ones into an object
 - **Function length**: over ~50 lines
@@ -16,10 +16,10 @@ Sizes are signals to look again, not limits: past one, consider a split; keep th
 
 ## Code Hygiene
 
-- Delete code your change leaves unused; never comment code out (version control keeps it)
+- Delete code your change leaves unused; never comment code out
 - Comments explain "why" and known limitations; no history, no restating the code
 - Remove debug statements before committing
-- Errors are handled or propagated with context, never swallowed; fail fast (`ai-development-guide`, Fail-Fast Fallback Design Principles)
+- Errors are handled or propagated with context, never swallowed (`ai-development-guide`, Fail-Fast Fallback Design Principles)
 
 ## Security Principles
 

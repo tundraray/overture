@@ -4,189 +4,49 @@ description: Interactive codebase audit to find and remove dead code and suspici
 argument-hint: [scope path or keyword]
 ---
 
-**Command Context**: Interactive dead code detection and cleanup flow
+**Command Context**: Interactive dead-code detection and cleanup. You orchestrate code-explorer → user review → cleanup-executor, passing each step only the previous step's JSON.
 
 Target scope: $ARGUMENTS
 
-**Role**: Orchestrator
+## Step 1: Scan
 
-**Execution Method**:
-- Scanning → performed by code-explorer (undirected sweep)
-- Cleanup → performed by cleanup-executor
-
-Orchestrator invokes sub-agents and passes structured JSON between them.
-
-## Audit Flow Overview
-
-```
-Scope → code-explorer (sweep) → Interactive Review → Confirm → cleanup-executor → Report
-```
-
-**Context Separation**: Pass only structured JSON output to each step. Each step starts fresh with the JSON data only.
-
-## Execution Steps
-
-### Step 1: Scan (code-explorer)
-
-**Task tool invocation**:
 ```
 subagent_type: code-explorer
-prompt: query: what in this codebase is unused or dead?; breadth: thorough; scope_hint: [user-provided scope, if any]; exclude: node_modules, dist, build, vendor, .git
+prompt: query: what in this codebase is unused or dead?; breadth: thorough; scope_hint: [user scope, if any]; exclude: node_modules, dist, build, vendor, .git
 ```
 
-**Expected output**: `findings[]` (`id`, `category`, `name`, `files`, `confidence`, `signals`, `notRuledOut`) and `coverage`
+Returns `findings[]` (`id`, `category`, `name`, `files`, `confidence`, `signals`, `notRuledOut`) and `coverage`. Each finding needs `confidence` and `signals`; areas in `coverage.notSearched` are not "clean". Zero findings → report a clean codebase and exit.
 
-### Step 2: Scan Quality Check
+## Step 2: Interactive Review
 
-Review scanner output:
-
-**Quality Check** (verify JSON output contains):
-- [ ] `findings` array with at least one entry (or confirm codebase is clean)
-- [ ] Each finding has `confidence` and `signals`
-- [ ] `coverage` — areas in `notSearched` are not "clean"
-
-**If zero findings**: Report clean codebase to user and exit.
-
-### Step 3: Interactive Review
-
-Present findings to user **one at a time**, sorted by `confidence` (high first).
-
-For EACH item, use **AskUserQuestion** with the item context:
+One finding per AskUserQuestion, highest `confidence` first (up to 3 of the same category and confidence may share a question; never mix categories):
 
 ```
-Finding: [item.name]
-Category: [item.category]
-Confidence: [item.confidence]
-Files: [item.files]
-Evidence: [item.signals joined]
-Not ruled out: [item.notRuledOut joined, or "nothing"]
-
-What would you like to do with this finding?
+Finding: [name] — [category], confidence [confidence]
+Files: [files]
+Evidence: [signals]
+Not ruled out: [notRuledOut, or "nothing"]
 ```
 
-Options:
-- **Delete**: Approve for removal
-- **Deprecate**: Mark as deprecated (add deprecation comment, don't delete yet)
-- **Keep**: Confirmed in use, no action needed
-- **Unsure**: Skip for now, include in report for future review
+Options: **Delete**, **Deprecate** (mark, do not delete), **Keep** (in use), **Unsure** (defer). Then show the decisions grouped by these four.
 
-Track all decisions in a decisions list.
+## Step 3: Confirm Cleanup (mandatory stop)
 
-**Efficiency**: For items with the same category and confidence, you may group up to 3 related items in a single question. But never group items from different categories.
+AskUserQuestion: "Ready to proceed: create a safety branch `cleanup/audit-YYYY-MM-DD`, delete [N] files/exports, update imports in [M] consumer files." Options: **proceed**, **abort** (show the decisions and exit), **modify selections** (back to Step 2).
 
-### Step 4: Decision Report
+## Step 4: Clean Up
 
-After reviewing all items, present a summary to the user:
-
-```
-## Audit Decision Summary
-
-### Approved for Deletion ([count])
-- [item name] — [category] — [files]
-...
-
-### Marked as Deprecated ([count])
-- [item name] — [category] — [files]
-...
-
-### Kept ([count])
-- [item name] — reason confirmed in use
-...
-
-### Deferred ([count])
-- [item name] — needs future review
-...
-```
-
-### Step 5: Confirm Cleanup
-
-**This is a mandatory stop point.** Before any deletions, explicitly confirm with the user:
-
-Use **AskUserQuestion**:
-```
-Ready to proceed with cleanup. This will:
-- Create a safety branch (cleanup/audit-YYYY-MM-DD)
-- Delete [N] files/exports
-- Update imports in [M] consumer files
-
-Proceed with cleanup?
-```
-
-Options:
-- **Yes, proceed**: Execute cleanup
-- **No, abort**: Exit without changes
-- **Modify selections**: Return to Step 3
-
-If user selects "No, abort": Present the decision report and exit.
-
-### Step 6: Execute Cleanup (cleanup-executor)
-
-**Task tool invocation**:
 ```
 subagent_type: cleanup-executor
 prompt: Execute safe cleanup of confirmed dead code.
-
-Approved items: [JSON list of items marked "Delete"]
-Project root: [project root path]
-Build command: [detected or user-provided build command]
-Test command: [detected or user-provided test command]
+Approved items: [JSON of the "Delete" items]
+Project root: [path]
+Build command: [detected or user-provided]
+Test command: [detected or user-provided]
 ```
 
-**Expected output**: Branch name, files removed, imports updated, reverted items, build/test status
+Items marked **Deprecate** → task-executor in Fix Mode with `requiredFixes`: one `{location, issue: "deprecate", fix: "@deprecated <date> <reason>"}` per item.
 
-### Step 7: Handle Deprecations
+## Step 5: Report
 
-For items marked "Deprecate", invoke task-executor in Fix Mode with `requiredFixes`: one `{location, issue: "deprecate", fix: "@deprecated <date> <reason>"}` per item.
-
-### Step 8: Final Report
-
-Present comprehensive report to user:
-
-```
-## Audit Complete
-
-### Branch
-`cleanup/audit-YYYY-MM-DD`
-
-### Removed ([count])
-| File | Category | Status |
-|------|----------|--------|
-| [path] | [category] | Removed successfully |
-...
-
-### Reverted ([count])
-| File | Category | Reason |
-|------|----------|--------|
-| [path] | [category] | [failure reason] |
-...
-
-### Deprecated ([count])
-| File | Category |
-|------|----------|
-| [path] | [category] |
-...
-
-### Deferred for Future Review ([count])
-| File | Category | Suspicion |
-|------|----------|-----------|
-| [path] | [category] | [level] |
-...
-
-### Verification
-- Build: [pass/fail]
-- Tests: [pass/fail]
-
-### Next Steps
-- Review the `cleanup/audit-YYYY-MM-DD` branch
-- Merge when satisfied with changes
-- Re-run `/audit` periodically to catch new dead code
-```
-
-## Completion Criteria
-
-- [ ] Executed code-explorer as an undirected sweep and obtained findings
-- [ ] Reviewed each finding interactively with user
-- [ ] Obtained explicit confirmation before any deletions
-- [ ] Executed cleanup-executor for approved deletions
-- [ ] Handled deprecation markers for deferred items
-- [ ] Presented final report with verification status
+The branch; tables of removed, reverted (with reason), deprecated and deferred items (file, category); build and test status; next step: review and merge the branch.

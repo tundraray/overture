@@ -5,15 +5,9 @@ description: This skill governs planning and execution — work plan creation, b
 
 # Autonomous Execution Workflows
 
-Coordination mechanics belong to `workflow-orchestration`; the approved design arrives from `workflow-technical`. This skill covers everything from "we know what to build" to "it is built": planning the work, obtaining batch approval, and then running the loop that proceeds without asking permission.
-
-Planning lives here rather than with design because a plan is a schedule for doing the work, not a statement of what the work is. It also carries the only domain difference in this half of the workflow — the planner agent.
-
-Autonomy is delegated authority, not absence of limits. Every rule below exists because unbounded execution fails in a specific, observed way: it edits far more than intended, retries a broken approach indefinitely, or reports success on work it never verified.
+From an approved design (`workflow-technical`) to built code: planning, batch approval, and the autonomous loop. Shared mechanics live in `workflow-orchestration`.
 
 ## Planning
-
-Planning turns an approved design into a schedule the executor can follow, and ends at the authority boundary.
 
 ### Planner agent
 
@@ -41,7 +35,7 @@ Run for the current part, then repeat for the next part in the list:
 
 ### Batch approval is the authority boundary
 
-Everything before it is reviewed by a human; everything after runs autonomously until completion or escalation. Do not reach it with an unresolved question — after it, no one is asked again.
+After it the part runs autonomously until completion or escalation; do not reach it with an unresolved question.
 
 Small scale, and gamedev Prototype mode at any scale: `{planner}` writes a simplified plan with `design: none` whose work items cite the lite PRD's requirements (the lite feature spec on the gamedev path), batch approval is taken, and the loop runs. The parts list has one entry.
 
@@ -60,22 +54,11 @@ Execution resumes at the plan's first `### Phase N` that holds an unticked or `[
 
 ## Entry Conditions
 
-Autonomous mode starts after batch approval. Before entering the loop, verify the environment supports what it assumes.
-
-### Pre-Execution Environment Check
-
-**Principle**: verify subagents can complete their responsibilities.
-
-**Required environments**:
-- Commit capability (for the commit cycle)
-- Quality check tools and test runner (quality-fixer detects and escalates if missing)
-
-**If a critical environment is unavailable**: escalate with the specific missing component *before* entering autonomous mode — discovering it mid-loop wastes the approval and leaves partial work.
-**If the gap is detectable by a subagent**: proceed; the subagent escalates with fuller context than a pre-check can produce.
+Before entering the loop, check that commits are possible; when they are not, escalate before starting. Missing quality tools or test runner are quality-fixer's to detect and escalate.
 
 ### Authority Delegation
 
-Once the environment check passes, batch approval delegates authority to the subagents:
+Batch approval delegates authority to the subagents:
 
 | Agent | Delegated authority |
 |-------|---------------------|
@@ -88,15 +71,11 @@ The orchestrator itself gains no write authority: it still coordinates only.
 
 **Ask in the batch-approval question**, so the user approves the plan and its commit granularity together; `/build` and `/front-build` started on their own do the same.
 
-| Strategy | When to Commit | Best For |
-|----------|----------------|----------|
-| **per-phase** | After each phase completes | One commit per verified unit of work, easy rollback |
-| **per-feature** | Single commit after the feature run | Clean history, squash-like |
-| **manual** | User explicitly requests, between phases | Full control, interactive workflow |
-
-**Default**: `per-phase`.
-
-The strategy sets when `git commit` runs and commit message granularity.
+| Strategy | When to Commit |
+|----------|----------------|
+| **per-phase** (default) | After each phase completes |
+| **per-feature** | Single commit after the feature run |
+| **manual** | When the user asks, between phases |
 
 ## The Phase Cycle
 
@@ -143,35 +122,32 @@ Phases the plan joins with `Parallel with` run as one group. The orchestrator st
 | **per-feature** | `phase` scope at each phase end | One commit after the feature run |
 | **manual** | `phase` scope at each phase end | On request between phases, staged changes |
 
-A full suite at every phase end would run the same tests many times over one feature. The unit tests of the changed files catch what the phase broke; the single feature run covers cross-module and end-to-end behaviour.
-
 ## Post-Implementation Verification
 
-The phase cycle checks each phase in isolation. It cannot detect drift between the finished implementation and the Design Doc, nor assess the security posture of the change set as a whole. After **all** phase cycles finish — before the completion report — run a whole-implementation pass.
+After **all** phase cycles of the part finish — before the completion report — one whole-implementation pass checks the code against the Design Doc. The phase cycle checks each phase in isolation and cannot see drift across the part.
 
-**Invoke the verifiers in parallel** (single message, four Agent calls):
+**Verifiers** (in parallel, one message, when more than one runs):
 
-| Verifier | Inputs |
-|----------|--------|
-| `code-verifier` | `doc_type: design-doc`, Design Doc path, `code_paths`: the part's file list; it reads `docs/code-system/` itself when the project has one |
-| `code-reviewer` | `Design Doc Path`, `Implementation Files`: the part's file list, `Code System Path: docs/code-system/` when it exists, `Review Mode: architecture` — conformance of the code to the cited patterns and the codebase |
-| `security-reviewer` | Design Doc path, the part's file list |
-| `test-auditor` | `testPaths`: the test files in the part's file list; Design Doc path |
+| Verifier | Runs | Inputs |
+|----------|------|--------|
+| `code-reviewer` | always | `Design Doc Path`, `Implementation Files`: the part's file list, `Code System Path: docs/code-system/` when it exists — acceptance criteria, contracts, drift, code-system conformance |
+| `security-reviewer` | only when the part's files touch authentication, authorization or permissions, an entry point that takes external input (route, handler, form, file upload, webhook), secrets or credentials, crypto, or queries built from input | Design Doc path, the part's file list |
+| `test-auditor` | only at large scale, or when the user asks | `testPaths`: the test files in the part's file list; Design Doc path |
 
-**The part's file list** is the union of `filesModified` and `testsAdded` from this run's phase results, committed or not, plus, for this part's phases completed before this run, the `Files changed:` lists in their Investigation Notes (a resumed `/build` has no earlier results in context). A `git diff` against `main` misses uncommitted work under `per-feature` and `manual`, is empty on `main` itself, and from the second part on carries the first part's code into a check against the wrong Design Doc.
+**The part's file list** is the union of `filesModified` and `testsAdded` from this run's phase results, committed or not, plus, for this part's phases completed before this run, the `Files changed:` lists in their Investigation Notes (a resumed `/build` has no earlier results in context). Not a `git diff` against `main`: it misses uncommitted work and, from the second part on, carries the first part's code into a check against the wrong Design Doc.
 
-**Small scale** (and gamedev Prototype mode) has no Design Doc: `code-verifier` runs with `doc_type: prd` against the lite PRD (skipped on the gamedev path — the lite feature spec is not a `code-verifier` document type), `code-reviewer`, `security-reviewer` and `test-auditor` take the lite PRD or feature spec in place of the Design Doc, and Fix Mode below receives the same path.
+**Small scale** (and gamedev Prototype mode) has no Design Doc: the verifiers take the lite PRD (gamedev: the lite feature spec) in its place, and Fix Mode below receives the same path.
 
-**`test-auditor` is advisory, never a gate.** Its findings are never dispatched to `task-executor`: deleting or merging an existing test is the user's decision. A `bloated` verdict goes into the completion report as a table of `merge` / `drop` / `move` rows with their reasons, plus the `gaps` list, and the user decides which to apply.
+**`test-auditor` is advisory, never a gate.** Its findings are never dispatched to `task-executor`: deleting or merging an existing test is the user's decision. A `bloated` verdict goes into the completion report as `merge` / `drop` / `move` rows with their reasons, plus the `gaps` list.
 
-`drift` means the code moved past the document (code-verifier: "document update needed") — it goes to the completion report, not to the executor. A document is updated for it only under `workflow-orchestration`, "One change, one round across documents".
+**Drift** (code-reviewer's `drift`: the code moved past the document) goes to the completion report, not to the executor. A document is updated for it only under `workflow-orchestration`, "One change, one round across documents".
 
-**Candidate patterns.** The completion report lists, under one heading, code-verifier's `drift` whose `classification` begins `architectural:` and code-reviewer's `candidatePatterns`. The user confirms which become catalogue entries; each confirmed one goes to the technical designer through `/update-doc` (code system) after the completion report, outside the autonomous run. A candidate is not a defect: it is never dispatched to Fix Mode, and nothing in the run writes to `docs/code-system/`.
+**Candidate patterns.** The completion report lists, under one heading, code-reviewer's `drift` entries whose `classification` begins `architectural:` and its `candidatePatterns`. The user confirms which become catalogue entries; each confirmed one goes to the technical designer through `/update-doc` (code system) after the completion report, outside the autonomous run. A candidate is never dispatched to Fix Mode, and nothing in the run writes to `docs/code-system/`.
 
-**Fix cycle** (a verifier returned a finding of the types in step 1 — maximum 2 cycles; a `security-reviewer` `blocked` goes to the user; when the failures hold nothing to fix, e.g. only `drift`, skip it and report the verdict and drift in the completion report):
+**Fix cycle** (maximum 2 cycles; a `security-reviewer` `blocked` goes to the user; when the findings hold nothing to fix, skip it and report them):
 
-1. `task-executor` in **Fix Mode** with `requiredFixes`: from the verifiers, as returned, only code-verifier's `gap` and `conflict` discrepancies, security-reviewer's `confirmed_risk` and `defense_gap` findings, and code-reviewer's `duplicate-block`, `boundary-violation` and `pattern-mismatch` issues — every other finding goes to the completion report, and a finding with no code location (code-verifier's `codeLocation: null`) goes to the user, not to the executor. With them, `Design Doc: [path]` (small scale: the lite PRD or feature spec) — no plan phase; Fix Mode takes its file scope from the fix locations and ticks nothing
-2. `quality-fixer` with `phase` scope and `changedFiles` = the files the fix changed → commit per strategy. Then re-run a verifier only on the fix locations, and only where the fix was not mechanical: a rename or a moved block needs no second opinion, a changed behaviour does
+1. `task-executor` in **Fix Mode** with `requiredFixes`, as returned: code-reviewer's `unfulfilledItems` and its `duplicate-block`, `boundary-violation` and `pattern-mismatch` issues, and security-reviewer's `confirmed_risk` and `defense_gap` findings — every other finding goes to the completion report, and a finding with no code location goes to the user. With them, `Design Doc: [path]` (small scale: the lite PRD or feature spec) — no plan phase; Fix Mode takes its file scope from the fix locations and ticks nothing. A fix that changes no interface or contract runs as a small edit (`workflow-orchestration`, "Model for Small Edits")
+2. `quality-fixer` with `phase` scope and `changedFiles` = the files the fix changed → commit per strategy. Then re-run a verifier only on the fix locations, and only where the fix changed behaviour; a rename or a moved block needs no second look
 
 After cycle 2, escalate every remaining finding.
 
@@ -226,7 +202,7 @@ These numeric thresholds MUST trigger immediate orchestrator action. They are no
 
 ## Completion Report
 
-The run ends with a completion report; reporting completion over an unverified item removes the reader's reason to look, so the report names every gap. It states:
+The run ends with a completion report that names every gap:
 
 - What was built and what was verified; any phase left unticked, uncommitted (under `manual`, and under `per-feature` on a part that is not the last, the changes are in the working tree) or escalated
 - Verification findings still open after cycle 2, and `security-reviewer` notes from an `approved_with_notes` verdict

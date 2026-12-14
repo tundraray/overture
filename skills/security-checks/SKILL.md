@@ -7,112 +7,22 @@ description: Security patterns and detection rules for automated code review. Au
 
 ## Stable Detection Patterns
 
-These patterns have low false-positive rates and rarely change. Apply consistently across all reviews.
-
-### 1. Hardcoded Credentials
-
-**Detection**: API keys, passwords, tokens, secrets embedded in source code.
-
-**Search patterns**: String literals matching `password`, `secret`, `api_key`, `token`, `apiKey`, `API_KEY`, `Bearer`, `Basic` followed by base64-like strings, AWS access key patterns (`AKIA...`), private key headers (`-----BEGIN`).
-
-**Severity**: Critical (always blocked)
-
-### 2. SQL Injection
-
-**Detection**: User input concatenated into SQL queries instead of parameterized queries.
-
-**Search patterns**: String concatenation or template literals containing SQL keywords (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `WHERE`) with variable interpolation.
-
-**Severity**: Critical
-
-### 3. Cross-Site Scripting (XSS)
-
-**Detection**: Unescaped user input rendered in HTML output.
-
-**Search patterns**: `innerHTML`, `dangerouslySetInnerHTML`, `document.write`, `eval()` with user-controlled input, template literals in HTML context without sanitization.
-
-**Severity**: High
-
-### 4. Path Traversal
-
-**Detection**: User input used in file system paths without sanitization.
-
-**Search patterns**: `fs.readFile`, `fs.writeFile`, `path.join`, `path.resolve` with user-controlled segments, presence of `../` in path inputs without validation. A containment check written as a bare `resolved.startsWith(allowedDir)` also admits a sibling such as `/data-evil`; it needs `allowedDir + path.sep`.
-
-**Severity**: High
-
-### 5. Insecure Deserialization
-
-**Detection**: Deserializing data from untrusted sources without validation.
-
-**Search patterns**: `JSON.parse` on external input without schema validation, `eval()` for data parsing, `unserialize` on user data, YAML loaded with an unsafe loader (PyYAML `yaml.load` without `SafeLoader`, js-yaml before v4 `load`; use `yaml.safe_load` / js-yaml v4 `load`).
-
-**Severity**: High
-
-### 6. Weak Cryptography
-
-**Detection**: Use of deprecated or weak cryptographic algorithms for security purposes.
-
-**Search patterns**: `MD5`, `SHA1` used for password hashing or security tokens, `DES`, `3DES`, `RC4` for encryption, `ECB` mode, symmetric keys below 128 bits.
-
-**Fix**: passwords with bcrypt (cost 12) or argon2; encryption with `aes-256-gcm` and a fresh IV.
-
-**Severity**: High (passwords), Medium (other uses)
-
-### 7. Server-Side Request Forgery (SSRF)
-
-**Detection**: User-controlled URLs used in server-side HTTP requests.
-
-**Search patterns**: `fetch`, `axios`, `http.get`, `request` with user-provided URL or hostname, URL construction from user input without allowlist validation.
-
-**Severity**: High
-
-### 8. Open Redirects
-
-**Detection**: User-controlled redirect targets without validation.
-
-**Search patterns**: `res.redirect`, `window.location`, `location.href` with user input, `returnUrl`, `redirectTo`, `next` parameters used directly.
-
-**Fix**: resolve the target against the app's own origin (`new URL(target, APP_ORIGIN)`) and redirect only when `url.origin === APP_ORIGIN`. A naive `startsWith('/')` check lets `//evil.com` through.
-
-**Severity**: Medium
+1. **Hardcoded Credentials** (Critical, always blocked): API keys, passwords, tokens, secrets in source. Search: string literals with `password`, `secret`, `api_key`, `token`, `apiKey`, `API_KEY`; `Bearer` or `Basic` followed by base64-like strings; AWS access keys (`AKIA...`); private key headers (`-----BEGIN`).
+2. **SQL Injection** (Critical): user input concatenated into SQL instead of parameters. Search: string concatenation or template literals with SQL keywords (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `WHERE`) and interpolated variables.
+3. **Cross-Site Scripting** (High): unescaped user input in HTML. Search: `innerHTML`, `dangerouslySetInnerHTML`, `document.write`, `eval()` with user-controlled input, unsanitized template literals in HTML context.
+4. **Path Traversal** (High): user input in file system paths. Search: `fs.readFile`, `fs.writeFile`, `path.join`, `path.resolve` with user-controlled segments; `../` in path inputs without validation. A bare `resolved.startsWith(allowedDir)` also admits a sibling such as `/data-evil`; it needs `allowedDir + path.sep`.
+5. **Insecure Deserialization** (High): untrusted data deserialized without validation. Search: `JSON.parse` on external input without schema validation, `eval()` for parsing, `unserialize` on user data, YAML through an unsafe loader (PyYAML `yaml.load` without `SafeLoader`, js-yaml before v4 `load`; use `yaml.safe_load` / js-yaml v4 `load`).
+6. **Weak Cryptography** (High for passwords, Medium otherwise): `MD5`, `SHA1` for password hashing or security tokens; `DES`, `3DES`, `RC4`, `ECB` mode; symmetric keys below 128 bits. Fix: passwords with bcrypt (cost 12) or argon2; encryption with `aes-256-gcm` and a fresh IV.
+7. **Server-Side Request Forgery** (High): user-controlled URLs in server-side requests. Search: `fetch`, `axios`, `http.get`, `request` with a user-provided URL or hostname; URLs built from user input without an allowlist.
+8. **Open Redirects** (Medium): `res.redirect`, `window.location`, `location.href` with user input; `returnUrl`, `redirectTo`, `next` parameters used directly. Fix: resolve against the app's origin (`new URL(target, APP_ORIGIN)`) and redirect only when `url.origin === APP_ORIGIN`; `startsWith('/')` lets `//evil.com` through.
 
 ## Trend-Sensitive Patterns
 
-These patterns require awareness of current threats. Use WebSearch to verify latest advisories when reviewing.
+Verify current advisories with WebSearch.
 
-### 9. Dependency Vulnerabilities
-
-**Detection**: Known CVEs in project dependencies.
-
-**Action**: Check `package.json`, `requirements.txt`, `go.mod`, or equivalent against recent advisories.
-
-**WebSearch queries**:
-- "[package-name] CVE [current-year]"
-- "[package-name] security advisory"
-- "npm audit [package-name]"
-
-**Severity**: Varies by CVE (Critical to Low)
-
-### 10. API Key Exposure
-
-**Detection**: API keys, tokens, or secrets accessible in client-side code or git history.
-
-**Search patterns**:
-- Keys in client-side bundles (files under `public/`, `static/`, client-side imports)
-- Keys committed to git history (`git log -p --all -S "API_KEY"`)
-- Keys in `.env` files committed to repository
-- Environment variables prefixed with `NEXT_PUBLIC_`, `VITE_`, `REACT_APP_` containing secrets
-
-**Severity**: Critical (production keys), High (development keys)
-
-### 11. JWT Misconfigurations
-
-**Detection**: Insecure JWT implementation patterns.
-
-**Search patterns**: `algorithm: "none"`, `algorithms: ["HS256", "none"]`, missing `expiresIn`, symmetric secrets < 256 bits, `verify: false`, missing audience/issuer validation.
-
-**Severity**: Critical (algorithm none), High (weak secret/no expiry)
+9. **Dependency Vulnerabilities** (Critical to Low by CVE): check `package.json`, `requirements.txt`, `go.mod` or equivalent. Queries: `"[package-name] CVE [current-year]"`, `"[package-name] security advisory"`, `"npm audit [package-name]"`.
+10. **API Key Exposure** (Critical for production keys, High for development): keys in client bundles (`public/`, `static/`, client-side imports), in git history (`git log -p --all -S "API_KEY"`), in committed `.env` files, or in `NEXT_PUBLIC_`, `VITE_`, `REACT_APP_` variables.
+11. **JWT Misconfigurations** (Critical for `none`, High for weak secret or no expiry): `algorithm: "none"`, `algorithms: ["HS256", "none"]`, missing `expiresIn`, symmetric secrets under 256 bits, `verify: false`, missing audience/issuer validation.
 
 ## Severity Classification Guide
 

@@ -5,27 +5,19 @@ description: This skill should be used when the user asks to "analyze this task"
 
 # Task Analyzer
 
-Provides metacognitive task analysis and skill selection guidance.
-
 ## Skills Index
 
-### Skills Index Reference
-
-Load skills metadata from the project-local `skills-index.yaml` for tag-based matching. Use the `tags` field to match against task keywords and the `typical-use` field to validate relevance.
-
-The skills-index.yaml is a **project-local file** maintained by the `/sync-skills` command at `.claude/skills/task-analyzer/references/skills-index.yaml`. It is NOT inside the plugin — each project maintains its own copy.
-
-A default template is bundled with the plugin at **[skills-index.yaml](${CLAUDE_PLUGIN_ROOT}/skills/task-analyzer/references/skills-index.yaml)** as a starting point. Run `/sync-skills` to generate or update the local version.
+Read the project-local index `.claude/skills/task-analyzer/references/skills-index.yaml` (built by `/sync-skills` from the bundled default **[skills-index.yaml](${CLAUDE_PLUGIN_ROOT}/skills/task-analyzer/references/skills-index.yaml)**). Match task keywords against `tags`; check relevance against `typical-use`.
 
 ## Task Analysis Process
 
 ### 1. Understand Task Essence
 
-Record the fundamental purpose beyond the surface request (`essence`).
+Record the fundamental purpose behind the surface request (`essence`).
 
 ### 2. Estimate Task Scale
 
-File count is one signal, not the deciding rule — a two-file change that breaks a public contract carries more risk than a six-file rename. Evaluate every axis and select the **highest** scale triggered by any observed axis.
+The scale is the **highest** level any axis triggers; file count alone never decides it.
 
 | Axis | Small | Medium | Large |
 |------|-------|--------|-------|
@@ -35,90 +27,65 @@ File count is one signal, not the deciding rule — a two-file change that break
 | Boundaries | One local module/component | Multiple modules in one layer | Cross-layer, cross-service, or external-system boundary |
 | Decision risk (`decisionRisk`) | Existing pattern applies directly | One bounded technical decision; complex logic (3+ interacting state variables, 5+ coordinated async operations) or a new pattern | Architecture, security, compliance, or irreversible operational decision |
 
-Record which axis determined the final scale in `scaleRationale.decidingAxis`. A high file count caused only by mechanical generated-file updates may be reduced when repository evidence proves the change has one behavior and one verification path — record that evidence.
+Record the axis that set the scale in `scaleRationale.decidingAxis`. A file count inflated only by mechanical generated-file updates may be discounted when repository evidence shows one behavior and one verification path — record that evidence.
+
+An axis that cannot be assessed is `unknown`; take the highest scale the observed evidence supports. When an unknown could raise the scale **and** change the required workflow, stop and ask for the exact evidence or user decision — assuming the lower scale skips required documents.
 
 ### 3. Identify Task Type
 
-| Type | Characteristics | Key Skills |
-|------|-----------------|------------|
-| implementation | New code or user-visible behavior | coding-principles, testing-principles |
-| fix | Defect or regression resolution | ai-development-guide, testing-principles |
-| refactoring | Behavior-preserving structure improvement | coding-principles, ai-development-guide |
-| design | Architecture or contract decisions | documentation-criteria, implementation-approach |
-| quality | Testing, review, verification | testing-principles, integration-e2e-testing |
-| documentation | PRD, ADR, Design Doc, UXRD, plan, or instruction content | documentation-criteria |
-| investigation | Evidence gathering without implementation | project-context plus the domain skill from the index |
-| migration | Data, schema, API, dependency, or runtime transition | implementation-approach, documentation-criteria |
-| operations | Environment, deployment, or runtime operation | technical-spec plus the domain skill from the index |
-| security | Security design or review | security-checks plus the implementation-domain skill |
-| skill | Skill creation, prompt-quality review, or skill metadata change | skill-optimization, llm-friendly-context |
+Type (what it covers) → key skills:
 
-When multiple types apply, return the primary type that owns the requested outcome and list the rest in `secondaryTypes`.
+- implementation (new code or user-visible behavior) → coding-principles, testing-principles
+- fix (defect or regression) → ai-development-guide, testing-principles
+- refactoring (behavior-preserving structure change) → coding-principles, ai-development-guide
+- design (architecture or contract decisions) → documentation-criteria, implementation-approach
+- quality (testing, review, verification) → testing-principles, integration-e2e-testing
+- documentation (PRD, ADR, Design Doc, UXRD, plan, instructions) → documentation-criteria
+- investigation (evidence without implementation) → project-context + the domain skill
+- migration (data, schema, API, dependency or runtime transition) → implementation-approach, documentation-criteria
+- operations (environment, deployment, runtime) → technical-spec + the domain skill
+- security (security design or review) → security-checks + the implementation-domain skill
+- skill (skill creation, prompt review, skill metadata) → skill-optimization, llm-friendly-context
+
+When several apply, the primary type owns the requested outcome; list the rest in `secondaryTypes`. When the requested outcome is ambiguous, record the exact decision needed rather than guessing.
 
 ### 4. Tag-Based Skill Matching
 
-Extract relevant tags from task description and match against the project-local `skills-index.yaml`.
-
-### 5. Implicit Relationships
-
-Consider hidden dependencies:
-
-| Task Involves | Also Include |
-|---------------|--------------|
-| Frontend | typescript-rules, typescript-testing |
-| API/Integration | integration-e2e-testing |
+Match tags extracted from the task against the index. Also include `typescript-rules` and `typescript-testing` for frontend work, `integration-e2e-testing` for API/integration work. Every selected skill must exist in the index, with a reason tied to this task and its `sections` copied from the index, not invented.
 
 ## Output Format
 
-Return structured analysis with skill metadata from the project-local `skills-index.yaml`:
-
 ```yaml
 taskAnalysis:
-  essence: <string>  # Fundamental purpose identified
+  essence: <string>
   type: <implementation|fix|refactoring|design|quality|documentation|investigation|migration|operations|security|skill>
-  secondaryTypes: [<type>, ...]  # Other applicable types; empty when only one applies
+  secondaryTypes: [<type>, ...]
   scale: <small|medium|large>
   estimatedFiles: <number>
   scaleRationale:
     decidingAxis: <files|outcomes|contracts|boundaries|decisionRisk>
-    evidence: <string>  # What was observed that set this scale
-  tags: [<string>, ...]  # Extracted from task description
+    evidence: <string>
+  tags: [<string>, ...]
 
 selectedSkills:
-  - skill: <skill-name>  # From skills-index.yaml
+  - skill: <skill-name>
     priority: <high|medium|low>
-    reason: <string>  # Why this skill was selected
-    # Pass through metadata from skills-index.yaml
-    tags: [...]
-    typical-use: <string>
-    size: <small|medium|large>
-    sections: [...]  # All sections from yaml, unfiltered
+    reason: <string>
+    sections: [...]  # all sections from the index; choose among them after reading the SKILL.md
 ```
-
-**Note**: Section selection (choosing which sections are relevant) is done after reading the actual SKILL.md files.
-
-## Process Gates
-
-1. **Intent gate**: proceed to scale estimation once `essence`, primary `type`, and any `secondaryTypes` are recorded. When the requested outcome is ambiguous, record the exact outcome decision required rather than guessing.
-2. **Scale gate**: proceed to skill matching once every scale axis has observed, inferred, or `unknown` evidence and `scaleRationale.decidingAxis` is set.
-3. **Selection gate**: finalize once every selected skill exists in `skills-index.yaml`, has a reason tied to this task, and its metadata is copied rather than invented.
-
-When estimated file count or a material contract/boundary decision is unknown, classify it as `unknown` and use the highest scale supported by observed evidence. When an unknown could raise the scale **and** would change the required workflow, stop and request the exact repository evidence or user decision needed — silently assuming the lower scale skips the documents that the higher scale requires.
 
 ## Metacognitive Question Design
 
-Generate 3-5 questions according to task nature:
+Generate 3-5 questions focused by task type:
 
-| Task Type | Question Focus |
-|-----------|----------------|
-| implementation | Design validity, edge cases, performance |
-| fix | Root cause (5 Whys), impact scope, regression testing |
-| refactoring | Current problems, target state, phased plan |
-| design | Requirement clarity, future extensibility, trade-offs |
-| quality | Coverage gaps, what a passing suite would still miss |
-| documentation | Audience, decisions the reader must be able to make, staleness risk |
-| investigation | What evidence would settle the question, what would falsify the leading hypothesis |
-| migration | Rollback path, dual-running window, data-loss and ordering risk |
-| operations | Blast radius, observability during the change, recovery procedure |
-| security | Trust boundaries, input sources, what an attacker gains from each failure |
-| skill | Whether the knowledge is project-specific or general, and what triggers it at runtime |
+- implementation: design validity, edge cases, performance
+- fix: root cause (5 Whys), impact scope, regression test
+- refactoring: current problems, target state, phased plan
+- design: requirement clarity, extensibility, trade-offs
+- quality: coverage gaps, what a passing suite would still miss
+- documentation: audience, decisions the reader must make, staleness risk
+- investigation: what evidence settles the question, what falsifies the leading hypothesis
+- migration: rollback path, dual-running window, data-loss and ordering risk
+- operations: blast radius, observability during the change, recovery
+- security: trust boundaries, input sources, what an attacker gains from each failure
+- skill: project-specific or general knowledge, what triggers it at runtime
