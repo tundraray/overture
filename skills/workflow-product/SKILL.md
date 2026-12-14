@@ -5,11 +5,7 @@ description: This skill governs the product phase of a workflow — turning a re
 
 # Product Phase
 
-The product phase answers **what to build and why**. It ends when the requirements, business value, and user experience are agreed — before anyone decides how to build it.
-
-Mechanics common to every phase — how to invoke subagents, response contracts, delegation boundaries, file ownership — live in the `workflow-orchestration` skill. Technical design picks up where this phase stops: see `workflow-technical`.
-
-Keeping the phases separate is what stops a solution from being chosen before the problem is agreed. A Design Doc written while requirements are still moving encodes assumptions nobody signed off on.
+The product phase answers **what to build and why**, and ends when requirements and user experience are agreed. Shared mechanics live in `workflow-orchestration`; technical design follows in `workflow-technical`.
 
 ## Scope
 
@@ -25,24 +21,13 @@ Locate any existing PRD or UXRD for this feature (glob `docs/features/*/prd.md`,
 
 The flow is the same shape at every scale — a PRD is always written — and differs in the PRD's depth (`documentation-criteria`, "PRD depth") and in whether a UXRD follows. Scale comes from `task-analyzer`'s five-axis assessment, not from file count alone — see `workflow-orchestration`, "Scale Determination".
 
-### Large scale
+### Large and medium scale
 
-1. **requirement-analyzer** → requirement analysis + check for an existing PRD + preliminary part proposal
+1. **requirement-analyzer** → requirement analysis + check for an existing PRD + part proposal (at medium, rarely more than two parts)
    **[Stop: requirement confirmation / question handling]**
-2. **prd-creator** (`depth: full`) → PRD creation (update when one exists; new creation with thorough investigation when not), including the **Delivery Parts** section that refines the proposal, then its review
+2. **prd-creator** (`depth: full` at large, `lite` at medium; `update` when a PRD already covers the feature) → PRD with the **Delivery Parts** section that refines the proposal, then its review
    **[Stop: PRD approval — includes the parts split]**
-3. **ux-designer** → UXRD creation (when the work has a UI surface), creating or extending the project design system in `docs/design-system/` with it, then its review
-   **[Stop: UXRD approval — includes the design-system files it touched]**
-
-→ hand off to `workflow-technical`
-
-### Medium scale
-
-1. **requirement-analyzer** → requirement analysis + check for an existing PRD + part proposal (rarely more than two parts)
-   **[Stop: requirement confirmation / question handling]**
-2. **prd-creator** (`depth: lite`, or `update` when a PRD already covers the feature) → PRD with Delivery Parts, then its review
-   **[Stop: PRD approval — includes the parts split]**
-3. **ux-designer** → UXRD creation (when the work has a UI surface), creating or extending the project design system in `docs/design-system/` with it, then its review
+3. **ux-designer** → UXRD (when the work has a UI surface), creating or extending the project design system in `docs/design-system/` with it, then its review
    **[Stop: UXRD approval — includes the design-system files it touched]**
 
 → hand off to `workflow-technical`
@@ -56,7 +41,7 @@ The flow is the same shape at every scale — a PRD is always written — and di
 
 No UXRD, no technical documents → `workflow-execution` for a simplified plan.
 
-A lite PRD for a two-file fix is a page, not a ceremony: it is where the acceptance criterion and the part name live, and the plan's work items cite it.
+A lite PRD for a two-file fix is a page: the acceptance criterion and the part name, which the plan's work items cite.
 
 ## Parts
 
@@ -66,7 +51,7 @@ Present the split as a decision at the PRD stop, not as a line in a summary: nam
 
 ## Stop Points
 
-Every stop in this phase is a genuine decision gate, not a status update. Use `AskUserQuestion` so the choice is structured. Each document is reviewed after its author returns and before its stop, and the stop shows the verdict and the findings still open — see `workflow-orchestration`, "Document Review" and "Explicit Stop Points".
+Review, revision and the stop itself: `workflow-orchestration`, "Document Review", "Revision Loop" and "Explicit Stop Points". The owners in this phase are `prd-creator` (PRD) and `ux-designer` (UXRD).
 
 | Stop | After | What the user decides |
 |------|-------|----------------------|
@@ -80,22 +65,14 @@ When `requirement-analyzer` reports a `decidingAxis` other than `files`, state i
 
 ## Requirement Changes
 
-Requirements change mid-flow. Detecting that early is cheaper than discovering it during implementation.
-
 **Stop the flow and return to requirement-analyzer** when a user response matches `workflow-orchestration`, "Requirement Change Detection During Flow", or contains:
 - A change to which parts exist or what they cover — a PRD change, through `prd-creator` in `update` mode and PRD re-approval
 
 Restart from `requirement-analyzer` with the integrated requirements rather than patching the current document. A change that arrives during execution is applied as `workflow-execution`, "Resuming after a stop that changes documents", describes. Two things survive a restart: an already implemented part is **frozen** (its code is committed; a change to it is a new feature), and a part whose requirements the change does not touch keeps its approved design.
 
-## Revision Loop
-
-Verdict handling, the two-review cap, re-review scope, and the one-round rule for a change that touches several documents are defined once in `workflow-orchestration`, "Revision Loop". The owners in this phase are `prd-creator` for a PRD, `ux-designer` for a UXRD.
-
 ## Handoff to `workflow-technical`
 
-The technical phase cannot recover a missing product decision, it can only guess at one, so the phase hands over once the requirements are confirmed, the PRD (and the UXRD, when the work has a UI surface) is approved, and every open question is written down.
-
-**Handoff payload** — concrete paths, not a summary:
+The phase hands over once the requirements are confirmed, the PRD (and the UXRD, when the work has a UI surface) is approved, and every open question is written down. **Payload** — paths, not a summary:
 
 | Item | Form |
 |------|------|

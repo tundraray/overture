@@ -122,11 +122,8 @@ skills:
       - "Scale Determination and Document Requirements"
       - "How to Call Subagents"
       - "Structured Response Specification"
-      - "Handling Requirement Changes"
       - "Workflow Phases"
       - "Autonomous Execution Mode"
-      - "Main Orchestrator Roles"
-      - "Required Dialogue Points with Humans"
 
   project-context:
     skill: "project-context"
@@ -312,7 +309,6 @@ skills:
       - "Parts"
       - "Stop Points"
       - "Requirement Changes"
-      - "Revision Loop"
       - "Handoff to `workflow-technical`"
 
   workflow-technical:
@@ -323,9 +319,7 @@ skills:
     sections:
       - "Domain Independence"
       - "Flow"
-      - "Why Fact Gathering Precedes Design"
       - "Stop Points"
-      - "Revision Loop"
       - "Part Sequencing"
       - "Handoff to `workflow-execution`"
 

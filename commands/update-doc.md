@@ -16,8 +16,8 @@ This command orchestrates the update of existing design documents. It NEVER edit
 2. Document type and layer determination
 3. Change clarification (STOP for user input)
 4. Document update via layer-appropriate agent
-5. Code verification via code-verifier (Design Doc only), review via document-reviewer (skipped for a wording or detail fix), then approval (STOP for approval)
-6. Consistency verification via design-sync (STOP if Design Doc)
+5. Code verification via code-verifier (Design Doc changes that name code), review via document-reviewer (skipped for a wording or detail fix), then approval (STOP for approval)
+6. Consistency verification via design-sync (Design Doc whose changed contract another Design Doc shares)
 
 ## Requirements
 
@@ -84,7 +84,7 @@ Before Step 4, copy the document to the session scratchpad — the Step 5 review
 
 ### Step 4: Document Update
 
-Call the appropriate agent based on document type:
+Call the appropriate agent based on document type. A wording or detail fix that changes no requirement, decision or contract runs with `model: "sonnet"` (`workflow-orchestration`, "Model for Small Edits").
 
 **For Design Doc:**
 ```yaml
@@ -132,7 +132,7 @@ prompt: "Operation Mode: update. Update the ADR at [path]. For minor changes: up
 
 ### Step 5: Document Review
 
-**For Design Doc updates only** — before the stop, invoke `code-verifier`:
+**For a Design Doc update whose changed text names code** (paths, endpoints, type names, config keys) — before the stop, invoke `code-verifier`:
 
 ```yaml
 subagent_type: code-verifier
@@ -157,18 +157,17 @@ prompt: "target: [path]. doc_type: [DesignDoc|PRD|UXRD|ADR]. depth: [PRD depth] 
 
 For a design-system change: `target: [uxrd path]; design-system files: [changed paths]`, `doc_type: UXRD`, and `diff_base` covers the copies of all of them. For a code-system change: `target: [design doc path]; code-system files: [changed paths]`, `doc_type: DesignDoc`, likewise.
 
-`approved_with_conditions` or `needs_revision` → call the update agent again with the `critical` and `important` issues, then one re-review with `review_scope: changes`, a `diff_base` copied before that revision pass, and the prior issues verbatim.
-A re-review that is not `approved`, or a `rejected` verdict → **STOP** and present issues to user. See `workflow-orchestration`, "Revision Loop".
+A verdict other than `approved` follows `workflow-orchestration`, "Revision Loop": `approved_with_conditions` → one small-edit owner pass, no re-review; `needs_revision` → one owner pass, then one re-review with `review_scope: changes`, a `diff_base` copied before that pass, and the prior issues verbatim. A re-review that is not `approved`, or a `rejected` verdict → **STOP** and present issues to user.
 
 **STOP** — Present the updated document at the stop per `workflow-orchestration`, "Explicit Stop Points", with the review verdict, the findings still open, and `$CODE_VERIFICATION_OUTPUT` (Design Doc only).
 
 ### Step 6: Consistency Verification (Design Doc only)
 
-For Design Doc updates only:
+Only when the update changed a contract that another Design Doc of the feature shares:
 
 ```yaml
 subagent_type: design-sync
-prompt: "source_design: [path]"
+prompt: "source_design: [path]. Compare against: [the Design Docs that share the changed contract]"
 ```
 
 **IF conflicts found** → Present to user and **STOP**

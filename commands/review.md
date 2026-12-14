@@ -56,7 +56,7 @@ Validate:
 
 ### Step 2.5: Execute security-reviewer
 
-Invoke security-reviewer using Task tool:
+Only when the implementation files meet `workflow-execution`'s condition for security-reviewer (auth, permissions, external input, secrets, crypto, queries built from input); otherwise skip. Invoke it in the same message as Step 2:
 - `subagent_type`: "security-reviewer"
 - `description`: "Security compliance review"
 - `prompt`: "Review security compliance for implementation files from Step 1. Design Doc: [path from Step 1]"
@@ -99,9 +99,9 @@ Invoke task-executor in Fix Mode — no plan phase; scope comes from the fix loc
 Invoke quality-fixer using Task tool:
 - `subagent_type`: "quality-fixer"
 - `description`: "Quality gate check"
-- `prompt`: "scope: feature. Confirm quality gate passage after the review fixes."
+- `prompt`: "scope: phase. changedFiles: [filesModified of the Step 4 run]"
 
-**Expected output**: `approved` (true/false), `scope`
+**Expected output**: `approved` (true/false)
 
 ### Step 6: Re-validate
 

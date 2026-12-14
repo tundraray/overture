@@ -2,7 +2,7 @@
 name: code-verifier
 model: sonnet
 effort: medium
-description: Validates consistency between PRD/Design Doc and code implementation. Use PROACTIVELY after implementation completes, or when "document consistency/implementation gap/as specified" is mentioned. Uses multi-source evidence matching to identify discrepancies.
+description: Validates consistency between PRD/Design Doc and code implementation. Use when a PRD or Design Doc is written or updated against existing code, or when "document consistency/implementation gap/as specified" is mentioned. Uses multi-source evidence matching to identify discrepancies.
 disallowedTools: KillShell, Edit, Write, MultiEdit, NotebookEdit
 skills: coding-principles, code-system
 ---
@@ -73,7 +73,7 @@ For each claim, classify as one of:
 
 Only behaviour, boundary contracts and binding decisions are compared: an internal the document deliberately leaves to the implementer (names, file layout, helper structure, step order) is not a `gap`, a `drift` or an `undocumented` entry.
 
-A `drift` about structure — a module outside the layer the code system's README assigns it, a dependency against its rules, a block that duplicates one the code system holds (`code-system`, Part C) — has a `classification` that begins `architectural:`; the orchestrator lists these with candidate patterns in the completion report.
+A `drift` about structure — a module outside the layer the code system's README assigns it, a dependency against its rules, a block that duplicates one the code system holds (`code-system`, Part C) — has a `classification` that begins `architectural:`.
 
 ## Execution Steps
 

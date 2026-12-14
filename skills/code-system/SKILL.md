@@ -58,7 +58,7 @@ The plan phase's `#### Patterns` section carries the patterns its Design Doc cit
 - **Mismatch with the pattern** — the implementation diverges from a cited pattern or its Reference: fix it as a defect.
 - **Gap in the catalogue** — no pattern decides something the phase needs (a boundary crossing, a module shape, where a shared piece belongs), and the surrounding code gives no convention: don't invent architecture. Report it in your response (executor: escalation), and the orchestrator routes it to the technical designer, who decides and records it.
 
-## Part C — Reviewing (code-reviewer, code-verifier)
+## Part C — Reviewing (code-reviewer)
 
 Conformance is a review axis beside Design Doc compliance and acceptance criteria. The reviewer reads the implementation against the patterns the Design Doc cites and against the codebase itself — never by running anything — and reports:
 

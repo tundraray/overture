@@ -99,17 +99,13 @@ description: "UXRD review"
 prompt: "target: [document path]; design-system files: [paths from documents[], if any]. doc_type: UXRD. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope."
 ```
 
-**Document Revision Flow**:
-- **IF document-reviewer returns `approved_with_conditions` or `needs_revision`** (`rejected` goes straight to the user):
-  1. Extract the `critical` and `important` issues from reviewer output
-  2. Call ux-designer to revise the UXRD:
-     ```yaml
-     subagent_type: ux-designer
-     description: "UXRD revision"
-     prompt: "Update UXRD at [path] to address the following review issues: [issues from document-reviewer]. Operation mode: update. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope. Revise UXRD to address reviewer feedback."
-     ```
-  3. Re-run document-reviewer once with `review_scope: changes`, the `diff_base`, and the prior issues verbatim
-  4. A re-review that is not `approved` goes to the user (revise again / accept with rationale recorded / abort) — see `workflow-orchestration`, "Revision Loop"
+**Document Revision Flow** (`workflow-orchestration`, "Revision Loop"): on `approved_with_conditions` or `needs_revision`, call ux-designer with the `critical` and `important` issues:
+```yaml
+subagent_type: ux-designer
+description: "UXRD revision"
+prompt: "Update UXRD at [path] to address the following review issues: [issues from document-reviewer]. Operation mode: update. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope."
+```
+`approved_with_conditions`: a small edit (`model: "sonnet"`), no re-review. `needs_revision`: one re-review with `review_scope: changes`, the `diff_base`, and the prior issues verbatim; a re-review that is not `approved` goes to the user. `rejected` goes straight to the user.
 
 **[STOP]**: Present the UXRD, with the design-system files it created or changed, the review verdict and the findings still open, to user for final approval (`workflow-orchestration`, "Explicit Stop Points").
 

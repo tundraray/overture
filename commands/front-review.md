@@ -73,7 +73,7 @@ If user selects `y`:
 
 1. **Execute rule-advisor**: Understand fix essence (symptomatic treatment vs root solution)
 2. **Execute task-executor-frontend** in Fix Mode, no plan phase: `Design Doc: [path]` and `requiredFixes`: code-reviewer's `unfulfilledItems` and `qualityIssues` entries, as returned; `candidatePatterns` stay out of `requiredFixes`
-3. **Execute quality-fixer-frontend** with `scope: feature`: Confirm quality gate passage
+3. **Execute quality-fixer-frontend** with `scope: phase` and `changedFiles`: the files the fix changed
 4. **Re-validate**: Measure improvement with code-reviewer
 
 ### 4. Final Report

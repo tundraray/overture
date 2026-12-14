@@ -14,15 +14,15 @@ argument-hint: <feature description>
 - Requirement analysis → performed by requirement-analyzer
 - PRD (depth by scale) → performed by prd-creator
 - UXRD and the design system (`docs/design-system/`) → performed by ux-designer
-- UI fact gathering → performed by ui-analyzer, per part
+- UI fact gathering → performed by ui-analyzer, when `workflow-technical` calls for it
 - Design document creation → performed by technical-designer-frontend, per part
 - Document review → performed by document-reviewer, after each author returns
-- Consistency verification → performed by design-sync, per part
+- Consistency verification → performed by design-sync, when another Design Doc shares a contract with the part
 - Test skeletons → performed by acceptance-test-generator, per part
 
 Orchestrator invokes sub-agents and passes structured JSON between them.
 
-After each author returns, this command reviews the document before its **[STOP]** (`workflow-orchestration`, "Document Review"; a Design Doc is reviewed before design-sync). Each document **[STOP]** below runs as "Explicit Stop Points" describes.
+After each author returns, this command reviews the document before its **[STOP]** (`workflow-orchestration`, "Document Review"; a Design Doc is reviewed before design-sync when it runs). Each document **[STOP]** below runs as "Explicit Stop Points" describes.
 
 ## Required Skills
 
@@ -31,17 +31,6 @@ Before executing, load these skill files for guidance:
 - `${CLAUDE_PLUGIN_ROOT}/skills/workflow-product/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/workflow-technical/SKILL.md`
 
-## Scope Boundaries
-
-**Included in this command**:
-- Requirement analysis with requirement-analyzer
-- PRD creation or update with prd-creator (`full` at large scale, `lite` otherwise), carrying the Delivery Parts
-- UXRD creation with ux-designer, creating or extending `docs/design-system/` with it
-- Design Doc creation with technical-designer-frontend, one per frontend part, after ui-analyzer fact gathering, creating or extending `docs/code-system/` with it
-- Review of each document with document-reviewer after its author returns; consistency verification with design-sync
-- ADR creation only when a decision the design made passes the three-part test in `documentation-criteria`
-- Test skeleton generation with acceptance-test-generator, per part
-
 **Responsibility Boundary**: This command completes with design document approval for every frontend part.
 
 Requirements: $ARGUMENTS
@@ -49,12 +38,7 @@ Requirements: $ARGUMENTS
 ## Execution Flow
 
 ### 1. Requirement Analysis Phase
-**Think harder**: Considering the deep impact on design, first engage in dialogue to understand the background and purpose of requirements:
-- What problems do you want to solve?
-- Expected outcomes and success criteria
-- Relationship with existing systems
-
-Once requirements are moderately clarified:
+When the request leaves the problem, the expected outcome or the relation to existing systems unclear, ask first; then:
 - Invoke **requirement-analyzer** using Task tool
   - `subagent_type: "requirement-analyzer"`
   - `description: "Requirement analysis"`
@@ -69,10 +53,10 @@ Once requirements are moderately clarified:
 
 ### 3. Design Document Creation Phase
 Create one Design Doc per frontend part, in dependency order. A frontend part that depends on a backend part needs that part's approved `design-{part}.md` first — its contract is consumed, not redesigned:
-- Invoke **ui-analyzer** for the part → `focusAreas[]`
+- Invoke **ui-analyzer** for the part when `workflow-technical`, "Flow", step 2 calls for it → `focusAreas[]`
 - Invoke **technical-designer-frontend** using Task tool
-  - For Design Doc: `subagent_type: "technical-designer-frontend"`, `description: "Design Doc creation"`, `prompt: "Create Design Doc for part [part] covering [requirements]; depends on [approved design paths]; focusAreas: [...]"`
-- Invoke **design-sync** with `source_design` set to the new design, comparing against the sibling designs of the feature (the `Depends on` designs first); conflicts go back through the `revision_agent` for one fix round (a fix that altered a contract gets its `review_scope: changes` review), then design-sync once; anything left goes to the user (`workflow-orchestration`, "Revision Loop")
+  - For Design Doc: `subagent_type: "technical-designer-frontend"`, `description: "Design Doc creation"`, `prompt: "Create Design Doc for part [part] covering [requirements]; depends on [approved design paths]; focusAreas: [... when ui-analyzer ran]"`
+- When another Design Doc of the feature shares a contract with this part, invoke **design-sync** with `source_design` set to the new design, comparing against those designs (the `Depends on` designs first); conflicts go back through the `revision_agent` for one fix round (a fix that altered a contract gets its `review_scope: changes` review), then design-sync once; anything left goes to the user (`workflow-orchestration`, "Revision Loop")
 - **[STOP]**: Present design alternatives and trade-offs, obtain user approval — one stop per part, with the code-system files the design created or changed
 - When a decision the design made passes the three-part test: `subagent_type: "technical-designer-frontend"`, `description: "ADR creation"`, `prompt: "Create ADR for [technical decision]; part [part]; approved design [path]"` → **[STOP]**: ADR approval
 - Invoke **acceptance-test-generator** for the part → skeleton paths

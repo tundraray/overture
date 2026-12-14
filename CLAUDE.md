@@ -55,7 +55,7 @@ Autonomous flow halts at (once per feature unless stated):
 - After requirement-analyzer (confirm requirements and scale)
 - After the PRD is written and reviewed (including the Delivery Parts split; every scale)
 - After the UXRD is written and reviewed (when the work has a UI surface)
-- After a part's Design Doc is reviewed and design-sync verifies it (once per part)
+- After a part's Design Doc is reviewed, and design-sync verifies it when another Design Doc shares a contract (once per part)
 - After the ADR is written and reviewed (only when an ADR was written, after that part's design)
 - After the planner returns a part's work plan (batch approval, once per part; plans, the simplified plan included, are not reviewed)
 
@@ -86,7 +86,7 @@ Ask user before implementation phase:
 
 ### Document Revision Flow
 
-A `document-reviewer` run that does not return `approved` follows `workflow-orchestration`, "Revision Loop": the owner named in `revision_agent` fixes the `critical` and `important` issues, one re-review with `review_scope: changes` follows, and anything still open goes to the user.
+A `document-reviewer` run that does not return `approved` follows `workflow-orchestration`, "Revision Loop": the owner named in `revision_agent` fixes the `critical` and `important` issues in one pass — a small edit on sonnet with no re-review for `approved_with_conditions`, one re-review with `review_scope: changes` for `needs_revision` — and anything still open goes to the user. `deferred` findings never start a fix round.
 
 **CRITICAL**: Orchestrator NEVER edits documents directly — always delegate to agents.
 
@@ -164,9 +164,7 @@ This holds regardless of what the agent produces. What varies is what goes *in* 
 ```json
 {
   "status": "completed|blocked|escalation_needed",
-  "summary": "...",
-  "findings": {...},
-  "nextSteps": [...]
+  "findings": {...}
 }
 ```
 
@@ -178,11 +176,11 @@ Reviewers are the one exception to the `status` enum: `document-reviewer` return
 {
   "status": "completed|blocked|escalation_needed",
   "documents": [{"path": "docs/features/auth/prd.md", "action": "created|updated"}],
-  "summary": "...",
-  "openQuestions": [...],
-  "nextSteps": [...]
+  "openQuestions": [...]
 }
 ```
+
+A response carries only what the orchestrator acts on (`workflow-orchestration`, "Structured Response Specification"): no prose summary, no next-steps list.
 
 The document goes to disk; the response carries its **path**, not its contents. A caller that receives the document inline pays for it twice — once when the agent wrote it, again in its own context — and still has no path to hand to the next agent.
 
@@ -206,6 +204,10 @@ Immediate escalation required:
 - Deleting an existing test or weakening its assertions needed
 
 ## Modifying This Repository
+
+### Prompt Text
+
+Agent, skill and command texts state only current behaviour: no "previously", "now", "no longer", "replaced", "renamed", version notes or rationale about past behaviour. History goes only into `CHANGELOG.md`. Each rule lives in one skill or agent; others reference it by name and section.
 
 ### Adding/Modifying Agents
 

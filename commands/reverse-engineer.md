@@ -171,7 +171,7 @@ prompt: |
   Apply corrections and improvements.
 ```
 
-**Loop Control**: One revision round, then one re-review with `review_scope: changes`, the `diff_base`, and the prior issues verbatim. A re-review that is not `approved` is flagged for human review (`workflow-orchestration`, "Revision Loop").
+**Loop Control**: One revision round; a `needs_revision` verdict gets one re-review with `review_scope: changes`, the `diff_base`, and the prior issues verbatim, an `approved_with_conditions` verdict none. A re-review that is not `approved` is flagged for human review (`workflow-orchestration`, "Revision Loop").
 
 #### Unit Completion
 
