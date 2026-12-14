@@ -7,32 +7,23 @@ description: This skill provides integration and E2E test design principles, tes
 
 ## Test Type Definition and Limits
 
-| Test Type | Purpose | Scope | Limit per Part | Written | First Run |
-|-----------|---------|-------|-------------------|---------|-----------|
-| Integration | Verify component interactions | Partial system integration | MAX 3; up to 5 only when each extra test names the defect no other test catches | Alongside the implementation it exercises | The feature's full run, after the last part |
-| E2E | Verify critical user journeys | Full system | MAX 1-2 | In the phase that completes the journey | The feature's full run, after the last part |
+| Test Type | Purpose | Limit per Part | Written | First Run |
+|-----------|---------|----------------|---------|-----------|
+| Integration | Component interactions, partial system | MAX 3; up to 5 only when each extra test names the defect no other test catches | Alongside the implementation it exercises | The feature's full run, after the last part |
+| E2E | Critical user journeys, full system | MAX 1-2 | In the phase that completes the journey | The feature's full run, after the last part |
 
 ## Behavior-First Principle
 
-### Include
-- Business logic correctness (calculations, state transitions, data transformations)
-- Data integrity and persistence behavior
-- User-visible functionality completeness
-- Error handling behavior (what user sees/experiences)
+A test covers user-observable behaviour verifiable in an isolated CI run.
 
-### Exclude (not verifiable in an isolated CI run)
-- External service real connections → Use contract/interface verification
-- Performance metrics → Non-deterministic, defer to load testing
-- Implementation details → Focus on observable behavior
-- UI layout specifics → Focus on information availability
-
-**Principle**: Test = User-observable behavior verifiable in isolated CI environment
+- **Include**: business logic (calculations, state transitions, data transformations), data integrity and persistence, user-visible functionality, error handling as the user experiences it
+- **Exclude**: real external services (verify the contract), performance metrics, implementation details, UI layout (verify information availability)
 
 ## Test Skeleton Specification
 
 ### Required Comment Patterns
 
-Each test MUST include the following annotations:
+Each test carries:
 
 ```
 // AC: [Original acceptance criteria text]
@@ -43,14 +34,7 @@ Each test MUST include the following annotations:
 // @complexity: low | medium | high
 ```
 
-### Verification Items (Optional)
-
-When verification points need explicit enumeration:
-```
-// Verification items:
-// - [Item 1]
-// - [Item 2]
-```
+Optionally, when verification points need listing: `// Verification items:` followed by one `// - [item]` line each.
 
 ## Criterion Shape Mapping
 
@@ -63,10 +47,7 @@ When verification points need explicit enumeration:
 
 ## Test File Naming Convention
 
-- Integration tests: `*.int.test.*` or `*.integration.test.*`
-- E2E tests: `*.e2e.test.*`
-
-The test runner or framework in the project determines the appropriate file extension.
+Integration: `*.int.test.*` or `*.integration.test.*`; E2E: `*.e2e.test.*`; the extension follows the project's test runner.
 
 ## Review Criteria
 
@@ -74,19 +55,19 @@ The test runner or framework in the project determines the appropriate file exte
 
 | Check | Failure Condition |
 |-------|-------------------|
-| Behavior Verification | No assertion for "observable result" in skeleton |
+| Behavior Verification | No assertion for the skeleton's "observable result" |
 | Verification Item Coverage | Listed items not all covered by assertions |
-| Mock Boundary | Internal components mocked in integration test |
+| Mock Boundary | Internal components mocked in an integration test |
 
 ### Implementation Quality
 
 | Check | Failure Condition |
 |-------|-------------------|
 | AAA Structure | Arrange/Act/Assert separation unclear |
-| Independence | State sharing between tests, order dependency |
+| Independence | State shared between tests, order dependency |
 | Reproducibility | Date/random dependency, varying results |
-| Readability | Test name doesn't match verification content |
+| Readability | Test name doesn't match what it verifies |
 
 ## Property-Based Testing
 
-When and how to write a property test is defined in `testing-principles`, "Property-Based Testing". A property test counts as unit-level proof, not against the integration budget.
+Defined in `testing-principles`, "Property-Based Testing"; a property test is unit-level proof and does not count against the integration budget.

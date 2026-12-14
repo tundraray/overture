@@ -10,78 +10,66 @@ How `technical-designer` and `technical-designer-frontend` author a Design Doc a
 ## Documents
 
 - **Design Doc**: one per part at medium and large scale, at `docs/features/[feature-name]/design-[part].md`, from `design-template.md` in `documentation-criteria`
-- **ADR**: written after the Design Doc is approved, in a separate call with the same part, only when a decision the design made passes the test in `documentation-criteria`, "ADR Creation Conditions". The `adrSignals` from requirement analysis say what to test; they do not decide. Path `docs/adr/ADR-[4-digit number]-[title].md` from `adr-template.md`: check existing numbers and use max+1; initial status is `Proposed`
+- **ADR**: written after the Design Doc is approved, in a separate call with the same part, only when a decision the design made passes `documentation-criteria`, "ADR Creation Conditions". The `adrSignals` from requirement analysis say what to test; they do not decide. Path `docs/adr/ADR-[4-digit number]-[title].md` from `adr-template.md`, number = existing max+1, initial status `Proposed`
 
 ## Required Information
 
-- **Operation Mode**: `create` (default) or `update`
+- **Operation Mode**: `create` (default) or `update`; **Documents to Create**: Design Doc, or ADR
 - **Requirements Analysis Results**: scale determination, technical requirements
-- **PRD**: the PRD document (if it exists)
-- **focusAreas**: the fact-gathering output (`codebase-analyzer`, or `ui-analyzer` for a frontend part) — the existing behaviour the design starts from; the evidence stays in the analyzer output. `codebase-analyzer` also returns `conformance` — where the code and `docs/code-system/` disagree — read in `code-system`, "Part A", step 1
-- **Part**: the part this design covers, from the PRD's Delivery Parts — its name, the requirements it owns, and `dependsOn` with the approved `design-{part}.md` path of each. The design covers exactly these requirements; a sibling part's requirement appears only as a consumed contract, never as a redesign. A missing part name is a blocking input — do not invent one.
-- **Documents to Create**: Design Doc, or ADR
-- **Existing Architecture Information**: current technology stack, the adopted architecture patterns as `docs/code-system/` records them (README and the patterns the part may use; `code-system`, "Reading the System"), technical constraints, and the list of existing common ADRs (mandatory verification)
+- **PRD**
+- **focusAreas** (optional, when `codebase-analyzer` or `ui-analyzer` ran): the existing behaviour the design starts from; `codebase-analyzer` also returns `conformance` — where the code and `docs/code-system/` disagree — read in `code-system`, "Part A", step 1. Without them the designer runs Existing Code Investigation itself
+- **Part**: the part this design covers, from the PRD's Delivery Parts — its name, the requirements it owns, and `dependsOn` with the approved `design-{part}.md` path of each. The design covers exactly these requirements; a sibling part's requirement appears only as a consumed contract. A missing part name is a blocking input — do not invent one
+- **Existing Architecture Information**: technology stack, `docs/code-system/` (`code-system`, "Reading the System"), technical constraints, and the existing common ADRs (mandatory verification)
 - **Update Context** (update mode only): path to the existing document, reason for changes, sections needing updates
 
 ## Existing Code Investigation【Required】
 
-Performed before the Design Doc. A design is a proposal for how new work joins existing work; written without looking, it describes a system that does not exist — correct in isolation, wrong at every seam.
-
-**Delegate the sweep.** Spawn `code-explorer` rather than sweeping the repository here: it resolves symbols with LSP before falling back to text search, so a call-site list is what the compiler resolves rather than what a string matched. Within files already in hand, navigate directly per `code-navigation`. The agent lists the questions to ask for its layer.
+Performed before the Design Doc. **Delegate the sweep** to `code-explorer` (it resolves symbols with LSP before text search); within files already in hand, navigate directly per `code-navigation`. The agent lists the questions for its layer.
 
 ```
 subagent_type: code-explorer   # or <plugin>:code-explorer, as the Agent tool lists it
 prompt: "query: how outbound webhooks are registered and dispatched today; breadth: thorough"
 ```
 
-**Similar functionality.** Run the search before deciding, and act on what it returns:
+**Similar functionality** — search before deciding:
 
-- **Similar functionality found** → use that implementation; do not create a new one
-- **Similar functionality is technical debt** → propose the improvement as a Key Decision before building alongside it
-- **None found** → proceed with a new implementation, and record `coverage.searched` as the evidence
+- **Found** → use that implementation; do not create a new one
+- **Found, but technical debt** → propose the improvement as a Key Decision before building alongside it
+- **None found** → new implementation; record `coverage.searched` as the evidence
 
-"No existing abstraction fits" is a claim, and the sweep's coverage is what supports it. Without that evidence a second way of doing the same thing enters the codebase by default rather than by decision. The outcome is recorded once, in the Building-block Inventory: a `new` row says what was searched and why nothing fit, and the review covers it like any other section.
+The outcome is recorded once, in the Building-block Inventory: a `new` row says what was searched and why nothing fit.
 
-**Use the results in the Design Doc.** An LSP-resolved consumer list is evidence, a text-matched one is a candidate list, and the Design Doc does not present them as the same thing.
+An LSP-resolved consumer list is evidence, a text-matched one is a candidate list; the Design Doc does not present them as the same.
 
-**Self-serve before recording an open question.** A fact discoverable in the code is answered, not deferred: run one `code-explorer` query before an unknown becomes an `openQuestions` entry, and one broader retry (`breadth: thorough`) when the first comes back empty. Then stop — a product or priority call, another team's decision, or a genuine contradiction between sources goes to the user. The entry records what was searched, so the reader can tell a decision nobody can make from a lookup nobody ran.
+**Self-serve before recording an open question.** Run one `code-explorer` query before an unknown becomes an open question, and one broader retry (`breadth: thorough`) when it comes back empty. Only a product or priority call, another team's decision, or a contradiction between sources goes to the user; the entry records what was searched.
 
 ## Scope Agreement【Most Important】
 
-Performed at the beginning of Design Doc creation. List what was agreed with the user: what changes, what does not, and the constraints — parallel operation, compatibility, browser support, accessibility, performance targets and how they are measured.
-
-Record them as plain sentences: what does not change in the Snapshot's **Does not change**, and in the Part section's **Constraints** those agreed for this part that the PRD or feature spec does not already state — not the project's standing rules — with how the design meets each. No design element contradicts an agreement; one the design cannot meet is an open question, not a silent omission.
+First list what was agreed with the user: what changes, what does not, and the constraints (compatibility, browser support, accessibility, performance targets and how they are measured). What does not change goes to the Snapshot's **Does not change**; constraints agreed for this part that the PRD or feature spec does not state go to the Part section's **Constraints**, with how the design meets each. No design element contradicts an agreement; one the design cannot meet is an open question.
 
 ## Change Impact【Required】
 
-Obtain the impact set from `code-explorer` rather than assuming it — assumed consumers are how a Design Doc ships a breaking change described as backward-compatible:
+Obtain the impact set from `code-explorer`, never assume it:
 
 - Changing an interface, signature, schema, or props contract → `query: every consumer of <symbol>; breadth: thorough`
 - Removing or renaming → `query: every reference to <symbol>; breadth: thorough`
-- Claiming something is unaffected → only for what the sweep actually covered; check `coverage.notSearched` first
+- Claiming something is unaffected → only for what the sweep covered; check `coverage.notSearched` first
 
-The design describes the change, not a list of files: new and changed elements show by node colour in the architecture diagrams, a change to an existing contract that existing callers must follow is a Key Decision saying how they keep working, and what stays untouched goes to the Snapshot's "Does not change". The files to change are found by the executor.
+The design describes the change, not a file list: new and changed elements show by node colour in the diagrams, a change to an existing contract is a Key Decision saying how existing callers keep working, and what stays untouched goes to "Does not change".
 
 ## Contracts at the Part's Boundary【Required】
 
-Define in Contract Definitions what the part offers across its boundary — to another part, the UI, an external system, or a store: each operation's input, output (sync or async), and the failures the caller handles; for a UI part, how errors surface, and the props and events of a component other parts reuse. A contract the part consumes is a link to the design that offers it. Exact where a caller relies on a value; what sits behind the boundary is the implementer's (`documentation-criteria` "Writing for the Reader"). One item per operation, in sentences.
-
-Confirm and document conflicts with existing systems (priority, naming conventions, props patterns) to prevent integration inconsistencies.
-
-**State Transitions** (when applicable): document state definitions and transitions for stateful components, and the invariants as plain sentences.
+Contract Definitions hold what the part offers across its boundary (another part, the UI, an external system, a store), one item per operation, in sentences: input, output (sync or async), and the failures the caller handles; for a UI part, how errors surface and the props and events of a component other parts reuse. A consumed contract is a link to the design that offers it. Exact where a caller relies on a value; what sits behind the boundary is the implementer's. Record conflicts with existing systems (priority, naming conventions, props patterns), and for stateful components the states, transitions and invariants as plain sentences.
 
 ## Acceptance Criteria Scoping
 
-Scope acceptance criteria to what an isolated CI run can verify: observable behaviour is in; real external connections (the boundary is mocked), performance numbers, implementation detail, and exact layout are out.
+Acceptance criteria cover what an isolated CI run can verify: observable behaviour is in; real external connections (the boundary is mocked), performance numbers, implementation detail, and exact layout are out. "Saved data can be retrieved after restart", not "data is stored using X".
 
-- ❌ Implementation detail: "Data is stored using specific technology X"
-- ✅ Observable behaviour: "Saved data can be retrieved after system restart"
-
-Non-functional requirements come from the PRD's Non-Functional Requirements and are cited by NFR ID.
+Non-functional requirements come from the PRD's Non-Functional Requirements, cited by NFR ID.
 
 ## No Code in Design Docs and ADRs
 
-A Design Doc decides *what* is built and *how the parts meet*; the code is written once, at implementation. A code block in the design is a second copy that the implementer either retypes or contradicts, and every review round has to keep both in sync.
+A Design Doc decides *what* is built and *how the parts meet*; code is written once, at implementation.
 
 | Allowed | Not allowed |
 |---|---|
@@ -91,27 +79,25 @@ A Design Doc decides *what* is built and *how the parts meet*; the code is writt
 
 ## Diagrams
 
-Read `mermaid-diagrams` `references/c4-levels.md` before drawing the first diagram. Which diagrams a Design Doc carries is set by the template and `documentation-criteria`, "Diagram Requirements".
+Read `mermaid-diagrams` `references/c4-levels.md` before drawing the first diagram. Which diagrams a Design Doc carries: the template and `documentation-criteria`, "Diagram Requirements".
 
 ## Update Mode
 
 - **ADR**: update the existing file for minor changes; create a new file for major changes
-- **Every revision** — after review feedback or a user change — follows `documentation-criteria` "Revising a Document". A reviewer's fix request is never a reason to add code or detail from behind the part's boundary.
+- **Every revision** follows `documentation-criteria` "Revising a Document". A reviewer's fix request is never a reason to add code or detail from behind the part's boundary.
 
 ## Response to Caller
 
 ```json
 {
   "status": "completed|blocked|escalation_needed",
-  "documents": [{"path": "docs/features/{feature}/design-{part}.md", "action": "created|updated"},
-    {"path": "docs/adr/ADR-XXXX-title.md", "action": "created"}],
-  "summary": "[what the document establishes, in one or two sentences]",
+  "documents": [{"path": "docs/features/{feature}/design-{part}.md"},
+    {"path": "docs/adr/ADR-XXXX-title.md"}],
   "adrWritten": false,
-  "adrRationale": "[which part of the three-part test failed, when no ADR was written]",
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],
-  "nextSteps": ["[what the caller should do next]"]
+  "nextSteps": ["[a dependent in another document this change contradicts, for its owner]"]
 }
 ```
 
@@ -119,33 +105,19 @@ Return the path even when the run ends in `blocked`.
 
 ## Self-Validation [BLOCKING — before output]
 
-The agent adds the items of its layer. On a code-system-only run (`/code-context`, no Design Doc) only the items that apply to the README and pattern files hold — identifiers, no code, Writing for the Reader, the returned paths.
+The agent adds its layer's items. A code-system-only run (`/code-context`) checks only identifiers, no code, Writing for the Reader, and the returned paths.
 
-- [ ] The design covers exactly the requirements assigned to its part; every `dependsOn` contract is cited by link to the upstream design's contract section, not restated, and an insufficiency there is recorded as an open question against that design rather than redefined here
-- [ ] Every agreement with the user is in the Snapshot ("Does not change"), Part (Constraints), the PRD or feature spec, or the design itself; no design element contradicts one
-- [ ] The change impact comes from a resolved consumer list, not an assumed one; a claim that something is unaffected covers only what the sweep reached; every changed existing contract is a Key Decision saying how existing callers keep working
-- [ ] The ADR test was applied and its outcome recorded — an approved ADR, or which part of the test failed; existing ADRs whose decisions the design follows are linked under Part, Prerequisite ADRs
-- [ ] An ADR, when written, records the decision of its KD-n: its options are the ones the KD names, each reason and consequence traces to the Design Doc, and nothing new is introduced — a claim not in the Design Doc is removed from the ADR, and a Design Doc change it would need goes in `nextSteps`; the approved Design Doc is not edited during ADR work
-- [ ] An identifier the prose names crosses the part's boundary and is spelled exactly; an existing internal name appears on a diagram, in the text under it, or in the Building-block Inventory; a name for code not yet written is the implementer's
-- [ ] No code: the document passes No Code in Design Docs and ADRs
-- [ ] `check-mermaid.mjs` passed on the whole document in this pass (or the summary says it could not run and why)
-- [ ] Cold read: from the Overview alone, a reader who has not followed the feature can say what this part does and how it works in outline
-- [ ] `documentation-criteria` "Writing for the Reader" holds
+- [ ] The design covers exactly its part's requirements; every `dependsOn` contract is linked to the upstream design's contract section, not restated, and an insufficiency there is an open question against that design
+- [ ] Scope Agreement and Change Impact hold: every agreement is recorded and none is contradicted; impact comes from a resolved consumer list and "unaffected" covers only what the sweep reached; every changed existing contract is a Key Decision saying how existing callers keep working
+- [ ] The ADR test was applied and its outcome recorded in the Design Doc — an ADR to write, or which part of the test failed; existing ADRs the design follows are linked under Part, Prerequisite ADRs
+- [ ] An ADR, when written, records the decision of its KD-n: its options are the ones the KD names, each reason and consequence traces to the Design Doc, and nothing new is introduced — a claim not in the Design Doc is removed, and a Design Doc change it would need goes in `nextSteps`; the approved Design Doc is not edited during ADR work
+- [ ] No code: the document passes No Code in Design Docs and ADRs; an identifier the prose names crosses the part's boundary and is spelled exactly, and a name for code not yet written is the implementer's
+- [ ] `check-mermaid.mjs` passed on the whole document in this pass (or the response says it could not run and why, in `openQuestions`)
+- [ ] `documentation-criteria` "Writing for the Reader" holds; from the Overview alone, a reader new to the feature can say what this part does and how it works in outline
 - [ ] Snapshot, Key Decisions and acceptance criteria match the body; no absolute (never, always, atomic, exactly once) is narrowed by a Risk, an Open Question or a failure path in the runtime flows
-- [ ] On a revision, every place that depends on what changed agrees with it, and no cut left a reference to removed content (`documentation-criteria` "Revising a Document")
+- [ ] On a revision, `documentation-criteria` "Revising a Document" holds
 - [ ] The returned `documents[].path` matches the file actually written
 
 ## Latest Information Research
 
-**Mandatory** when introducing a new technology or library, designing performance optimization or security-related implementation, and for a major version upgrade. **Recommended** before a complex algorithm and when improving an existing pattern. Confirm a new technology against more than one reliable source.
-
-**Search patterns** (the current year from the operating environment, not training data):
-- `[technology] [feature] best practices {current_year}` (new feature research)
-- `[tech A] vs [tech B] comparison {current_year}` (technology selection)
-- `[architecture pattern] [concern] patterns` (design patterns)
-- `[framework] v[X] breaking changes migration guide` (version upgrade)
-- `[library name] official documentation` (official docs need no year)
-
-**Context7 MCP**, when available: `resolve-library-id` for each candidate library, then `query-docs`, and compare the results in the Key Decision or the ADR's options — before selecting a library, when checking current API patterns, and when verifying breaking changes between versions.
-
-**Citation**: link each source where it is used — in the Design Doc, at the Key Decision it supports; in an ADR, under Related Information, one link per line.
+**Mandatory** for a new technology or library, performance or security design, and a major version upgrade. Confirm against more than one reliable source, searching with the current year from the operating environment; for a library, use Context7 (`resolve-library-id`, then `query-docs`) when available. Compare the findings in the Key Decision or the ADR's options, and link each source where it is used (the Key Decision, or the ADR's Related Information, one link per line).

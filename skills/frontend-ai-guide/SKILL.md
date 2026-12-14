@@ -5,42 +5,24 @@ description: This skill provides frontend-specific technical decision criteria, 
 
 # AI Developer Guide - Technical Decision Criteria and Anti-pattern Collection (Frontend)
 
-The language-agnostic criteria — anti-patterns, fail-fast fallbacks, Rule of Three, failure patterns, debugging, unused and broken code, impact before change — are in `ai-development-guide` and apply here unchanged. This skill adds only what React and the browser change.
+Adds React specifics to `ai-development-guide`.
 
 ## Technical Anti-patterns (Red Flag Patterns)
 
-In addition to `ai-development-guide`, "Technical Anti-patterns":
-1. **Type assertions (`as`) to silence the compiler** - Abandons type safety; use `unknown` and type guards
-2. **Prop drilling through many levels** - Use composition, Context, or the project's state management
-3. **A component that renders, fetches, and decides business rules at once** - Split view, data hook, and logic
+1. **Type assertions (`as`) to silence the compiler** — use `unknown` and type guards (`typescript-rules`, Type Safety)
+2. **Prop drilling through many levels** — use composition, Context, or the project's state management
+3. **A component that renders, fetches and decides business rules at once** — split view, data hook and logic
+4. **A second date picker, fetch wrapper or hook duplicating an existing one** — search existing components and hooks by domain, responsibility and pattern first (`ai-development-guide`, Pattern 5)
 
 ## Fallback Design Principles
 
-The fail-fast rules of `ai-development-guide` apply. Layer responsibilities in React:
-- **Component Layer**: an Error Boundary catches rendering errors and shows the fallback UI
-- **Hook Layer**: decides handling from business requirements; a fallback exists only when the Design Doc defines it
-
-## Common Failure Patterns and Avoidance Methods
-
-Patterns 1, 3, and 4 are as in `ai-development-guide`. React adds to Patterns 2 and 5:
-
-### Pattern 2: Abandoning Type Safety
-**Symptom**: `any` or `as` spreading through props, state, and API data
-**Avoidance**: Receive external data as `unknown` and narrow it with type guards (`typescript-rules`, Type Safety)
-
-### Pattern 5: Insufficient Existing Code Investigation
-**Symptom**: A second date picker, a second fetch wrapper, a hook that duplicates one that exists
-**Avoidance**: Before writing a component or hook, search the existing ones by domain, responsibility, and component pattern; reuse or extend a fit, and escalate when the existing one is technical debt — whether to replace it is a design decision. At design time the decision is a Key Decision of the Design Doc.
+An Error Boundary catches rendering errors and shows the fallback UI; hooks decide handling by business requirements, with a fallback only when the Design Doc defines it.
 
 ## Debugging Techniques
 
-In addition to `ai-development-guide`, "Debugging Techniques":
-- Inspect the component tree, props, and state with React DevTools
-- In a minimal reproduction, replace API calls with mocks and remove unrelated components
-- Remove debug `console.log` calls before committing
+React DevTools for the component tree, props and state; a minimal reproduction mocks API calls and drops unrelated components.
 
 ## Situations Requiring Technical Decisions
 
-`ai-development-guide`, "Situations Requiring Technical Decisions" applies. For React:
-- **Performance vs readability**: measure with the React DevTools Profiler before memoizing or splitting
-- **Granularity**: design components that express UI patterns; prefer composition over inheritance
+- **Performance**: measure with the React DevTools Profiler before memoizing or splitting
+- **Granularity**: components express UI patterns; composition over inheritance

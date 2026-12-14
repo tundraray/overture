@@ -5,26 +5,26 @@ description: Frontend type safety patterns for React/TypeScript including runtim
 
 # Frontend Type Safety Standards
 
-> **Scope**: This skill covers type safety *patterns and techniques*. For general TypeScript/React rules (component design, state management, error handling), see `typescript-rules`.
+Type safety patterns; general TypeScript/React rules are `typescript-rules`.
 
 ## Runtime Validation
 
-- Validate at trust boundaries: API responses, user input, URL parameters, localStorage, and any external data source. External data enters as `unknown`.
-- Derive TypeScript types from Zod schemas (`z.infer<typeof Schema>`) and co-locate schema and type — never declare the type separately.
-- Never `as`-assert external data to a type; validate it (`safeParse`, or an `asserts value is T` function for reusable checks).
-- Switches over a discriminated union end in a `never` exhaustiveness check.
-- Domain identifiers that are structurally identical (`UserId`, `WorkspaceId`) are branded types.
+- Validate at trust boundaries: API responses, user input, URL parameters, localStorage, any external source. External data enters as `unknown`
+- Derive types from Zod schemas (`z.infer<typeof Schema>`), co-located with the schema — never declared separately
+- Never `as`-assert external data; validate it (`safeParse`, or an `asserts value is T` function for reusable checks)
+- Switches over a discriminated union end in a `never` exhaustiveness check
+- Structurally identical domain identifiers (`UserId`, `WorkspaceId`) are branded types
 
 ## Zod Performance
 
 | Validation Frequency     | Schema Complexity    | Strategy                              |
 | ------------------------ | -------------------- | ------------------------------------- |
 | Once per page load       | Simple (<10 fields)  | Full validation                       |
-| Once per page load       | Complex (50+ fields) | Use `.pick()` for critical path       |
-| Multiple times (list)    | Any                  | Use `.pick()` or cache results        |
+| Once per page load       | Complex (50+ fields) | `.pick()` for the critical path       |
+| Multiple times (list)    | Any                  | `.pick()` or cache results            |
 | Real-time (10+ per sec)  | Any                  | Cache + lazy validation               |
 | High-frequency (60+/sec: drag, scroll, animation) | Any | Skip Zod, use manual type guards |
 
-- Define schemas at module level, never inside the function that validates.
-- Use `z.coerce.*` for type conversion instead of `refine` + `transform`.
-- Validate at boundaries only, not again inside the app.
+- Define schemas at module level, never inside the validating function
+- `z.coerce.*` for type conversion, not `refine` + `transform`
+- Validate at boundaries only, not again inside the app

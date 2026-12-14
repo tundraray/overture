@@ -25,7 +25,6 @@ skills:
       - "Property-Based Testing"
       - "Keep Tests Active"
       - "Test Quality Criteria"
-      - "Before Commit"
 
   ai-development-guide:
     skill: "ai-development-guide"
@@ -152,7 +151,6 @@ skills:
       - "Skills Index"
       - "Task Analysis Process"
       - "Output Format"
-      - "Process Gates"
       - "Metacognitive Question Design"
 
   # Backend-Specific Skills
@@ -167,7 +165,6 @@ skills:
       - "Coding Conventions"
       - "Error Handling"
       - "Streaming and Memory Management"
-      - "Performance"
 
   typescript-testing-backend:
     skill: "typescript-testing-backend"
@@ -177,7 +174,6 @@ skills:
     sections:
       - "Test Framework"
       - "Basic Testing Policy"
-      - "Test-First"
       - "Test Implementation Conventions"
       - "Database Testing"
 
@@ -201,7 +197,6 @@ skills:
       - "Test Framework"
       - "Where to Concentrate Test Rigor"
       - "Test Types and Scope"
-      - "Red-Green-Refactor Process (Test-First Development)"
       - "Conventions"
       - "Test Granularity: User-Observable Behavior Only"
       - "Test Quality Criteria"
@@ -215,7 +210,6 @@ skills:
     sections:
       - "Technical Anti-patterns (Red Flag Patterns)"
       - "Fallback Design Principles"
-      - "Common Failure Patterns and Avoidance Methods"
       - "Debugging Techniques"
       - "Situations Requiring Technical Decisions"
 
@@ -339,7 +333,6 @@ skills:
       - "No Code in Design Docs and ADRs"
       - "Diagrams"
       - "Update Mode"
-      - "Draft Check"
       - "Response to Caller"
       - "Self-Validation [BLOCKING — before output]"
       - "Latest Information Research"
@@ -354,7 +347,7 @@ skills:
       - "The Plan File"
       - "Phase Design"
       - "Placing Tests"
-      - "Writing and the Draft Check"
+      - "Writing"
       - "Response to Caller"
       - "Self-Validation [BLOCKING — before output]"
       - "Update Mode"

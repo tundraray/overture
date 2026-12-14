@@ -5,50 +5,28 @@ description: Clarifies inputs, outputs, success criteria, decisions, and unresol
 
 # LLM-Friendly Context
 
-The goal is stable downstream execution: the next agent should know what to read, what to do, what counts as success, and when to stop or escalate.
-
-This skill governs the clarity of LLM-facing output — prompts, handoffs, and generated instructions. Documents a person reads (PRD, Design Doc, plan) follow `documentation-criteria`, "Writing for the Reader", not this skill.
+The next agent knows what to read, what to do, what counts as success, and when to stop or escalate. Scope: prompts, handoffs, generated instructions. Documents a person reads follow `documentation-criteria`, "Writing for the Reader".
 
 ## Core Rules
 
-1. **Use positive, executable instructions**
-   - State what the next agent should do.
-   - Convert quality policies into positive criteria.
-
-2. **Make vague instructions concrete**
-   - Replace subjective terms with observable conditions, paths, commands, schemas, examples, or decision rules.
-   - Terms that often need clarification when they leave a decision to the next agent: `appropriate`, `proper`, `related`, `existing behavior`, `optional`, `as needed`, `if needed`, `per convention`, unresolved alternatives, `TBD`, `placeholder`.
-
-3. **Specify output shape**
-   - Define required sections, fields, table columns, JSON keys, or checklist items.
-   - For handoffs, include paths to produced artifacts and the exact status fields the caller must inspect.
-
-4. **Provide necessary context**
-   - Include the purpose, source artifacts, hard constraints, accepted decisions, and unresolved conditions.
-   - Prefer concrete file paths and section hints over broad module names.
-
-5. **Decompose complex work into verifiable steps**
-   - Split work with 3+ objectives or sequential dependencies into ordered steps.
-   - Each step needs a checkpoint: what evidence proves it is complete.
-
-6. **Permit uncertainty explicitly**
-   - If the source material is missing, contradictory, or not verifiable, state the uncertainty and the required escalation.
-   - Record unknown business, product, security, or compatibility decisions as blocking unresolved items, each stating the required input to resolve it and the condition under which the next agent stops rather than guesses.
-
-7. **Keep constraints proportionate**
-   - Add only constraints that reduce ambiguity or preserve a real requirement.
-   - Keep simple downstream tasks lightweight when the target action, context, and success criteria are already clear.
+1. **Positive, executable instructions**: state what the next agent does; turn quality policies into positive criteria.
+2. **Concrete, not vague**: replace subjective terms with observable conditions, paths, commands, schemas, or decision rules (Rewrite Patterns below).
+3. **Output shape**: name the required sections, fields, columns, or JSON keys. A handoff includes paths to produced artifacts and the status fields the caller inspects.
+4. **Necessary context**: purpose, source artifacts, hard constraints, accepted decisions, unresolved conditions; concrete paths and section hints over module names.
+5. **Verifiable steps**: work with 3+ objectives or sequential dependencies is split into ordered steps, each with the evidence that proves it done.
+6. **Explicit uncertainty**: missing, contradictory, or unverifiable sources are stated with the required escalation. An unknown business, product, security, or compatibility decision is a blocking item naming the input that resolves it and when the next agent stops rather than guesses.
+7. **Proportionate constraints**: add only constraints that reduce ambiguity or preserve a real requirement; a clear simple task stays lightweight.
 
 ## Rewrite Patterns
 
 | Ambiguous form | Rewrite as |
 |---|---|
 | `optional` used as an unresolved choice | Required, omitted, or required only under a named condition |
-| Multiple alternatives that the next agent must choose between | The selected option, or a deterministic decision rule |
+| Alternatives the next agent must choose between | The selected option, or a deterministic decision rule |
 | `as needed` / `if needed` | The triggering condition and required action |
 | `per convention` | The file, function, test, or documented convention to follow |
 | `related files` | Specific paths, globs, or search hints |
 | `existing behavior` | The observable behavior, source file, test, API response, or UI state to preserve |
 | `placeholder` | Exact temporary value/behavior, allowed dependencies, and verification expectation |
-| `TBD` used as a placeholder for required information | A blocking unresolved item stating the required input and escalation condition (and owner when known) |
+| `TBD` for required information | A blocking item stating the required input and escalation condition (and owner when known) |
 | `appropriate` / `proper` | A measurable criterion or checklist |

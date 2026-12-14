@@ -7,34 +7,24 @@ description: This skill provides implementation strategy selection framework (ve
 
 ## Before Selecting
 
-Read the existing implementation first: its true responsibility, what is business essence versus technical constraint, its implicit preconditions. Look for patterns already in the codebase before inventing one. Name the technical, operational and project risks of applying the change and how each is controlled (phased migration, parallel operation, rollback), and the constraints that bind (libraries, deadlines, compatibility). Known patterns (Strangler, Facade, Adapter; feature-, foundation- or risk-driven order) are starting points; combine them as the project needs.
+Read the existing implementation and its patterns first. Name the risks of the change and how each is controlled (phased migration, parallel operation, rollback), and the binding constraints.
 
 ## Implementation Approach Decision
 
-### Vertical Slice (Feature-driven)
-Implement across all layers one feature at a time. **When**: low inter-feature dependencies, output usable by end users, changes needed across all layers. **Verified by**: end-user value at each feature's completion.
+- **Vertical slice** (feature-driven): all layers, one feature at a time. When features are loosely coupled and each is usable by end users. Verified by end-user value per feature.
+- **Horizontal slice** (foundation-driven): layer by layer. When several features depend on a common foundation that must be stable first. Verified by integrated operation once the foundation is complete.
+- **Hybrid**: per phase. When requirements are unclear or a prototype moves to full implementation. Verified per phase at the fitting level below.
 
-### Horizontal Slice (Foundation-driven)
-Build layer by layer. **When**: foundation stability matters, several features depend on a common foundation, layer-by-layer verification is effective. **Verified by**: integrated operation once all foundation layers are complete.
-
-### Hybrid
-Combine per phase. **When**: requirements are unclear, the approach must change per phase, or a prototype moves to full implementation. **Verified by**: the L1/L2/L3 level that fits each phase's goal.
-
-The decision is recorded as one line in the work plan's Overview (the approach and its reason), together with the implementation order.
+The work plan's Overview records the approach, its reason and the order in one line.
 
 ## Verification Level Definitions
 
-Priority for completion verification of each phase:
+Each phase's completion is verified at the highest level that applies (L1 > L2 > L3):
 
-- **L1: Functional Operation Verification** - Operates as end-user feature (e.g., search executable)
-- **L2: Test Operation Verification** - The unit tests that prove the phase's obligations pass, new or existing — those test files, not the suite
-- **L3: Build Success Verification** - The phase gate's static checks pass (typecheck runs in quality-fixer, not in the executor)
-
-**Priority**: L1 > L2 > L3 in order of verifiability importance
+- **L1: Functional Operation Verification** — works as an end-user feature (e.g. search runs)
+- **L2: Test Operation Verification** — the unit tests proving the phase's obligations pass (those files, not the suite)
+- **L3: Build Success Verification** — the phase gate's static checks pass (run by quality-fixer, not the executor)
 
 ## Integration Point Definitions
 
-- **Strangler-based**: When switching between old and new systems for each feature
-- **Feature-driven**: When users can actually use the feature
-- **Foundation-driven**: When all architecture layers are ready and E2E tests pass
-- **Hybrid**: When individual goals defined for each phase are achieved
+The integration point is reached when: the feature switches from old to new (strangler); users can use the feature (vertical); all layers are ready and E2E tests pass (horizontal); each phase's own goal is met (hybrid).
