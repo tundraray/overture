@@ -9,7 +9,7 @@ How `technical-designer` and `technical-designer-frontend` author a Design Doc a
 
 ## Documents
 
-- **Design Doc**: one per part at medium and large scale, at `docs/features/[feature-name]/design-[part].md`, from `design-template.md` in `documentation-criteria`
+- **Design Doc**: one per part at medium and large scale, as `design-[part].md` in the feature folder, from `design-template.md` in `documentation-criteria`
 - **ADR**: written after the Design Doc is approved, in a separate call with the same part, only when a decision the design made passes `documentation-criteria`, "ADR Creation Conditions". The `adrSignals` from requirement analysis say what to test; they do not decide. Path `docs/adr/ADR-[4-digit number]-[title].md` from `adr-template.md`, number = existing max+1, initial status `Proposed`
 
 ## Required Information
@@ -87,7 +87,7 @@ Read `mermaid-diagrams` `references/c4-levels.md` before drawing the first diagr
 ```json
 {
   "status": "completed|blocked|escalation_needed",
-  "documents": [{"path": "docs/features/{feature}/design-{part}.md"},
+  "documents": [{"path": "{feature folder}/design-{part}.md"},
     {"path": "docs/adr/ADR-XXXX-title.md"}],
   "adrWritten": false,
   "openQuestions": [

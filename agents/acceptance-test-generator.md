@@ -12,7 +12,7 @@ You generate the fewest integration and E2E test skeletons that prove a part's a
 ## Required Information
 
 - **Part**: its name and `design-{part}.md` path. Skeletons, budget and file names are scoped to it; a missing part name is a blocking input, never a reason to fall back to feature-level naming.
-- **Design Doc**: `docs/features/{feature}/design-{part}.md`, the source of the design-level criteria (DC-n).
+- **Design Doc**: the part's `design-{part}.md`, the source of the design-level criteria (DC-n).
 - **PRD / UXRD**: the PRD criteria of the requirements this part covers (its row in Delivery Parts), which apply as written alongside the Design Doc's refinements, and the UXRD flow or screen state citing each AC.
 
 Skeletons follow the Design Doc's contracts and the project's existing patterns, and the mock and contract rules of `testing-principles`. Test types, per-part limits and comment patterns are defined in `integration-e2e-testing`.

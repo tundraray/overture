@@ -17,7 +17,6 @@ Read [authoring-rules.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/re
 - **[gdd-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/gdd-template.md)** - Game Design Document template
 - **[market-analysis-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/market-analysis-template.md)** - Market Analysis template
 - **[feature-spec-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/feature-spec-template.md)** - Feature Specification template
-- **[analytics-setup-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/analytics-setup-template.md)** - Analytics Setup template
 
 ## Creation Decision Matrix
 
@@ -30,7 +29,7 @@ Read [authoring-rules.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/re
 
 Documents in `[brackets]` are conditional.
 
-**A feature spec is written at every scale.** There is one spec per mechanic or screen, and it says how the mechanic works today: a feature that changes a mechanic edits its spec, and a new mechanic gets a new spec. It plays the PRD's role in the shared workflow, and its depth follows the scale: `full` at large, `lite` at medium and small (the sections marked *(full depth)* are omitted). At either depth Snapshot, Acceptance Criteria, and Delivery Parts are present, and a section that does not apply is deleted. Design Docs and work plans are written per part; the parts list is the feature spec's Delivery Parts section (see "Parts and plans").
+**A feature spec is written at every scale.** There is one spec per mechanic, and it says how the mechanic works today: a feature that changes a mechanic edits its spec, and a new mechanic gets a new one. It plays the PRD's role in the shared workflow, and its depth follows the scale: `full` at large, `lite` at medium and small (the sections marked *(full depth)* are omitted). At either depth Snapshot, Acceptance Criteria, and Delivery Parts are present, and a section that does not apply is deleted. Design Docs and work plans are written per part; the parts list is the feature spec's Delivery Parts section (see "Parts and plans").
 
 ## ADR Creation Conditions
 
@@ -46,7 +45,7 @@ Game-specific decisions that commonly meet all three: save-file format, netcode 
 
 ## Detailed Document Definitions
 
-**One fact, one document.** Each document owns its content, and no other document retells it, even briefly — it cites it by path and ID (`AC-1`, `OQ-2`, `KD-3`, `uxrd.md` MC-8; `references/authoring-rules.md`, "Cite, never retell"). The GDD owns the game's vision, pillars, core loop, list of mechanics and game-wide targets; the Feature Spec how one mechanic works today — acceptance criteria and its balancing values; the UXRD how the HUD and menus look and behave, their exact copy included; the Design Doc how the part is built and what crosses its boundaries, exact contract values included; an ADR one costly decision, carrying the reasoning of the Design Doc KD-n it records (the one sanctioned duplicate); the work plan the order of work; the design system and the code system the project-wide components and patterns. A design decision is written in the GDD when it is game-wide and in the spec when it is one mechanic's.
+**One fact, one document.** Each document owns its content, and no other document retells it, even briefly — it cites it by path and ID (`AC-1`, `OQ-2`, `KD-3`, `uxrd-shop.md` E-8; `references/authoring-rules.md`, "Cite, never retell"). The GDD owns the game's vision, pillars, core loop, list of mechanics and game-wide targets; the Feature Spec how one mechanic works today — acceptance criteria and its balancing values; the UXRD how the HUD and menus look and behave, their exact copy included; the Design Doc how the part is built and what crosses its boundaries, exact contract values included; an ADR one costly decision, carrying the reasoning of the Design Doc KD-n it records (the one sanctioned duplicate); the work plan the order of work; the design system and the code system the project-wide components and patterns. A design decision is written in the GDD when it is game-wide and in the spec when it is one mechanic's.
 
 **A Design Doc and a work plan describe one change.** After the build they are not updated: the rules live in the spec and the contracts in the code. An ID is never renumbered or reused. History lives in git.
 
@@ -101,14 +100,11 @@ Game-specific decisions that commonly meet all three: save-file format, netcode 
 
 ### UXRD (UX Requirements Document)
 
-**Purpose**: Specify what the player sees and does for the feature spec's acceptance criteria that have a UI surface — HUD, menus, dialogs. Written by `game-ui-designer` when the feature has a UI surface, after Feature Spec approval.
+**Purpose**: Specify what the player sees and does for the feature spec's acceptance criteria that have a UI surface — HUD, menus, dialogs. Written by `game-ui-designer` when the feature has a UI surface, after Feature Spec approval. A UXRD is one file per screen. A screen file holds only what is specific to that screen. What all screens share is written once, in the design system.
 
 **Includes**:
 - AC coverage: each user-visible feature-spec acceptance criterion cited by ID in the flow or screen state that delivers it
-- Component Inventory: each component this UXRD's screens use, linked to its design-system spec and marked reused, extended, or new
-- User flows through the screens, each citing the acceptance-criteria IDs it implements
-- Screens: wireframe, layout, and the screen's own states (loading, empty, error)
-- Global accessibility rules (focus and input moves no component spec decides, announcements), behaviour per resolution or breakpoint, and the feature's one list of microcopy
+- Each screen's layout, elements with their text, states and flow
 - UX decisions taken here, each with an ID other documents cite — including any change to an existing foundation or component
 
 **Excludes**:
@@ -122,7 +118,7 @@ Game-specific decisions that commonly meet all three: save-file format, netcode 
 
 **Includes**:
 - `README.md`: the source (the art direction in `docs/art/`, the GDD, an external design system, or defined here), the direction in one phrase with references, and an index
-- `foundations.md`: typography, color roles, spacing and density, shape and elevation, motion, iconography
+- `foundations.md`: typography, color roles, spacing and density, shape and elevation, motion, iconography, all screens
 - `components/{component-name}.md`: purpose, anatomy, variants and sizes, states, content rules, accessibility
 
 **Excludes**:
@@ -138,19 +134,19 @@ Game-specific decisions that commonly meet all three: save-file format, netcode 
 
 ## Storage Locations
 
-Documents are grouped **by feature**, not by document type. Game-wide documents (GDD, market analysis) stay global, as do ADRs — a decision usually outlives and spans features — and the design system, which every feature's UI shares.
+Documents are grouped **by mechanic**, not by document type: the feature folder is `docs/mechanics/{mechanic}/`. Game-wide documents (GDD, market analysis) stay global, as do ADRs — a decision usually outlives and spans features — and the design system, which every feature's UI shares.
 
 ```
 docs/
 ├── adr/ADR-0007-save-format.md
 ├── design-system/{README,foundations}.md, components/{component-name}.md
 ├── game-design/{project}-gdd.md
-├── mechanics/{mechanic}/{mechanic}-spec.md
 ├── art/{project}-art-direction.md
-├── analytics/{project}-analytics.md
 ├── resources/market-research/{market_overview,summary}.md
-└── features/{feature}/
-    ├── uxrd.md
+├── ui/uxrd-{screen}.md
+└── mechanics/{mechanic}/
+    ├── {mechanic}-spec.md
+    ├── uxrd-{screen}.md
     ├── design-{part}.md
     └── {part}/
         ├── {plan-name}.md
@@ -160,23 +156,22 @@ docs/
 | Document | Path | Naming Convention | Template |
 |----------|------|------------------|----------|
 | ADR | `docs/adr/` | `ADR-[4-digits]-[title].md` | [adr-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/adr-template.md) |
-| Design Doc | `docs/features/{feature}/` | `design-{part}.md` | [design-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/design-template.md) |
-| Work Plan | `docs/features/{feature}/{part}/` | `YYYYMMDD-{type}-{description}.md` | [plan-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/plan-template.md) |
-| Analysis deliverable | `docs/features/{feature}/{part}/analysis/` | `{topic}.md` | — |
-| UXRD | `docs/features/{feature}/` | `uxrd.md` | [uxrd-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/uxrd-template.md) |
+| Design Doc | `docs/mechanics/{mechanic}/` | `design-{part}.md` | [design-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/design-template.md) |
+| Work Plan | `docs/mechanics/{mechanic}/{part}/` | `YYYYMMDD-{type}-{description}.md` | [plan-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/plan-template.md) |
+| Analysis deliverable | `docs/mechanics/{mechanic}/{part}/analysis/` | `{topic}.md` | — |
+| UXRD | `docs/mechanics/{mechanic}/`; game-wide screens `docs/ui/` | `uxrd-{screen}.md`; `uxrd.md` with several screens | [uxrd-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/uxrd-template.md) |
 | Design System | `docs/design-system/` | `README.md`, `foundations.md`, `components/{component-name}.md` | [design-system-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/design-system-template.md) |
 | GDD | `docs/game-design/` | `[project-name]-gdd.md` | [gdd-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/gdd-template.md) |
 | Market Analysis | `docs/resources/market-research/` | `market_overview.md`, `summary.md` | [market-analysis-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/market-analysis-template.md) |
 | Feature Spec | `docs/mechanics/{mechanic}/` | `{mechanic}-spec.md` | [feature-spec-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/feature-spec-template.md) |
 | Art Direction | `docs/art/` | `[project-name]-art-direction.md` | N/A |
-| Analytics Setup | `docs/analytics/` | `[project-name]-analytics.md` | [analytics-setup-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/analytics-setup-template.md) |
 
 
 ### Parts and plans
 
 A **part** is one independently designable slice of a feature — `core`, `combat`, `hud`, `save-migration`. Every feature has at least one, so every agent resolves paths with a single glob. `design-{part}.md` and the directory `{part}/` share the part name and are read as a pair.
 
-The split is a product-phase decision: `requirement-analyzer` proposes it in `parts[]`, `mid-game-designer` refines it into the feature spec's Delivery Parts section, and the user confirms it at Feature Spec approval, before any design begins. The confirmed Delivery Parts are the only source of part names — a designer does not invent one. Cut along a real seam (engine systems versus HUD, a save-format migration versus the feature it enables, two mechanics with separate state owners); keep one part when one Design Doc holds the feature coherently. Every part takes `technical-designer` in the technical phase — the gamedev plugin ships no frontend designer; a part cut along `ui`, `hud`, or `menu` adds `ui-analyzer` to `codebase-analyzer`. Do not split by schedule — the six game stages are stages within one plan, not parts. Every Must Have acceptance criterion belongs to exactly one part, and a Should Have or Could Have belongs to a part or is explicitly deferred; `dependsOn` is acyclic and fixes the order parts are designed and built in; a change to the list goes back through `mid-game-designer` in `update` mode and Feature Spec re-approval; an already implemented part is frozen.
+The split is a product-phase decision: `requirement-analyzer` proposes it in `parts[]`, `mid-game-designer` refines it into the feature spec's Delivery Parts section, and the user confirms it at Feature Spec approval, before any design begins. The confirmed Delivery Parts are the only source of part names — a designer does not invent one. Cut along a real seam (engine systems versus HUD, a save-format migration versus the feature it enables, two mechanics with separate state owners); keep one part when one Design Doc holds the feature coherently. Every part takes `technical-designer` in the technical phase — the gamedev plugin ships no frontend designer; a part cut along `ui`, `hud`, or `menu` adds `ui-analyzer` to `codebase-analyzer`. Do not split by schedule — the five game stages are stages within one plan, not parts. Every Must Have acceptance criterion belongs to exactly one part, and a Should Have or Could Have belongs to a part or is explicitly deferred; `dependsOn` is acyclic and fixes the order parts are designed and built in; a change to the list goes back through `mid-game-designer` in `update` mode and Feature Spec re-approval; an already implemented part is frozen.
 
 A part may hold several plans. When it does, each plan declares its position in frontmatter; a part with one plan carries neither `plan` nor `depends-on`:
 

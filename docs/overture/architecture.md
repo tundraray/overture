@@ -66,22 +66,22 @@ overture/
 │       └── plugin.json
 │
 ├── gamedev/                    # gamedev-overture plugin
-│   ├── agents/                 # 19 symlinks + 12 local gamedev agents
+│   ├── agents/                 # Symlinks + local gamedev agents
 │   │   ├── sr-game-designer.md       # GDD creation, vision ownership
 │   │   ├── mid-game-designer.md      # Feature specs, balancing
-│   │   ├── mechanics-developer.md    # Core systems, physics, state machines
-│   │   ├── game-feel-developer.md    # Polish, juice, screen shake
+│   │   ├── mechanics-developer.md    # External game mechanics analysis
+│   │   ├── data-scientist.md         # External game retention analysis
+│   │   ├── game-feel-developer.md    # External game feel analysis
 │   │   ├── market-analyst.md         # Market analysis, Go/No-Go
 │   │   ├── producer-agent.md         # Project management, timeline
 │   │   ├── sr-game-artist.md         # Art direction, style guide
 │   │   ├── technical-artist.md       # Pipeline, atlases, shaders
 │   │   ├── game-ui-designer.md            # HUD, menus, accessibility
-│   │   ├── data-scientist.md         # Analytics, telemetry, A/B tests
-│   │   ├── qa-agent.md               # Test plans, performance
-│   │   ├── gamedev-work-planner.md   # 6-stage game work planning
-│   │   └── ... (19 shared symlinks)
-│   ├── commands/               # 14 symlinks + 1 local (implement.md)
-│   ├── skills/                 # 11 symlinks + 2 local
+│   │   ├── qa-agent.md               # Tests against the documents
+│   │   ├── gamedev-work-planner.md   # Work plan, phases by stage
+│   │   └── ... (shared symlinks)
+│   ├── commands/               # Symlinks + local implement.md, game-analyze.md
+│   ├── skills/                 # Symlinks + local skills
 │   │   ├── workflow-gamedev/  # Gamedev flows
 │   │   └── documentation-criteria/           # Extended with game templates
 │   └── .claude-plugin/

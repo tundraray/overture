@@ -2,7 +2,7 @@
 
 <!-- Guidance for the author sits in comments like this one; every section follows "Writing for the Reader" in documentation-criteria. -->
 
-**Date:** YYYY-MM-DD · **PRD:** [prd.md](./prd.md) · **UXRD:** [uxrd.md](./uxrd.md) or none · **Depends on:** [`design-[part].md#contract-definitions`] or nothing
+**Date:** YYYY-MM-DD · **PRD:** [prd.md](./prd.md) · **UXRD:** [uxrd-{screen}.md](./uxrd-{screen}.md) or none · **Depends on:** [`design-[part].md#contract-definitions`] or nothing
 
 ## Snapshot
 
@@ -58,7 +58,7 @@ Follows the [code system](../../code-system/README.md).
 
 ### [Requirement ID]: [short name]
 
-- When the credentials are wrong, the sign-in form shows the invalid-credentials message (`uxrd.md` MC-2) and the user stays on it (DC-1).
+- When the credentials are wrong, the sign-in form shows the invalid-credentials message (`uxrd-sign-in.md` S-2) and the user stays on it (DC-1).
 
 ## Design
 

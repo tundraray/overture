@@ -18,9 +18,9 @@ A path → check it exists. A type → glob:
 
 | Type | Glob |
 |---|---|
-| Design Doc | `docs/features/*/design-*.md` |
+| Design Doc | `docs/features/*/design-*.md` (gamedev: `docs/mechanics/*/design-*.md`) |
 | PRD | `docs/features/*/prd.md` |
-| UXRD | `docs/features/*/uxrd.md` |
+| UXRD | `docs/features/*/uxrd*.md` (gamedev: `docs/mechanics/*/uxrd*.md`, `docs/ui/*.md`) |
 | Design System | `docs/design-system/**/*.md` |
 | Code System | `docs/code-system/**/*.md` |
 | ADR | `docs/adr/*.md` |
@@ -40,7 +40,7 @@ Several found → **STOP** for the user's pick. None → report and exit.
 
 `$UPDATE_AGENT` is `technical-designer-frontend` when the document's scope is React, components, UI or frontend (component hierarchy, state management, UI interaction sections), otherwise `technical-designer`. For the code system, the serving Design Doc's layer decides.
 
-**Serving document.** A design-system change belongs to the UXRD whose Component Inventory links the changed file; a code-system change to the Design Doc whose Building-block Inventory links the changed pattern (for a candidate pattern from a completion report, the Design Doc of the part that introduced it). When several qualify, ask in Step 3. That document records the change as a Key Decision.
+**Serving document.** A design-system change belongs to the UXRD screen file whose Elements link the changed file; a code-system change to the Design Doc whose Building-block Inventory links the changed pattern (for a candidate pattern from a completion report, the Design Doc of the part that introduced it). When several qualify, ask in Step 3. That document records the change as a Key Decision.
 
 **gamedev-overture**: names map per `workflow-orchestration`, "Gamedev Substitutions": a feature spec (`docs/mechanics/*/*-spec.md`, `doc_type: FeatureSpec`) → `mid-game-designer`; UXRD and design system → `game-ui-designer`; Design Doc, ADR, code system → `technical-designer`.
 
@@ -83,7 +83,7 @@ subagent_type: document-reviewer
 prompt: "target: [path]. doc_type: [DesignDoc|PRD|UXRD|ADR]. depth: [PRD only]. review_scope: changes. diff_base: [Step 3 copy]. Code verification evidence: $CODE_VERIFICATION_OUTPUT (Design Doc only). [SYSTEM CONSTRAINT] This agent operates within update-doc command scope."
 ```
 
-Design-system change: `target: [uxrd path]; design-system files: [changed paths]`, `doc_type: UXRD`. Code-system change: `target: [design doc path]; code-system files: [changed paths]`, `doc_type: DesignDoc`. `diff_base` covers the copies of all of them.
+Design-system change: `target: [screen file paths]; design-system files: [changed paths]`, `doc_type: UXRD`. Code-system change: `target: [design doc path]; code-system files: [changed paths]`, `doc_type: DesignDoc`. `diff_base` covers the copies of all of them.
 
 Verdicts follow `workflow-orchestration`, "Revision Loop". **STOP** per "Explicit Stop Points", with the verdict, open findings and `$CODE_VERIFICATION_OUTPUT`.
 

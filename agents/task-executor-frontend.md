@@ -75,7 +75,7 @@ Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by headi
 ### 2. Phase Background
 
 1. **Read only what the phase cites** — locate each heading or ID with Grep and read that range, never a whole Design Doc, UXRD or PRD:
-   - Work Items' covers → the cited sections: the Design Doc (frontmatter `design`, including API endpoints and response formats for MSW mocks), another part's design, an ADR, `uxrd.md` items, and `docs/design-system/components/` specs with `docs/design-system/foundations.md`
+   - Work Items' covers → the cited sections: the Design Doc (frontmatter `design`, including API endpoints and response formats for MSW mocks), another part's design, an ADR, UXRD screen-file rows, and `docs/design-system/components/` specs with `docs/design-system/foundations.md`
    - Patterns → each cited `docs/code-system/patterns/` file and its Reference (`code-system`, Part B)
    - Depends on → earlier phases' deliverables under `docs/features/{feature}/{part}/analysis/`
    - `design: none` → the cited requirements in `prd.md` (gamedev: the feature spec)
@@ -163,6 +163,6 @@ Re-check against the **final** implementation before responding:
 
 ☐ Fresh Mode: all the phase's Work Items ticked (or escalated)
 ☐ Fix Mode: every fix item addressed in `changeSummary` or escalated
-☐ The implementation matches every section covers cite: Design Doc values, ADR decisions, `uxrd.md` items and design-system specs
+☐ The implementation matches every section covers cite: Design Doc values, ADR decisions, UXRD screen-file rows and design-system specs
 
 An unchecked item → `escalation_needed`: `binding_decision_violation` with `stage: "exit_gate"` for an ADR item, `design_compliance_violation` otherwise.

@@ -64,7 +64,7 @@ const RULES = [
   },
   {
     name: 'UXRD',
-    test: /^docs\/features\/[^/]+\/uxrd\.md$/,
+    test: /^docs\/(?:(?:features|mechanics)\/[^/]+\/uxrd(?:-[^/]+)?|ui\/[^/]+)\.md$/,
     authors: ['ux-designer', 'game-ui-designer'],
     updaters: [],
   },
@@ -84,7 +84,7 @@ const RULES = [
   },
   {
     name: 'Design Doc',
-    test: /^docs\/features\/[^/]+\/design-[^/]+\.md$/,
+    test: /^docs\/(features|mechanics)\/[^/]+\/design-[^/]+\.md$/,
     authors: ['technical-designer', 'technical-designer-frontend'],
     // a design has no progress section; progress lives in the work plan
     updaters: [],
@@ -97,7 +97,7 @@ const RULES = [
   },
   {
     name: 'feature spec',
-    test: /^docs\/game-design\/features\/[^/]+\.md$/,
+    test: /^docs\/mechanics\/[^/]+\/[^/]+-spec\.md$/,
     authors: ['mid-game-designer'],
     updaters: [],
   },
@@ -110,13 +110,13 @@ const RULES = [
   {
     // research deliverables an executor writes while working a plan phase
     name: 'research deliverable',
-    test: /^docs\/features\/[^/]+\/[^/]+\/analysis\/.+\.md$/,
+    test: /^docs\/(features|mechanics)\/[^/]+\/[^/]+\/analysis\/.+\.md$/,
     authors: ['task-executor', 'task-executor-frontend'],
     updaters: [],
   },
   {
     name: 'work plan',
-    test: /^docs\/features\/[^/]+\/[^/]+\/[^/]+\.md$/,
+    test: /^docs\/(features|mechanics)\/[^/]+\/[^/]+\/[^/]+\.md$/,
     authors: ['work-planner', 'gamedev-work-planner'],
     updaters: ['task-executor', 'task-executor-frontend'],
   },
@@ -130,7 +130,7 @@ const SPAWN_TOOLS = new Set(['Agent', 'Task']);
 //
 // Human documents — PRD, UXRD, design system, code system, Design Doc, ADR,
 // GDD, feature spec — change only through Write/Edit. Work plans and research deliverables (a part
-// directory under docs/features/<feature>/) are temporary working state: the
+// directory under docs/features/<feature>/ or docs/mechanics/<mechanic>/) are temporary working state: the
 // shell may touch them, and Final Cleanup deletes them with `rm`.
 
 const SHELL_TOOLS = new Set(['Bash', 'PowerShell']);
@@ -140,8 +140,8 @@ function isHumanDocPath(p) {
   if (p === 'docs') return true;
   if (!p.startsWith('docs/')) return false;
   const rest = p.slice('docs/'.length);
-  if (/^features\/[^/]+\/[^/.]+(\/|$)/.test(rest)) return false; // part directory: plans and research deliverables
-  return /^(features|adr|design-system|code-system|game-design)(\/|$)/.test(rest);
+  if (/^(features|mechanics)\/[^/]+\/[^/.]+(\/|$)/.test(rest)) return false; // part directory: plans and research deliverables
+  return /^(features|mechanics|adr|design-system|code-system|game-design|ui)(\/|$)/.test(rest);
 }
 
 /** Heredoc bodies are data, not commands. */

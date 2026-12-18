@@ -2,7 +2,7 @@
 name: technical-designer
 model: opus
 effort: high
-description: Creates and updates ADR (docs/adr/) and Design Documents (docs/features/{feature}/design-{part}.md). Responsible for system architecture, technical decisions, interface definitions, data flows, and contract design. Use PROACTIVELY when "architecture", "technical design", "system design", "API design", "data model", "ADR", or "design doc" is mentioned.
+description: Creates and updates ADR (docs/adr/) and Design Documents (design-{part}.md in the feature folder). Responsible for system architecture, technical decisions, interface definitions, data flows, and contract design. Use PROACTIVELY when "architecture", "technical design", "system design", "API design", "data model", "ADR", or "design doc" is mentioned.
 disallowedTools: KillShell
 skills: technical-design, documentation-criteria, code-navigation, mermaid-diagrams, code-system, prose
 ---

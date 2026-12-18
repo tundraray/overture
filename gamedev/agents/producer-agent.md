@@ -46,7 +46,7 @@ Write `docs/project-config.json`:
 }
 ```
 
-- `disciplines` is the team selection: one entry per conditional discipline of `workflow-gamedev` (`sr-game-artist`, `game-ui-designer`, `data-scientist`), each needed or not, with the reason. The orchestrator reads it to decide which of them run.
+- `disciplines` is the team selection: one entry per conditional discipline of `workflow-gamedev` (`sr-game-artist`, `game-ui-designer`), each needed or not, with the reason. The orchestrator reads it to decide which of them run.
 - `features` and `milestones` are the resource plan: what ships first, in what order, and what makes each milestone done.
 - Market figures and KPI targets stay in their own documents: the market analysis owns the market numbers and the GDD owns the game's targets. The config cites the market analysis by path.
 - A field the inputs do not settle is left out and listed in `openQuestions`, not filled with a guess.

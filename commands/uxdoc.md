@@ -27,7 +27,7 @@ prompt: "Requirements: [user requirements]. Analyze with focus on UX/UI scope: U
 
 ## 2. UXRD
 
-Mode: `create` (new), `update` (an existing `docs/features/*/uxrd.md`), or `reverse-engineer` (from existing UI).
+Mode: `create` (new), `update` (an existing UXRD), or `reverse-engineer` (from existing UI).
 
 ```yaml
 subagent_type: ux-designer
@@ -40,14 +40,14 @@ Review per `workflow-orchestration`, "Document Review", with the design-system f
 
 ```yaml
 subagent_type: document-reviewer
-prompt: "target: [uxrd path]; design-system files: [paths from documents[], if any]. doc_type: UXRD. review_scope: [full | changes with diff_base]. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope."
+prompt: "target: [screen file paths]; design-system files: [paths from documents[], if any]. doc_type: UXRD. review_scope: [full | changes with diff_base]. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope."
 ```
 
-Verdicts follow "Revision Loop"; the owner pass is `ux-designer`, `prompt: "Operation mode: update. Update UXRD at [path] to address: [critical and important issues]. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope."`
+Verdicts follow "Revision Loop"; the owner pass is `ux-designer`, `prompt: "Operation mode: update. Update UXRD at [paths] to address: [critical and important issues]. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope."`
 
 **[STOP]**: UXRD approval per "Explicit Stop Points", with the design-system files it touched. The command ends there and does not propose the next phase.
 
 ```
 UXRD phase completed.
-- UXRD: docs/features/[feature]/uxrd.md; design system: [files created or changed]
+- UXRD: [paths]; design system: [files created or changed]
 ```

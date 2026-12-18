@@ -50,20 +50,15 @@ graph TB
     D --> DR[document-reviewer]
     DR --> DS[design-sync]
     DS --> F[acceptance-test-generator]
-    F --> MORE{More parts to design?}
-    MORE --> |Yes| PART
-    MORE --> |No| BP[Next part to build]
-
-    BP --> G[work-planner]
-    G --> PR[document-reviewer: plan review]
-    PR --> I[task-executor: one plan phase, test-first]
+    F --> G[work-planner]
+    G --> I[task-executor: one plan phase, test-first]
     SP --> I
 
     I --> J[quality-fixer: static checks + unit tests of the changed files]
     J --> K{More phases?}
     K --> |Yes| I
-    K --> |No| L{More parts to build?}
-    L --> |Yes| BP
+    K --> |No| L{More parts?}
+    L --> |Yes| PART
     L --> |No| FR[quality-fixer: full run, once per feature]
     FR --> M[Completion report]
 ```
@@ -179,7 +174,7 @@ graph TB
 
 ## The Gamedev Implementation Workflow
 
-Extended implementation workflow for game development with Phaser 3. Adds market analysis, GDD-driven design, and 12 specialized game agents on top of the shared pipeline.
+Extended implementation workflow for game development. Adds market analysis, GDD-driven design, and specialized game agents on top of the shared pipeline.
 
 **Command**: `/implement <game feature or concept>`
 
@@ -187,14 +182,14 @@ Extended implementation workflow for game development with Phaser 3. Adds market
 
 The workflow detects the project context and branches into two scenarios:
 
-- **Scenario A (New Project)** — No existing GDD or project config. Full pipeline: market analysis with Go/No-Go gate, GDD creation, art direction, mechanics architecture, analytics design, then standard implementation
-- **Scenario B (Existing Project)** — GDD already exists. Updates the GDD for the new feature, runs relevant specialist agents based on feature type, then standard implementation
+- **Scenario A (New Project)** — No existing GDD or project config. Full pipeline: market analysis with Go/No-Go gate, GDD creation, feature specs, art direction, then standard implementation
+- **Scenario B (Existing Project)** — GDD already exists. Writes or edits the mechanic's feature spec, runs relevant specialist agents based on feature type, then standard implementation
 
 **Game-specific phases** (not present in backend/frontend):
 - **Market analysis** — competitor research, target audience, monetization strategy, Go/No-Go recommendation
-- **GDD creation/update** — game vision, core loop, progression systems, balancing parameters
-- **Specialist agents** — mechanics-developer, game-feel-developer, sr-game-artist, technical-artist, game-ui-designer, data-scientist each contribute their domain expertise
-- **6-stage work planning** — plan phases grouped into six game development stages instead of generic Foundation/Core/Integration/QA
+- **GDD and feature specs** — the GDD holds vision, core loop and the list of mechanics; one living spec per mechanic says how it works
+- **Specialist agents** — sr-game-artist and game-ui-designer each contribute their domain expertise
+- **Staged work planning** — plan phases grouped into game development stages instead of generic Foundation/Core/Integration/QA
 
 See [detailed gamedev workflow diagrams](gamedev-workflows.md) for all scale variants, scenario detection, development modes, and phase dependencies.
 
@@ -202,13 +197,12 @@ See [detailed gamedev workflow diagrams](gamedev-workflows.md) for all scale var
 graph TB
     A[User Request] --> B[requirement-analyzer]
     B --> |Scenario A: New Project| MA[market-analyst → Go/No-Go]
-    B --> |Scenario B: Existing| SGD2[sr-game-designer → GDD update]
+    B --> |Scenario B: Existing| GAME
     MA --> SGD[sr-game-designer → GDD]
-    SGD --> GAME[mid-game-designer → mechanics-developer<br/>→ game-feel-developer → artists → ui-ux → analytics]
-    SGD2 --> GAME
-    GAME --> TD[technical-designer → Design Doc]
+    SGD --> GAME[mid-game-designer → feature spec<br/>→ art → UI]
+    GAME --> TD[technical-designer → Design Doc per part]
     TD --> DR[document-reviewer → design-sync]
-    DR --> WP[gamedev-work-planner → 6-stage plan]
+    DR --> WP[gamedev-work-planner → plan]
     WP --> AUTO[task-executor per plan phase → quality-fixer at each phase end]
     AUTO --> FULL[Full run, once per feature]
     FULL --> DONE[Ready to Commit]

@@ -15,7 +15,7 @@ The product phase answers **what to build and why**, and ends when requirements 
 
 ## Before the First Agent
 
-Locate any existing PRD or UXRD for this feature (glob `docs/features/*/prd.md`, `docs/features/*/uxrd.md`): an existing document is updated, and starting without it produces a second one, neither of them authoritative.
+Locate any existing PRD or UXRD for this feature (glob `docs/features/*/prd.md`, `docs/features/*/uxrd*.md`): an existing document is updated, and starting without it produces a second one, neither of them authoritative.
 
 ## Flow
 
@@ -57,7 +57,7 @@ Review, revision and the stop itself: `workflow-orchestration`, "Document Review
 |------|-------|----------------------|
 | Requirement confirmation | requirement-analyzer | Whether the understood scope and scale match intent; answers to open questions; a first look at the proposed parts |
 | PRD approval | the PRD's review completes | Whether the requirements are right, and whether the Delivery Parts split is the right one — every scale |
-| UXRD approval | the UXRD's review completes | Whether the flows, states, and accessibility posture are right, and the design-system foundations and components the UXRD created or changed — only when the work has a UI surface |
+| UXRD approval | the UXRD's review completes | Whether the flows and states are right, and the design-system foundations and components the UXRD created or changed — only when the work has a UI surface |
 
 Each stop happens **once per feature**. Per-part stops begin in the technical phase.
 
@@ -77,7 +77,7 @@ The phase hands over once the requirements are confirmed, the PRD (and the UXRD,
 | Item | Form |
 |------|------|
 | PRD | `docs/features/{feature}/prd.md`, with its depth |
-| UXRD | `docs/features/{feature}/uxrd.md` and `docs/design-system/`, or "no UI surface" |
+| UXRD | `docs/features/{feature}/uxrd*.md` and `docs/design-system/`, or "no UI surface" |
 | Parts list | `{name, covers, cutAlong, dependsOn}` per part, in dependency order — copied from the PRD's Delivery Parts section. `cutAlong` is what the technical phase routes on (`frontend` → `technical-designer-frontend` and `ui-analyzer`) |
 | Scale | `{small\|medium\|large}` plus `decidingAxis` |
 | Open questions | List of `question → decision it blocks → owner` |

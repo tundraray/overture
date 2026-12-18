@@ -25,7 +25,7 @@ Before the sweep, read `docs/code-system/` when it exists: its patterns decide h
 
 ## The Design System Owns Look and Behaviour
 
-Look and behaviour are decided in `docs/design-system/` (component specs in `components/`, `foundations.md`) and the UXRD, including loading, empty, and error states. The Design Doc cites the spec by path and designs only the implementation (composition, state, data). A missing or ill-fitting spec goes back to `ux-designer` through the orchestrator.
+Look and behaviour are decided in `docs/design-system/` (component specs in `components/`, `foundations.md`) and the UXRD. The Design Doc designs only the implementation (composition, state, data). A missing or ill-fitting spec goes back to `ux-designer` through the orchestrator.
 
 ## Acceptance Criteria in the Browser
 

@@ -37,6 +37,7 @@ One phrase of character ("calm, dense tool for long sessions") and two or three 
 - **Shape & elevation** — radius, border, and shadow per element class.
 - **Motion** — a character and a duration per kind; what replaces movement under reduced motion.
 - **Iconography** — one set, its size and stroke, and when an icon needs a visible label.
+- **All screens** — what every screen shares: breakpoints and accessibility.
 
 ### Components
 
@@ -76,7 +77,7 @@ UI text is in the product's language as the UXRD defines it, not placeholder Eng
 
 After implementing or fixing UI:
 
-1. Open each changed screen in a real browser (Playwright MCP or equivalent) at each width the UXRD's "Responsive Behavior" names, in light and dark when themed.
+1. Open each changed screen in a real browser (Playwright MCP or equivalent) at each width the design system names, in light and dark when themed.
 2. Compare it with the component specs and UXRD screens: typography, color roles, spacing, and each state (trigger hover, focus, loading, empty, error).
 3. Confirm the computed font family and key colors come from the tokens.
 4. Keep a screenshot per screen and width; give the paths in your response.

@@ -107,8 +107,8 @@ The gamedev plugin adds game-specific phases on top of the shared workflow:
 
 - Market analysis with Go/No-Go gate before committing to a project
 - GDD as first-class artifact driving all design decisions
-- 6-stage work planning: Core Mechanics → Game Feel → Art → UI → Analytics → QA
-- 12 specialized game agents (designers, artists, mechanics, QA, analytics)
+- 5-stage work planning: Core Mechanics → Game Feel → Art → UI → QA
+- 12 specialized game agents (designers, artists, mechanics, QA)
 
 See [workflow diagrams](docs/overture/workflows.md) and [gamedev workflow diagrams](docs/overture/gamedev-workflows.md) for detailed flows.
 
@@ -142,7 +142,7 @@ See [workflow diagrams](docs/overture/workflows.md) and [gamedev workflow diagra
 
 | Command | Purpose |
 |---------|---------|
-| `/implement` | End-to-end game development with market analysis, GDD, and 6-stage planning |
+| `/implement` | End-to-end game development with market analysis, GDD, and 5-stage planning |
 | `/task` | Single task with precision |
 | `/diagnose` | Root cause analysis |
 | `/design` | Create design documentation |
@@ -207,8 +207,8 @@ The gamedev plugin is built for game development with Phaser 3:
 
 - Market analysis with Go/No-Go gate before committing to a project
 - GDD (Game Design Document) as first-class artifact driving all design decisions
-- 12 specialized game agents: designers, mechanics engineer, game feel developer, artists, QA, analytics
-- 6-stage work planning: Core Mechanics → Game Feel → Art → UI → Analytics → QA
+- 12 specialized game agents: designers, mechanics engineer, game feel developer, artists, QA
+- 5-stage work planning: Core Mechanics → Game Feel → Art → UI → QA
 - Three development modes: Full Development, Design Only, Prototype
 
 ---

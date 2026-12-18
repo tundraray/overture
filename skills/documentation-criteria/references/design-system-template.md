@@ -95,6 +95,10 @@ docs/design-system/
 - **Set**: [icon set or "drawn here"]
 - **Size and stroke**: [values]
 - **Usage**: [icon alone needs an accessible name; icon with label when …]
+
+## All screens
+
+<!-- What every screen shares: breakpoints and accessibility. -->
 ````
 
 ---

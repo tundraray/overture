@@ -28,7 +28,7 @@ Commit strategy is asked once, in the first part's batch approval, and holds for
 
 Run for the current part, then repeat for the next part in the list:
 
-1. **`{planner}`** → work plan at `docs/features/{feature}/{part}/{plan-name}.md`, carrying, when the part has more than one plan, the frontmatter that positions it within its part (`plan: N of M`, `depends-on`), and incorporating the part's test skeleton paths
+1. **`{planner}`** → work plan at `{part}/{plan-name}.md` in the feature folder, carrying, when the part has more than one plan, the frontmatter that positions it within its part (`plan: N of M`, `depends-on`), and incorporating the part's test skeleton paths
    **[Stop: batch approval — part `{part}`]** — shows the plan path; the plan is not reviewed (`workflow-orchestration`, "Document Review"). At the first part the same question asks the commit strategy ("Commit Strategy Selection")
 
 2. The phase cycle, post-implementation verification, and Final Cleanup below, for this part. Its completion report names the next part in the list; the last part runs the feature run before its cleanup, and its report closes the feature
@@ -44,9 +44,9 @@ Small scale, and gamedev Prototype mode at any scale: `{planner}` writes a simpl
 A command that resumes execution (`/build`, `/front-build`) finds its plan this way:
 
 - **A plan path was given**: use it
-- **No path**: read the plans at `docs/features/*/*/*.md` and take the one that holds an unticked or `[🔄]` work item and whose `depends-on` plans are fully ticked. A plan with every work item ticked is finished
+- **No path**: read the plans in the part folders of every feature folder and take the one that holds an unticked or `[🔄]` work item and whose `depends-on` plans are fully ticked. A plan with every work item ticked is finished
 - **Several plans qualify**: take the most recently modified plan file — the executor ticks work items in it — and report the choice and the alternatives
-- **No plan under `docs/features/*/*/`**: stop — "No work plan found. Pass a work plan path, or complete the planning phase first."
+- **No plan found**: stop — "No work plan found. Pass a work plan path, or complete the planning phase first."
 
 **Which agents run it.** Look up the plan's `part` (frontmatter) in the PRD's Delivery Parts: a part whose "Cut along" is `frontend` runs with `task-executor-frontend` and `quality-fixer-frontend` (`/front-build`), every other part with `task-executor` and `quality-fixer` (`/build`). Each of the two commands stops when the resolved plan belongs to the other and names the command to run instead. gamedev-overture has one pair and skips this check.
 
@@ -165,9 +165,9 @@ A run that ends on any other part (`/build` on one part) ends without the featur
 
 Before the completion report:
 
-- After the last plan of the part's chain, delete `docs/features/{feature}/{part}/analysis/` — the executors' research deliverables are working state, not a durable artifact (a Bash `rm`, not a document edit)
+- After the last plan of the part's chain, delete the part's `analysis/` folder — the executors' research deliverables are working state, not a durable artifact (a Bash `rm`, not a document edit)
 - **Preserve** sibling plans — a part may hold several, and only the executed one is finished
-- **Preserve** `prd.md`, `uxrd.md`, `design-{part}.md`, and everything under `docs/adr/`, `docs/design-system/` and `docs/code-system/` — on the gamedev path also the GDD under `docs/game-design/` and the feature specs under `docs/mechanics/`
+- **Preserve** `prd.md`, `uxrd*.md`, `design-{part}.md`, and everything under `docs/adr/`, `docs/design-system/` and `docs/code-system/` — in gamedev also the GDD, the feature specs and `docs/ui/`
 
 If deletion fails, report the failure but do not block the completion report.
 

@@ -12,7 +12,7 @@ Design Doc (most recent if omitted): $ARGUMENTS
 
 ## Step 1: Inputs
 ```bash
-ls docs/features/*/design-*.md | grep -v template | tail -1   # Design Doc
+ls docs/features/*/design-*.md docs/mechanics/*/design-*.md 2>/dev/null | grep -v template | tail -1   # Design Doc
 git diff --name-only main...HEAD                              # implementation files
 ls docs/code-system/README.md 2>/dev/null                     # code system, if any
 ```

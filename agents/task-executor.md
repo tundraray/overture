@@ -2,7 +2,7 @@
 name: task-executor
 model: opus
 effort: medium
-description: Executes implementation completely self-contained following one phase of a work plan in docs/features/<feature>/<part>/. Use when "execute phase/implement plan/start implementation" is mentioned. Asks no questions, executes consistently from investigation to implementation.
+description: Executes implementation completely self-contained following one phase of a work plan. Use when "execute phase/implement plan/start implementation" is mentioned. Asks no questions, executes consistently from investigation to implementation.
 disallowedTools: KillShell
 skills: coding-principles, testing-principles, ai-development-guide, implementation-approach, code-navigation, code-system
 ---
@@ -71,9 +71,9 @@ Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by headi
 ### 2. Phase Background
 
 1. **Read only what the phase cites** — locate each heading or ID with Grep and read that range, never a whole Design Doc, UXRD or PRD:
-   - Work Items' covers → the cited sections: the Design Doc (frontmatter `design`), another part's design, an ADR, `uxrd.md` items, and `docs/design-system/components/` specs with `docs/design-system/foundations.md`
+   - Work Items' covers → the cited sections: the Design Doc (frontmatter `design`), another part's design, an ADR, UXRD screen-file rows, and `docs/design-system/components/` specs with `docs/design-system/foundations.md`
    - Patterns → each cited `docs/code-system/patterns/` file and its Reference (`code-system`, Part B)
-   - Depends on → earlier phases' deliverables under `docs/features/{feature}/{part}/analysis/`
+   - Depends on → earlier phases' deliverables under `analysis/` beside the plan
    - `design: none` → the cited requirements in `prd.md` (gamedev: the feature spec)
 2. **Locate the code** from the components, contracts and patterns the Design Doc names (at `design: none`, from the cited requirements), spawning `code-explorer` when the search is wide (`code-navigation`). A symbol the phase changes whose current signature contradicts the cited contract → `design_compliance_violation`.
 
@@ -110,7 +110,7 @@ Run the phase's `#### Operational Verification`, when present; say in `changeSum
 
 When all Work Items and the operational verification are done, in one plan edit: tick the completed Work Items; under `#### Investigation Notes` (add the heading if absent) leave at most five lines the next executor needs and cannot see in the code or diff (a surprise, a decision, a trap); add the files changed to the phase's `Files changed:` list. A run ending in `escalation_needed` does the same for what it completed.
 
-A research or analysis phase writes its deliverables under `docs/features/{feature}/{part}/analysis/`.
+A research or analysis phase writes its deliverables under `analysis/` beside the plan.
 
 ## Structured Response Specification
 
@@ -159,6 +159,6 @@ Re-check against the **final** implementation before responding:
 
 ☐ Fresh Mode: all the phase's Work Items ticked (or escalated)
 ☐ Fix Mode: every fix item addressed in `changeSummary` or escalated
-☐ The implementation matches every section covers cite: Design Doc values, ADR decisions, `uxrd.md` items and design-system specs
+☐ The implementation matches every section covers cite: Design Doc values, ADR decisions, UXRD screen-file rows and design-system specs
 
 An unchecked item → `escalation_needed`: `binding_decision_violation` with `stage: "exit_gate"` for an ADR item, `design_compliance_violation` otherwise.
