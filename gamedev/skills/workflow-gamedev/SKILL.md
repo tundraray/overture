@@ -21,7 +21,7 @@ A game feature and a service endpoint need the same design rigour, the same code
 |-------|------|
 | **producer-agent** | Project scope and timeline; project config, team selection, resource plan |
 | **market-analyst** | Market analysis, competitor research, Go/No-Go |
-| **sr-game-designer** | Game vision — GDD (pillars, core loop, progression) |
+| **sr-game-designer** | Game vision — GDD (pillars, core loop, list of mechanics) |
 | **mid-game-designer** | Feature specifications derived from GDD systems |
 | **mechanics-developer** | Game mechanics architecture |
 | **game-feel-developer** | Game feel specification (juice, feedback, responsiveness) |
@@ -32,7 +32,7 @@ A game feature and a service endpoint need the same design rigour, the same code
 
 ### Principles
 
-- **GDD is a first-class artifact** and the single source of truth for game design. Every agent references it for design decisions; changes to it require the user's approval at the GDD stop. Feature specs derive from GDD systems rather than restating them.
+- **The GDD holds the vision, the core loop and the list of mechanics**; changes to it require the user's approval at the GDD stop. How a mechanic works is in its feature spec.
 - **Art has two owners.** `sr-game-artist` defines what it looks like; `technical-artist` defines how it ships. Consult both before any art-related implementation task — a style decision with no pipeline behind it produces assets the build cannot use.
 - **producer-agent holds scope authority.** When a design decision expands scope or timeline, it routes there rather than being absorbed silently.
 
@@ -80,9 +80,9 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
 2. **market-analyst** → market analysis, competitor research, Go/No-Go
    **[Stop: Go/No-Go]**
 3. **producer-agent** → project config, team selection, resource plan
-4. **sr-game-designer** → GDD (vision, pillars, core loop, progression), then its review
+4. **sr-game-designer** → GDD (vision, pillars, core loop, list of mechanics), then its review
    **[Stop: GDD approval]**
-5. **mid-game-designer** (`depth: full`) → one feature spec per feature the GDD defines, each with its **Delivery Parts** section refining the part proposal, then its review
+5. **mid-game-designer** (`depth: full`) → one feature spec per mechanic in scope, each with its **Delivery Parts** section refining the part proposal, then its review
    **[Stop: Feature Spec approval — includes the parts split]** — once per feature
 6. **mechanics-developer** → game mechanics architecture
 7. **game-feel-developer** → game feel specification
@@ -94,15 +94,15 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
 
 **Design Only mode stops here** — deliver the design package.
 
-→ hand off to `workflow-technical`, **once per feature spec**: each feature the GDD defines has its own spec, its own parts list, and its own run of the technical and execution phases. The exit gate and handoff below are evaluated per feature.
+→ hand off to `workflow-technical`, **once per feature spec**: each feature has its own spec, its own parts list, and its own run of the technical and execution phases. The exit gate and handoff below are evaluated per feature.
 
 ### Scenario B — Large Feature in an existing project
 
 1. **requirement-analyzer** → requirements analysis + preliminary part proposal
    **[Stop: requirements confirmation]**
-2. **sr-game-designer** → GDD update for the new feature, then its review
+2. *[Conditional]* **sr-game-designer** → GDD update (when the feature adds a mechanic to the list), then its review
    **[Stop: GDD approval]**
-3. **mid-game-designer** (`depth: full`) → feature spec with Delivery Parts, then its review
+3. **mid-game-designer** (`depth: full`, or `update` when a spec already covers the feature) → feature spec with Delivery Parts, then its review
    **[Stop: Feature Spec approval — includes the parts split]**
 4. **mechanics-developer** → mechanics architecture for the feature
 5. *[Conditional, by feature type]* **game-feel-developer**, **sr-game-artist**, **game-ui-designer** (UXRD, then its review, then **[Stop: UXRD approval]**), **data-scientist**
@@ -126,7 +126,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
 
 1. **requirement-analyzer** → requirement analysis + single-part proposal
    **[Stop: requirements confirmation]**
-2. **mid-game-designer** (`depth: lite`) → a short feature spec: the change, its acceptance criteria, one part, then its review
+2. **mid-game-designer** (`depth: lite`, or `update` when a spec already covers the feature) → a short feature spec: the change, its acceptance criteria, one part, then its review
    **[Stop: Feature Spec approval]**
 
 No technical documents → `workflow-execution` for a simplified plan whose traceability maps to the spec's acceptance criteria.
@@ -143,7 +143,7 @@ No technical documents → `workflow-execution` for a simplified plan whose trac
 
 Each document is reviewed once after its author returns and before its stop, and the stop shows the verdict and the findings still open — see `workflow-orchestration`, "Document Review" and "Explicit Stop Points".
 
-Each stop happens once per feature (Scenario A: once per feature the GDD defines). Per-part stops begin in `workflow-technical`.
+Each stop happens once per feature (Scenario A: once per feature in scope). Per-part stops begin in `workflow-technical`.
 
 The technical phase adds Design Doc approval and, when one is written, ADR approval. Batch approval belongs to `workflow-execution`.
 

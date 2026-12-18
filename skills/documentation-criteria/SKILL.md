@@ -65,7 +65,7 @@ ADR, Design Doc and Work Plan definitions: `references/authoring-rules.md`, "Doc
 
 | Depth | When | Sections |
 |-------|------|----------|
-| `full` | Large scale | Every template section not marked *when applicable* |
+| `full` | Large scale | Every template section that has something to say |
 | `lite` | Medium and small scale | Snapshot, Background, Users and Use Cases, Functional Requirements with MoSCoW and acceptance criteria, Non-Functional Requirements, Delivery Parts, Success Criteria and Constraints and Risks when the feature has any, Undetermined Items while any remain |
 
 In a lite PRD every requirement still carries an acceptance criterion and a MoSCoW priority, and every Must Have belongs to a part. An existing PRD is updated rather than duplicated, at the depth it already has.
@@ -211,7 +211,7 @@ Small scale produces a lite PRD and a simplified work plan, and no Design Doc. T
 
 ## Diagram Requirements
 
-Every diagram follows the `mermaid-diagrams` skill (palette, redraw test, path animation, render check):
+Every diagram follows the `mermaid-diagrams` skill (palette, redraw test, render check):
 
 | Document | Required Diagrams |
 |----------|------------------|

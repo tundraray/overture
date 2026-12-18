@@ -8,6 +8,24 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.25] — 2026-12-18
+
+Simpler document rules and fewer revision rounds. Affects `backend-overture` 0.18.28,
+`frontend-overture` 0.18.28, `fullstack-overture` 0.18.28, `gamedev-overture` 0.20.24.
+
+- **A clean approval is a normal review outcome.** `document-reviewer` Gate 0 checks only that required sections exist. An issue is `critical` when someone would build the wrong thing from the document; only `critical` gives `needs_revision`.
+- **The reviewer checks meaning, not the author's counts.** `authoring-rules.md` addresses authors; its numeric limits are gone and the size limit is a rough target.
+- **Each fact is written once.** "Cite, never retell" in `authoring-rules.md` is one short statement. The reviewer reports a copy only when it contradicts its source.
+- **No code in a Design Doc except the diff of a changed contract.** A code location is named only when the design cannot be built without it.
+- **Template, author and reviewer no longer disagree.** Removed: the reviewer's "design is approved" check, "verified — with how", the term-inconsistency row in `design-sync`. The Building-block Inventory rule reads the same in `code-system`, the Design Doc template and the reviewer. Gamedev templates no longer ask for content another document owns or that can only be guessed: the GDD loses Market Position and its UI, Technical and Analytics stubs and opens with a loop diagram; the Feature Spec loses Priority, event fields and Error Conditions, and User Stories are optional.
+- **Diagram animation is optional and taste checks warn.** `check-mermaid.mjs` fails only on a block that does not render or an actor link menu. It runs after diagrams are written or changed.
+- **A plan phase has no Contracts block.** A work item's covers names what it rests on, and the executor reads those sections.
+- **Gamedev prompts are trimmed.** `gamedev-work-planner` drops per-stage owners, content lists and completion criteria; a stage the part does not touch is absent. `producer-agent`, `data-scientist`, `qa-agent`, `technical-artist`, `mechanics-developer`, `game-feel-developer`, `sr-game-artist`, `market-analyst` and `game-researcher` lose role-play, code templates and engine-specific tips, and each returns the JSON reply; `/implement` reads `findings.recommendation` at the Go/No-Go stop. Analysis templates lose rows no source can fill.
+- **Gamedev: a feature spec is one per mechanic and lives on.** A feature that changes a mechanic edits its spec; the GDD lists mechanics and no longer describes them; a Design Doc and a work plan are not updated after the build; gamedev templates drop Update History.
+- **Documents carry no Update History, version or status field.** History lives in git. Removed from `authoring-rules.md`, the PRD, UXRD, Design Doc, GDD and feature-spec templates, `prd-creator`, `ux-designer` and the "Accept as is" option of the Revision Loop.
+- **A section with nothing to say is left out.** No "none" stubs; the reviewer requires only each document's core sections.
+- **Root `CLAUDE.md` drops the directory tree, agent categories and command reference**, which the repository itself shows.
+
 ## [0.21.24] — 2026-12-14
 
 Shorter prompts and a cheaper workflow. Affects `backend-overture` 0.18.27,

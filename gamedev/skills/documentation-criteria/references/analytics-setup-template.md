@@ -10,12 +10,10 @@ Text inside these comments is guidance for the author; it is not copied into the
 
 ## Snapshot
 
-<!-- At most ten lines. -->
-
 **Overview.** [three to five plain sentences — the questions the game's data must answer, what is collected to answer them, and where it goes]
 
 - **Biggest risk**: [one line, e.g. a privacy constraint or a missing SDK]
-- **Open questions**: [a link to Open Questions, or "none"]
+- **Open questions**: [a link to Open Questions]
 
 ## Metrics
 
@@ -43,8 +41,6 @@ Text inside these comments is guidance for the author; it is not copied into the
 |---|---|---|---|---|
 | [name] | [hypothesis, in a sentence] | [control and treatment] | [primary metric] | [metric that must not get worse] |
 
-- **Significance**: [confidence level, minimum effect, minimum players per variant, duration]
-
 ## Engine Integration
 
 - **SDK**: [analytics SDK, or custom]
@@ -57,17 +53,6 @@ Text inside these comments is guidance for the author; it is not copied into the
 - **Consent**: [how the player opts in and out]
 - **Retention**: [how long data is kept]
 - **Regulations**: [which apply — GDPR, CCPA, COPPA, store policies — and how each is met]
-
-## Reporting
-
-| Report | Reader | What it shows | How often |
-|---|---|---|---|
-| [dashboard / weekly report] | [team or role] | [the metrics and decisions it supports] | [real time / weekly] |
-
-## Data Quality
-
-- **Validation**: [how events are checked — schema, types, ranges, duplicates]
-- **Freshness and completeness**: [the delay and coverage the reports can tolerate]
 
 ## Open Questions
 

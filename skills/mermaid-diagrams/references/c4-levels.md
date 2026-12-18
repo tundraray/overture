@@ -2,14 +2,14 @@
 
 The Design Doc zooms in up to four steps, after the C4 model (Simon Brown, c4model.com). A level is drawn only when the change touches it (the When column), at least one is drawn, and each draws only what its question needs.
 
-| Level | Question | Draws | Direction | Max nodes | When |
-|---|---|---|---|---|---|
-| C1 · Context | Who uses the change, and what outside systems does it touch? | the product as **one box**, people and external systems | `flowchart LR` | 6 | the change alters actors, external systems, or the system boundary |
-| C2 · Containers | Which deployable units and stores take part? | apps, services, workers, databases, queues, browser storage; calls between them | `flowchart LR` | 8 | containers or their connections change |
-| C3 · Components | What inside one container does the work? | components of **one** container in call order | `flowchart TB` | 10 | one subsection per container whose components change; inside it one diagram per flow the part touches |
-| C4 · Code flow | How does data pass through the modules, step by step? | classes / functions / components as a vertical step chain | `flowchart TB` | 10 | a component's internals are the point of the change |
+| Level | Question | Draws | Max nodes | When |
+|---|---|---|---|---|
+| C1 · Context | Who uses the change, and what outside systems does it touch? | the product as **one box**, people and external systems | 6 | the change alters actors, external systems, or the system boundary |
+| C2 · Containers | Which deployable units and stores take part? | apps, services, workers, databases, queues, browser storage; calls between them | 8 | containers or their connections change |
+| C3 · Components | What inside one container does the work? | components of **one** container in call order | 10 | components change; one diagram per flow the part touches, grouped by container when more than one container changes |
+| C4 · Code flow | How does data pass through the modules, step by step? | classes / functions / components as a vertical step chain | 10 | a component's internals are the point of the change |
 
-On C3 and C4 a unit that does not exist yet is named by its role; its drawn name and step order do not bind the implementer. Every level carries `title: "C2 · Containers — <scope>"`, the shared `config:` block, and path animation (SKILL.md sections 4–5).
+C1 and C2 run left to right (`flowchart LR`), C3 and C4 top to bottom (`flowchart TB`). On C3 and C4 a unit that does not exist yet is named by its role; its drawn name and step order do not bind the implementer. Every level carries `title: "C2 · Containers — <scope>"` and the shared `config:` block (SKILL.md section 4).
 
 ## Reading the levels for backend and frontend
 
@@ -29,24 +29,23 @@ On C3 and C4 a unit that does not exist yet is named by its role; its drawn name
 ## C2 · Containers
 
 - A dashed boundary subgraph named after the product, with no inner `direction`, holds the containers and stores the change touches; actors and external systems sit outside it.
-- Under the diagram, only what node labels do not say about a container's job.
 
 ## C3 · Components
 
 - Each diagram is titled `**<container> — <flow>**`.
 - Top to bottom: caller and entry node; the container's components in call order inside a boundary subgraph named after it; stores and external systems in the bottom row.
 - Another container is one black node. A component the flow does not touch is not drawn.
-- Under the diagram, one sentence per component whose job its name does not show ("`ThreadsService` checks that the user owns the thread"), nothing for the rest. No file paths, function names, field tables, or interface lists: those are in Contract Definitions.
+- No file paths, function names, field tables, or interface lists under the diagram: those are in Contract Definitions.
 
 ## C4 · Code flow
 
-- **One vertical chain** (`flowchart TB`). Each changed class or module is a frame (a subgraph **without** `direction`) holding its step nodes; frames stack in data-flow order.
+- **One vertical chain.** Each changed class or module is a frame (a subgraph **without** `direction`) holding its step nodes; frames stack in data-flow order.
 - A step node: `"1 · ClassName<br/>what it does"`.
 - Every arrow goes **from a step to a step**, also across frames — never to a frame edge, never a frame-to-frame band.
 - The return leg (result, error, response) is its own steps further down the column. Branches split off to the side.
 - Collaborators and stores sit beside the column with an arrow from the exact step that uses them; an unchanged collaborator stays black even when the step that calls it changed.
 - Two independent entry points → two diagrams (`— write path`, `— read path`), per SKILL.md section 3.
-- Method names, decorators, and wiring stay in the code. Under the chain, at most a few sentences say what a module adds (a route, a rule, a constraint) when the picture does not show it; the executor finds the files to change.
+- Method names, decorators, and wiring stay in the code; the executor finds the files to change.
 - A decision rule that needs its own flowchart goes in a `#### How <rule> works` subsection after the chain; it is not a C-level diagram.
 
 ```mermaid
@@ -81,7 +80,7 @@ flowchart TB
     class ctl,svc,ctl_back frame
 ```
 
-(The shared `config:` block and path animation are omitted here; a real C4 diagram carries both.)
+(The shared `config:` block is omitted here; a real C4 diagram carries it.)
 
 ## Consistency across levels
 

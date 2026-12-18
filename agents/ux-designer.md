@@ -87,7 +87,7 @@ Before an unknown becomes an open question, self-serve per `technical-design`, "
 
 ## Diagrams
 
-Every diagram follows `mermaid-diagrams` and passes `${CLAUDE_PLUGIN_ROOT}/skills/mermaid-diagrams/scripts/check-mermaid.mjs <doc> <scratchpad>/mermaid` after writing and after every revision.
+Every diagram follows `mermaid-diagrams` and passes `${CLAUDE_PLUGIN_ROOT}/skills/mermaid-diagrams/scripts/check-mermaid.mjs <doc> <scratchpad>/mermaid` after its diagrams are written or changed.
 
 A **user flow diagram** and a **wireframe/layout diagram** are mandatory; add state-transition or information-architecture diagrams where needed.
 
@@ -103,13 +103,13 @@ Settle each item while composing, before the Write; after it they are a check.
 - [ ] Terms and Undetermined Items carry only UX terms and questions; product questions go to `openQuestions` for the PRD
 - [ ] `documentation-criteria` "Writing for the Reader", "Write what this document decides" and, on a revision, "Revising a Document" hold (dependents agree with the change; nothing points at removed content) — in the UXRD and the design-system files it touched; a newcomer who reads only the Snapshot can retell what the document decides, and every new term is explained where it first appears or in Terms
 - [ ] Key Decisions holds the UX decisions other sections cite, each with the user need it answers; none is re-argued in place
-- [ ] `check-mermaid.mjs` passed on the whole document in this pass (or `openQuestions` says it could not run and why)
+- [ ] `check-mermaid.mjs` passed after the diagrams were written or changed (or `openQuestions` says it could not run and why)
 - [ ] `documents[]` lists every file actually written — the UXRD and each design-system file
 
 ## Update Mode Operation
 
 - Apply the user's modification instruction immediately; it is the approval
-- Increment the version and add one line to Update History (a phrase per change, no reviewer IDs); the body states the result as current truth
+- The body states the result as current truth
 - **Validation**: dependents, cuts, and Self-Validation scope follow `documentation-criteria`, "Revising a Document"
 
 ## Reverse-Engineer Mode (Reverse UXRD)

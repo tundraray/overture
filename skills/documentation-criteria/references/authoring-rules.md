@@ -1,6 +1,6 @@
 # Authoring Rules
 
-The rules every document author and reviewer follows, in every plugin.
+The rules every document author follows, in every plugin.
 
 ## Writing for the Reader
 
@@ -10,36 +10,35 @@ Every PRD, UXRD, Design Doc, and ADR — in gamedev also every GDD, Feature Spec
 
 **Purpose first.** Say why something is there — the problem it answers and what it buys — before what it is: the Snapshot for the document, each Key Decision for itself.
 
-**Order.** A short header (date, links to the neighbouring documents — at most five fields) → **Snapshot** → the body → **Update History**, always last. An ADR's Status and Decision sections are its header and Snapshot, and it has no Update History: a changed decision is a new ADR that supersedes it.
+**Order.** A short header (date, links to the neighbouring documents) → **Snapshot** → the body. An ADR's Status and Decision sections are its header and Snapshot; a changed decision is a new ADR that supersedes it.
 
-**Snapshot.** At most ten lines at the top. It opens with **Overview** — three to five plain sentences telling what this document decides, as to a colleague: no code names the reader has not met, and what another document owns is cited, not retold. Then what does not change, the biggest risk, and whether questions are open, with a link to them. A Design Doc and a UXRD follow it with at most seven **Key Decisions** (not counted in the ten lines), only those another part, the UI or a later change depends on, or that are costly to reverse — in a Design Doc a `KD-n` heading with a paragraph of why and the options a reviewer would raise, in a UXRD a table; the rest of the document cites `KD-n`.
+**Snapshot.** It fits one screen at the top, so a reader decides from it whether to read on. It opens with **Overview** — a few plain sentences telling what this document decides, as to a colleague: no code names the reader has not met. Then what does not change, the biggest risk, and whether questions are open, with a link to them. A Design Doc and a UXRD follow it with **Key Decisions**, only those another part, the UI or a later change depends on, or that are costly to reverse — in a Design Doc a `KD-n` heading with a paragraph of why and the options a reviewer would raise, in a UXRD a table; the rest of the document cites `KD-n`.
 
-**Current truth only.** The body states what is true now. Who decided, on which date, in which version, or in answer to which review finding belongs to Update History and to git — not to requirements, acceptance criteria, table cells, or design text. "(user decision 2026-10-28)", "v1.2:", "per review I003" in the body are defects. Update History has one line per version, a phrase per change, no reviewer IDs.
+**Current truth only.** The body states what is true now. Who decided, on which date, in which version, or in answer to which review finding belongs to git — not to requirements, acceptance criteria, table cells, or design text. "(user decision 2026-10-28)", "v1.2:", "per review I003" in the body are defects.
 
-**Delete, don't stub.** A section marked *when applicable* is deleted when it does not apply — no "N/A", no placeholder sentence. Template guidance in `<!-- -->` comments is never copied into the document. A mandatory section with nothing to say answers in one line with the reason.
+**Delete, don't stub.** A section with nothing to say is left out — no "N/A", no "none", no placeholder sentence. Template guidance in `<!-- -->` comments is never copied into the document.
 
-**Short units.** A paragraph has at most four sentences of subject and verb, one idea each. A table appears only where the reader compares several rows across the same columns; a cell holds one phrase or short sentence, and reasoning goes under the table or into Key Decisions. A list item is one statement.
+**Short units.** A paragraph holds one idea in a few sentences. A table appears only where the reader compares several rows across the same columns; a cell holds one phrase or short sentence, and reasoning goes under the table or into Key Decisions. A list item is one statement.
 
 **The picture carries the explanation.** A section that describes a structure, a flow, or a state change leads with its diagram, and the text under it says only what the picture cannot: reasons, limits, what is persisted.
 
-**Terms.** A word a reader may not know — a domain term, a technique, an abbreviation — is explained in a few words in the document that introduces it; later documents link to that.
+**Terms.** A word a reader may not know — a domain term, a technique, an abbreviation — is explained in a few words in the document that introduces it; later documents use it as defined.
 
-**For people first.** No YAML or JSON block (a work plan's frontmatter is metadata): a structured record is a table, a rule is a sentence. No checklists of pointers or pre-ticked items (a work plan's progress checkboxes are allowed) and no tables that only map one ID set onto another: traceability is written once where the reader meets it ("covers AC-03.1" on a runtime flow). No sentence only says where else to look; the link sits where it is needed.
+**For people first.** A structured record is a table and a rule is a sentence, not a YAML or JSON block (a work plan's frontmatter is metadata); traceability is written once, where the reader meets it ("covers AC-03.1" on a runtime flow).
 
 **One language.** The document is in the project's document language, except section headings, which keep the template's wording because others link to them by anchor.
 
-**Cite, never retell.** What another document owns (`documentation-criteria`, "One fact, one document") is cited, not restated, even briefly. A citation is the path and the ID — `uxrd.md` MC-8, a UXRD element by its ID (TH-10) — with at most a short name of a few words: "open thread marked current (AC-01.2)", never the substance of the cited item. A list citing by ID only (Covers, a flow's "for") is allowed. Never cite by version ("UXRD v1.6") or section number. Each ID is defined in exactly one place. A diagram drawing what another document established is not a restatement.
+**Cite, never retell.** A fact, value, decision, or contract is written once, in the document that owns it (`documentation-criteria`, "One fact, one document"). Other places do not repeat it; they point at it by path and ID (`uxrd.md` MC-8, `KD-2`) with at most a name of a few words. Never cite by version ("UXRD v1.6") or section number. Each ID is defined in exactly one place. A diagram drawing what another document established is not a restatement.
 
 **Fix what others depend on; leave the rest to the implementer.** A document fixes, with the reason for each, what someone other than the implementer relies on: behaviour a user can observe, what crosses a boundary between parts or systems (API shapes, events, persisted data, shared enums, limits), and decisions that are costly to reverse. What lives inside one part and can change without anyone outside noticing — internal names, file layout, helper structure, local constants, the order of internal steps, the wording of internal messages — is left to the implementer: prose names only what crosses the boundary and the decisions, and an existing internal name appears only on a diagram, in the text under it, or in a Design Doc's Building-block Inventory.
 
 **Write what this document decides, and only what is decided.**
-- **One owner per value.** A number, a UI string, a threshold, or a limit is written in the document that owns it. Everywhere else cites it by ID without the value — "within the title latency budget (AC-17.1)", not "within 10 s (AC-17.1)".
-- **Verified or assumed, never guessed.** A claim about how a library, framework, or existing code behaves is either verified — with how: the installed version, the code location, a spike — or written as an assumption with the check that will settle it in the plan. Internals that do not show at a contract boundary (call order inside a library, exception class names, props of a third-party component, the database lock mode or lock order behind an invariant) are not written at all; the design states the invariant, implementation decides the mechanism.
+- **Verified or assumed, never guessed.** A claim about how a library, framework, or existing code behaves is either verified — against the installed version, the code, or a spike — or written as an assumption with the check that will settle it in the plan. Internals that do not show at a contract boundary (call order inside a library, exception class names, props of a third-party component, the database lock mode or lock order behind an invariant) are not written at all; the design states the invariant, implementation decides the mechanism.
 - **The design's altitude, not the code's.** A contract, schema, or data model is described at the level its consumer and reviewer need: what each operation does, what it returns, which failures the caller handles, what each field means. Storage lengths and sizes no caller observes, full column lists, query conditions, and update guards are code, also when restated as table rows. An exact value a caller or test observes at the contract — a limit, an enum value, a status code, a timeout, a setting's name and default — is written as it is; the work plan points at its section.
 - **No references that go stale on their own.** No line numbers into another document or the codebase, no version tags in headers of generated files, no counts of something listed elsewhere ("19 tasks", "3/14"), no status line narrating which versions are pending.
 - **Undecided stays an open question.** An acceptance criterion whose outcome is not decided cites the open question and states nothing else — no list of acceptable alternatives, no "guarantee" the design rates as low certainty.
 
-**Size.** Limits in characters, excluding Update History: PRD or Feature Spec lite 15 000, full 30 000; UXRD 40 000; design-system component spec 6 000; Design Doc 45 000 per part; ADR 10 000. The author does not return a document over its limit: it cuts prose — restated content becomes a citation, detail below the document's altitude goes — and never a diagram.
+**Size.** Rough targets in characters: PRD or Feature Spec lite 15 000, full 30 000; UXRD 40 000; design-system component spec 6 000; Design Doc 45 000 per part; ADR 10 000. A document well past its target is cut in prose — restated content becomes a citation, detail below the document's altitude goes — never in a diagram.
 
 ## Temporary Working Files
 
@@ -67,14 +66,14 @@ An edit is finished when nothing else in the document still says the old thing.
 **Includes**:
 - **Existing codebase analysis** (required) as the ground the design stands on: what it changes or removes shows in Key Decisions, what it leaves alone in the Snapshot's "Does not change"
 - Key decisions, each with its reason and the options a reviewer would raise — a breaking change to an existing contract, and a data migration, are decisions
-- Contract definitions: what crosses the part's boundary
+- Contract definitions: what crosses the part's boundary; a change to an existing contract as a `diff` of its declaration
 - Architecture and runtime flows, as diagrams
 - **Acceptance criteria**: plain-sentence criteria only where the design refines one of the PRD's (gamedev: the feature spec's); a criterion that holds as written is not listed
 - Scope agreed with the user: what does not change (Snapshot) and the constraints the design meets that the PRD or feature spec does not already state
 - **Prerequisite ADRs** (including common ADRs)
 
 **Excludes**:
-- Source code of any kind — schemas, interfaces, function bodies, snippets of changed files, and their copies as field-by-field tables (→written at implementation; contracts state what a caller needs)
+- Source code — schemas, interfaces, function bodies, snippets of changed files (→written at implementation; contracts state what a caller needs) — other than the `diff` of a changed contract's declaration
 - Test code, test-file lists, fixtures, test helpers, mock boundaries (→acceptance-test-generator and the executor)
 - Implementation order and approach, integration points and how each is verified, who implements and when (→Work Plan)
 - The files to change or remove, browser-check tables (→the executor)

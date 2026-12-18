@@ -4,61 +4,42 @@ Generated: [Date]
 Analyst: market-analyst
 Data Source: raw-research.md
 
+<!-- Market share, revenue, and audience figures are written only when a source reports them or an estimate can state its basis. -->
+
 ## Market Overview
 
 ### Genre & Segment
 
 | Attribute | Value | Confidence |
 |-----------|-------|------------|
-| Primary Genre | [Genre] | [Tier] |
-| Sub-Genre | [Sub-genre] | [Tier] |
-| Target Platform | [Platform(s)] | Verified |
+| Genre / Sub-Genre | [Genre] | [Tier] |
+| Platforms | [Platform(s)] | Verified |
 | Price Tier | [Free/Budget/Mid/Premium/AAA] | Verified |
-| Market Segment Size | $[X] million/year | [Tier] |
-| Segment Growth Rate | [X]% annually | [Tier] |
+| Segment Size and Growth | [As sources report] | [Tier] |
 
 ### Market Maturity
 
 - **Stage**: [Emerging / Growing / Mature / Declining]
-- **Saturation Level**: [Low / Medium / High / Oversaturated]
-- **Innovation Pace**: [Rapid / Moderate / Slow / Stagnant]
+- **Saturation**: [Low / Medium / High / Oversaturated]
 - **Entry Barrier**: [Low / Medium / High]
 
 ## Competitive Landscape
 
 ### Direct Competitors
 
-| Competitor | Market Share (est.) | Revenue (est.) | Key Strength | Key Weakness |
-|-----------|-------------------|----------------|-------------|-------------|
-| [Game 1] | [X]% | $[X] | [Strength] | [Weakness] |
-| [Game 2] | [X]% | $[X] | [Strength] | [Weakness] |
-| [Game 3] | [X]% | $[X] | [Strength] | [Weakness] |
+| Competitor | Scale | Key Strength | Key Weakness |
+|-----------|-------|-------------|-------------|
+| [Game] | [Revenue, players, or review count a source reports] | [Strength] | [Weakness] |
 
 ### Indirect Competitors
 
 | Competitor | Overlap Area | Threat Level |
 |-----------|-------------|-------------|
-| [Game 1] | [What they compete on] | [High/Med/Low] |
+| [Game] | [What they compete on] | [High/Med/Low] |
 
-### Competitive Position Map
+### Competitive Position
 
-```
-                High Price
-                    |
-     Premium        |        AAA
-     Niche          |        Mass
-                    |
-Low Quality --------+-------- High Quality
-                    |
-     Budget         |        Value
-     Experimental   |        Leader
-                    |
-                Low Price
-
-[Game Name] = [Position marker]
-[Competitor 1] = [Position marker]
-[Competitor 2] = [Position marker]
-```
+[Where the game sits against its competitors on price and on the quality players perceive — in a sentence or two]
 
 ## SWOT Analysis
 
@@ -67,102 +48,57 @@ Low Quality --------+-------- High Quality
 | # | Strength | Evidence | Sustainability |
 |---|----------|---------|----------------|
 | 1 | [Strength] | [Data/source] | [Durable/Temporary] |
-| 2 | [Strength] | [Data/source] | [Durable/Temporary] |
-| 3 | [Strength] | [Data/source] | [Durable/Temporary] |
 
 ### Weaknesses
 
 | # | Weakness | Evidence | Exploitable? |
 |---|----------|---------|-------------|
 | 1 | [Weakness] | [Data/source] | [Yes/No/Partially] |
-| 2 | [Weakness] | [Data/source] | [Yes/No/Partially] |
-| 3 | [Weakness] | [Data/source] | [Yes/No/Partially] |
 
 ### Opportunities
 
 | # | Opportunity | Market Gap Size | Fit with Our Game |
 |---|------------|----------------|-------------------|
 | 1 | [Opportunity] | [Small/Medium/Large] | [Excellent/Good/Fair] |
-| 2 | [Opportunity] | [Small/Medium/Large] | [Excellent/Good/Fair] |
 
 ### Threats
 
-| # | Threat | Probability | Impact | Mitigation |
-|---|--------|------------|--------|-----------|
-| 1 | [Threat] | [High/Med/Low] | [High/Med/Low] | [Strategy] |
-| 2 | [Threat] | [High/Med/Low] | [High/Med/Low] | [Strategy] |
+| # | Threat | Probability | Impact |
+|---|--------|------------|--------|
+| 1 | [Threat] | [High/Med/Low] | [High/Med/Low] |
 
 ## Target Audience
 
-### Demographics
-
-| Attribute | Value | Confidence |
-|-----------|-------|------------|
-| Primary Age Range | [X-Y years] | [Tier] |
-| Gender Split | [M/F/Other %] | [Tier] |
-| Income Level | [Range] | [Tier] |
-| Geographic Focus | [Regions] | [Tier] |
-| Platform Preference | [Primary/Secondary] | [Tier] |
-
-### Psychographics
-
-| Attribute | Description |
-|-----------|------------|
-| Gaming Habits | [Hours/week, session patterns, genres played] |
-| Spending Behavior | $[X]/month average on games |
-| Discovery Channels | [How they find new games] |
-| Decision Drivers | [What makes them buy/download] |
-| Community Engagement | [Active/Passive/None] |
-
-### Player Archetypes (Bartle/Quantic Foundry)
-
-| Archetype | Prevalence | How Game Serves Them |
-|-----------|-----------|---------------------|
-| [Achiever] | [X]% | [Features/systems targeting this type] |
-| [Explorer] | [X]% | [Features/systems] |
-| [Socializer] | [X]% | [Features/systems] |
-| [Competitor] | [X]% | [Features/systems] |
+- **Who plays it**: [Age range, regions, platforms — as sources report]
+- **Habits**: [Session patterns, other genres they play, how they find games]
+- **Why they choose it**: [The decision drivers reviews and community show]
+- **Player types served**: [Achievers, explorers, socializers, competitors — which the game's systems target, and how]
 
 ## Revenue & Performance
 
-### Financial Performance (estimated)
+<!-- A row per figure a source supports. -->
 
 | Metric | Value | Period | Confidence |
 |--------|-------|--------|------------|
-| Total Revenue | $[X] | Lifetime | [Tier] |
-| Monthly Revenue | $[X] | Current | [Tier] |
-| Units Sold / Downloads | [X] | Lifetime | [Tier] |
-| Active Players | [X] | Current month | [Tier] |
-| Peak Concurrent | [X] | All-time | [Tier] |
+| [Revenue / Units or downloads / Active players / Peak concurrent] | [Value] | [Period] | [Tier] |
 
-### Revenue Trajectory
-
-| Period | Revenue Trend | Key Driver |
-|--------|--------------|-----------|
-| Launch month | $[X] | [Initial sales/hype] |
-| Month 3 | $[X] | [Word of mouth/decline] |
-| Month 6 | $[X] | [Update/sale/steady] |
-| Year 1 | $[X] total | [DLC/expansion/decline] |
-| Current | $[X]/month | [Sustaining factor] |
+**Trajectory**: [How sales or player counts moved since launch, and what drove each turn]
 
 ## Differentiation Analysis
 
 ### What [Game Name] Does Better Than Anyone
 
 1. **[Aspect]**: [Description and evidence]
-2. **[Aspect]**: [Description and evidence]
 
 ### Where [Game Name] Is Vulnerable
 
-1. **[Aspect]**: [Description and evidence of weakness]
-2. **[Aspect]**: [Description and evidence of weakness]
+1. **[Aspect]**: [Description and evidence]
 
 ### Unserved Audience Needs
 
 | Need | Current Solution | Gap Size | Our Opportunity |
 |------|-----------------|---------|----------------|
-| [Need 1] | [How they address it] | [Large/Medium/Small] | [How we could do better] |
-| [Need 2] | | | |
+| [Need] | [How they address it] | [Large/Medium/Small] | [How we could do better] |
 
 ## Lessons for Our Game
 
@@ -170,13 +106,12 @@ Low Quality --------+-------- High Quality
 
 ### Market Positioning Recommendations
 
-1. **[Recommendation]**: [Based on gap analysis]
-2. **[Recommendation]**: [Based on audience analysis]
+1. **[Recommendation]**: [The gap or audience finding it rests on]
 
 ### Competitive Response Preparation
 
 - **If we launch similar**: [Expected competitive reaction]
-- **Differentiation priority**: [What we MUST do differently]
+- **Differentiation priority**: [What we must do differently]
 - **Timing consideration**: [Best launch window relative to this game]
 
 ---

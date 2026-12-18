@@ -16,7 +16,7 @@ Reader rules: documentation-criteria, "Writing for the Reader".
 
 - **Does not change**: [the one or two surfaces a reader would otherwise assume change]
 - **Biggest UX risk**: [one line]
-- **Open questions**: [a link to Undetermined Items — delete the line when there are none]
+- **Open questions**: [a link to Undetermined Items]
 
 ### Key Decisions
 
@@ -151,9 +151,3 @@ flowchart TD
 <!-- When applicable: a UX question is open. A product question goes back to the PRD; a technical one goes to the Design Doc. -->
 
 - [Question] — [the options or what it affects]; blocks [what]; resolved by [who]
-
-## Update History
-
-| Version | Date | Change |
-|---------|------|--------|
-| 1.0 | YYYY-MM-DD | Initial version |

@@ -8,19 +8,21 @@
  *   [mmdc-dir] folder with @mermaid-js/mermaid-cli pinned to mermaid 11.16.1;
  *              defaults to <outdir>/../mmdc and is installed there on first use
  *
- * Checks (rules in ../SKILL.md):
- *   - every block renders without a syntax error
- *   - source lint: forbidden syntax (section 7)
- *   - path flowcharts: scoped keyframes, every path edge animated, keyframe
- *     names unique across the document (section 5)
- *   - sequence diagrams: every message has an animation rule, no rule hits a
- *     missing message, delays strictly increase, no reply without an earlier
- *     request, no message sent by a store; warns when runtime flows differ in
- *     journey shape (sections 5-6)
- *   - redraw test (warnings): node budget per C-level, node labels over two
- *     lines, edge labels over four words (section 3)
+ * Problems (rules in ../SKILL.md) — exit 1:
+ *   - a block does not render
+ *   - a sequence actor link menu (crashes the pinned Mermaid)
  *
- * Exits 1 on any problem. Dependency-free apart from mermaid-cli itself.
+ * Warnings — printed, exit code unchanged:
+ *   - source lint: the other rows of section 7
+ *   - path animation, where a diagram has one: keyframes scoped per diagram,
+ *     every path edge or message animated, no rule hitting a missing message,
+ *     delays strictly increasing (section 5)
+ *   - sequence diagrams: a reply without an earlier request, a message sent by
+ *     a store, runtime flows that differ in journey shape (section 6)
+ *   - redraw test: node budget per C-level, node labels over two lines, edge
+ *     labels over four words (section 3)
+ *
+ * Dependency-free apart from mermaid-cli itself.
  */
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
@@ -136,11 +138,12 @@ blocks.forEach((b, k) => {
 
 // --- source lint -------------------------------------------------------------
 
+// [pattern, message, fails the run]
 const FORBIDDEN = [
   [/fontFamily|fontSize/, 'custom font in themeVariables'],
   [/mirrorActors\s*:\s*false/, 'mirrorActors: false'],
-  [/^\s*link\s+\S+\s*:/m, 'sequence actor link menu'],
-  [/^\s*links?\s+\S+\s*:\s*\{/m, 'sequence actor links menu'],
+  [/^\s*link\s+\S+\s*:/m, 'sequence actor link menu', true],
+  [/^\s*links?\s+\S+\s*:\s*\{/m, 'sequence actor links menu', true],
   [/\bclick\s+\S+\s+(href|call)\b/, 'link inside a diagram (click)'],
   [/<a\s+href/i, 'link inside a diagram (<a href>)'],
   [/\[\s*(Person|Software System|Container|Component|Data Store)\s*\]/, 'C4 element-type tag in a label'],
@@ -152,14 +155,14 @@ const keyframeOwners = new Map();
 
 for (const b of blocks) {
   const body = b.src.replace(/^---[\s\S]*?\n---\n/, '');
-  for (const [re, what] of FORBIDDEN) {
+  for (const [re, what, fails] of FORBIDDEN) {
     const target = what.startsWith('custom font') || what.startsWith('mirrorActors') ? b.src : body;
-    if (re.test(target)) problems.push(`${b.label}: ${what}`);
+    if (re.test(target)) (fails ? problems : warnings).push(`${b.label}: ${what}`);
   }
 
   for (const m of b.src.matchAll(/@keyframes\s+([\w-]+)/g)) {
     const owner = keyframeOwners.get(m[1]);
-    if (owner && owner !== b.name) problems.push(`${b.label}: keyframe "${m[1]}" also defined in ${owner} — scope it per diagram`);
+    if (owner && owner !== b.name) warnings.push(`${b.label}: keyframe "${m[1]}" also defined in ${owner} — scope it per diagram`);
     keyframeOwners.set(m[1], b.name);
   }
 
@@ -171,8 +174,7 @@ for (const b of blocks) {
   if (kind === 'sequenceDiagram') checkStoreReplies(b, body);
 }
 
-// Redraw test (section 3): node budget per level, label length. Warnings — the
-// reviewer looks at the PNG and decides.
+// Redraw test (section 3): node budget per level, label length.
 function checkRedraw(b, body) {
   const title = (b.src.match(/^\s*title:\s*"?([^"\n]*)/m) || [])[1] ?? '';
   const level = (title.match(/^C([1-4])\b/) || [])[1];
@@ -214,24 +216,21 @@ function checkStoreReplies(b, body) {
   );
   if (stores.size === 0) return;
   for (const m of body.matchAll(/^\s*(\w+)\s*(?:-->>|->>|-->|->|--x|-x|--\)|-\))\s*[+-]?\s*(\w+)\s*:/gm)) {
-    if (stores.has(m[1])) problems.push(`${b.label}: store ${m[1]} sends a message to ${m[2]} — describe row state with a Note over the writer and the store`);
+    if (stores.has(m[1])) warnings.push(`${b.label}: store ${m[1]} sends a message to ${m[2]} — describe row state with a Note over the writer and the store`);
   }
 }
 
 function checkFlowchart(b, body) {
   const edgeIds = [...body.matchAll(/\b([A-Za-z_][\w]*)@(?:--|==|-\.)/g)].map((m) => m[1]);
-  if (edgeIds.length === 0) {
-    if (/\(\[\s*"?▶/.test(body)) warnings.push(`${b.label}: flowchart with an entry node but no path animation — fine only if it shows no path`);
-    return;
-  }
-  if (!/@keyframes/.test(b.src)) problems.push(`${b.label}: path edges without themeCSS keyframes`);
+  // path animation is optional: checked only where the diagram defines one
+  if (edgeIds.length === 0 || !/@keyframes/.test(b.src)) return;
   const animated = new Set();
   for (const m of body.matchAll(/^\s*classDef\s+([\w-]+)\s+([^\n]*)$/gm)) if (/animation\s*:/.test(m[2])) animated.add(m[1]);
   const edgeClass = new Map();
   for (const m of body.matchAll(/^\s*class\s+([\w,]+)\s+([\w-]+)\s*$/gm)) for (const id of m[1].split(',')) edgeClass.set(id, m[2]);
   for (const id of edgeIds) {
     const cls = edgeClass.get(id);
-    if (!cls || !animated.has(cls)) problems.push(`${b.label}: path edge ${id} has no animated class`);
+    if (!cls || !animated.has(cls)) warnings.push(`${b.label}: path edge ${id} has no animated class`);
   }
 }
 
@@ -265,7 +264,6 @@ for (const b of blocks) {
   }
 
   console.log(`\n== ${b.label} sequence`);
-  if (rules.size === 0) problems.push(`${b.label}: sequence diagram without path animation`);
   let prev = -1;
   const seen = new Set();
   lines.forEach((l, k) => {
@@ -276,16 +274,16 @@ for (const b of blocks) {
       `  ${String(k + 1).padStart(2)}. ${l.id.padEnd(5)} ${`${l.from}->${l.to}`.padEnd(14)} ${l.reply ? 'reply' : 'call '} ` +
         `delay=${r ? `${r.delay}s` : '-'} ${r ? r.kf : '—'} | ${text}`,
     );
-    if (rules.size && !r) problems.push(`${b.label}: message ${k + 1} (${l.id}) has no animation rule`);
+    if (rules.size && !r) warnings.push(`${b.label}: message ${k + 1} (${l.id}) has no animation rule`);
     if (r) {
-      if (r.delay <= prev) problems.push(`${b.label}: delay of message ${k + 1} (${l.id}) does not increase`);
+      if (r.delay <= prev) warnings.push(`${b.label}: delay of message ${k + 1} (${l.id}) does not increase`);
       prev = r.delay;
     }
-    if (l.reply && !seen.has(`${l.to}>${l.from}`)) problems.push(`${b.label}: reply ${l.from}->${l.to} (message ${k + 1}) has no earlier request`);
+    if (l.reply && !seen.has(`${l.to}>${l.from}`)) warnings.push(`${b.label}: reply ${l.from}->${l.to} (message ${k + 1}) has no earlier request`);
     seen.add(`${l.from}>${l.to}`);
   });
   const ids = new Set(lines.map((l) => l.id));
-  for (const id of rules.keys()) if (!ids.has(id)) problems.push(`${b.label}: animation rule for ${id} hits no message`);
+  for (const id of rules.keys()) if (!ids.has(id)) warnings.push(`${b.label}: animation rule for ${id} hits no message`);
 
   // read-path shape: from the first message sent by a participant not seen before
   const parts = new Set();

@@ -1,30 +1,26 @@
 # Feature Spec: [Feature Name]
 
 <!--
-Depth: `full` | `lite` — set by scale. Sections marked *(full depth)* are omitted in a lite spec; every other section is present at both depths. A feature spec is written for every feature at every scale: it is where acceptance criteria and Delivery Parts live.
-Follow `documentation-criteria`, "Writing for the Reader": header and Snapshot first, current truth only, Update History last, delete what does not apply.
+One spec per mechanic or screen. It says how the mechanic works today; a feature that changes the mechanic edits this spec.
+Depth: `full` | `lite` — set by scale. Sections marked *(full depth)* are omitted in a lite spec. Snapshot, Acceptance Criteria, and Delivery Parts are present in every spec; any other section that does not apply is deleted.
 -->
 
-**Status**: Draft | In review | Approved · **Date**: YYYY-MM-DD · **Engine**: [Phaser 3 / Godot / Unity / Unreal] · **Depth**: full | lite · **GDD**: [path]
+**Date**: YYYY-MM-DD · **Engine**: [engine] · **Depth**: full | lite · **GDD**: [path]
 
 ## Snapshot
 
-<!-- At most ten lines. -->
+**Overview.** [three to five plain sentences — what the mechanic gives the player and how it plays; the game's concept, pillars and loops are the GDD's: cite them, don't retell them]
 
-**Overview.** [three to five plain sentences — what the player is missing today, what the feature gives them, and how it plays; the game's concept, pillars and loops are the GDD's: cite them, don't retell them]
-
-- **Does not change**: [the one or two things a reader would otherwise assume change]
 - **Parts**: [part names]
-- **Priority**: [High / Medium / Low] — [one-phrase reason]
 - **Biggest risk**: [one phrase]
-- **Open questions**: [a link to Open Questions, or "none"]
+- **Open questions**: [a link to Open Questions]
 
 ## Problem Statement
 [What problem does this feature solve? What player need does it address? A GDD pillar or loop it serves is cited by section heading, not retold.]
 
 ## User Stories
-- **As a [player type]**, I want **[action/capability]** so that **[benefit/value]**
-- **As a [player type]**, I want **[action/capability]** so that **[benefit/value]**
+<!-- Optional. -->
+- [who the player is, what they want, and why]
 
 ## Acceptance Criteria
 <!-- Each criterion is one testable statement with one outcome. An outcome that is not decided yet cites its open question (OQ-n) and states nothing else. -->
@@ -82,9 +78,7 @@ graph LR
 [The game data this feature reads or writes, in words — schemas and structures belong to the Design Doc]
 
 ### Integration Points
-- **Systems Used**: [Which existing systems this connects to]
-- **Events Triggered**: [Signals or events this feature generates]
-- **Events Consumed**: [Signals or events this feature responds to]
+[Which existing systems this feature connects to — events and contracts belong to the Design Doc]
 
 ## Balancing Parameters *(full depth)*
 <!-- This spec owns these values; the Design Doc and code cite them by name. -->
@@ -98,11 +92,7 @@ graph LR
 [What we're trying to achieve with these parameters]
 
 ## Edge Cases & Error Handling *(full depth)*
-### Edge Cases
-- **[Scenario]**: [How the system should respond]
-
-### Error Conditions
-- **[Error Type]**: [Prevention/Recovery strategy]
+- **[Scenario or failure]**: [what the player sees happen]
 
 ## Player Verification *(full depth)*
 <!-- What playtests must show. Automated tests are planned from the Design Doc under `testing-principles`, Test Selection — they are not listed here. -->
@@ -114,11 +104,3 @@ graph LR
 ## Open Questions
 <!-- Delete the section when none are open. -->
 - **OQ-1**: [Question] — [who decides, what it blocks]
-
-## Update History
-
-<!-- One line per version, newest last, a phrase per change. No reviewer IDs. -->
-
-| Version | Date | Change |
-|---|---|---|
-| 1.0 | YYYY-MM-DD | Initial version |

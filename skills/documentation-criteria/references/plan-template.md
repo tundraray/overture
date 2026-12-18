@@ -20,8 +20,8 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 
 **Overview.** [Three to five plain sentences: the order of the phases and why that order.]
 
-- **Open questions**: [each question and who resolves it, or "none"]
-- **Design items no phase covers**: [each item, why it is left out, and that the user confirmed it — or "none"]
+- **Open questions**: [each question and who resolves it]
+- **Design items no phase covers**: [each item, why it is left out, and that the user confirmed it]
 
 ## Implementation Phases
 
@@ -37,14 +37,8 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 <!-- When `docs/code-system/` exists and the Design Doc's Building-block Inventory cites a pattern for a block this phase builds. -->
 - [docs/code-system/patterns/{pattern-name}.md — the block in this phase it shapes; a `new` block cites the Design Doc Key Decision and pattern path, when it created one]
 
-#### Contracts
-<!-- Only what binds beyond the Work Items' covers: values to reproduce exactly, UXRD items, ADR sections. A section is pointed at, never copied: the executor reads the value at its owner. When `design: none`, only a phase that builds UI has this section, holding only the uxrd.md line. -->
-- [DD §[Section] — reproduce exactly: [the kind of value — limits, enum values, status codes, field order]]
-- [uxrd.md [screens, screen states, element and MC-n IDs] and docs/design-system/components/[name].md — reproduce exactly (only in a phase that builds UI)]
-- [docs/adr/ADR-XXXX.md §[Section] — binds this phase (only when an ADR does)]
-
 #### Work Items
-<!-- In the order they are done. Each is one outcome the phase must leave true — a behaviour, capability or state that exists once it is done — named in a few words in the terms of the PRD and Design Doc, and what it covers; the cited section holds the substance (the PRD's requirement IDs when `design: none`). It names no file, function, signature or implementation step. An item that implements or consumes a contract cites that Design Doc section in its covers. -->
+<!-- In the order they are done. Each is one outcome the phase must leave true — a behaviour, capability or state that exists once it is done — named in a few words in the terms of the PRD and Design Doc, and what it covers; the cited section holds the substance (the PRD's requirement IDs when `design: none`). It names no file, function, signature or implementation step. An item that implements or consumes a contract cites that Design Doc section in its covers; an item that rests on a UXRD, ADR or another part's design cites that ID too. -->
 - [ ] 1. [the outcome] — covers DD §[Section] / AC-[n]
 - [ ] 2. [the outcome] — covers DD §[Section] / AC-[n]
 

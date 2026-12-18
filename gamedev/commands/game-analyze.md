@@ -138,8 +138,8 @@ prompt: |
   4. Include core loop diagram (mermaid)
   5. Include system interconnection map
 
-  CRITICAL: The mechanics inventory drives the per-mechanic deep dive loop.
-  Include ALL identifiable mechanics — err on the side of completeness.
+  The mechanics inventory drives the per-mechanic deep dive loop: list the mechanics
+  a player would name, most important first.
 
   [SYSTEM CONSTRAINT]
   This agent operates within game-analyze command scope. Analyze the external game described in the provided research data. Do NOT make design decisions for the user's project — only analyze and report.
@@ -332,26 +332,22 @@ prompt: |
 
 ### Step 4.1: Quality Gate
 
-For each generated report, invoke document-reviewer:
+Invoke document-reviewer once over the set of generated reports:
 
 ```
 subagent_type: document-reviewer
-description: "Review {report_name}"
+description: "Review game analysis reports"
 prompt: |
-  Review the following game analysis report for quality and completeness.
+  Review the game analysis reports below as one set.
 
-  doc_type: GameAnalysisReport — no Gate 0 applies to this type; review against
+  These are research reports, not one of your document types: no Gate 0 applies. Review against
   "Report Quality Gates" in ${CLAUDE_PLUGIN_ROOT}/skills/game-analysis-criteria/SKILL.md (read it first).
-  target: docs/game-research/{game_slug}/{report_file}
+  targets: every report under docs/game-research/{game_slug}/
 
-  If the report fails those criteria, specify which sections need improvement.
+  Name the report and section for each issue.
 ```
 
-**Revision logic** (`workflow-orchestration`, "Revision Loop"): If document-reviewer returns `approved_with_conditions` or `needs_revision`:
-1. Identify the owning agent: the agent whose Phase 2 or Phase 3 invocation wrote the report
-2. Re-invoke that agent with the `critical` and `important` issues
-3. Re-review once with `review_scope: changes`, the `diff_base`, and the prior issues verbatim
-4. A re-review that is not `approved`, or a `rejected` verdict: accept as-is with the open issues noted as quality caveats
+**Revision logic**: `workflow-orchestration`, "Revision Loop". The owner of a report is the agent whose Phase 2 or Phase 3 invocation wrote it. A re-review that is not `approved`, or a `rejected` verdict: accept as-is with the open issues noted as quality caveats.
 
 ### Step 4.2: Executive Summary Synthesis
 
@@ -382,7 +378,7 @@ prompt: |
 
   Write to: docs/game-research/{game_slug}/executive-summary.md
 
-  CRITICAL: The "Top Retention Strategies to Learn From" and "Top Weaknesses to Exploit"
+  The "Top Retention Strategies to Learn From" and "Top Weaknesses to Exploit"
   sections are the most important deliverables for the user. Make them specific; hold as many
   items as the reports support, up to five.
 
@@ -450,11 +446,11 @@ Present to user:
 | Source code analysis fails | Skip silently, note in executive summary that source code was unavailable |
 | Re-review still not approved | Accept report with caveats, note quality issues in executive summary |
 
-## CRITICAL Sub-agent Invocation Constraints
+## Sub-agent Invocation Constraints
 
 **Project context**: when the user gave a project context path in Phase 0, add `Project context: {project_context_path}` to every Phase 2–5 prompt, so the reports can frame lessons for our game.
 
-**MANDATORY suffix for ALL sub-agent prompts**:
+**Suffix for every sub-agent prompt**:
 ```
 [SYSTEM CONSTRAINT]
 This agent operates within game-analyze command scope. Analyze the external game described in the provided research data. Do NOT make design decisions for the user's project — only analyze and report.

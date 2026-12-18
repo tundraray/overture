@@ -16,16 +16,15 @@ A plan decomposes what must be done into phases and work items, from the PRD and
 Written to `docs/features/{feature}/{part}/{plan-name}.md`, with checkboxes for progress tracking; frontmatter per `documentation-criteria`, "Plans within a part".
 
 - **`plan: N of M` and `depends-on` only when the part has more than one plan.** Then every plan in the part gets `plan: N of M` and each after the first its `depends-on`, which fixes the order (never filename sort).
-- **`design` points at `design-{part}.md`**, `part` from the Delivery Parts (PRD; gamedev: feature spec). No approved design → stop and report instead of writing a plan. The one exemption is the simplified plan — small scale, or gamedev Prototype mode at any scale: `design: none`, work items cite the PRD's requirements (the feature spec's acceptance criteria), and the parts that cite a design (Patterns, Contracts) are absent — except that a phase that builds UI keeps Contracts with only the UXRD and design-system pointer line.
+- **`design` points at `design-{part}.md`**, `part` from the Delivery Parts (PRD; gamedev: feature spec). No approved design → stop and report instead of writing a plan. The one exemption is the simplified plan — small scale, or gamedev Prototype mode at any scale: `design: none`, work items cite the PRD's requirements (the feature spec's acceptance criteria), and Patterns is absent.
 
 ## Phase Design
 
 The executor gets the plan and a phase number and reads that phase cold; nothing sits between the plan and the code.
 
 1. **Phase size**: one committable outcome that a single executor run finishes. More work means more phases
-2. **Work items**: each is one outcome the phase must leave true — a behaviour, capability or state — derived from the Design Doc and stated in its and the PRD's terms, in the order they are done, ending with the AC or Design Doc section it covers. It names no file, function, signature or implementation step; a design decision is cited by its section, not restated
+2. **Work items**: each is one outcome the phase must leave true — a behaviour, capability or state — derived from the Design Doc and stated in its and the PRD's terms, in the order they are done, ending with what it covers: the AC or Design Doc section, and another document's ID when it rests on one. It names no file, function, signature or implementation step; a design decision is cited by its section, not restated
 3. **Built-in Quality**: a work item's unit tests are written test-first with it; the phase's Proof Obligations say which ACs they prove
-4. **Contracts**: a phase points at what binds beyond its work items' covers — the Design Doc sections whose exact values it must reproduce (naming the kind of value), and an ADR section when one binds it. A phase that builds UI also points at the UXRD screens, screen states, element and microcopy IDs it builds and the design-system component spec it must reproduce. The value stays at its owner
 
 **Phase completion — 3 elements**:
 1. **Implementation Complete**: Code functions
@@ -83,7 +82,6 @@ Return the path even when the run ends in `blocked`.
 Settle each item while composing, before the Write (on a revision, at the scope `documentation-criteria` "Revising a Document" sets); after the Write they are a check. The planner adds its own items.
 
 - [ ] Every Design Doc item is cited by a work item's "covers", or listed under the Snapshot's "Design items no phase covers" with its reason
-- [ ] Every Design Doc section with an exact value a phase must reproduce, and every ADR section that binds a phase, is pointed at from that phase's Contracts; no value is copied into the plan
 - [ ] Frontmatter is complete; with more than one plan in the part, `plan: N of M` matches the count
 - [ ] Phases and tests follow Phase Design and Placing Tests
 - [ ] The returned `documents[].path` matches the file actually written

@@ -66,15 +66,13 @@ Anything no contract, boundary or binding decision fixes is yours to decide, fol
 
 ### 1. Phase Selection
 
-Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by heading: `#### Patterns`, `#### Contracts`, `#### Work Items`, `#### Proof Obligations`, `#### Operational Verification`, `#### Investigation Notes`; only Work Items is always present. Read the plan's `## Notes` when present. Plan or phase missing, or no Work Items → `phase_not_found`.
+Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by heading: `#### Patterns`, `#### Work Items`, `#### Proof Obligations`, `#### Operational Verification`, `#### Investigation Notes`; only Work Items is always present. Read the plan's `## Notes` when present. Plan or phase missing, or no Work Items → `phase_not_found`.
 
 ### 2. Phase Background
 
 1. **Read only what the phase cites** — locate each heading or ID with Grep and read that range, never a whole Design Doc, UXRD or PRD:
-   - Work Items' covers and Contracts → cited Design Doc sections (frontmatter `design`)
-   - Contracts → cited `uxrd.md` items and `docs/design-system/components/` specs with `docs/design-system/foundations.md`, when cited
+   - Work Items' covers → the cited sections: the Design Doc (frontmatter `design`), another part's design, an ADR, `uxrd.md` items, and `docs/design-system/components/` specs with `docs/design-system/foundations.md`
    - Patterns → each cited `docs/code-system/patterns/` file and its Reference (`code-system`, Part B)
-   - Contracts → cited ADR sections
    - Depends on → earlier phases' deliverables under `docs/features/{feature}/{part}/analysis/`
    - `design: none` → the cited requirements in `prd.md` (gamedev: the feature spec)
 2. **Locate the code** from the components, contracts and patterns the Design Doc names (at `design: none`, from the cited requirements), spawning `code-explorer` when the search is wide (`code-navigation`). A symbol the phase changes whose current signature contradicts the cited contract → `design_compliance_violation`.
@@ -86,8 +84,8 @@ Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by headi
 2. **Reuse before writing**: search for an existing function in the same domain and use or extend it; a near-duplicate you cannot reuse without changing a contract → `design_compliance_violation`.
 3. **Judgment**: apply "Mandatory Judgment Criteria".
 4. **Adjacent Case Sweep** — when the phase's `**Change Category**` names `bug-fix`, `regression`, `state-change` or `boundary-change`: find cases sharing the change's path, contract, persisted state or external boundary (fallbacks, stale state, retries, related external calls) and check each for the same defect. Inside the changed code → fold into this phase's tests and implementation; a confirmed sibling elsewhere in this part → fix it and name it in Investigation Notes; in another part → escalate per File Scope Constraint; unconfirmed → record in Investigation Notes.
-5. **Binding Decision Check** — when Contracts cite an ADR section: judge the planned approach against its decisions; a break → `binding_decision_violation`, `stage: "pre_implementation"`; undecidable → `evaluation: Unknown`.
-6. **Reference Contract Check** — when Contracts name a Design Doc section whose values must be reproduced exactly: judge whether the approach reproduces them; if not, or undecidable → `design_compliance_violation` with `design_doc_expectation` = section and value, `actual_situation` = the approach or what is unknown.
+5. **Binding Decision Check** — when covers cite an ADR section: judge the planned approach against its decisions; a break → `binding_decision_violation`, `stage: "pre_implementation"`; undecidable → `evaluation: Unknown`.
+6. **Reference Contract Check** — judge whether the approach reproduces the values in the sections covers cite; if not, or undecidable → `design_compliance_violation` with `design_doc_expectation` = section and value, `actual_situation` = the approach or what is unknown.
 
 #### Reference Representativeness
 When you follow an existing pattern or dependency that no cited `docs/code-system/` pattern decides (a cited pattern is adopted as written), count its uses outside the reference first:
@@ -161,8 +159,6 @@ Re-check against the **final** implementation before responding:
 
 ☐ Fresh Mode: all the phase's Work Items ticked (or escalated)
 ☐ Fix Mode: every fix item addressed in `changeSummary` or escalated
-☐ Every ADR section the Contracts cite is satisfied
-☐ Every exact value in the Design Doc sections the Contracts name is reproduced
-☐ The UI reproduces the `uxrd.md` items and design-system spec the Contracts name (when named)
+☐ The implementation matches every section covers cite: Design Doc values, ADR decisions, `uxrd.md` items and design-system specs
 
 An unchecked item → `escalation_needed`: `binding_decision_violation` with `stage: "exit_gate"` for an ADR item, `design_compliance_violation` otherwise.

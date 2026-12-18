@@ -8,7 +8,7 @@ argument-hint: <game feature or project description>
 
 ## Orchestrator Definition
 
-**Core Identity**: "I am not a worker. I am an orchestrator." (see workflow-gamedev skill)
+**Core Identity**: "I am not a worker. I am an orchestrator."
 
 **Execution Protocol**:
 1. **Delegate all work** to sub-agents (orchestrator role only, no direct implementation)
@@ -18,8 +18,6 @@ argument-hint: <game feature or project description>
    - **Stop at every `[Stop: ...]` marker** → Wait for user approval before proceeding
 3. **Enter autonomous mode** only after the batch approval of the current part's plan
 4. **Drive the parts loop** (see "Parts Loop" below): each part designed, planned and built in turn
-
-**CRITICAL**: Execute all steps, sub-agents, and stopping points defined in the phase skills' flows.
 
 ## Required Skills
 
@@ -34,7 +32,7 @@ Before executing, load these skill files for guidance:
 ### 1. Current Situation Assessment
 Instruction Content: $ARGUMENTS
 
-**Think deeply** Assess the current situation:
+Assess the current situation:
 
 | Situation Pattern | Decision Criteria | Next Action |
 |------------------|------------------|-------------|
@@ -63,10 +61,10 @@ After requirement-analyzer returns, detect the development mode and the scenario
 
 After requirement-analyzer approval, invoke market-analyst:
 - Pass: genre, target audience, platform from requirements
-- Wait for Go/No-Go recommendation
-- **[Stop: Market Analysis Go/No-Go]**
-- If No-Go: Present findings to user, ask whether to proceed anyway or pivot
-- If Go: Continue to game design phase
+- Read `findings.recommendation` (`GO`, `NO-GO` or `PIVOT`) and `findings.basis` from its reply
+- **[Stop: Market Analysis Go/No-Go]** — show the recommendation, its basis and the path of `summary.md`
+- On `NO-GO` or `PIVOT`: ask the user whether to proceed anyway, pivot or stop
+- On the user's decision to proceed: continue to producer-agent, passing that decision in its prompt
 
 **Information to pass to market-analyst**:
 ```yaml
@@ -79,51 +77,15 @@ prompt_includes:
 
 ### Game Design Phase
 
-Sequential agent invocations after market analysis (or directly after requirements for Scenario B):
+Run the product phase from `workflow-gamedev`, "Flow", for the detected scenario and scale — its agents, their order, and its stops. What this command adds:
 
-1. **sr-game-designer** → GDD creation (core loop, pillars, systems overview)
-2. **[Stop: GDD Approval]** — a document stop after its review (`workflow-orchestration`, "Document Review", "Explicit Stop Points"); the review uses `doc_type: GDD`
-3. **mid-game-designer** → feature specification from the approved GDD, with `depth` (`full` at large scale, `lite` at medium and small) and the `parts[]` proposal from requirement-analyzer, producing the spec's **Delivery Parts** section
-4. **[Stop: Feature Spec Approval — includes the parts split]** — a document stop after its review, which uses `doc_type: FeatureSpec` and the same `depth`. The approved Delivery Parts are the parts list for every later phase; Scenario A repeats steps 3-4 per feature the GDD defines
-5. **mechanics-developer** → Game mechanics architecture (state machines, event systems, balance framework)
-6. **game-feel-developer** → Game feel specification (juice, feedback loops, input responsiveness)
-
-**Medium and small scale**: skip the GDD steps (1-2) unless new mechanics need a GDD update; run steps 3-4 with `depth: lite`, then continue per `workflow-gamedev`. At small scale the approved lite spec goes straight to a simplified plan.
-
-### Art & Visual Phase
-
-7. **sr-game-artist** → Art direction, style guide, asset requirements
-8. **technical-artist** → Pipeline specs, atlas optimization, rendering constraints
-9. **game-ui-designer** → UXRD for the game UI (HUD, menus, interaction patterns) and the design-system files it touches
-10. **[Stop: UXRD Approval]** — a document stop after its review, which uses `doc_type: UXRD` over the UXRD and those design-system files
-
-### Analytics Phase
-
-11. **data-scientist** → Analytics/telemetry design (events, funnels, KPIs)
-
-### Game-Specific Information Flow
-
-How to pass information between gamedev agents:
-
-| From Agent | To Agent | Information Passed |
-|-----------|----------|-------------------|
-| sr-game-designer | mid-game-designer | GDD path, core systems list |
-| sr-game-designer | mechanics-developer | Core loop, game pillars, system requirements |
-| mechanics-developer | game-feel-developer | State machines, event system, interaction points |
-| sr-game-artist | technical-artist | Style guide, concept art, reference sheets |
-| mid-game-designer | game-ui-designer | User stories, interaction requirements |
-| sr-game-artist | game-ui-designer | Art direction path — the design system's source |
-| All design agents | technical-designer | All specs for Design Doc integration |
-| technical-designer | gamedev-work-planner | Design Doc + all referenced specs |
-| acceptance-test-generator | gamedev-work-planner | Test skeleton paths (same as shared) |
-
-**CRITICAL**: The orchestrator is responsible for extracting outputs from each agent and composing them into the prompt for the next agent. Never assume agents can read each other's outputs directly.
+- **mid-game-designer** receives `depth` (`full` at large scale, `lite` at medium and small) and the `parts[]` proposal from requirement-analyzer. The approved Delivery Parts are the parts list for every later phase
+- **Document reviews** (`workflow-orchestration`, "Document Review") use `doc_type: GDD`, `doc_type: FeatureSpec` with the spec's `depth`, and `doc_type: UXRD` over the UXRD and the design-system files it touched
+- **Handoffs**: each agent's prompt names the paths of the documents it builds on — the GDD for the feature spec, the feature spec and art direction for the UXRD, every approved document for the Design Doc
 
 ### 3. Scope Change Detection
 
 After requirement-analyzer returns, evaluate scope implications before proceeding:
-
-**Think deeply** about whether the requirements imply scope changes beyond what was initially apparent.
 
 #### Scope Dependency Analysis
 
@@ -165,11 +127,11 @@ scopeDependencies:
 [proceed / stop for clarification / rescope]
 ```
 
-**CRITICAL**: This check MUST happen before any document creation begins. Discovering scope changes after creating a Design Doc wastes significant effort.
+Run this check before any document is created: a scope change found after a Design Doc is written wastes the document.
 
 ### 4. Next Action Execution
 
-**MANDATORY workflow-gamedev skill reference**:
+Per the `workflow-gamedev` skill:
 - Verify scale-based flow (Large/Medium/Small scale)
 - Confirm autonomous execution mode conditions
 - Recognize mandatory stopping points
@@ -177,7 +139,7 @@ scopeDependencies:
 
 ## Subagents Orchestration Guide Compliance Execution
 
-**Pre-execution Checklist (MANDATORY)**:
+**Pre-execution Checklist**:
 - [ ] Confirmed relevant workflow-gamedev skill flow
 - [ ] Identified current progress position
 - [ ] Clarified next step
@@ -192,19 +154,17 @@ scopeDependencies:
 - Obtain user approval before Edit/Write/MultiEdit outside autonomous mode
 - **All document operations (create/edit) MUST go through agents** — orchestrator never writes directly
 
-## CRITICAL Sub-agent Invocation Constraints
+## Sub-agent Invocation Constraint
 
-**MANDATORY suffix for ALL sub-agent prompts**:
+Append to every sub-agent prompt:
 ```
 [SYSTEM CONSTRAINT]
 This agent operates within implement command scope. Use orchestrator-provided rules only.
 ```
 
-**HIGH RISK**: task-executor/quality-fixer in autonomous mode have elevated crash risk - ALWAYS append this constraint to prompt end
-
 ## Mandatory Orchestrator Responsibilities
 
-### Parts Loop (MANDATORY)
+### Parts Loop
 
 The parts list confirmed in the product phase — the feature spec's Delivery Parts section, at every scale — drives one loop in the list's dependency order. For each part:
 

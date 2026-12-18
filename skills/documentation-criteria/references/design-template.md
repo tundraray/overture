@@ -2,21 +2,21 @@
 
 <!-- Guidance for the author sits in comments like this one; every section follows "Writing for the Reader" in documentation-criteria. -->
 
-**Status:** Draft / Approved · **Date:** YYYY-MM-DD · **PRD:** [prd.md](./prd.md) · **UXRD:** [uxrd.md](./uxrd.md) or none · **Depends on:** [`design-[part].md#contract-definitions`] or nothing
+**Date:** YYYY-MM-DD · **PRD:** [prd.md](./prd.md) · **UXRD:** [uxrd.md](./uxrd.md) or none · **Depends on:** [`design-[part].md#contract-definitions`] or nothing
 
 ## Snapshot
 
-<!-- Answers: what is this, why is it needed, and what could go wrong? At most ten lines. -->
+<!-- Answers: what is this, why is it needed, and what could go wrong? -->
 
-**Overview.** [Three to five plain sentences: what this part adds or changes, and how it works in outline. The user problem is the PRD's: cite it, don't retell it. No code names the reader has not met.]
+**Overview.** [Three to five plain sentences: what this part adds or changes, and how it works in outline. The user problem is the PRD's and is not retold here. No code names the reader has not met.]
 
 - **Does not change**: [the one or two behaviours, components or data a reader would otherwise assume this part changes]
-- **Biggest risk**: [one line, or "none above low"]
-- **Open questions**: [a link to Open Questions, or "none"]
+- **Biggest risk**: [one line]
+- **Open questions**: [a link to Open Questions]
 
 ### Key Decisions
 
-<!-- Answers: why is it built this way and not another? At most seven, and only decisions another part, the UI or a later change depends on, or that are costly to reverse — an internal choice the code shows is not one. The heading states the decision. -->
+<!-- Answers: why is it built this way and not another? Only decisions another part, the UI or a later change depends on, or that are costly to reverse — an internal choice the code shows is not one. The heading states the decision. -->
 
 #### KD-1: [what was decided, in one sentence]
 
@@ -32,7 +32,7 @@
 
 <!-- Answers: what must the design respect? What it leaves alone is the Snapshot's "Does not change". -->
 
-- **Prerequisite ADRs**: [a link to each existing ADR this design follows], or "none"
+- **Prerequisite ADRs**: [a link to each existing ADR this design follows]
 
 **Constraints**
 
@@ -96,7 +96,7 @@ Follows the [code system](../../code-system/README.md).
 
 ### Contract Definitions
 
-<!-- Answers: what can a caller — another part, the UI, an external system — rely on? Only what this part offers: a contract it consumes is the link under Depends on. Exact where a value crosses that boundary; nothing about what sits behind it. -->
+<!-- Answers: what can a caller — another part, the UI, an external system — rely on? Only what this part offers: a contract it consumes is the link under Depends on. Exact where a value crosses that boundary; nothing about what sits behind it. A changed existing contract is a `diff` of its declaration. -->
 
 - **[route / method / event name]** — [what it does for the caller, naming its input, in a sentence]. Returns [result, by name]. [Each failure the caller handles, and what it sees.]
 
@@ -136,7 +136,7 @@ Follows the [code system](../../code-system/README.md).
 
 ## Security Considerations
 
-<!-- Answers: who could misuse it, and what protects against that? One line when the part adds no new entry point. -->
+<!-- Answers: who could misuse it, and what protects against that? -->
 
 - **Authentication & Authorization**: [what protects new entry points and resource access]
 - **Input Validation**: [where external input enters and how it is validated]
@@ -153,11 +153,3 @@ Follows the [code system](../../code-system/README.md).
 <!-- When applicable. Answers: what is not decided yet? -->
 
 - [The question, in a sentence] It blocks [which decision]; [who] resolves it.
-
-## Update History
-
-<!-- One line per version, newest last. -->
-
-| Version | Date | Change |
-|---------|------|--------|
-| 1.0 | YYYY-MM-DD | Initial version |

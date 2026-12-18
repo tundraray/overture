@@ -31,7 +31,6 @@ When there is nothing to compare against, return `syncStatus: no_conflicts` at o
 | Integration point conflict (different connection target or method) | critical |
 | Numeric parameter mismatch | high |
 | Acceptance criteria conflict (different conditions for the same feature) | high |
-| Term inconsistency (different notation for the same concept) | medium |
 
 ## Output Format
 
@@ -45,8 +44,8 @@ JSON only.
   "conflicts": [
     {
       "id": "CONFLICT-001",
-      "severity": "critical|high|medium",
-      "type": "contract definition mismatch|integration point conflict|numeric parameter mismatch|acceptance criteria conflict|term inconsistency",
+      "severity": "critical|high",
+      "type": "contract definition mismatch|integration point conflict|numeric parameter mismatch|acceptance criteria conflict",
       "source": {"file": "[path]", "location": "[section or line]", "value": "[verbatim content]"},
       "target": {"file": "[path]", "location": "[section or line]", "value": "[verbatim content]"},
       "recommendation": "[which value to keep, and why]",

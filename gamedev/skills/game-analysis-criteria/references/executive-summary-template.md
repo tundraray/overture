@@ -29,13 +29,11 @@ Overall Confidence: [tier most findings rest on — Verified / Inferred / Estima
 
 ### Performance Snapshot
 
+<!-- A row per figure the reports carry: revenue, player base, critic score, user rating, retention. -->
+
 | Metric | Value | Assessment |
 |--------|-------|-----------|
-| Estimated Revenue | $[X] | [Above/At/Below] market average |
-| Player Base | [X] active | [Growing/Stable/Declining] |
-| Metacritic | [X]/100 | [Critical reception] |
-| User Rating | [X]/5 | [Player sentiment] |
-| D30 Retention (est.) | [X]% | [Above/At/Below] genre average |
+| [Metric] | [Value, with its tier] | [What it says about the game] |
 
 ## Key Findings by Pillar
 
@@ -54,15 +52,13 @@ Overall Confidence: [tier most findings rest on — Verified / Inferred / Estima
 **Retention verdict**: [Excellent/Good/Average/Poor]
 
 **Primary retention drivers**:
-1. [Driver 1 — specific mechanic or system]
-2. [Driver 2]
-3. [Driver 3]
+1. [Driver — specific mechanic or system]
 
 **Biggest churn risk**: [When and why players leave]
 
 ### 3. Monetization (see: retention-analysis.md)
 
-**Model**: [Premium/F2P/Hybrid] — [ARPU estimate: $X]
+**Model**: [Premium/F2P/Hybrid]
 
 **Verdict**: [Player-friendly/Balanced/Aggressive/Predatory]
 
@@ -120,28 +116,15 @@ Overall Confidence: [tier most findings rest on — Verified / Inferred / Estima
 
 ### Priority Actions
 
-#### Immediate (apply now)
+<!-- In order of urgency; each says whether it applies now, at the next milestone, or to the roadmap. -->
 
-1. **[Action]**: [Specific, actionable step with expected outcome]
-2. **[Action]**: [Specific step]
-3. **[Action]**: [Specific step]
-
-#### Short-term (next milestone)
-
-1. **[Action]**: [What to build/change]
-2. **[Action]**: [What to build/change]
-
-#### Long-term (roadmap consideration)
-
-1. **[Action]**: [Strategic direction]
-2. **[Action]**: [Strategic direction]
+1. **[Action]**: [Specific step with the outcome it should produce]
 
 ### Risk Assessment
 
 | Risk | If We Ignore This | Mitigation |
 |------|-------------------|-----------|
-| [Risk 1 from this analysis] | [Consequence] | [What to do] |
-| [Risk 2] | [Consequence] | [What to do] |
+| [Risk from this analysis] | [Consequence] | [What to do] |
 
 ## Analysis Metadata
 
@@ -162,13 +145,7 @@ Overall Confidence: [tier most findings rest on — Verified / Inferred / Estima
 
 ### Data Sources
 
-| Source Type | Count | Quality |
-|------------|-------|---------|
-| Verified (official data) | [X] | [Reliable] |
-| Inferred (community/reviews) | [X] | [Good/Mixed] |
-| Estimated (benchmarks) | [X] | [Approximate] |
-| Speculative (hypothesis) | [X] | [Low confidence] |
+The source counts by tier are in raw-research.md, "Data Quality Summary".
 
 ---
-*Analysis completed: [Date]*
-*Recommended re-analysis: [Timeframe — e.g., after next major update]*
+*What could not be found: [gaps across the reports, listed once]*
