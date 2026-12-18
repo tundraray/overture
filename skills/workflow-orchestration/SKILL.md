@@ -49,7 +49,7 @@ gamedev-overture ships the shared commands but not every shared agent or skill. 
 ### Model for Small Edits
 
 An agent runs on the model its definition sets. For a small edit the orchestrator passes `model: "sonnet"` on the Agent call instead. A small edit is one of these:
-- a document fix that changes no requirement, decision or contract: the wording or detail fix that gets no review ("Document Review"), the owner pass on an `approved_with_conditions` verdict, a `deferred` item the user picked, or an Update History entry for an accepted finding
+- a document fix that changes no requirement, decision or contract: the wording or detail fix that gets no review ("Document Review"), the owner pass on an `approved_with_conditions` verdict, or a `deferred` item the user picked
 - a code fix that changes no interface or contract and stays inside the files a finding names
 
 Everything else runs on the definition's model: new documents, revisions that alter a requirement, a decision or a contract, the owner pass on a `needs_revision` verdict, plan phases, and every reviewer. When a small edit returns `blocked` or `escalation_needed`, or turns out to need a contract change, the orchestrator runs it again once on the definition's model.
@@ -199,7 +199,7 @@ The `deferred` list is shown at the stop as one short list; the user picks which
 
 **Round cap.** A re-review that is not `approved` stops the loop. Put it to the user via `AskUserQuestion` with the outstanding issues in plain words and three options:
 - **Revise again** — one more owner pass with the user's instruction passed verbatim, then one more re-review
-- **Accept as is** — the owner records the accepted finding and the user's rationale in the document's Update History (`mode: update`, small edit; an ADR has none and records nothing), and the gate advances
+- **Accept as is** — the gate advances
 - **Abort** — hold at the current document
 
 **Keep the reviewed version.** Documents are usually uncommitted while under review, so before sending an existing document to its owner for a change that will be re-reviewed — a `needs_revision` pass or a user's change that alters a requirement, decision or contract — the orchestrator copies it (and the design-system or code-system files the change may touch) to the session scratchpad; that copy is the re-review's `diff_base`. This is the one `diff_base` mechanism.

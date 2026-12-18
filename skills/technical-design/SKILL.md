@@ -1,6 +1,6 @@
 ---
 name: technical-design
-description: This skill governs how a Design Doc and an ADR are authored — inputs, the code investigation before design, scope agreement, change impact, contracts, the no-code rule, update mode, the response to the caller, and the author's self-validation. Automatically loaded when writing or revising a Design Doc or an ADR, or when "design doc", "ADR", "technical design", "change impact", "no code in design", "acceptance criteria scoping", or "design self-validation" are mentioned.
+description: This skill governs how a Design Doc and an ADR are authored — inputs, the code investigation before design, scope agreement, change impact, contracts, the code rule, update mode, the response to the caller, and the author's self-validation. Automatically loaded when writing or revising a Design Doc or an ADR, or when "design doc", "ADR", "technical design", "change impact", "no code in design", "acceptance criteria scoping", or "design self-validation" are mentioned.
 ---
 
 # Technical Design
@@ -45,7 +45,7 @@ An LSP-resolved consumer list is evidence, a text-matched one is a candidate lis
 
 ## Scope Agreement【Most Important】
 
-First list what was agreed with the user: what changes, what does not, and the constraints (compatibility, browser support, accessibility, performance targets and how they are measured). What does not change goes to the Snapshot's **Does not change**; constraints agreed for this part that the PRD or feature spec does not state go to the Part section's **Constraints**, with how the design meets each. No design element contradicts an agreement; one the design cannot meet is an open question.
+First list what was agreed with the user: what changes, what does not, and the constraints (compatibility, performance targets and how they are measured). What does not change goes to the Snapshot's **Does not change**; constraints agreed for this part that the PRD or feature spec does not state go to the Part section's **Constraints**, with how the design meets each. No design element contradicts an agreement; one the design cannot meet is an open question.
 
 ## Change Impact【Required】
 
@@ -63,19 +63,15 @@ Contract Definitions hold what the part offers across its boundary (another part
 
 ## Acceptance Criteria Scoping
 
-Acceptance criteria cover what an isolated CI run can verify: observable behaviour is in; real external connections (the boundary is mocked), performance numbers, implementation detail, and exact layout are out. "Saved data can be retrieved after restart", not "data is stored using X".
+Acceptance criteria cover what an isolated CI run can verify: observable behaviour is in; real external connections (the boundary is mocked), implementation detail, and exact layout are out. "Saved data can be retrieved after restart", not "data is stored using X".
 
 Non-functional requirements come from the PRD's Non-Functional Requirements, cited by NFR ID.
 
-## No Code in Design Docs and ADRs
+## Code in Design Docs and ADRs
 
 A Design Doc decides *what* is built and *how the parts meet*; code is written once, at implementation.
 
-| Allowed | Not allowed |
-|---|---|
-| Identifiers that cross the part's boundary, spelled exactly (`GET /api/threads`, `THREAD_NOT_FOUND`); an existing internal name (`ThreadsService`) on a diagram, in the text under it, or in the Building-block Inventory | Schema, type, component, or hook source (zod, TS interfaces, Props types, classes, DTOs, TSX, SQL DDL) — or the same copied into a table field by field, with column lists |
-| Contracts, shapes, and props described per the template's Contract Definitions | Function bodies, "key fragments", snippets of changed files |
-| Mermaid diagrams; a link to existing code in the text under a diagram | Config files, styling code, command lines beyond the build/test commands the project already has |
+No code in a Design Doc or ADR, except a `diff` of a contract the design changes. A code location is named only when the design cannot be built without it. Mermaid is not code.
 
 ## Diagrams
 
@@ -105,15 +101,15 @@ Return the path even when the run ends in `blocked`.
 
 ## Self-Validation [BLOCKING — before output]
 
-The agent adds its layer's items. A code-system-only run (`/code-context`) checks only identifiers, no code, Writing for the Reader, and the returned paths.
+The agent adds its layer's items. A code-system-only run (`/code-context`) checks only identifiers, code, and the returned paths.
 
 - [ ] The design covers exactly its part's requirements; every `dependsOn` contract is linked to the upstream design's contract section, not restated, and an insufficiency there is an open question against that design
 - [ ] Scope Agreement and Change Impact hold: every agreement is recorded and none is contradicted; impact comes from a resolved consumer list and "unaffected" covers only what the sweep reached; every changed existing contract is a Key Decision saying how existing callers keep working
 - [ ] The ADR test was applied and its outcome recorded in the Design Doc — an ADR to write, or which part of the test failed; existing ADRs the design follows are linked under Part, Prerequisite ADRs
 - [ ] An ADR, when written, records the decision of its KD-n: its options are the ones the KD names, each reason and consequence traces to the Design Doc, and nothing new is introduced — a claim not in the Design Doc is removed, and a Design Doc change it would need goes in `nextSteps`; the approved Design Doc is not edited during ADR work
-- [ ] No code: the document passes No Code in Design Docs and ADRs; an identifier the prose names crosses the part's boundary and is spelled exactly, and a name for code not yet written is the implementer's
-- [ ] `check-mermaid.mjs` passed on the whole document in this pass (or the response says it could not run and why, in `openQuestions`)
-- [ ] `documentation-criteria` "Writing for the Reader" holds; from the Overview alone, a reader new to the feature can say what this part does and how it works in outline
+- [ ] Code: the document passes Code in Design Docs and ADRs; an identifier the prose names crosses the part's boundary and is spelled exactly, and a name for code not yet written is the implementer's
+- [ ] `check-mermaid.mjs` passed after the diagrams were written or changed (or the response says it could not run and why, in `openQuestions`)
+- [ ] From the Overview alone, a reader new to the feature can say what this part does and how it works in outline
 - [ ] Snapshot, Key Decisions and acceptance criteria match the body; no absolute (never, always, atomic, exactly once) is narrowed by a Risk, an Open Question or a failure path in the runtime flows
 - [ ] On a revision, `documentation-criteria` "Revising a Document" holds
 - [ ] The returned `documents[].path` matches the file actually written

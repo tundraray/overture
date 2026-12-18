@@ -16,7 +16,7 @@ Reader rules: documentation-criteria, "Writing for the Reader".
 
 - **Not included**: [the one or two things a reader would expect here, from Won't Have]
 - **Biggest risk**: [one line]
-- **Open questions**: [a link to Undetermined Items — delete the line when there are none]
+- **Open questions**: [a link to Undetermined Items]
 
 ## Terms
 
@@ -72,7 +72,7 @@ IDs: requirements `FR-01`, their criteria `AC-01.1`, `AC-01.2`; later documents 
 
 ## Non-Functional Requirements
 
-<!-- Only thresholds no acceptance criterion states — performance, reliability, security, scalability, accessibility and responsiveness; delete the rest. When there are none, one line: "none beyond project defaults".
+<!-- Only thresholds no acceptance criterion states — performance, reliability, security, scalability, accessibility and responsiveness; delete the rest.
 Each requirement has an ID (`NFR-01`) and states a target that can be checked. Accessibility and responsiveness give the target level only ("WCAG 2.1 AA", "usable from 360 px width"). -->
 
 ### [Category]
@@ -134,9 +134,3 @@ graph LR
 <!-- When applicable: a question is open. -->
 
 - [Question] — [the options or what it affects]; blocks [what]; resolved by [who]
-
-## Update History
-
-| Version | Date | Change |
-|---------|------|--------|
-| 1.0 | YYYY-MM-DD | Initial version |

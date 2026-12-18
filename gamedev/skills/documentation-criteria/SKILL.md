@@ -24,14 +24,13 @@ Read [authoring-rules.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/re
 | Condition | Required Documents | Creation Order |
 |-----------|-------------------|----------------|
 | New Game Project | Market Analysis → GDD → Feature Spec (full) per feature → [UXRD] → Design Doc per part → [ADR] → Work Plan per part | After Feature Spec approval |
-| New Game Feature (large) | GDD update → Feature Spec (full) → [UXRD] → Design Doc per part → [ADR] → Work Plan per part | After Feature Spec approval |
+| New Game Feature (large) | Feature Spec (full) → [UXRD] → Design Doc per part → [ADR] → Work Plan per part | After Feature Spec approval |
 | Medium scale | Feature Spec (lite) → [UXRD] → Design Doc per part → [ADR] → Work Plan per part | After Feature Spec approval |
-| Art/Visual Change | Art Direction → Feature Spec (lite) → [UXRD] → Design Doc per part | After Feature Spec approval |
 | Small scale, or Prototype mode at any scale | Feature Spec (lite) → simplified Work Plan | After Feature Spec approval |
 
 Documents in `[brackets]` are conditional.
 
-**A feature spec is written at every scale.** It is the feature-level product document — the PRD's role in the shared workflow — and its depth follows the scale: `full` at large (every template section), `lite` at medium and small (every section not marked *(full depth)*). The GDD stays at project level. Design Docs and work plans are written per part; the parts list is the feature spec's Delivery Parts section (see "Parts and plans").
+**A feature spec is written at every scale.** There is one spec per mechanic or screen, and it says how the mechanic works today: a feature that changes a mechanic edits its spec, and a new mechanic gets a new spec. It plays the PRD's role in the shared workflow, and its depth follows the scale: `full` at large, `lite` at medium and small (the sections marked *(full depth)* are omitted). At either depth Snapshot, Acceptance Criteria, and Delivery Parts are present, and a section that does not apply is deleted. Design Docs and work plans are written per part; the parts list is the feature spec's Delivery Parts section (see "Parts and plans").
 
 ## ADR Creation Conditions
 
@@ -47,23 +46,25 @@ Game-specific decisions that commonly meet all three: save-file format, netcode 
 
 ## Detailed Document Definitions
 
-**One fact, one document.** Each document owns its content, and no other document retells it, even briefly — it cites it by path and ID (`AC-1`, `OQ-2`, `KD-3`, `uxrd.md` MC-8; `references/authoring-rules.md`, "Cite, never retell"). The GDD owns the game's vision, pillars, loops and game-wide systems and targets; the Feature Spec what the player gets from one feature and why — acceptance criteria and its balancing values; the UXRD how the HUD and menus look and behave, their exact copy included; the Design Doc how the part is built and what crosses its boundaries, exact contract values included; an ADR one costly decision, carrying the reasoning of the Design Doc KD-n it records (the one sanctioned duplicate); the work plan the order of work; the design system and the code system the project-wide components and patterns. A design decision is written in the GDD when it is game-wide and in the feature spec when it is one feature's, and a decision log the project keeps holds at most one line per decision, pointing to that home. A section that refines a fact another document owns holds only the refinement and the cited ID. A retold fact drifts from its source at the first revision of either, and every wording change then becomes edits and re-reviews in the documents that retold it.
+**One fact, one document.** Each document owns its content, and no other document retells it, even briefly — it cites it by path and ID (`AC-1`, `OQ-2`, `KD-3`, `uxrd.md` MC-8; `references/authoring-rules.md`, "Cite, never retell"). The GDD owns the game's vision, pillars, core loop, list of mechanics and game-wide targets; the Feature Spec how one mechanic works today — acceptance criteria and its balancing values; the UXRD how the HUD and menus look and behave, their exact copy included; the Design Doc how the part is built and what crosses its boundaries, exact contract values included; an ADR one costly decision, carrying the reasoning of the Design Doc KD-n it records (the one sanctioned duplicate); the work plan the order of work; the design system and the code system the project-wide components and patterns. A design decision is written in the GDD when it is game-wide and in the spec when it is one mechanic's.
+
+**A Design Doc and a work plan describe one change.** After the build they are not updated: the rules live in the spec and the contracts in the code. An ID is never renumbered or reused. History lives in git.
 
 *No PRD is produced on the gamedev path: the feature spec plays its role and carries the Delivery Parts.*
 
 ### GDD (Game Design Document)
 
-**Purpose**: Define game vision, core mechanics, progression, and systems
+**Purpose**: Define the game's vision, core loop and list of mechanics
 
 **Includes**:
 - Core loop
 - Game pillars
-- Progression systems
+- List of mechanics
 
 **Excludes**:
 - Technical implementation (→Design Doc)
 - Market analysis (→Market Analysis)
-- Balancing values of a feature (→Feature Spec, which owns them)
+- How a mechanic works (→Feature Spec)
 - Detailed art specifications (→the Art Direction document; the GDD states the direction in a few lines)
 
 ### Market Analysis
@@ -84,13 +85,12 @@ Game-specific decisions that commonly meet all three: save-file format, netcode 
 
 ### Feature Specification
 
-**Purpose**: Detailed specification of a single game feature or system
+**Purpose**: How one mechanic or screen works today
 
 **Includes**:
-- User stories
 - Acceptance criteria (Must / Should / Could)
 - **Delivery Parts** — the partition of the acceptance criteria into independently designable parts, with dependencies (see "Parts and plans")
-- Integration points
+- The existing systems the feature connects to
 - Balancing parameters and edge cases (full depth)
 
 **Excludes**:
@@ -196,10 +196,11 @@ Escalate rather than guess when the file count disagrees with the `M` in `plan: 
 
 ## Diagram Requirements
 
-Required diagrams for each document. Every diagram follows the `mermaid-diagrams` skill (palette, redraw test, path animation, render check):
+Required diagrams for each document. Every diagram follows the `mermaid-diagrams` skill (palette, redraw test, render check):
 
 | Document | Required Diagrams | Purpose |
 |----------|------------------|---------|
+| GDD | Core loop diagram | Show the loop the player repeats before the text describes it |
 | Feature Spec | Part dependency diagram (three or more parts) | Show the order parts are designed and built in |
 | ADR | Option comparison diagram (when needed) | Visualize trade-offs |
 | Design Doc | the C1–C4 levels the change touches, at least one (`mermaid-diagrams` `references/c4-levels.md`); a sequence diagram per AC that crosses a container boundary or has a failure path that changes state | Zoom from context to code as far as the change reaches; show each such flow as the running system executes it |

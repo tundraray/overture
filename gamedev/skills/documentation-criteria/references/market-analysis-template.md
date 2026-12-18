@@ -10,8 +10,6 @@ Text inside these comments is guidance for the author; it is not copied into the
 
 ## Snapshot
 
-<!-- At most ten lines. -->
-
 **Overview.** [three to five plain sentences — the market this game enters, the gap it can fill, and why the recommendation follows]
 
 - **Biggest risk**: [one line]
@@ -88,7 +86,6 @@ Text inside these comments is guidance for the author; it is not copied into the
 
 - **First platform and regions**: [where to launch first, and why]
 - **Channels**: [how to reach the audience — stores, creators, communities]
-- **Targets**: [downloads and revenue at month 1, month 3, year 1]
 
 ## Risks
 

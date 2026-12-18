@@ -23,7 +23,7 @@ Run during the code investigation, before writing the Design Doc body.
 
 1. **Read first**: `docs/code-system/` (README, the patterns the part may use), their Reference implementations, and `codebase-analyzer` facts when passed (its `conformance` findings say where code and catalogue disagree).
 2. **None exists** → create `README.md` (Source, Style, Layer map, Module boundaries, Index) and a `patterns/` file for each pattern the part relies on that the code uses in two or more places (`/code-context` does this for the whole project).
-3. **One exists** → follow it. For every block the design touches decide reused / extended / new; a block that cites a pattern or is `new` gets a Building-block Inventory row, a `new` row naming what was searched and why nothing fit. A `new` block where a catalogued one fits, a new pattern, or a change to a pattern or README rule is a Key Decision; a new pattern goes in the Index.
+3. **One exists** → follow it. For every block the design touches decide reused / extended / new; a block that cites a pattern or is `new` gets a Building-block Inventory row, a `new` row naming what was searched and why nothing fit; an existing block that follows no catalogued pattern gets no row. A `new` block where a catalogued one fits, a new pattern, or a change to a pattern or README rule is a Key Decision; a new pattern goes in the Index.
 
 ### Source
 

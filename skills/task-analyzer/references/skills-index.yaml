@@ -56,7 +56,7 @@ skills:
   mermaid-diagrams:
     skill: "mermaid-diagrams"
     tags: [mermaid, diagrams, c4-model, sequence-diagram, runtime-flow, palette, path-animation, render-check, documentation]
-    typical-use: "Drawing, animating, and render-checking the Mermaid diagrams in PRD, UXRD, Design Doc, and ADR"
+    typical-use: "Drawing and render-checking the Mermaid diagrams in PRD, UXRD, Design Doc, and ADR"
     size: medium
     sections:
       - "Rendering target"
@@ -330,7 +330,7 @@ skills:
       - "Change Impact【Required】"
       - "Contracts at the Part's Boundary【Required】"
       - "Acceptance Criteria Scoping"
-      - "No Code in Design Docs and ADRs"
+      - "Code in Design Docs and ADRs"
       - "Diagrams"
       - "Update Mode"
       - "Response to Caller"

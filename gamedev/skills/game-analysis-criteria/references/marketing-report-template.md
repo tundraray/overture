@@ -4,12 +4,14 @@ Generated: [Date]
 Analyst: market-analyst
 Data Source: raw-research.md
 
+<!-- Follower counts, sales, and reach are written as a source reports them, with its date. Spend, cost per install, conversion, and open rates are written only when a source states them. -->
+
 ## Marketing Timeline
 
 ### Pre-Launch
 
-| Date/Period | Event | Channel | Impact |
-|------------|-------|---------|--------|
+| Date/Period | Event | Channel | Reception |
+|------------|-------|---------|-----------|
 | [Date] | [Announcement/Trailer/Demo] | [Platform] | [Reach/Reception] |
 
 ### Launch
@@ -18,68 +20,46 @@ Data Source: raw-research.md
 |--------|-------|------------|
 | Launch Date | [Date] | Verified |
 | Launch Platforms | [List] | Verified |
-| Launch Price | $[X] | Verified |
-| First Week Downloads | [Estimate] | [Tier] |
-| First Week Revenue | $[Estimate] | [Tier] |
-| Metacritic at Launch | [Score] | Verified |
+| Launch Price | [Price] | Verified |
+| [First-week sales or downloads, critic score at launch] | [Value] | [Tier] |
 
 ### Post-Launch
 
-| Period | Major Events | Impact on Players |
+| Period | Major Events | Effect on Players |
 |--------|-------------|-------------------|
-| Month 1-3 | [Updates, DLC, events] | [Player count trend] |
-| Month 3-6 | [Content drops, sales] | [Retention trend] |
-| Month 6-12 | [Major updates, expansions] | [Revival/decline] |
-| Year 2+ | [Long-term support] | [Community health] |
+| [Period] | [Updates, DLC, sales, events] | [Player-count or sentiment trend] |
 
 ## Marketing Channels
 
 ### Owned Channels
 
-| Channel | Followers/Subscribers | Activity | Engagement |
-|---------|---------------------|----------|-----------|
-| Website | [Traffic estimate] | [Update frequency] | [Conversion rate est.] |
-| Twitter/X | [Count] | [Posts/week] | [Avg engagement] |
-| YouTube | [Subscribers] | [Videos/month] | [Avg views] |
-| Discord | [Members] | [Daily active est.] | [Message volume] |
-| Reddit | [Subscribers] | [Posts/week] | [Upvote averages] |
-| TikTok | [Followers] | [Posts/week] | [Avg views] |
-| Newsletter | [Subscribers est.] | [Frequency] | [Open rate est.] |
+<!-- A row per channel the game runs. -->
+
+| Channel | Audience | Activity |
+|---------|----------|----------|
+| [Site / X / YouTube / Discord / Reddit / TikTok] | [Followers or members] | [How often and what they post] |
 
 ### Earned Media
 
 | Source Type | Examples | Sentiment | Reach |
 |------------|---------|-----------|-------|
-| Gaming Press | [IGN, Kotaku, etc.] | [Positive/Mixed/Negative] | [Estimated reach] |
-| YouTubers | [Key creators] | [Sentiment] | [Combined reach] |
-| Streamers | [Key streamers] | [Sentiment] | [Peak viewership] |
-| Awards | [Nominations/wins] | [Impact] | [Visibility boost] |
+| [Press / YouTubers / Streamers / Awards] | [Who] | [Positive/Mixed/Negative] | [As reported] |
 
 ### Paid Acquisition (if detectable)
 
-| Channel | Evidence | Estimated Spend | CPI Estimate |
-|---------|---------|----------------|-------------|
-| [Social Ads] | [Ad library, sponsored posts] | [Estimate] | $[X] |
-| [App Store Ads] | [Search ads visible] | [Estimate] | $[X] |
-| [Influencer Deals] | [Sponsored content markers] | [Estimate] | $[X] |
+[The evidence of paid promotion — ad libraries, store ads, sponsored content — and what it suggests about the approach]
 
 ## Content Marketing
 
-### Content Strategy
-
 | Content Type | Frequency | Platform | Purpose |
 |-------------|-----------|----------|---------|
-| Dev Logs | [Weekly/Monthly] | [Blog/YouTube] | [Transparency/Hype] |
-| Trailers | [Count total] | [YouTube/Social] | [Feature showcase] |
-| Behind the Scenes | [Frequency] | [Platform] | [Community building] |
-| Patch Notes | [With each update] | [Platform] | [Retention] |
-| Lore/Worldbuilding | [Frequency] | [Platform] | [Engagement] |
+| [Dev logs / Trailers / Behind the scenes / Patch notes / Lore] | [How often] | [Where] | [Transparency/Hype/Retention] |
 
 ### Viral Moments
 
 | Event | Platform | Reach | Organic/Engineered |
 |-------|---------|-------|-------------------|
-| [Event 1] | [Where it spread] | [Views/shares] | [Was it planned?] |
+| [Event] | [Where it spread] | [As reported] | [Was it planned?] |
 
 ## Community Strategy
 
@@ -94,29 +74,21 @@ Data Source: raw-research.md
 
 | Indicator | Current State | Trend |
 |-----------|--------------|-------|
-| New member growth | [Rate] | [Up/Stable/Down] |
-| Active participation | [% of members] | [Trend] |
+| Growth | [What the member counts show] | [Up/Stable/Down] |
 | Sentiment | [Positive/Mixed/Negative] | [Trend] |
-| Toxicity level | [Low/Medium/High] | [Trend] |
-| Fan content creation | [Volume] | [Trend] |
+| Toxicity | [Low/Medium/High] | [Trend] |
+| Fan content | [Volume] | [Trend] |
 
 ### Community Pain Points
 
-1. **[Issue 1]**: [What the community complains about most]
-2. **[Issue 2]**: [Second most common complaint]
-3. **[Issue 3]**: [Third most common complaint]
+1. **[Issue]**: [What the community complains about, most common first]
 
 ## Brand & Positioning
-
-### Brand Identity
 
 - **Tone of Voice**: [Humorous/Serious/Quirky/Professional]
 - **Visual Identity**: [Minimalist/Detailed/Pixel/Stylized]
 - **Key Messaging**: [Core selling points in marketing materials]
-
-### Positioning Statement (inferred)
-
-"[Game Name] is the [category] game for [audience] who want [experience], unlike [competitors] which [differentiation]."
+- **Positioning (inferred)**: "[Game Name] is the [category] game for [audience] who want [experience], unlike [competitors] which [differentiation]."
 
 ## Lessons for Our Game
 
@@ -125,17 +97,14 @@ Data Source: raw-research.md
 ### Marketing Strategies to Emulate
 
 1. **[Strategy]**: [Why it worked and how to adapt]
-2. **[Strategy]**: [Why it worked and how to adapt]
 
 ### Community Approaches to Adopt
 
 1. **[Approach]**: [What makes it effective]
-2. **[Approach]**: [What makes it effective]
 
 ### Mistakes to Avoid
 
 1. **[Mistake]**: [What went wrong]
-2. **[Mistake]**: [What went wrong]
 
 ---
 *Data Confidence: [tier most of the report rests on — Verified / Inferred / Estimated / Speculative]*

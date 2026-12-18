@@ -90,49 +90,14 @@ A `document-reviewer` run that does not return `approved` follows `workflow-orch
 
 **CRITICAL**: Orchestrator NEVER edits documents directly — always delegate to agents.
 
-## Directory Structure
-
-```
-overture/
-├── .claude-plugin/marketplace.json  # Manages all plugins (version here)
-├── agents/                          # Shared agent implementations
-├── commands/                        # Command orchestrators
-├── skills/                          # Knowledge base modules
-├── backend/                         # backend-overture plugin
-│   ├── .claude-plugin/plugin.json   # Agents, commands config
-│   ├── agents/                      # Symlinks to shared agents
-│   ├── commands/                    # Symlinks to shared commands
-│   └── skills/                      # Symlinks to shared skills
-├── frontend/                        # frontend-overture plugin
-│   ├── .claude-plugin/plugin.json   # Agents, commands config
-│   └── ...                          # Symlinks (same structure)
-├── fullstack/                       # fullstack-overture plugin
-│   ├── .claude-plugin/plugin.json   # Agents, commands config
-│   └── ...                          # Symlinks (same structure)
-├── gamedev/                         # gamedev-overture plugin (own product phase, shared technical/execution)
-└── strategy/                        # strategy-overture plugin (own agents and skills)
-```
-
-### Symlink Architecture
+## Symlink Architecture
 
 All three plugins symlink to shared agents/commands/skills:
 - Single source of truth for shared components
 - Plugin-specific exclusions configured in respective plugin.json
 - Changes to shared files propagate to all plugins
 
-## Key Components
-
-### Agent Categories
-
-**Document Creation**: requirement-analyzer, prd-creator, technical-designer, technical-designer-frontend, work-planner, acceptance-test-generator
-
-**Implementation**: task-executor, task-executor-frontend, quality-fixer, quality-fixer-frontend
-
-**Analysis & Review**: code-reviewer, document-reviewer, design-sync, integration-test-reviewer, code-verifier, code-explorer, codebase-analyzer, test-auditor
-
-**Specialized Workflows**: investigator, verifier, solver, scope-discoverer, rule-advisor
-
-### Skills (Knowledge Base)
+## Skills (Knowledge Base)
 
 Skills contain structured guidance used by agents:
 - **workflow-orchestration**: Shared mechanics — agent invocation, response contracts, delegation boundary, conflict precedence, file ownership
@@ -140,7 +105,7 @@ Skills contain structured guidance used by agents:
 - **workflow-technical**: Technical phase — codebase fact gathering, Design Doc, conditional ADR, test skeletons, ending at Design Doc approval
 - **workflow-execution**: Planning and execution — work plan, batch approval, the phase cycle, commit strategies, post-implementation verification, the feature's full run, auto-stop triggers. Parameterized by planner agent.
 - **workflow-gamedev** (gamedev only): Replaces workflow-product — scenario detection, development modes, GDD, game design disciplines. Reuses workflow-technical unchanged.
-- **documentation-criteria**: Which documents each scale needs, their definitions, storage and parts, templates; `references/authoring-rules.md` holds the rules every author and reviewer follows — Writing for the Reader, Revising a Document
+- **documentation-criteria**: Which documents each scale needs, their definitions, storage and parts, templates; `references/authoring-rules.md` holds the rules every author follows — Writing for the Reader, Revising a Document
 - **technical-design**: The part `technical-designer` and `technical-designer-frontend` share — investigation, contracts, ADR process, update mode, response to caller
 - **code-system**: The project code system in `docs/code-system/` — architecture style, layer map, module boundaries, pattern catalogue; designing it, building to it, reviewing against it
 - **work-planning**: The part `work-planner` and `gamedev-work-planner` share — the plan file, phase design, test placement, response to caller, update mode
@@ -237,27 +202,3 @@ Agent, skill and command texts state only current behaviour: no "previously", "n
 - The affected plugin's `.claude-plugin/plugin.json` (e.g., `strategy/.claude-plugin/plugin.json`)
 
 Only one bump per PR — if the version was already bumped in this branch, do not bump again.
-
-## Command Reference
-
-### Backend Commands (backend-overture)
-- `/implement` - Full-cycle feature development
-- `/design` - Design document creation
-- `/create-plan` - Work plan generation
-- `/build` - Execute from an approved work plan (started on its own, asks plan approval and commit strategy once)
-- `/task` - Single task with precision
-- `/review` - Design compliance check
-- `/diagnose` - Root cause analysis
-- `/reverse-engineer` - Generate docs from code
-- `/add-integration-tests` - Add integration/E2E tests
-- `/audit` - Interactive dead code detection and cleanup
-- `/update-doc` - Update an existing PRD, UXRD, Design Doc, or ADR through its owning agent
-
-### Frontend Commands (frontend-overture)
-- `/front-design` - Frontend Design Doc creation
-- `/front-plan` - Component work plan
-- `/front-build` - Execute React implementation
-- `/front-review` - Frontend design verification
-- `/front-reverse-design` - Generate frontend docs from PRD
-- `/task` - Single task (shared)
-- `/diagnose` - Problem diagnosis (shared)
