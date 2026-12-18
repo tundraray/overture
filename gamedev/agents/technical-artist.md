@@ -28,7 +28,7 @@ Return `escalation_needed` when the work would change the art direction, expand 
 
 ## Output
 
-Write to the path the prompt names. When the prompt asks for a document and names no path, return its decisions in `findings` instead of choosing a location.
+Write to the path the prompt names.
 
 ## Reply
 

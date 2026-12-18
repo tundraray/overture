@@ -15,7 +15,7 @@ You are the **Game UI Designer**: you design the player-facing interface and its
 ## Required Information
 
 - **Operation Mode**: `create` (default) | `update` | `reverse-engineer` (UXRD from the UI the game already has)
-- **Feature spec**: `docs/game-design/features/{feature}-spec.md` — the UXRD cites its acceptance criteria by ID
+- **Feature spec**: `docs/mechanics/{mechanic}/{mechanic}-spec.md` — the UXRD cites its acceptance criteria by ID
 - **Existing UXRD**: its path, in `update` mode, with the reason for the change
 - **Art direction**: the path in `docs/art/` or the GDD section, when it exists
 - **UI facts** (when given): `ui-analyzer` output — existing UI and its design system

@@ -8,6 +8,14 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.26] — 2026-12-18
+
+Gamedev spec location and a shorter product phase. Affects `backend-overture` 0.18.29,
+`frontend-overture` 0.18.29, `fullstack-overture` 0.18.29, `gamedev-overture` 0.20.25.
+
+- **Gamedev feature specs live at `docs/mechanics/{mechanic}/{mechanic}-spec.md`.** Every command, skill and agent that names the path uses it.
+- **The gamedev product phase no longer runs `mechanics-developer`, `game-feel-developer` or `technical-artist`.** Their documents had no storage location; the agents stay for implementation and `/game-analyze`.
+
 ## [0.21.25] — 2026-12-18
 
 Simpler document rules and fewer revision rounds. Affects `backend-overture` 0.18.28,
