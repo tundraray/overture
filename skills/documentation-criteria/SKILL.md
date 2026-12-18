@@ -51,7 +51,7 @@ Deep nesting, a shared function, a new state in an existing machine, coordinatin
 
 ## Detailed Document Definitions
 
-**One fact, one document.** Each document owns its content, and no other document retells it, even briefly — it cites it by path and ID (`UC-2`, `AC-01.3`, `FR-05`, `KD-3`, `uxrd.md` MC-8; `references/authoring-rules.md`, "Cite, never retell"). The PRD owns what the user gets and why — requirements and acceptance criteria; the UXRD how the interface looks and behaves, its exact copy included; the Design Doc how the part is built and what crosses its boundaries, exact contract values included; an ADR one costly decision, carrying the reasoning of the Design Doc KD-n it records (the one sanctioned duplicate); the work plan the order of work; the design system and the code system the project-wide components and patterns. A section that refines a fact another document owns holds only the refinement and the cited ID.
+**One fact, one document.** Each document owns its content, and no other document retells it, even briefly — it cites it by path and ID (`UC-2`, `AC-01.3`, `FR-05`, `KD-3`, `uxrd-cart.md` E-8; `references/authoring-rules.md`, "Cite, never retell"). The PRD owns what the user gets and why — requirements and acceptance criteria; the UXRD how the interface looks and behaves, its exact copy included; the Design Doc how the part is built and what crosses its boundaries, exact contract values included; an ADR one costly decision, carrying the reasoning of the Design Doc KD-n it records (the one sanctioned duplicate); the work plan the order of work; the design system and the code system the project-wide components and patterns. A section that refines a fact another document owns holds only the refinement and the cited ID.
 
 ADR, Design Doc and Work Plan definitions: `references/authoring-rules.md`, "Document Definitions".
 
@@ -79,9 +79,9 @@ In a lite PRD every requirement still carries an acceptance criterion and a MoSC
 
 ### UXRD (UX Requirements Document)
 
-**Purpose**: Specify what the user sees and does for the PRD's requirements that have a user-visible surface. Written when the work has a UI surface, after PRD approval.
+**Purpose**: Specify what the user sees and does for the PRD's requirements that have a user-visible surface. Written when the work has a UI surface, after PRD approval. A UXRD is one file per screen. A screen file holds only what is specific to that screen. What all screens share is written once, in the design system.
 
-**Includes**: each user-visible PRD acceptance criterion cited by ID in the flow or screen state that delivers it; a Component Inventory linking each component to its design-system spec, marked reused, extended, or new; user flows, each citing the PRD use cases it implements; screens with wireframe, placement, behaviour and their own states (loading, empty, error); global accessibility rules (focus moves no component spec decides, announcements), responsive behaviour per screen, and the feature's one list of microcopy; UX decisions with IDs, including any change to an existing foundation or component.
+**Includes**: each screen's layout, elements with their text, states and flow, each user-visible PRD acceptance criterion cited by ID where it is delivered; UX decisions with IDs.
 
 **Excludes**:
 - Summary, background, users, use cases, requirements, and acceptance criteria text (→PRD; cite by ID)
@@ -94,7 +94,7 @@ In a lite PRD every requirement still carries an acceptance criterion and a MoSC
 
 **Purpose**: The product's visual language and reusable components — how they look and work, without code. Lives in `docs/design-system/`, shared by every feature, owned by `ux-designer`.
 
-**Includes**: `README.md` — the source (brand book, external design system, or defined here), the direction in one phrase with references, an index; `foundations.md` — typography, color roles for light and dark, spacing and density, shape and elevation, motion, iconography; `components/{component-name}.md` — purpose, anatomy, variants and sizes, states, content rules, accessibility.
+**Includes**: `README.md` — the source (brand book, external design system, or defined here), the direction in one phrase with references, an index; `foundations.md` — typography, color roles for light and dark, spacing and density, shape and elevation, motion, iconography, all screens; `components/{component-name}.md` — purpose, anatomy, variants and sizes, states, content rules, accessibility.
 
 **Excludes**:
 - Feature flows, screens, and copy (→UXRD)
@@ -137,7 +137,7 @@ docs/
 └── features/
     └── {feature}/
         ├── prd.md
-        ├── uxrd.md
+        ├── uxrd-{screen}.md
         ├── design-{part}.md
         └── {part}/
             ├── {plan-name}.md          # e.g. 20260726-feature-auth.md
@@ -145,7 +145,7 @@ docs/
                 └── {topic}.md
 ```
 
-ADR files are named `ADR-[4-digits]-[title].md`; work plans `YYYYMMDD-{type}-{description}.md`.
+The feature folder is `docs/features/{feature}/`. A UXRD with several screens also has `uxrd.md`. ADR files are named `ADR-[4-digits]-[title].md`; work plans `YYYYMMDD-{type}-{description}.md`.
 
 ### Parts
 
@@ -177,7 +177,7 @@ Keep **one part** — the common case — when the requirements share one layer 
 
 - **Every Must Have requirement belongs to exactly one part.** Should Have and Could Have requirements belong to a part or are explicitly deferred.
 - **Dependencies are acyclic, and design order is dependency order.** A part is designed only after every part in its `dependsOn` has an approved design.
-- **PRD and UXRD sit at feature level**; a UI part reads the feature's single `uxrd.md`.
+- **PRD and UXRD sit at feature level**; a UI part reads the screen files it builds.
 - **Changing the parts list is a PRD change** (`prd-creator`, `update` mode, back to the PRD approval stop). Designs of untouched parts stay approved; an implemented part is frozen — altering it is a new feature.
 
 ### Plans within a part
@@ -201,7 +201,7 @@ The frontmatter is the single source of truth for plan sequencing: the part has 
 
 ### Resolution globs
 
-PRDs `docs/features/*/prd.md` (parts list: its "Delivery Parts" section); UXRDs `docs/features/*/uxrd.md`; Design Docs `docs/features/*/design-*.md`; work plans `docs/features/*/*/*.md` (one part: `docs/features/{feature}/{part}/*.md`); ADRs `docs/adr/ADR-*.md`; component specs `docs/design-system/components/*.md`; pattern specs `docs/code-system/patterns/*.md`.
+PRDs `docs/features/*/prd.md` (parts list: its "Delivery Parts" section); UXRDs `docs/features/*/uxrd*.md`; Design Docs `docs/features/*/design-*.md`; work plans `docs/features/*/*/*.md` (one part: `docs/features/{feature}/{part}/*.md`); ADRs `docs/adr/ADR-*.md`; component specs `docs/design-system/components/*.md`; pattern specs `docs/code-system/patterns/*.md`.
 
 A design's layer is not in its filename: read the document (React/component/UI versus API/data/infrastructure signals) or take it from a layer-defined part name.
 

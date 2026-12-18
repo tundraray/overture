@@ -1,7 +1,7 @@
 {
   "name": "gamedev-overture",
-  "version": "0.20.25",
-  "description": "Game development orchestration with specialized agents for design, engineering, art, QA, analytics, and production — built on the overture framework",
+  "version": "0.20.26",
+  "description": "Game development orchestration with specialized agents for design, engineering, art, QA, and production — built on the overture framework",
   "author": {
     "name": "Mikhail Andreev",
     "url": "https://github.com/tundraray"

@@ -26,7 +26,7 @@ Run on its own, this command designs the parts back to back, so a downstream des
 **design-sync** (only per `workflow-technical`, "Flow", step 4):
 ```yaml
 subagent_type: design-sync
-prompt: "source_design: docs/features/[feature]/design-[part].md. Compare against: [the feature's Design Docs that share a contract with this part, the Depends on designs first]."
+prompt: "source_design: [the part's Design Doc path]. Compare against: [the feature's Design Docs that share a contract with this part, the Depends on designs first]."
 ```
 Conflicts go to their `revision_agent` (`mode: update`) for one fix round — a conflict with a `dependsOn` design is fixed in this design; an upstream contract change goes to the user — then design-sync once more; what is left goes to the user at the Design Doc stop.
 

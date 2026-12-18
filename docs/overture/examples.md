@@ -137,17 +137,13 @@ Built in 1.5 days - Complete creative tool with multi-image blending and charact
 # 1. Analyzes requirements, detects no existing GDD → Scenario A
 # 2. Market analyst evaluates genre viability → Go/No-Go gate
 # 3. Producer sets up project config and team
-# 4. Sr Game Designer creates GDD (core loop, pillars, progression)
-# 5. Mid Game Designer writes feature specs from GDD
-# 6. Mechanics Developer architects state machines, physics, events
-# 7. Game Feel Developer specs screen shake, particles, audio cues
-# 8. Sr Game Artist + Technical Artist define art direction & pipeline
-# 9. UI/UX Agent designs HUD, menus, game flow
-# 10. Data Scientist plans analytics and telemetry
-# 11. Technical Designer creates Design Doc integrating all specs
-# 12. Gamedev Work Planner creates 6-stage plan
-# 13. Autonomous execution: task-executor per plan phase → quality-fixer at each phase end
-# 14. One full test run at the end of the feature
+# 4. Sr Game Designer creates GDD (pillars, core loop, list of mechanics)
+# 5. Mid Game Designer writes one feature spec per mechanic
+# 6. Sr Game Artist defines art direction
+# 7. Game UI Designer designs HUD, menus, game flow
+# 8. Per part: Technical Designer creates the Design Doc, Gamedev Work Planner the plan
+# 9. Autonomous execution: task-executor per plan phase → quality-fixer at each phase end
+# 10. One full test run at the end of the feature
 ```
 
 ### Game Development - New Feature (Existing Project)
@@ -157,12 +153,11 @@ Built in 1.5 days - Complete creative tool with multi-image blending and charact
 
 # What happens (Scenario B: Existing Project):
 # 1. Analyzes requirements, detects existing GDD → Scenario B
-# 2. Sr Game Designer updates GDD for boss fight system
-# 3. Mechanics Developer architects boss AI state machine
-# 4. Game Feel Developer specs boss attack feedback
-# 5. Technical Designer creates Design Doc
-# 6. Gamedev Work Planner creates plan
-# 7. Autonomous execution
+# 2. Sr Game Designer adds the boss fight to the GDD's list of mechanics
+# 3. Mid Game Designer writes the boss fight feature spec
+# 4. Technical Designer creates Design Doc
+# 5. Gamedev Work Planner creates plan
+# 6. Autonomous execution
 ```
 
 ### Game Development - Prototype Mode
@@ -174,6 +169,7 @@ Built in 1.5 days - Complete creative tool with multi-image blending and charact
 # Simplified flow:
 # 1. Requirement analysis
 # 2. Sr Game Designer creates core loop only
-# 3. Simplified plan → mechanics-focused execution
-# Skips: market analysis, art direction, analytics
+# 3. Mid Game Designer writes a lite feature spec
+# 4. Simplified plan → mechanics-focused execution
+# Skips: market analysis, art direction
 ```

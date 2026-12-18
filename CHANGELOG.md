@@ -8,6 +8,19 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.27] — 2026-12-18
+
+Gamedev documents live beside the mechanic's spec. Affects `backend-overture` 0.18.30,
+`frontend-overture` 0.18.30, `fullstack-overture` 0.18.30, `gamedev-overture` 0.20.26.
+
+- **Gamedev: a mechanic's Design Docs, work plans and UXRD sit in `docs/mechanics/{mechanic}/`**, beside its spec.
+- **Shared files say "the feature folder"**; each plugin's Storage Locations says where it is. Other plugins keep `docs/features/{feature}/`.
+- **The document guard covers `docs/mechanics/` and `docs/ui/`.**
+- **A UXRD is one file per screen**, `uxrd-{screen}.md`. What all screens share is written once, in the design system's "All screens". Gamedev keeps game-wide screens in `docs/ui/`.
+- **Gamedev: the analytics step, the Analytics plan stage and the analytics template are removed.** `data-scientist` stays for `/game-analyze`, which is unchanged.
+- **Plugin docs describe the current gamedev flow.**
+- **`CLAUDE.md`: prompt rules are short, plain sentences.**
+
 ## [0.21.26] — 2026-12-18
 
 Gamedev spec location and a shorter product phase. Affects `backend-overture` 0.18.29,

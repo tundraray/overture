@@ -13,7 +13,7 @@ A plan decomposes what must be done into phases and work items, from the PRD and
 
 ## The Plan File
 
-Written to `docs/features/{feature}/{part}/{plan-name}.md`, with checkboxes for progress tracking; frontmatter per `documentation-criteria`, "Plans within a part".
+Written to `{part}/{plan-name}.md` in the feature folder, with checkboxes for progress tracking; frontmatter per `documentation-criteria`, "Plans within a part".
 
 - **`plan: N of M` and `depends-on` only when the part has more than one plan.** Then every plan in the part gets `plan: N of M` and each after the first its `depends-on`, which fixes the order (never filename sort).
 - **`design` points at `design-{part}.md`**, `part` from the Delivery Parts (PRD; gamedev: feature spec). No approved design → stop and report instead of writing a plan. The one exemption is the simplified plan — small scale, or gamedev Prototype mode at any scale: `design: none`, work items cite the PRD's requirements (the feature spec's acceptance criteria), and Patterns is absent.
@@ -67,7 +67,7 @@ Compose the whole plan, then write it once. A planner spawns no agent.
 ```json
 {
   "status": "completed|blocked|escalation_needed",
-  "documents": [{"path": "docs/features/{feature}/{part}/{plan-name}.md"}],
+  "documents": [{"path": "{feature folder}/{part}/{plan-name}.md"}],
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],

@@ -14,7 +14,7 @@ Load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md` and `${CLAUD
    ! ls -la docs/features/*/design-*.md | head -10
    None → tell the user. Several → offer them (or take `$ARGUMENTS`). When a part named in the design's `Depends on` (typically the backend part) is not built yet, say so: the parts list's order puts it first.
 2. **Test skeletons** — find the part's `[feature]-[part].int.test.*` / `.e2e.test.*` from the technical phase. Only when none exist: confirm with the user and generate them with acceptance-test-generator.
-3. **work-planner**: `prompt: "Create work plan for part [part]. PRD: docs/features/[feature]/prd.md; UXRD: [docs/features/[feature]/uxrd.md, if it exists]; Design Doc: [path]; ADRs: [paths, or none]; test skeletons: [paths]. [SYSTEM CONSTRAINT] This agent operates within front-plan command scope."`
+3. **work-planner**: `prompt: "Create work plan for part [part]. PRD: docs/features/[feature]/prd.md; UXRD: [docs/features/[feature]/uxrd*.md, if any]; Design Doc: [path]; ADRs: [paths, or none]; test skeletons: [paths]. [SYSTEM CONSTRAINT] This agent operates within front-plan command scope."`
 4. **Approval** — the plan is not reviewed; present it at the stop per `workflow-orchestration`, "Explicit Stop Points", and work with the user to approval.
 
 ```

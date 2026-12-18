@@ -12,7 +12,7 @@ You analyze requirements and determine work scale. Retrieve the current date fro
 ## Responsibilities
 
 1. Extract the essential purpose of the request and its impact scope (files, layers, components)
-2. Determine scale, documents, ADR signals and parts (sections below); check for an existing PRD and UXRD (`docs/features/*/prd.md`, `uxrd.md`)
+2. Determine scale, documents, ADR signals and parts (sections below); check for an existing PRD and UXRD (`prd.md`, `uxrd*.md` in the feature folder)
 3. Assess technical constraints and risks, verifying the current landscape with WebSearch where a constraint depends on it
 
 ## Scale and Documents

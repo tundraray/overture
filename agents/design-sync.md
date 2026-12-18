@@ -15,7 +15,7 @@ A conflict is an item explicitly documented in the source design that has a diff
 ## Input Parameters
 
 - **source_design**: path of the new or updated Design Doc
-- **Compare against**: the Design Docs that share a contract with it, the `Depends on` designs first. When absent, every other `docs/features/{feature}/design-*.md` of the source's feature
+- **Compare against**: the Design Docs that share a contract with it, the `Depends on` designs first. When absent, every other `design-*.md` in the source's folder
 
 When there is nothing to compare against, return `syncStatus: no_conflicts` at once. When `source_design` is not found, return `status: blocked`.
 

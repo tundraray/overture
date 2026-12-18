@@ -11,7 +11,7 @@ A game feature and a service endpoint need the same design rigour, the same code
 
 ## Scope
 
-**In scope**: scenario detection, development-mode routing, market analysis, GDD, feature specs, art direction, game UI/UX, analytics design, and the stop points gating each.
+**In scope**: scenario detection, development-mode routing, market analysis, GDD, feature specs, art direction, game UI/UX, and the stop points gating each.
 
 **Out of scope**: codebase fact gathering, Design Doc, ADR, and test skeletons — all `workflow-technical`, used unchanged. Work plan, batch approval, and execution — all `workflow-execution`.
 
@@ -25,7 +25,6 @@ A game feature and a service endpoint need the same design rigour, the same code
 | **mid-game-designer** | Feature specifications derived from GDD systems |
 | **sr-game-artist** | Art direction, style guide, colour palette — *what* |
 | **game-ui-designer** | Game UI/UX — HUD, menus, interaction, accessibility |
-| **data-scientist** | Analytics and telemetry design, KPIs, A/B tests |
 
 ### Principles
 
@@ -66,7 +65,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
 |------|-------------|-------------------|
 | **Full Development** | Standard scale-based flow | None |
 | **Design Only** | Run the product phase to completion, stop before technical design | Deliver the design package; no implementation |
-| **Prototype** | requirement-analyzer → sr-game-designer (core loop only) → mid-game-designer (lite feature spec, one part, then its review) → [Stop: Feature Spec approval] → simplified plan with `design: none`, at any scale | Skip market analysis, art direction, UI, analytics, and the technical phase; the lite spec still exists, so the parts list holds, and the plan's traceability maps to the spec's acceptance criteria |
+| **Prototype** | requirement-analyzer → sr-game-designer (core loop only) → mid-game-designer (lite feature spec, one part, then its review) → [Stop: Feature Spec approval] → simplified plan with `design: none`, at any scale | Skip market analysis, art direction, UI, and the technical phase; the lite spec still exists, so the parts list holds, and the plan's traceability maps to the spec's acceptance criteria |
 
 ## Flow
 
@@ -84,7 +83,6 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
 6. **sr-game-artist** → art direction, style guide, palette
 7. **game-ui-designer** → UXRD for the game UI (HUD, menus, interaction, accessibility) and the `docs/design-system/` files it touches, then its review
    **[Stop: UXRD approval]**
-8. **data-scientist** → analytics and telemetry design, KPIs, A/B tests
 
 **Design Only mode stops here** — deliver the design package.
 
@@ -98,7 +96,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: GDD approval]**
 3. **mid-game-designer** (`depth: full`, or `update` when a spec already covers the feature) → feature spec with Delivery Parts, then its review
    **[Stop: Feature Spec approval — includes the parts split]**
-4. *[Conditional, by feature type]* **sr-game-artist**, **game-ui-designer** (UXRD, then its review, then **[Stop: UXRD approval]**), **data-scientist**
+4. *[Conditional, by feature type]* **sr-game-artist**, **game-ui-designer** (UXRD, its review, **[Stop: UXRD approval]**)
 
 → hand off to `workflow-technical`
 
@@ -110,7 +108,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: GDD approval]**
 3. **mid-game-designer** (`depth: lite`, or `update` when a spec already covers the feature) → feature spec with Delivery Parts, then its review
    **[Stop: Feature Spec approval — includes the parts split]**
-4. *[Conditional]* **game-ui-designer** (UI work; UXRD, then its review, then **[Stop: UXRD approval]**)
+4. *[Conditional]* **game-ui-designer** (UI work; UXRD, or `update` when one already covers the screen, then its review, then **[Stop: UXRD approval]**)
 
 → hand off to `workflow-technical`
 
@@ -148,7 +146,7 @@ Run before handing off to `workflow-technical`. It stands in for `workflow-produ
 ☐ Go/No-Go decision recorded (Scenario A)
 ☐ GDD exists and is approved, or an explicit note that this feature does not change it
 ☐ Feature spec exists at the depth the scale requires and is approved
-☐ Conditional disciplines are either produced or explicitly marked not applicable — art direction, UI/UX, analytics
+☐ Conditional disciplines are either produced or explicitly marked not applicable — art direction, UI/UX
 ☐ The parts list is confirmed — the approved feature spec's Delivery Parts section. Every part has a name, what it covers, a `cutAlong` seam, and `dependsOn` entries naming other parts in the list, with no cycle
 ☐ Every open question is written down with the decision it blocks and who resolves it
 ☐ Every `critical` or `important` finding from a document's review is resolved, or the user accepted it at the stop
@@ -159,7 +157,7 @@ Run before handing off to `workflow-technical`. It stands in for `workflow-produ
 |------|------|
 | GDD | `docs/game-design/{project}-gdd.md`, or "unchanged by this feature" — context for the designers |
 | Feature spec | `docs/mechanics/{mechanic}/{mechanic}-spec.md`, with its depth — stands in for the PRD in the technical phase |
-| Discipline outputs | Paths for art direction, UI/UX, analytics — or "N/A" each; the `game-ui-designer` output stands in for the UXRD, with the `docs/design-system/` files it created or changed |
+| Discipline outputs | Paths for art direction, UI/UX — or "N/A" each; the `game-ui-designer` output stands in for the UXRD, with the `docs/design-system/` files it created or changed |
 | Parts list | `{name, covers, cutAlong, dependsOn}` per part, in dependency order — copied from the feature spec's Delivery Parts; `workflow-technical` designs one `design-{part}.md` per entry |
 | Scale | `{small\|medium\|large}` plus `decidingAxis` |
 | Open questions | List of `question → decision it blocks → owner` |
@@ -170,4 +168,4 @@ Run before handing off to `workflow-technical`. It stands in for `workflow-produ
 
 ## Phase Note for Execution
 
-The 6 game development stages (Core Mechanics, Game Feel, Art, UI, Analytics, QA) are stages **within one work plan**, not separate plans. A stage holds one or more plan phases, numbered sequentially through the plan; a plan phase is what one executor run finishes and one commit holds. The `per-phase` commit strategy in `workflow-execution` commits per plan phase, and quality-fixer's `phase` scope runs at the end of each. Reach for a second plan only when a later pass is genuinely deferred — a post-playtest tuning round — rather than to model the stage sequence.
+The 5 game development stages (Core Mechanics, Game Feel, Art, UI, QA) are stages **within one work plan**, not separate plans. A stage holds one or more plan phases, numbered sequentially through the plan; a plan phase is what one executor run finishes and one commit holds. The `per-phase` commit strategy in `workflow-execution` commits per plan phase, and quality-fixer's `phase` scope runs at the end of each. Reach for a second plan only when a later pass is genuinely deferred — a post-playtest tuning round — rather than to model the stage sequence.

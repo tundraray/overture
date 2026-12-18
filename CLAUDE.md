@@ -174,6 +174,8 @@ Immediate escalation required:
 
 Agent, skill and command texts state only current behaviour: no "previously", "now", "no longer", "replaced", "renamed", version notes or rationale about past behaviour. History goes only into `CHANGELOG.md`. Each rule lives in one skill or agent; others reference it by name and section.
 
+**IMPORTANT**: Rules are short, plain sentences. No noise, no details, no lists of examples, no exceptions. A new wish becomes one sentence in one place, or a deletion — not a new marker, section or check.
+
 ### Adding/Modifying Agents
 
 1. Edit or create agent file in `/agents/`

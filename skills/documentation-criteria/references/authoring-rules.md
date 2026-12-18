@@ -4,13 +4,13 @@ The rules every document author follows, in every plugin.
 
 ## Writing for the Reader
 
-Every PRD, UXRD, Design Doc, and ADR — in gamedev also every GDD, Feature Spec, market analysis, and analytics setup — follows these rules.
+Every PRD, UXRD, Design Doc, and ADR — in gamedev also every GDD, Feature Spec, and market analysis — follows these rules.
 
 **The reader follows links.** They know the product and the codebase in general and read without the author or the conversation behind the document; what another document owns they read there. **Lean** means saying fewer things, each one fully, not shorthand.
 
 **Purpose first.** Say why something is there — the problem it answers and what it buys — before what it is: the Snapshot for the document, each Key Decision for itself.
 
-**Order.** A short header (date, links to the neighbouring documents) → **Snapshot** → the body. An ADR's Status and Decision sections are its header and Snapshot; a changed decision is a new ADR that supersedes it.
+**Order.** A short header (date, links to the neighbouring documents) → **Snapshot** → the body. A UXRD screen file has no Snapshot. An ADR's Status and Decision sections are its header and Snapshot; a changed decision is a new ADR that supersedes it.
 
 **Snapshot.** It fits one screen at the top, so a reader decides from it whether to read on. It opens with **Overview** — a few plain sentences telling what this document decides, as to a colleague: no code names the reader has not met. Then what does not change, the biggest risk, and whether questions are open, with a link to them. A Design Doc and a UXRD follow it with **Key Decisions**, only those another part, the UI or a later change depends on, or that are costly to reverse — in a Design Doc a `KD-n` heading with a paragraph of why and the options a reviewer would raise, in a UXRD a table; the rest of the document cites `KD-n`.
 
@@ -28,7 +28,7 @@ Every PRD, UXRD, Design Doc, and ADR — in gamedev also every GDD, Feature Spec
 
 **One language.** The document is in the project's document language, except section headings, which keep the template's wording because others link to them by anchor.
 
-**Cite, never retell.** A fact, value, decision, or contract is written once, in the document that owns it (`documentation-criteria`, "One fact, one document"). Other places do not repeat it; they point at it by path and ID (`uxrd.md` MC-8, `KD-2`) with at most a name of a few words. Never cite by version ("UXRD v1.6") or section number. Each ID is defined in exactly one place. A diagram drawing what another document established is not a restatement.
+**Cite, never retell.** A fact, value, decision, or contract is written once, in the document that owns it (`documentation-criteria`, "One fact, one document"). Other places do not repeat it; they point at it by path and ID (`uxrd-cart.md` E-8, `KD-2`) with at most a name of a few words. Never cite by version ("UXRD v1.6") or section number. Each ID is defined in exactly one place. A diagram drawing what another document established is not a restatement.
 
 **Fix what others depend on; leave the rest to the implementer.** A document fixes, with the reason for each, what someone other than the implementer relies on: behaviour a user can observe, what crosses a boundary between parts or systems (API shapes, events, persisted data, shared enums, limits), and decisions that are costly to reverse. What lives inside one part and can change without anyone outside noticing — internal names, file layout, helper structure, local constants, the order of internal steps, the wording of internal messages — is left to the implementer: prose names only what crosses the boundary and the decisions, and an existing internal name appears only on a diagram, in the text under it, or in a Design Doc's Building-block Inventory.
 
@@ -38,7 +38,7 @@ Every PRD, UXRD, Design Doc, and ADR — in gamedev also every GDD, Feature Spec
 - **No references that go stale on their own.** No line numbers into another document or the codebase, no version tags in headers of generated files, no counts of something listed elsewhere ("19 tasks", "3/14"), no status line narrating which versions are pending.
 - **Undecided stays an open question.** An acceptance criterion whose outcome is not decided cites the open question and states nothing else — no list of acceptable alternatives, no "guarantee" the design rates as low certainty.
 
-**Size.** Rough targets in characters: PRD or Feature Spec lite 15 000, full 30 000; UXRD 40 000; design-system component spec 6 000; Design Doc 45 000 per part; ADR 10 000. A document well past its target is cut in prose — restated content becomes a citation, detail below the document's altitude goes — never in a diagram.
+**Size.** Rough targets in characters: PRD or Feature Spec lite 15 000, full 30 000; UXRD screen file 10 000; design-system component spec 6 000; Design Doc 45 000 per part; ADR 10 000. A document well past its target is cut in prose — restated content becomes a citation, detail below the document's altitude goes — never in a diagram.
 
 ## Temporary Working Files
 

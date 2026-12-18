@@ -37,6 +37,6 @@ All shared skills from backend-overture (except typescript-rules-backend, typesc
 | Skill | Description |
 |-------|-------------|
 | **workflow-gamedev** | Gamedev-specific agent coordination with 4 flows, scenario detection, development modes |
-| **documentation-criteria** | Extended with GDD, market analysis, feature spec templates and game doc types |
+| **documentation-criteria** | Extended with GDD, feature spec and market analysis templates |
 | **design-system** | Design system: foundations, component specs, tokens, visual verification |
 | **type-safety-standards** | Type safety patterns and standards |

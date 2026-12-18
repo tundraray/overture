@@ -39,7 +39,7 @@
 
 | Command | Purpose | When to Use |
 |---------|---------|-------------|
-| `/implement` | End-to-end game development with market analysis, GDD, art direction, and 6-stage planning | New games, major game features |
+| `/implement` | End-to-end game development with market analysis, GDD, art direction, and 5-stage planning | New games, major game features |
 | `/task` | Execute single task with precision | Bug fixes, small changes |
 | `/design` | Create design documentation | Architecture planning |
 | `/create-plan` | Generate work plan from design | Planning phase |
@@ -55,4 +55,4 @@
 | `/sync-skills` | Synchronize skills across plugins | Skill management |
 | `/update-doc` | Update existing documentation | Document maintenance |
 
-> **Tip**: All plugins share `/task`, `/diagnose`, `/audit`, `/setup-context`, and `/sync-skills`. `/brand-context` is only in frontend-overture; `/code-context` is in all of them. The gamedev plugin uses the same `/implement` command name as backend, but with game-specific orchestration (market analysis, GDD, art direction, 6-stage planning). For reverse engineering, use `/reverse-engineer` (backend-overture) to generate PRD, then `/front-reverse-design` (frontend-overture) to generate frontend Design Docs from that PRD.
+> **Tip**: All plugins share `/task`, `/diagnose`, `/audit`, `/setup-context`, and `/sync-skills`. `/brand-context` is only in frontend-overture; `/code-context` is in all of them. The gamedev plugin uses the same `/implement` command name as backend, but with game-specific orchestration (market analysis, GDD, art direction, 5-stage planning). For reverse engineering, use `/reverse-engineer` (backend-overture) to generate PRD, then `/front-reverse-design` (frontend-overture) to generate frontend Design Docs from that PRD.

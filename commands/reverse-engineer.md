@@ -18,7 +18,7 @@ AskUserQuestion:
 3. **Reference architecture**: layered / mvc / clean / hexagonal / none
 4. **Human review**: yes (recommended) / no (fully autonomous)
 
-Outputs: `docs/features/{feature}/prd.md`, `docs/features/{feature}/design-{part}.md`. Pass each step's JSON on as `$STEP_N_OUTPUT`.
+Outputs: `prd.md` and `design-{part}.md` in the feature folder. Pass each step's JSON on as `$STEP_N_OUTPUT`.
 
 ## Phase 1: PRD
 

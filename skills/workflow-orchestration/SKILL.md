@@ -92,18 +92,20 @@ All document and code operations go through agents. The orchestrator uses only A
 
 ### File Ownership by Agent
 
+The feature folder is the one `documentation-criteria`, "Storage Locations" names.
+
 | File Pattern | Owner Agent |
 |--------------|-------------|
 | `docs/features/*/prd.md` | prd-creator |
-| `docs/features/*/uxrd.md` | ux-designer (gamedev: game-ui-designer) |
+| `uxrd*.md` in a feature folder (gamedev: also `docs/ui/`) | ux-designer (gamedev: game-ui-designer) |
 | `docs/design-system/**` (project design system) | ux-designer (gamedev: game-ui-designer) — created and extended through a UXRD |
 | `docs/code-system/**` (project code system) | technical-designer(-frontend) — created by `/code-context` or a Design Doc, extended through a Design Doc |
 | `docs/game-design/*.md` (GDD) | sr-game-designer (gamedev) |
 | `docs/mechanics/*/*-spec.md` (feature spec) | mid-game-designer (gamedev) |
 | `docs/adr/*.md` | technical-designer(-frontend) |
-| `docs/features/*/design-*.md` | technical-designer(-frontend) |
-| `docs/features/*/*/*.md` (work plans) | work-planner (gamedev: gamedev-work-planner); executors may Edit progress checkboxes and a phase's Investigation Notes (what they found and decided, `Files changed:`) |
-| `docs/features/{feature}/{part}/analysis/*.md` | task-executor(-frontend) — research deliverables |
+| `design-*.md` in a feature folder | technical-designer(-frontend) |
+| `*.md` in a part folder (work plans) | work-planner (gamedev: gamedev-work-planner); executors may Edit progress checkboxes and a phase's Investigation Notes (what they found and decided, `Files changed:`) |
+| `analysis/*.md` in a part folder | task-executor(-frontend) — research deliverables |
 | `src/**/*`, `tests/**/*` (code) | task-executor(-frontend) |
 | Any file (quality fixes) | quality-fixer(-frontend) |
 
@@ -173,7 +175,7 @@ One exception: when a document is reviewed against existing code (`reverse-engin
 ### Call Example (document-reviewer, re-review)
 - subagent_type: "document-reviewer"
 - description: "Design Doc re-review"
-- prompt: "target: docs/features/[feature]/design-[part].md. doc_type: DesignDoc. review_scope: changes. diff_base: [git ref the first review read, or the copy of that version]. Prior issues (verbatim from the previous verdict): [issues JSON]"
+- prompt: "target: [feature folder]/design-[part].md. doc_type: DesignDoc. review_scope: changes. diff_base: [git ref the first review read, or the copy of that version]. Prior issues (verbatim from the previous verdict): [issues JSON]"
 
 ### Document Review
 

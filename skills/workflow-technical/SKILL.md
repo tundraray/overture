@@ -61,7 +61,7 @@ The phase hands over once the part has an approved `design-{part}.md`, its ADR o
 | Item | Form |
 |------|------|
 | Parts list | Carried through in dependency order, with the part being handed over |
-| Design Doc | The part's `docs/features/{feature}/design-{part}.md` |
+| Design Doc | The part's `design-{part}.md` |
 | ADRs | Paths of any written for the part, plus existing prerequisites; or "none passed the test" |
 | Test skeletons | The part's generated file paths |
 | PRD / UXRD and `docs/design-system/` (or feature spec / GDD) | Carried through for plan traceability |

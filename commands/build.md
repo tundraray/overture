@@ -12,7 +12,7 @@ Work plan: $ARGUMENTS
 
 **Plan**: resolve it per `workflow-execution`, "Resolving the Plan to Execute" (`$ARGUMENTS` is the path when given); stop when "Which agents run it" gives it to `/front-build`.
 
-**gamedev-overture**: a `gamedev-work-planner` plan (phases grouped into the six game stages) runs here; other names map per `workflow-orchestration`, "Gamedev Substitutions".
+**gamedev-overture**: a `gamedev-work-planner` plan (phases grouped into the five game stages) runs here; other names map per `workflow-orchestration`, "Gamedev Substitutions".
 
 ## Steps
 
@@ -20,7 +20,7 @@ Work plan: $ARGUMENTS
 
 1. **Batch approval and commit strategy** — one question: the plan path, approval, and the commit strategy ("Commit Strategy Selection"). A strategy chosen earlier in the session is kept; a plan already approved in this session (`/implement`, `/create-plan`) is not asked again — when none was chosen with it (`/create-plan`, `/front-plan` ask none), ask the strategy alone
 2. **Phase cycle** from the first phase with an unticked or `[🔄]` item ("The Phase Cycle"):
-   - task-executor: `prompt: "Work plan: docs/features/{feature}/{part}/{plan-name}.md. Phase: N."`
+   - task-executor: `prompt: "Work plan: [plan path]. Phase: N."`
    - integration-test-reviewer when `requiresTestReview`
    - quality-fixer: `prompt: "scope: phase. changedFiles: [filesModified and testsAdded of that executor run]"`
    - commit per strategy

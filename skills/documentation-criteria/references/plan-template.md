@@ -1,5 +1,5 @@
 ---
-feature: [feature-name]           # directory under docs/features/
+feature: [feature-name]           # the feature folder's name
 part: [part-name]                 # directory holding this plan
 design: design-[part-name].md     # governing design, at feature level; `none` for a simplified plan (the PRD or feature spec is the specification)
 temporary: true                   # AI working file — see documentation-criteria
@@ -29,7 +29,7 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 
 ### Phase 1: [Phase Name]
 **Purpose**: [what this phase delivers, in one or two sentences]
-**Depends on**: [only when this phase reads an earlier phase's deliverable: Phase N — `docs/features/{feature}/{part}/analysis/{name}.md`]
+**Depends on**: [only when this phase reads an earlier phase's deliverable: Phase N — `analysis/{name}.md`]
 **Parallel with**: [only when this phase runs at the same time as others (`work-planning`, "Dependencies"): Phase N, Phase M]
 **Change Category**: [only for a bug fix, regression, state change, or boundary change: one or more of bug-fix, regression, state-change, boundary-change]
 

@@ -10,7 +10,7 @@ These agents work the same way whether you're building a REST API or a React app
 | **expert-analyst** | Multi-perspective analysis from expert viewpoint (Security, Architecture, Performance, etc.) -- spawned in parallel |
 | **work-planner** | Breaks a design doc into plan phases, each a list of outcomes sized for one commit |
 | **code-reviewer** | Checks your code against design docs to make sure nothing's missing |
-| **document-reviewer** | Reviews single document quality, completeness, and rule compliance |
+| **document-reviewer** | Reviews one document for contradictions and gaps |
 | **design-sync** | Verifies consistency across multiple Design Docs and detects conflicts |
 | **cleanup-executor** | Safely removes confirmed dead code with git branch backup and build verification |
 | **investigator** | Collects evidence, enumerates hypotheses, builds evidence matrix for problem diagnosis |
@@ -50,17 +50,17 @@ These agents work the same way whether you're building a REST API or a React app
 
 | Agent | What It Does |
 |-------|--------------|
-| **sr-game-designer** | Owns game vision, creates GDD (core loop, pillars, progression) |
-| **mid-game-designer** | Feature specifications, user stories, balancing parameters |
-| **mechanics-developer** | Core systems architecture (state machines, physics, object pooling, events) |
-| **game-feel-developer** | Game feel and polish (screen shake, particles, audio cues, tweens) |
+| **sr-game-designer** | Owns game vision, creates GDD (pillars, core loop, list of mechanics) |
+| **mid-game-designer** | One living feature spec per mechanic: acceptance criteria, balancing parameters |
+| **mechanics-developer** | Analyses an external game's mechanics and technology in `/game-analyze` |
+| **data-scientist** | Analyses an external game's retention and monetization in `/game-analyze` |
+| **game-feel-developer** | Analyses an external game's feel and polish in `/game-analyze` |
 | **market-analyst** | Market analysis, competitor research, Go/No-Go recommendations |
 | **producer-agent** | Project config, team selection, resource planning, timeline |
 | **sr-game-artist** | Art direction, style guide, color palette, reference sheets |
-| **technical-artist** | Pipeline specs, atlas optimization, shader requirements |
+| **technical-artist** | How the art ships: formats, budgets, rendering techniques — consulted for art tasks |
 | **game-ui-designer** | Game UI/UX: HUD, menus, interaction patterns, accessibility |
-| **data-scientist** | Analytics/telemetry design, KPIs, A/B tests, dashboards |
-| **qa-agent** | Test plans, performance validation, playtesting protocols |
-| **gamedev-work-planner** | 6-stage game work planning (Core Mechanics → Game Feel → Art → UI → Analytics → QA) |
+| **qa-agent** | Tests the build against the documents; design-system visual check |
+| **gamedev-work-planner** | Work plan with phases grouped by stage (Core Mechanics → Game Feel → Art → UI → QA); a stage the part does not touch is absent |
 
 > **Note**: gamedev-overture replaces `prd-creator` with `market-analyst` + `sr-game-designer`, `ux-designer` with `game-ui-designer`, and `work-planner` with `gamedev-work-planner`.

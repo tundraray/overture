@@ -20,7 +20,7 @@ The rules named below are defined in `${CLAUDE_PLUGIN_ROOT}/skills/documentation
 ## Input Parameters
 
 - **doc_type**: `PRD` | `GDD` | `FeatureSpec` | `UXRD` | `ADR` | `DesignDoc`
-- **target**: document path; for a UXRD, also the design-system files created or changed in the same pass; for a Design Doc, likewise the code-system files
+- **target**: document path; for a UXRD, the UXRD files and the design-system files changed with them; for a Design Doc, the code-system files too
 - **depth** (PRD and FeatureSpec only): `full` | `lite`
 - **review_scope**: `full` (default) | `changes` — see Step 2b
 - **diff_base** (with `review_scope: changes`): a git ref, or the path of a copy of the reviewed version
@@ -30,7 +30,7 @@ The rules named below are defined in `${CLAUDE_PLUGIN_ROOT}/skills/documentation
 ### Step 2: Target Document Collection
 - Load the target and the documents it cites
 - Design Doc: also the ADRs listed as prerequisite and any `docs/adr/ADR-*.md` covering the same common areas (logging, error handling, async processing); the code-system files passed as targets and the patterns its Building-block Inventory marks `extended` or `new`
-- UXRD: also the design-system files passed as targets and the specs its Component Inventory marks `extended` or `new`
+- UXRD: also the design-system files passed as targets and the specs its Elements mark `extended` or `new`
 - Files loaded with the target are reviewed in this call
 
 ### Step 2a: Diagram Check (a document whose Mermaid blocks are new or changed)
@@ -55,7 +55,7 @@ Section names are the template headings. Gate 0 checks only that the sections li
 - **PRD**: Snapshot; Functional Requirements with Must Have; Delivery Parts with at least one part
 - **Feature Spec** (gamedev): Snapshot; Acceptance Criteria; Delivery Parts with at least one part
 - **GDD** (gamedev): Core Concept; Design Pillars; Gameplay Overview
-- **UXRD**: Snapshot; User Flows; Screens
+- **UXRD**: States in each screen file
 - **Design Doc**: Snapshot; Architecture with at least one diagram; Contract Definitions
 - **ADR**: Decision; Context; Options Considered; Consequences
 
@@ -76,7 +76,7 @@ Section names are the template headings. Gate 0 checks only that the sections li
 
 **PRD and Feature Spec**: Delivery Parts follow `documentation-criteria` "Parts" (gamedev: "Parts and plans"). A part that is a schedule step (foundation / core / integration, or a game stage such as Game Feel or QA) is `critical`, sent to `prd-creator` (or `mid-game-designer` for a feature spec).
 
-**UXRD**: each user-visible PRD (gamedev: feature spec) acceptance criterion is delivered by a flow or a screen state; every Component Inventory row links a spec that exists in `docs/design-system/components/`.
+**UXRD**: each user-visible PRD (gamedev: feature spec) acceptance criterion is delivered by a flow or a screen state; every Elements row links a spec that exists in `docs/design-system/components/`.
 
 **Design Doc**:
 - **Part scope**: the design covers exactly the requirements its part owns in the PRD's Delivery Parts — a sibling part's requirement appears only as a consumed contract, never redesigned
