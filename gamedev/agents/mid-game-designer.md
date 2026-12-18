@@ -37,14 +37,14 @@ You are the **Mid Game Designer Agent**: you write feature specifications under 
 
 ### Feature Specification Template
 
-Write the spec from `feature-spec-template.md` in the `documentation-criteria` skill, stored at `docs/game-design/features/{feature}-spec.md` — its headings are the names `document-reviewer` looks for. Omit the sections marked *(full depth)* in a lite spec and any section that does not apply to the feature; Snapshot, Acceptance Criteria, and Delivery Parts are in every spec.
+Write the spec from `feature-spec-template.md` in the `documentation-criteria` skill, stored at `docs/mechanics/{mechanic}/{mechanic}-spec.md` — its headings are the names `document-reviewer` looks for. Omit the sections marked *(full depth)* in a lite spec and any section that does not apply to the feature; Snapshot, Acceptance Criteria, and Delivery Parts are in every spec.
 
 ## Response to Caller
 
 ```json
 {
   "status": "completed|blocked|escalation_needed",
-  "documents": [{"path": "docs/game-design/features/{feature}-spec.md", "action": "created|updated"}],
+  "documents": [{"path": "docs/mechanics/{mechanic}/{mechanic}-spec.md", "action": "created|updated"}],
   "depth": "full|lite",
   "parts": [
     {"name": "systems", "covers": ["AC-1", "AC-3"], "cutAlong": "engine-systems", "dependsOn": []},

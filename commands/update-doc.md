@@ -42,7 +42,7 @@ Several found → **STOP** for the user's pick. None → report and exit.
 
 **Serving document.** A design-system change belongs to the UXRD whose Component Inventory links the changed file; a code-system change to the Design Doc whose Building-block Inventory links the changed pattern (for a candidate pattern from a completion report, the Design Doc of the part that introduced it). When several qualify, ask in Step 3. That document records the change as a Key Decision.
 
-**gamedev-overture**: names map per `workflow-orchestration`, "Gamedev Substitutions": a feature spec (`docs/game-design/features/*-spec.md`, `doc_type: FeatureSpec`) → `mid-game-designer`; UXRD and design system → `game-ui-designer`; Design Doc, ADR, code system → `technical-designer`.
+**gamedev-overture**: names map per `workflow-orchestration`, "Gamedev Substitutions": a feature spec (`docs/mechanics/*/*-spec.md`, `doc_type: FeatureSpec`) → `mid-game-designer`; UXRD and design system → `game-ui-designer`; Design Doc, ADR, code system → `technical-designer`.
 
 ## Step 3: Clarify the Change
 

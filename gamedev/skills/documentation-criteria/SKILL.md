@@ -144,7 +144,8 @@ Documents are grouped **by feature**, not by document type. Game-wide documents 
 docs/
 ├── adr/ADR-0007-save-format.md
 ├── design-system/{README,foundations}.md, components/{component-name}.md
-├── game-design/{project}-gdd.md, features/{feature}-spec.md
+├── game-design/{project}-gdd.md
+├── mechanics/{mechanic}/{mechanic}-spec.md
 ├── art/{project}-art-direction.md
 ├── analytics/{project}-analytics.md
 ├── resources/market-research/{market_overview,summary}.md
@@ -166,7 +167,7 @@ docs/
 | Design System | `docs/design-system/` | `README.md`, `foundations.md`, `components/{component-name}.md` | [design-system-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/design-system-template.md) |
 | GDD | `docs/game-design/` | `[project-name]-gdd.md` | [gdd-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/gdd-template.md) |
 | Market Analysis | `docs/resources/market-research/` | `market_overview.md`, `summary.md` | [market-analysis-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/market-analysis-template.md) |
-| Feature Spec | `docs/game-design/features/` | `[feature-name]-spec.md` | [feature-spec-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/feature-spec-template.md) |
+| Feature Spec | `docs/mechanics/{mechanic}/` | `{mechanic}-spec.md` | [feature-spec-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/feature-spec-template.md) |
 | Art Direction | `docs/art/` | `[project-name]-art-direction.md` | N/A |
 | Analytics Setup | `docs/analytics/` | `[project-name]-analytics.md` | [analytics-setup-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/analytics-setup-template.md) |
 

@@ -167,7 +167,7 @@ Before the completion report:
 
 - After the last plan of the part's chain, delete `docs/features/{feature}/{part}/analysis/` — the executors' research deliverables are working state, not a durable artifact (a Bash `rm`, not a document edit)
 - **Preserve** sibling plans — a part may hold several, and only the executed one is finished
-- **Preserve** `prd.md`, `uxrd.md`, `design-{part}.md`, and everything under `docs/adr/`, `docs/design-system/` and `docs/code-system/` — on the gamedev path also the feature spec and GDD under `docs/game-design/`
+- **Preserve** `prd.md`, `uxrd.md`, `design-{part}.md`, and everything under `docs/adr/`, `docs/design-system/` and `docs/code-system/` — on the gamedev path also the GDD under `docs/game-design/` and the feature specs under `docs/mechanics/`
 
 If deletion fails, report the failure but do not block the completion report.
 

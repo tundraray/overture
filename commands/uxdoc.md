@@ -10,7 +10,7 @@ Load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md` and `${CLAUD
 
 **Scope**: requirement analysis (UX focus), the UXRD and its review. An approved `prd.md` must exist — the UXRD cites it; without one, use `/design` or `/implement`. Design Docs (`/front-design`), planning and implementation are out of scope; an existing Design Doc of the feature is updated through `/update-doc` after UXRD approval.
 
-**gamedev-overture**: `ux-designer` → `game-ui-designer`, the PRD → the feature spec (`docs/game-design/features/*-spec.md`), `workflow-product` → `workflow-gamedev` (`workflow-orchestration`, "Gamedev Substitutions").
+**gamedev-overture**: `ux-designer` → `game-ui-designer`, the PRD → the feature spec (`docs/mechanics/*/*-spec.md`), `workflow-product` → `workflow-gamedev` (`workflow-orchestration`, "Gamedev Substitutions").
 
 Requirements: $ARGUMENTS
 

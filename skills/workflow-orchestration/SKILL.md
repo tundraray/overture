@@ -31,7 +31,7 @@ gamedev-overture ships the shared commands but not every shared agent or skill. 
 | Shared | gamedev-overture |
 |--------|------------------|
 | `workflow-product` | `workflow-gamedev` |
-| `prd-creator`; the PRD (`docs/features/{feature}/prd.md`, `doc_type: PRD`) | `mid-game-designer`; the feature spec (`docs/game-design/features/{feature}-spec.md`, `doc_type: FeatureSpec`), with the GDD as context |
+| `prd-creator`; the PRD (`docs/features/{feature}/prd.md`, `doc_type: PRD`) | `mid-game-designer`; the feature spec (`docs/mechanics/{mechanic}/{mechanic}-spec.md`, `doc_type: FeatureSpec`), with the GDD as context |
 | `ux-designer`; the UXRD | `game-ui-designer`; its UXRD |
 | `work-planner` | `gamedev-work-planner` |
 | `technical-designer-frontend` | `technical-designer`, with `ui-analyzer` for a `ui`, `hud`, or `menu` part |
@@ -99,7 +99,7 @@ All document and code operations go through agents. The orchestrator uses only A
 | `docs/design-system/**` (project design system) | ux-designer (gamedev: game-ui-designer) — created and extended through a UXRD |
 | `docs/code-system/**` (project code system) | technical-designer(-frontend) — created by `/code-context` or a Design Doc, extended through a Design Doc |
 | `docs/game-design/*.md` (GDD) | sr-game-designer (gamedev) |
-| `docs/game-design/features/*-spec.md` (feature spec) | mid-game-designer (gamedev) |
+| `docs/mechanics/*/*-spec.md` (feature spec) | mid-game-designer (gamedev) |
 | `docs/adr/*.md` | technical-designer(-frontend) |
 | `docs/features/*/design-*.md` | technical-designer(-frontend) |
 | `docs/features/*/*/*.md` (work plans) | work-planner (gamedev: gamedev-work-planner); executors may Edit progress checkboxes and a phase's Investigation Notes (what they found and decided, `Files changed:`) |

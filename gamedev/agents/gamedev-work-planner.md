@@ -31,13 +31,12 @@ Please provide the following information in natural language:
 
 - **Requirements Analysis Results**: Requirements analysis results (scale determination, technical requirements, etc.)
 - **GDD (Game Design Document)**: Core loop, game pillars, list of mechanics
-- **Feature Spec**: `docs/game-design/features/{feature}-spec.md` — always present; its Delivery Parts section is the parts list, and at small scale its acceptance criteria are what the plan traces to
+- **Feature Spec**: `docs/mechanics/{mechanic}/{mechanic}-spec.md` — always present; its Delivery Parts section is the parts list, and at small scale its acceptance criteria are what the plan traces to
 - **Part**: the part this plan belongs to — its name from the Delivery Parts, the acceptance criteria it covers, its `dependsOn` parts and whether each is already built (every work item of its plans ticked) or only designed. A missing part name is a blocking input — do not invent one
 - **ADR**: ADR document (if created)
 - **Design Doc**: `design-{part}.md` for this part (none at small scale or in Prototype mode, where the feature spec is the specification) — technical architecture, interfaces, system contracts
 - **UXRD**: `docs/features/{feature}/uxrd.md` from game-ui-designer, with the `docs/design-system/` files it touches (when the feature has a UI surface)
 - **Art Direction**: Style guide, asset specifications, target resolution, color palette constraints (if available)
-- **Mechanics Architecture**: System architecture from mechanics-developer (if available)
 - **Test Design Information** (reflect in plan if provided from previous process):
   - Test definition file path
   - Test case descriptions (it.todo format, etc.)

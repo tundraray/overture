@@ -11,7 +11,7 @@ A game feature and a service endpoint need the same design rigour, the same code
 
 ## Scope
 
-**In scope**: scenario detection, development-mode routing, market analysis, GDD, feature specs, mechanics and game-feel specification, art direction, game UI/UX, analytics design, and the stop points gating each.
+**In scope**: scenario detection, development-mode routing, market analysis, GDD, feature specs, art direction, game UI/UX, analytics design, and the stop points gating each.
 
 **Out of scope**: codebase fact gathering, Design Doc, ADR, and test skeletons — all `workflow-technical`, used unchanged. Work plan, batch approval, and execution — all `workflow-execution`.
 
@@ -23,10 +23,7 @@ A game feature and a service endpoint need the same design rigour, the same code
 | **market-analyst** | Market analysis, competitor research, Go/No-Go |
 | **sr-game-designer** | Game vision — GDD (pillars, core loop, list of mechanics) |
 | **mid-game-designer** | Feature specifications derived from GDD systems |
-| **mechanics-developer** | Game mechanics architecture |
-| **game-feel-developer** | Game feel specification (juice, feedback, responsiveness) |
 | **sr-game-artist** | Art direction, style guide, colour palette — *what* |
-| **technical-artist** | Pipeline specs, atlas optimization, shaders — *how* |
 | **game-ui-designer** | Game UI/UX — HUD, menus, interaction, accessibility |
 | **data-scientist** | Analytics and telemetry design, KPIs, A/B tests |
 
@@ -84,13 +81,10 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: GDD approval]**
 5. **mid-game-designer** (`depth: full`) → one feature spec per mechanic in scope, each with its **Delivery Parts** section refining the part proposal, then its review
    **[Stop: Feature Spec approval — includes the parts split]** — once per feature
-6. **mechanics-developer** → game mechanics architecture
-7. **game-feel-developer** → game feel specification
-8. **sr-game-artist** → art direction, style guide, palette
-   **technical-artist** → pipeline specs, atlas optimization, shader requirements
-9. **game-ui-designer** → UXRD for the game UI (HUD, menus, interaction, accessibility) and the `docs/design-system/` files it touches, then its review
+6. **sr-game-artist** → art direction, style guide, palette
+7. **game-ui-designer** → UXRD for the game UI (HUD, menus, interaction, accessibility) and the `docs/design-system/` files it touches, then its review
    **[Stop: UXRD approval]**
-10. **data-scientist** → analytics and telemetry design, KPIs, A/B tests
+8. **data-scientist** → analytics and telemetry design, KPIs, A/B tests
 
 **Design Only mode stops here** — deliver the design package.
 
@@ -104,8 +98,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: GDD approval]**
 3. **mid-game-designer** (`depth: full`, or `update` when a spec already covers the feature) → feature spec with Delivery Parts, then its review
    **[Stop: Feature Spec approval — includes the parts split]**
-4. **mechanics-developer** → mechanics architecture for the feature
-5. *[Conditional, by feature type]* **game-feel-developer**, **sr-game-artist**, **game-ui-designer** (UXRD, then its review, then **[Stop: UXRD approval]**), **data-scientist**
+4. *[Conditional, by feature type]* **sr-game-artist**, **game-ui-designer** (UXRD, then its review, then **[Stop: UXRD approval]**), **data-scientist**
 
 → hand off to `workflow-technical`
 
@@ -117,8 +110,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: GDD approval]**
 3. **mid-game-designer** (`depth: lite`, or `update` when a spec already covers the feature) → feature spec with Delivery Parts, then its review
    **[Stop: Feature Spec approval — includes the parts split]**
-4. **mechanics-developer** → mechanics architecture (when new systems are involved)
-5. *[Conditional]* **game-ui-designer** (UI work; UXRD, then its review, then **[Stop: UXRD approval]**), **game-feel-developer** (polish work)
+4. *[Conditional]* **game-ui-designer** (UI work; UXRD, then its review, then **[Stop: UXRD approval]**)
 
 → hand off to `workflow-technical`
 
@@ -156,7 +148,7 @@ Run before handing off to `workflow-technical`. It stands in for `workflow-produ
 ☐ Go/No-Go decision recorded (Scenario A)
 ☐ GDD exists and is approved, or an explicit note that this feature does not change it
 ☐ Feature spec exists at the depth the scale requires and is approved
-☐ Conditional disciplines are either produced or explicitly marked not applicable — game feel, art direction, UI/UX, analytics
+☐ Conditional disciplines are either produced or explicitly marked not applicable — art direction, UI/UX, analytics
 ☐ The parts list is confirmed — the approved feature spec's Delivery Parts section. Every part has a name, what it covers, a `cutAlong` seam, and `dependsOn` entries naming other parts in the list, with no cycle
 ☐ Every open question is written down with the decision it blocks and who resolves it
 ☐ Every `critical` or `important` finding from a document's review is resolved, or the user accepted it at the stop
@@ -166,8 +158,8 @@ Run before handing off to `workflow-technical`. It stands in for `workflow-produ
 | Item | Form |
 |------|------|
 | GDD | `docs/game-design/{project}-gdd.md`, or "unchanged by this feature" — context for the designers |
-| Feature spec | `docs/game-design/features/{feature}-spec.md`, with its depth — stands in for the PRD in the technical phase |
-| Discipline outputs | Paths for mechanics, game feel, art direction, UI/UX, analytics — or "N/A" each; the `game-ui-designer` output stands in for the UXRD, with the `docs/design-system/` files it created or changed |
+| Feature spec | `docs/mechanics/{mechanic}/{mechanic}-spec.md`, with its depth — stands in for the PRD in the technical phase |
+| Discipline outputs | Paths for art direction, UI/UX, analytics — or "N/A" each; the `game-ui-designer` output stands in for the UXRD, with the `docs/design-system/` files it created or changed |
 | Parts list | `{name, covers, cutAlong, dependsOn}` per part, in dependency order — copied from the feature spec's Delivery Parts; `workflow-technical` designs one `design-{part}.md` per entry |
 | Scale | `{small\|medium\|large}` plus `decidingAxis` |
 | Open questions | List of `question → decision it blocks → owner` |
