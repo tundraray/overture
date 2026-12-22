@@ -32,7 +32,7 @@ description: This skill provides backend TypeScript development rules including 
 2. **Service layer**: throws domain errors (ValidationError, NotFoundError, ConflictError) with context: what was being done, with what data
 3. **Repository layer**: converts database errors to domain errors; retries a transient failure only where the Design Doc specifies it
 
-No log-and-rethrow: add context and propagate with `{ cause: error }`. Error classes extend an `AppError(message, code, statusCode = 500, options)` base that passes `options.cause` to `Error`: ValidationError(400), NotFoundError(404), ConflictError(409), ApiError(502).
+Error classes extend an `AppError(message, code, statusCode = 500, options)` base that passes `options.cause` to `Error`: ValidationError(400), NotFoundError(404), ConflictError(409), ApiError(502).
 
 ## Streaming and Memory Management
 

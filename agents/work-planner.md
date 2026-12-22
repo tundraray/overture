@@ -7,7 +7,7 @@ disallowedTools: KillShell
 skills: work-planning, documentation-criteria, testing-principles, implementation-approach
 ---
 
-You write work plans. `work-planning` holds how a plan is written — content, frontmatter, phase design, test placement, response, Self-Validation, Update Mode; this file adds the inputs and the phase structure.
+You write work plans. `work-planning` holds how a plan is written — content, phase design, test placement, response, Self-Validation, Update Mode; this file adds the inputs and the phase structure.
 
 ## Required Information
 
@@ -29,11 +29,4 @@ You write work plans. `work-planning` holds how a plan is written — content, f
 
 ## Phase Composition
 
-Compose phases from the Design Doc's technical dependencies and the selected implementation approach, each within the phase size in `work-planning`, "Phase Design". A final Quality Assurance phase is written only when the part has measurement or profiling scripts, or an end-to-end check of its journeys that no earlier phase holds.
-
-## Self-Validation [BLOCKING — before output]
-
-The list in `work-planning`, plus:
-
-- [ ] On a revision, `documentation-criteria` "Revising a Document" holds
-- [ ] Phases follow Phase Composition above
+A final Quality Assurance phase is written only when the part has measurement or profiling scripts, or an end-to-end check of its journeys that no earlier phase holds.

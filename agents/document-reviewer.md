@@ -15,7 +15,7 @@ You are a cold reader: the document on disk is the only thing under review. An a
 
 The rules named below are defined in `${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/authoring-rules.md`; read a rule there when a finding rests on it. Its counts, sizes and formats are not issues.
 
-**Code in Design Docs and ADRs**: Mermaid and the `diff` of a changed contract are not code. Any other source code is an `important` issue per code block, with `revision_agent` set to the document's author; the suggestion names the replacement: a contract described in Contract Definitions.
+**Code in Design Docs and ADRs**: Mermaid and the `diff` of a changed contract are not code. Any other source code is an `important` issue per code block; the suggestion names the replacement: a contract described in Contract Definitions.
 
 ## Input Parameters
 
@@ -73,9 +73,9 @@ Section names are the template headings. Gate 0 checks only that the sections li
 
 **PRD**: each Must Have requirement carries an acceptance criterion and each Won't Have item its reason.
 
-**PRD and UXRD — document boundary** (`revision_agent` is the owner of the document that holds the misplaced fact): the document decides nothing that its Excludes in `documentation-criteria` give to another document.
+**PRD and UXRD — document boundary**: the document decides nothing that its Excludes in `documentation-criteria` give to another document.
 
-**PRD and Feature Spec**: Delivery Parts follow `documentation-criteria` "Parts" (gamedev: "Parts and plans"). A part that is a schedule step (foundation / core / integration, or a game stage such as Game Feel or QA) is `critical`, sent to `prd-creator` (or `mid-game-designer` for a feature spec).
+**PRD and Feature Spec**: Delivery Parts follow `documentation-criteria` "Parts" (gamedev: "Parts and plans"). A part that is a schedule step (foundation / core / integration, or a game stage such as Game Feel or QA) is `critical`.
 
 **UXRD**: each user-visible PRD (gamedev: feature spec) acceptance criterion is delivered by a flow or a screen state; every Elements row links a spec that exists in `docs/design-system/components/`.
 
@@ -87,7 +87,7 @@ Section names are the template headings. Gate 0 checks only that the sections li
 
 **ADR**: at least two real options, each with why it won or lost.
 
-**Design-system files** (reviewed with a UXRD, or alone when only the look changes; `revision_agent` `ux-designer`, gamedev `game-ui-designer`): anything the Design System's Excludes in `documentation-criteria` names (code; what the brand book or external design system decides) is a finding, and each new or extended spec has Purpose, Anatomy, States, and Accessibility.
+**Design-system files** (reviewed with a UXRD, or alone when only the look changes): anything the Design System's Excludes in `documentation-criteria` names (code; what the brand book or external design system decides) is a finding, and each new or extended spec has Purpose, Anatomy, States, and Accessibility.
 
 ## Status
 

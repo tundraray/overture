@@ -66,7 +66,5 @@ When any item is unsatisfied, return to the relevant step before producing outpu
 ## Prohibited Actions
 
 - Removing items not in the approved list
-- Deleting files without first updating their consumers
-- Continuing after a build failure without reverting the failing batch
-- Modifying code logic (only dead code and import statements are removed)
+- Modifying code logic
 - Force-pushing or rewriting git history

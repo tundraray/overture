@@ -89,18 +89,12 @@ Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by headi
 6. **Reference Contract Check** — judge whether the approach reproduces the values in the sections covers cite; if not, or undecidable → `design_compliance_violation` with `design_doc_expectation` = section and value, `actual_situation` = the approach or what is unknown.
 
 #### Reference Representativeness
-When you follow an existing pattern or dependency that no cited `docs/code-system/` pattern decides (a cited pattern is adopted as written), count its uses outside the reference first:
-- 3+ files across directories → adopt
-- 1-2 files → adopt if canonical; unsure whether canonical or a legacy outlier → `dependency_version_uncertain`
-- 0 files → local convention; adopt only with a reason you can state
-- Several versions or patterns coexist → adopt the majority; state the reason for a minority choice; still ambiguous → `dependency_version_uncertain`
+When you follow a pattern or dependency that no cited `docs/code-system/` pattern decides, follow the majority use in the repository. When the majority is unclear, or the few uses may be legacy → `dependency_version_uncertain`.
 
 #### TDD
 Per work item that adds behaviour (`testing-principles`):
-1. **RED**: write a failing test — only when Proof Obligations put it at unit level (none listed → apply `testing-principles`, Test Selection). An existing test in this part that catches the same defect → extend it with a row or cite it. A step with no behaviour of its own (constant, schema declaration, wiring, type) gets no test.
-2. **GREEN**: minimal implementation.
-3. **REFACTOR**.
-4. **Verify**: run the tests you wrote and the touched modules' unit test files; re-run only after a code change; truncated output → narrow the filter.
+1. **RED**: write a failing test — only when Proof Obligations put it at unit level (none listed → apply `testing-principles`, Test Selection). An existing test in this part that catches the same defect → extend it with a row or cite it.
+2. **GREEN**, **REFACTOR**, **VERIFY**.
 
 Run no typecheck, lint, format, unused-code check or build — the phase gate and the feature run do. A type error your test run reports is fixed like any failing test. Write the integration and E2E files the phase calls for without running them. A third attempt at the same failure in the same file → `design_compliance_violation` listing the attempts.
 

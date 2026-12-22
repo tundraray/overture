@@ -9,7 +9,7 @@ The technical phase answers **how to build it**: from agreed requirements (`work
 
 ## Domain Independence
 
-Layer selection between `technical-designer` and `technical-designer-frontend`, and between `codebase-analyzer` and `ui-analyzer`, follows the part being designed, not the domain — a part whose `cutAlong` is `frontend` takes the frontend pair, whatever the project is. gamedev-overture ships no frontend designer: a part whose `cutAlong` is `ui`, `hud` or `menu` there takes `technical-designer` with `ui-analyzer` (`workflow-orchestration`, "Gamedev Substitutions").
+A part whose `cutAlong` is `frontend` takes `technical-designer-frontend` and `ui-analyzer`; every other part takes `technical-designer` and `codebase-analyzer`. On gamedev-overture: `workflow-orchestration`, "Gamedev Substitutions".
 
 ## Flow
 
@@ -41,12 +41,7 @@ No technical documents (`documentation-criteria`, "Creation Decision Matrix"). �
 
 ## Stop Points
 
-| Stop | After | What the user decides |
-|------|-------|----------------------|
-| Design Doc approval | the Design Doc's review (and design-sync when it runs) complete for a part | Whether the technical approach for that part is right — one stop per part |
-| ADR approval | the ADR's review completes | Whether the decision and its rejected alternatives are right — only when an ADR was written |
-
-Review, revision and the stop itself: `workflow-orchestration`, "Document Review", "Revision Loop" and "Explicit Stop Points". The owner in this phase is `technical-designer(-frontend)`. `design-sync` is a cold reader too: it gets the Design Doc paths only.
+Review, revision and the stop itself: `workflow-orchestration`, "Document Review", "Revision Loop" and "Explicit Stop Points". The owner in this phase is `technical-designer(-frontend)`.
 
 ## Part Sequencing
 

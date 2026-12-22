@@ -38,18 +38,13 @@ gamedev-overture ships the shared commands but not every shared agent or skill. 
 
 ## Orchestration Principles
 
-### Task Assignment
-
-- **task-executor**: one plan phase, test-first; runs the unit tests it writes and those of the modules it touches, and the phase's Operational Verification. The integration and e2e files it writes first run in the feature run. No quality assurance.
-- **quality-fixer**: quality checks and their fixes at the `scope` the orchestrator passes — `phase` or `feature` (`workflow-execution`, "Commit execution by strategy"); returns `approved: true` only after its fixes pass.
-
 ### Model for Small Edits
 
 An agent runs on the model its definition sets. For a small edit the orchestrator passes `model: "sonnet"` on the Agent call instead. A small edit is one of these:
 - a document fix that changes no requirement, decision or contract: the wording or detail fix that gets no review ("Document Review"), or a `deferred` item the user picked
 - a code fix that changes no interface or contract and stays inside the files a finding names
 
-Everything else runs on the definition's model: new documents, revisions that alter a requirement, a decision or a contract, the owner pass on a `needs_revision` verdict, plan phases, and every reviewer. When a small edit returns `blocked` or `escalation_needed`, or turns out to need a contract change, the orchestrator runs it again once on the definition's model.
+When a small edit returns `blocked` or `escalation_needed`, or turns out to need a contract change, the orchestrator runs it again once on the definition's model.
 
 ## Constraints Between Subagents
 
@@ -66,13 +61,6 @@ Pass **what to accomplish** and **where to work**; each specialist decides how.
 - Executors (task-executor, task-executor-frontend): the work plan path and phase number; broader scope only on an explicit user request
 - Discovery and review agents: the target directory or package scope
 - Everyone: acceptance criteria and hard constraints from the user or design artifacts
-
-Specialists choose the commands, their order and flags, and which files to read or change within the scope.
-
-| | Bad (prescribing how) | Good (passing what) |
-|---|---|---|
-| quality-fixer | "Run these checks: 1. lint 2. test" | "scope: phase. changedFiles: [filesModified and testsAdded of the phase's executor run]" |
-| task-executor | "Edit file X and add handler Y" | "Work plan: docs/features/checkout/core/20260726-feature-checkout.md. Phase: 2." |
 
 ### Decision Precedence When Outputs Conflict
 
@@ -105,26 +93,10 @@ The feature folder is the one `documentation-criteria`, "Storage Locations" name
 | `src/**/*`, `tests/**/*` (code) | task-executor(-frontend) |
 | Any file (quality fixes) | quality-fixer(-frontend) |
 
-**Enforced by hook.** `hooks/document-guard.mjs` runs on every `Write`/`Edit` and reads `agent_type` from the hook input:
-
-| Role | Write | Edit |
-|------|-------|------|
-| Owning agent | allowed | allowed |
-| Progress updater (`task-executor`) | denied | allowed |
-| Any other plugin agent | denied | denied |
-| Main conversation (no `agent_type`) | denied | denied |
-
-A `Write` replaces the file (authorship); an `Edit` is the targeted change an executor makes when ticking a checkbox in someone else's plan. The main conversation is denied, not asked: auto mode resolves an `ask` without the user. A fork is denied too — it reports `agent_type: "fork"` — so an owner that splits its work spawns itself (`<plugin>:<agent>`).
-
-Human documents change only through `Write`/`Edit`. A `Bash` or `PowerShell` command that writes one — `sed -i`, `perl -i`, a redirect, `tee`, `rm`, `mv`, `touch`, a copy destination, `git checkout`/`restore`/`clean`, `Set-Content`, `Remove-Item` — is denied for every caller, owner included, because a shell edit cannot be attributed to an owner. Work plans and a part's `analysis/` files are temporary and may be changed or deleted from the shell.
-
-The hook also denies **a document owner spawning a different document owner**: otherwise an owner blocked from a file could have that file's owner write it on its behalf. A cross-owner handoff goes back to the orchestrator. An owner spawning itself (fan-out) or a non-owning helper (`code-explorer`) passes.
-
-Hooks load at session start: a change to the guard takes effect only after restarting Claude Code — `/reload-plugins` does not pick it up.
+A hook enforces the document rows; a denied write goes to the owner agent. Human documents change only through `Write`/`Edit`; work plans and `analysis/` files may also change from the shell. A document owner never spawns another owner; one that splits its work spawns itself, not a fork.
 
 **Rules**:
 - Create/edit files only through the owner agent; a revision is an owner call with `mode: update`
-- When document-reviewer returns anything but `approved`, its `revision_agent` names the owner; what the owner gets is set by "Revision Loop"
 
 ## Explicit Stop Points
 
@@ -148,17 +120,8 @@ Autonomous execution stops and waits for the user at these points, asked through
 **After batch approval**: autonomous execution runs without stops until the current part's completion report or an escalation. `workflow-technical`, "Part Sequencing", says when the next part is designed. `/build` and `/front-build` started on their own take the batch approval as their first question; a plan already approved in this session is not asked again.
 
 ## Scale Determination and Document Requirements
-| Scale | Typical file count※5 | PRD | UXRD | ADR | Design Doc | Work Plan |
-|-------|------------|-----|------|-----|------------|-----------|
-| Small | 1-2 | **Required**, lite※1 | Not needed | Not needed | Not needed | Simplified, one part |
-| Medium | 3-5 | **Required**, lite※1 | Conditional※4 | Rare※2 | **Required**, per part | **Required**, per part |
-| Large | 6+ | **Required**, full※3 | Conditional※4 | Rare※2 | **Required**, per part | **Required**, per part |
 
-※1: Lite depth — see `documentation-criteria`, "PRD depth"; an existing PRD is updated at its own depth
-※2: Only after the Design Doc, when a decision it made passes the three-part test in `documentation-criteria`; most features produce none
-※3: New creation/update existing/reverse PRD (when no existing PRD)
-※4: When the work meets the condition in `documentation-criteria`, "UXRD"
-※5: File count is the typical range, not the rule. Scale comes from `task-analyzer`'s 5-axis assessment (files, observable outcomes, contracts/data, boundaries, decision risk) — the highest scale any axis triggers wins. A 2-file breaking contract change routes as Large.
+requirement-analyzer sets the scale: the highest level any of its five axes triggers, not the file count. The flows of the phase skills say which documents each scale gets.
 
 ## How to Call Subagents
 
@@ -169,11 +132,6 @@ A reviewer call (`document-reviewer`, `design-sync`, `code-verifier`, `code-revi
 Never passed to a reviewer: the author's rationale, another reviewer's verdict, the orchestrator's opinion or expected verdict, or a `SendMessage` resume of an earlier reviewer run — every review is a fresh `Agent` call. The document on disk is the only thing under review.
 
 One exception: when a document is reviewed against existing code (`reverse-engineer`, `front-reverse-design`, `update-doc`), `code-verifier`'s discrepancy list is passed to `document-reviewer` as evidence about the code; the reviewer still forms its own verdict.
-
-### Call Example (document-reviewer, re-review)
-- subagent_type: "document-reviewer"
-- description: "Design Doc re-review"
-- prompt: "target: [feature folder]/design-[part].md. doc_type: DesignDoc. review_scope: changes. diff_base: [git ref the first review read, or the copy of that version]. Prior issues (verbatim from the previous verdict): [issues JSON]"
 
 ### Document Review
 
@@ -237,8 +195,6 @@ This skill holds the mechanics shared by every phase; the phases live in their o
 | Technical | `workflow-technical` | How to build it | The part's test skeletons |
 | Execution | `workflow-execution` | Planning and building it | Completion report |
 
-Game development substitutes its own product phase via `workflow-gamedev` and reuses `workflow-technical` unchanged.
-
 ## Autonomous Execution Mode
 
-Everything after batch approval is governed by `workflow-execution`. Load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-execution/SKILL.md` before entering autonomous mode. After `approved: true` at a commit point of the chosen strategy, the orchestrator runs `git commit`.
+Everything after batch approval is governed by `workflow-execution`. Load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-execution/SKILL.md` before entering autonomous mode.

@@ -12,7 +12,7 @@ Task: $ARGUMENTS
 2. **Use its JSON**:
    - `metaCognitiveGuidance.taskEssence` — work on the real purpose, not the surface request (a proper solution, not a quick fix)
    - `selectedRules` — read each section and apply its procedures
-   - `metaCognitiveGuidance.pastFailures` and `warningPatterns` — guard against each, throughout
+   - `metaCognitiveGuidance.warningPatterns` — guard against each, throughout
    - `metaCognitiveGuidance.firstStep` — start with it
 3. **TodoWrite**: the first item is "Confirm skill constraints", the last "Verify skill fidelity"; the items reflect the task essence, start with `firstStep`, and are shaped around the warning patterns.
 4. **Execute** following the selected rules and the todo list.

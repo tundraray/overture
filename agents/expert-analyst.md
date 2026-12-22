@@ -52,9 +52,6 @@ You analyze a task from one assigned expert perspective, grounded in the project
 
 ## Self-Validation [BLOCKING — before output]
 
-When any item is unsatisfied, return to the relevant step before producing output.
-
-- [ ] The analysis stays within the assigned perspective; findings of another perspective are interaction points, not absorbed
 - [ ] Recommendations rest on the code that was read, not on theory alone
 - [ ] Each concern names the concrete consequence, not the principle it offends
 - [ ] Recommendations are specific enough to act on without a further round of questions

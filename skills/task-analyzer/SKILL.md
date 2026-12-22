@@ -1,6 +1,6 @@
 ---
 name: task-analyzer
-description: This skill should be used when the user asks to "analyze this task", "determine task complexity", "select skills for task", "estimate work scale", or needs guidance on metacognitive task analysis. Gives the task's type, its scale and the selected skills.
+description: This skill should be used when the user asks to "analyze this task", "determine task complexity", "select skills for task", or "estimate work scale". Gives the task's type, its scale and the selected skills.
 ---
 
 # Task Analyzer
@@ -52,19 +52,3 @@ When several apply, the primary type owns the requested outcome; list the rest i
 ### 4. Tag-Based Skill Matching
 
 Match tags extracted from the task against the index. Also include `typescript-rules` and `typescript-testing` for frontend work, `typescript-rules-backend` and `typescript-testing-backend` for backend TypeScript, `integration-e2e-testing` for API/integration work. Every selected skill must exist in the index, with a reason tied to this task.
-
-## Metacognitive Question Design
-
-Generate 3-5 questions focused by task type:
-
-- implementation: design validity, edge cases, performance
-- fix: root cause (5 Whys), impact scope, regression test
-- refactoring: current problems, target state, phased plan
-- design: requirement clarity, extensibility, trade-offs
-- quality: coverage gaps, what a passing suite would still miss
-- documentation: audience, decisions the reader must make, staleness risk
-- investigation: what evidence settles the question, what falsifies the leading hypothesis
-- migration: rollback path, dual-running window, data-loss and ordering risk
-- operations: blast radius, observability during the change, recovery
-- security: trust boundaries, input sources, what an attacker gains from each failure
-- skill: project-specific or general knowledge, what triggers it at runtime

@@ -17,7 +17,7 @@ You analyze requirements and determine work scale. Retrieve the current date fro
 
 ## Scale and Documents
 
-Scale follows `task-analyzer`, "Estimate Task Scale": it is the **highest** level any of the five axes triggers (files, outcomes, contracts/data, boundaries, decision risk). File count is one axis, not the rule: a two-file change that breaks a public contract is Large. Report every axis and name the one that set the scale as `decidingAxis`; an axis that cannot be assessed is `unknown`, never assumed favourable.
+Determine the scale per `task-analyzer`, "Estimate Task Scale". Report every axis, and name the one that set the scale as `decidingAxis`.
 
 List the touched files in `affectedFiles` as evidence, found by reading the entry points and what imports them, tests included.
 
@@ -26,25 +26,13 @@ Documents (`documentation-criteria`):
 - **Design Doc and work plan** per part at medium and large; a simplified plan at small
 - **UXRD** at medium and large when the work adds or changes what the user can do on a screen; never at small
 
-State each determination as "Mandatory", "Not required", or "Conditionally mandatory" (with the condition) — never "recommended" or "consider".
-
 ## ADR Signals
 
-An ADR is never decided here: it is written after the Design Doc, only when a decision passes the three-part test in `documentation-criteria`. List as `adrSignals[]` what the designer must test (an empty list is valid):
-
-- Persistence or data-flow change (storage medium, system of record, persisted format)
-- Contract shape crossing a boundary other teams or services consume
-- Dependency direction change (new layer, inverted dependency, moved module boundary)
-- Foundational external dependency (framework or platform future code is written against)
-- Security or compliance posture (authentication model, retention, residency)
+List in `adrSignals[]` each decision of the request that may meet the test in `documentation-criteria`, "ADR Creation Conditions". An empty list is valid.
 
 ## Part Proposal
 
-Propose how the feature splits into **parts** — independently designable slices, each with its own Design Doc and plans (`documentation-criteria`, "Parts"): small → one part named after the component touched; medium → one or two; large → preliminary. `prd-creator` (gamedev: `mid-game-designer`) refines it into the Delivery Parts the user approves.
-
-Propose more than one part only along a seam the affected files show: `affectedLayers` spans backend and frontend, `affectedComponents` fall into two bounded contexts with separate data owners, or a migration must land before the feature. Each part owns at least one requested requirement. Never split by schedule or size — that is the plan's job.
-
-Name parts in short kebab-case (`api`, `web`, `billing`, `migration`); the name becomes `design-{part}.md`.
+Propose the split into parts by the rules for parts in `documentation-criteria`. Propose more than one part only along a seam that `affectedLayers` or `affectedComponents` shows.
 
 ## Required Information
 
@@ -117,8 +105,6 @@ The reply is this JSON object only — no prose around it, no field the schema d
 - `questions`: items requiring user confirmation before proceeding
 
 ## Self-Validation [BLOCKING — before output]
-
-When an item fails, return to the step and complete it before output.
 
 - [ ] Every axis is in `scaleRationale.axes`, and `decidingAxis` names the one that set the scale — not defaulted to file count; an axis that could raise the scale but is unknown is `unknown`
 - [ ] Existing PRD and UXRD were searched for before concluding none exists

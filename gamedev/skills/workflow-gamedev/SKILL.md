@@ -7,8 +7,6 @@ description: This skill governs the product phase for game development — scena
 
 This skill replaces `workflow-product` for game development. Everything after it is unchanged: the technical phase is `workflow-technical`, and planning plus execution is `workflow-execution` (substituting `gamedev-work-planner` for the planner). Shared mechanics — invoking agents, response contracts, delegation boundaries, file ownership — are in `workflow-orchestration`.
 
-A game feature and a service endpoint need the same design rigour, the same codebase fact gathering, and the same verification. What differs is upstream: what "the product" is, who defines it, and how a project starts.
-
 ## Scope
 
 **In scope**: scenario detection, development-mode routing, market analysis, GDD, feature specs, art direction, game UI/UX, and the stop points gating each.
@@ -84,8 +82,6 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
 7. *[When producer-agent's `disciplines` marks it needed]* **game-ui-designer** → UXRD for the game UI (HUD, menus, interaction, accessibility) and the `docs/design-system/` files it touches, then its review
    **[Stop: UXRD approval]**
 
-**Design Only mode stops here** — deliver the design package.
-
 → hand off to `workflow-technical`, **once per feature spec**: each feature has its own spec, its own parts list, and its own run of the technical and execution phases. The exit gate and handoff below are evaluated per feature.
 
 ### Scenario B — Large Feature in an existing project
@@ -131,11 +127,7 @@ No technical documents → `workflow-execution` for a simplified plan whose trac
 | Feature Spec approval | the feature spec's review completes | Whether the acceptance criteria are right, and whether the Delivery Parts split is the right one — every scale |
 | UXRD approval | the UXRD's review completes | Whether the flows, screen states, and accessibility are right, and the design-system files the UXRD created or changed — only when a UXRD or a design-system file was written |
 
-Each document is reviewed once after its author returns and before its stop, and the stop shows the verdict and the findings still open — see `workflow-orchestration`, "Document Review" and "Explicit Stop Points".
-
-Each stop happens once per feature (Scenario A: once per feature in scope). Per-part stops begin in `workflow-technical`.
-
-The technical phase adds Design Doc approval and, when one is written, ADR approval. Batch approval belongs to `workflow-execution`.
+Each stop happens once per feature (Scenario A: once per feature in scope).
 
 ## Exit Gate [BLOCKING]
 
@@ -162,9 +154,7 @@ Run before handing off to `workflow-technical`. It stands in for `workflow-produ
 | Scale | `{small\|medium\|large}` plus `decidingAxis` |
 | Open questions | List of `question → decision it blocks → owner` |
 
-**Design Only mode terminates here** — deliver the payload as the design package rather than handing off.
-
-**ENFORCEMENT**: an unchecked item means the phase is not finished. A discipline left neither produced nor marked N/A becomes an unowned gap that surfaces during implementation.
+**ENFORCEMENT**: an unchecked item means the phase is not finished.
 
 ## QA Check
 
@@ -175,7 +165,3 @@ When the feature changes what the player sees, run **qa-agent** after the featur
 - `blocked` → the user.
 
 `notTested` goes to the completion report. Under `per-feature`, the feature's commit waits for this check.
-
-## Phase Note for Execution
-
-The 5 game development stages (Core Mechanics, Game Feel, Art, UI, QA) are stages **within one work plan**, not separate plans. A stage holds one or more plan phases, numbered sequentially through the plan; a plan phase is what one executor run finishes and one commit holds. The `per-phase` commit strategy in `workflow-execution` commits per plan phase, and quality-fixer's `phase` scope runs at the end of each. Reach for a second plan only when a later pass is genuinely deferred — a post-playtest tuning round — rather than to model the stage sequence.

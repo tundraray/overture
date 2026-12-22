@@ -68,7 +68,6 @@ Before a report is considered complete:
 - Each major claim cites a source; each number carries its tier.
 - Insights, lessons, and "top N" lists hold as many items as the sources support, up to the number the template names; fewer is a valid answer.
 - Lines and columns about our game — the framing in "Lessons for Our Game", "Our Opportunity", "Fit with Our Game", timing — are written only when `/game-analyze` passed a project context; without one, lessons are observations that transfer to any game, and the our-game lines are deleted.
-- Cross-references to other reports where relevant.
 - Template guidance in `<!-- -->` comments is not copied into the report.
 
 ## Cross-Game Comparison

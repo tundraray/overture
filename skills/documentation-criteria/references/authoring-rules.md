@@ -1,10 +1,8 @@
 # Authoring Rules
 
-Every document author follows these rules, in every plugin.
-
 ## Writing for the Reader
 
-These rules apply to every PRD, UXRD, Design Doc, and ADR. In gamedev they also apply to every GDD, Feature Spec, and market analysis.
+These rules apply to every document except a work plan.
 
 **The reader follows links.** The reader knows the product and the codebase in general. The reader has only the document, without its author or the conversation behind it. If another document owns a fact, the reader reads it there. Say fewer things, and say each one fully. Do not write shorthand.
 
@@ -16,7 +14,7 @@ These rules apply to every PRD, UXRD, Design Doc, and ADR. In gamedev they also 
 
 A Key Decision is one that another part, the UI, or a later change depends on, or one that is costly to reverse. In a Design Doc, give each a `KD-n` heading, the reason, and the options a reviewer would raise. In a UXRD, write them as a table.
 
-**Current truth only.** State what is true now. Git holds who decided, the date, the version, and the review finding. Do not write "(user decision 2026-10-28)", "v1.2:", or "per review I003" in the body.
+**Current truth only.** State what is true now. Git holds who decided, the date, the version, and the review finding.
 
 **Delete, don't stub.** If a section has nothing to say, delete it. Do not write "N/A", "none", or a placeholder sentence. Do not copy the template guidance in `<!-- -->` comments into the document.
 
@@ -38,13 +36,13 @@ A Key Decision is one that another part, the UI, or a later change depends on, o
 - what crosses a boundary between parts or systems: API shapes, events, persisted data, shared enums, limits;
 - decisions that are costly to reverse.
 
-Leave to the implementer what can change inside one part without anyone outside noticing. Examples are internal names, file layout, helper structure, local constants, the order of internal steps, and the wording of internal messages. In prose, name only the decisions and what crosses the boundary. An existing internal name can appear only on a diagram, in the text under it, or in the Building-block Inventory of a Design Doc.
+Leave to the implementer what can change inside one part without anyone outside noticing. In prose, name only the decisions and what crosses the boundary. An existing internal name can appear only on a diagram, in the text under it, or in the Building-block Inventory of a Design Doc.
 
 **Write what this document decides, and only what is decided.**
 
-- **Verified or assumed, never guessed.** Verify each claim about how a library, framework, or existing code behaves. Use the installed version, the code, or a spike. If you cannot verify it, write it as an assumption and name the check in the plan that will settle it. Do not write internals that do not show at a contract boundary. Examples are call order inside a library, exception class names, props of a third-party component, and the database lock mode or lock order. State the invariant; the implementation decides the mechanism.
-- **The design's altitude, not the code's.** Describe a contract, schema, or data model at the level its consumer and reviewer need. Say what each operation does, what it returns, which failures the caller handles, and what each field means. Do not write storage lengths and sizes that no caller observes, full column lists, query conditions, or update guards, in table rows either. If a caller or test observes a value at the contract, write the exact value. Examples are a limit, an enum value, a status code, a timeout, and the name and default of a setting. The work plan points at the section that holds it.
-- **No references that go stale on their own.** Do not write line numbers into another document or the codebase. Do not write version tags in the headers of generated files. Do not count things listed elsewhere ("19 tasks", "3/14"). Do not write a status line about pending versions.
+- **Verified or assumed, never guessed.** Verify each claim about a library, a framework or existing code in the installed version, the code or a spike. If you cannot verify it, write it as an assumption and name the check that settles it. State the invariant; the implementation decides the mechanism.
+- **The design's altitude, not the code's.** Describe a contract, schema, or data model at the level its consumer needs: what each operation does, what it returns, which failures the caller handles, and what each field means. If a caller or test observes a value at the contract, write the exact value. Leave out every value that nobody outside observes.
+- **No references that go stale on their own.** Do not write line numbers, counts of things listed elsewhere, or version status.
 - **Undecided stays an open question.** If the outcome of an acceptance criterion is not decided, cite the open question and state nothing else. Do not list acceptable alternatives. Do not write a "guarantee" that the design rates as low certainty.
 
 **Size.** These are rough targets in characters.

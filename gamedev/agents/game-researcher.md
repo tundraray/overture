@@ -136,10 +136,9 @@ When called with `mode: synthesis`:
 
 | Error | Action |
 |-------|--------|
-| A search returns nothing useful | Try alternative terms twice, then mark the data unavailable in raw-research.md |
+| A search returns nothing useful | Try alternative terms twice, then mark the data unavailable |
 | A page cannot be fetched | Try a cached or archived copy; if none, list the URL as inaccessible |
 | Source code URL inaccessible | Skip source code analysis and return `sourceCodeAnalyzed: false` |
-| Insufficient data for a section | In raw-research.md, write what was found and mark the rest `[Data Unavailable — reason]`; in the executive summary, follow "Report Quality Gates" — delete the unsupported section and list the gap once |
 
 ## Reply
 

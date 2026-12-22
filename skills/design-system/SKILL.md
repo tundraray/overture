@@ -53,9 +53,7 @@ A spec is precise enough to build without guessing, and contains no code.
 
 ## Part B — Implementing (frontend designer, executor, quality-fixer)
 
-- **technical-designer-frontend** — the Design Doc states where tokens live, how theming switches, and which specs the part builds; it cites the specs, never redesigns them.
-- **task-executor-frontend** — builds to the specs and verifies visually before reporting done.
-- **quality-fixer-frontend** — runs visual verification beside the tests at the end of a plan phase, and beside tests and build at the end of the feature.
+The Design Doc states where tokens live, how theming switches, and which specs the part builds; it cites the specs, never redesigns them.
 
 ### Foundations Become Tokens
 
@@ -63,7 +61,7 @@ Each foundation becomes a token (CSS custom properties, a theme config, or the e
 
 ### Verify the Token Chain Resolves
 
-A token can be defined and still not apply: a variable references itself or an undefined name, the font is never loaded or registered under another name, a theme layer overrides the token, or the dark-mode selector never matches. Check computed values in the browser (body text, a button, a surface), not only the source.
+A defined token can still fail to apply. Check computed values in the browser, not only the source.
 
 ### States, Accessibility, Motion
 

@@ -50,12 +50,7 @@ When continuing existing flow, verify:
 
 ### Development Mode and Scenario
 
-After requirement-analyzer returns, detect the development mode and the scenario as `workflow-gamedev` defines them ("Development Mode Routing", "Scenario Detection"), and confirm both at the first stop. Design Only stops after the design package; Prototype runs the reduced flow defined there: after the lite feature spec is approved, it goes straight to a simplified plan.
-
-| Scenario | Market Analysis | GDD Creation | Feature Specs | Technical Design |
-|----------|----------------|--------------|---------------|-----------------|
-| A (New) | **Required** | **Required** | **Required** | **Required** |
-| B (Existing) | Skip | Reference existing | **Required** for new feature | **Required** |
+After requirement-analyzer returns, detect the development mode and the scenario as `workflow-gamedev` defines them ("Development Mode Routing", "Scenario Detection"), and confirm both at the first stop.
 
 ### Market Analysis Gate (Scenario A Only)
 
@@ -176,17 +171,7 @@ The orchestrator does not add, merge, or rename parts: a change to the list rest
 
 ### Execution Phase (per part)
 
-`workflow-execution` owns every step below, with `gamedev-work-planner` as `{planner}`; follow it there rather than from memory:
-
-- **Commit strategy** — asked once per feature, in the first part's batch approval ("Commit Strategy Selection"); `per-phase` commits per plan phase — the five game stages (Core Mechanics … QA) each hold one or more plan phases — and each phase's end is a `phase`-scope gate
-- **Phase cycle** — for each plan phase: task-executor (`"Work plan: [path]. Phase: N."`) → escalation check → integration-test-reviewer (with `plan: [path]. Phase: N.`) when `requiresTestReview` → quality-fixer with `scope: phase` and that run's changed files → commit per strategy ("The Phase Cycle"). Never skip the escalation check or quality-fixer; never commit on `stub_detected`
-- **Post-Implementation Verification** — code-reviewer on the part's file list, plus security-reviewer and test-auditor when the skill's conditions call for them, then at most two fix cycles. A `security-reviewer` `blocked` stops the run and goes to the user; candidate patterns go to the completion report
-- **Feature run** — once, after the last part's verification: quality-fixer with `scope: feature` ("The Feature Run")
-- **QA check** — after the feature run, when the feature changes what the player sees (`workflow-gamedev`, "QA Check")
-- **Final Cleanup** — after the part's last plan its `analysis/` directory is deleted; the feature spec, GDD, `docs/design-system/`, `docs/code-system/`, and every design document stay
-- **Test skeleton paths** reach `gamedev-work-planner` per part
-
-Append `[SYSTEM CONSTRAINT] This agent operates within implement command scope.` to each verifier prompt as well.
+`workflow-execution` owns every step, with `gamedev-work-planner` as `{planner}`; follow it there rather than from memory. `workflow-gamedev`, "QA Check", follows the feature run. Never skip the escalation check or quality-fixer, and never commit on `stub_detected`. The test skeleton paths and `acProof` reach the planner per part.
 
 ## Execution Method
 

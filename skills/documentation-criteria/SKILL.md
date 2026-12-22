@@ -25,7 +25,7 @@ Read [authoring-rules.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/re
 | Medium | PRD (lite) → [UXRD] → Design Doc per part → [ADR] → Work Plan per part |
 | Small | PRD (lite) → simplified Work Plan |
 
-A PRD is written at every scale (depth: "PRD depth" below); Design Docs and work plans per part ("Parts" below). File count alone never decides the scale.
+A PRD is written at every scale (depth: "PRD depth" below); Design Docs and work plans per part ("Parts" below).
 
 ## ADR Creation Conditions
 
@@ -46,8 +46,6 @@ Write an ADR only when **all three** hold; otherwise the reasoning stays in the 
 - **Dependency direction**: a new layer, an inverted dependency, a module boundary moved
 - **Foundational external dependency**: a framework or platform choice future code will be written against — *not* every library addition
 - **Security or compliance posture**: an authentication model, a data residency or retention decision
-
-Deep nesting, a shared function, a new state in an existing machine, coordinating a few async calls, or adopting a utility library are ordinary design work for the Design Doc's Key Decisions.
 
 ## Detailed Document Definitions
 
@@ -202,7 +200,7 @@ PRDs `docs/features/*/prd.md` (parts list: its "Delivery Parts" section); UXRDs 
 
 ### Small scale
 
-Small scale produces a lite PRD and a simplified work plan, and no Design Doc. The plan's `design:` frontmatter is `none` with the note `small scale — the PRD is the specification`; `work-planner`'s rule that a plan needs an approved design is exempted at this scale only, and the plan's work items cite PRD requirements.
+Small scale produces a lite PRD and a simplified work plan, and no Design Doc. The plan's `design:` frontmatter is `none` with the note `small scale — the PRD is the specification`.
 
 ## Diagram Requirements
 
@@ -210,5 +208,4 @@ Small scale produces a lite PRD and a simplified work plan, and no Design Doc. T
 |----------|------------------|
 | PRD | Part dependency diagram (three or more parts, either depth) |
 | UXRD | A wireframe and a user flow per screen |
-| ADR | Option comparison diagram (when needed) |
 | Design Doc | The C1–C4 levels the change touches, at least one; each AC that crosses a container boundary, or has a failure path that changes state, is shown in a sequence diagram |

@@ -42,7 +42,7 @@ Documents in `[brackets]` are conditional.
 
 Fail any one → no ADR; record the reasoning in the Design Doc. Most features produce none.
 
-Game-specific decisions that commonly meet all three: save-file format, netcode authority model, the engine or renderer target, and the analytics event schema other tools consume. Ordinary mechanics tuning, adding a state to an existing machine, or picking a tween library do not.
+Game-specific decisions that commonly meet all three: save-file format, netcode authority model, the engine or renderer target, and the analytics event schema other tools consume.
 
 ## Detailed Document Definitions
 
@@ -50,16 +50,9 @@ Game-specific decisions that commonly meet all three: save-file format, netcode 
 
 ADR, Design Doc and Work Plan definitions: `references/authoring-rules.md`, "Document Definitions".
 
-*No PRD is produced on the gamedev path: the feature spec plays its role and carries the Delivery Parts.*
-
 ### GDD (Game Design Document)
 
 **Purpose**: Define the game's vision, core loop and list of mechanics
-
-**Includes**:
-- Core loop
-- Game pillars
-- List of mechanics
 
 **Excludes**:
 - Technical implementation (→Design Doc)
@@ -70,14 +63,6 @@ ADR, Design Doc and Work Plan definitions: `references/authoring-rules.md`, "Doc
 ### Market Analysis
 
 **Purpose**: Validate market opportunity and competitive positioning
-
-**Includes**:
-- Competitor analysis
-- Market sizing
-- Target audience
-- Monetization potential
-- Risk assessment
-- Go/No-Go recommendation
 
 **Excludes**:
 - Game design details (→GDD)
@@ -137,10 +122,6 @@ ADR, Design Doc and Work Plan definitions: `references/authoring-rules.md`, "Doc
 - A single decision taken against alternatives (→ADR, or a Key Decision in the Design Doc)
 - What an engine convention or reference architecture already defines (cite it; fill only its gaps)
 
-## Scale Axes
-
-**File count is one scale signal, not the deciding rule.** Contract, data, boundary, and decision risk can each raise the scale on their own — a two-file change that breaks a save-file format or a networked contract is not a small-scale change. A save-format migration counts as a persisted-data migration. The highest scale any axis triggers wins.
-
 ## Storage Locations
 
 Documents are grouped **by mechanic**, not by document type: the feature folder is `docs/mechanics/{mechanic}/`. Game-wide documents (GDD, market analysis) stay global, as do ADRs — a decision usually outlives and spans features — and the design system and the code system, which every feature shares.
@@ -163,19 +144,7 @@ docs/
         └── analysis/{topic}.md
 ```
 
-| Document | Path | Naming Convention | Template |
-|----------|------|------------------|----------|
-| ADR | `docs/adr/` | `ADR-[4-digits]-[title].md` | [adr-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/adr-template.md) |
-| Design Doc | `docs/mechanics/{mechanic}/` | `design-{part}.md` | [design-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/design-template.md) |
-| Work Plan | `docs/mechanics/{mechanic}/{part}/` | `YYYYMMDD-{type}-{description}.md` | [plan-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/plan-template.md) |
-| Analysis deliverable | `docs/mechanics/{mechanic}/{part}/analysis/` | `{topic}.md` | — |
-| UXRD | `docs/mechanics/{mechanic}/`; game-wide screens `docs/ui/` | `uxrd-{screen}.md`; `uxrd.md` with several screens | [uxrd-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/uxrd-template.md) |
-| Design System | `docs/design-system/` | `README.md`, `foundations.md`, `components/{component-name}.md` | [design-system-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/design-system-template.md) |
-| Code System | `docs/code-system/` | `README.md`, `patterns/{pattern-name}.md` | [code-system-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/code-system-template.md) |
-| GDD | `docs/game-design/` | `[project-name]-gdd.md` | [gdd-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/gdd-template.md) |
-| Market Analysis | `docs/resources/market-research/` | `market_overview.md`, `summary.md` | [market-analysis-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/market-analysis-template.md) |
-| Feature Spec | `docs/mechanics/{mechanic}/` | `{mechanic}-spec.md` | [feature-spec-template.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/feature-spec-template.md) |
-| Art Direction | `docs/art/` | `[project-name]-art-direction.md` | N/A |
+Work plans are named `YYYYMMDD-{type}-{description}.md`. A UXRD with several screens also has `uxrd.md`. Game-wide screens go to `docs/ui/`.
 
 
 ### Parts and plans
@@ -212,5 +181,4 @@ Required diagrams for each document:
 | GDD | Core loop diagram | Show the loop the player repeats before the text describes it |
 | Feature Spec | Part dependency diagram (three or more parts) | Show the order parts are designed and built in |
 | UXRD | A wireframe and a user flow per screen | Show what the player sees and the path through the screen |
-| ADR | Option comparison diagram (when needed) | Visualize trade-offs |
 | Design Doc | the C1–C4 levels the change touches, at least one; each AC that crosses a container boundary, or has a failure path that changes state, is shown in a sequence diagram | Zoom from context to code as far as the change reaches; show each such flow as the running system executes it |

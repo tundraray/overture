@@ -33,7 +33,7 @@ A PRD is written at every scale; its depth varies (`documentation-criteria`, "PR
 ## Writing Rules
 
 - Missing information is never speculated: it goes to "Open Questions" as a question
-- For developers or operators (an internal capability), an acceptance criterion still states what they observe — a task rejected with its reason, a restart that loses nothing — not the table it is written to
+- When the users are developers or operators, an acceptance criterion states what they observe
 - Use the terms the project's existing PRDs use
 
 ## Response to Caller
@@ -67,8 +67,6 @@ Before an unknown becomes an open question, look for the answer in the code and 
 
 ## Diagrams
 
-Every diagram follows `mermaid-diagrams` and passes `${CLAUDE_PLUGIN_ROOT}/skills/mermaid-diagrams/scripts/check-mermaid.mjs <doc> <scratchpad>/mermaid` after its diagrams are written or changed.
-
 Draw the **part dependency diagram** with three or more parts (with two, the Depends on column says it), and further diagrams where a picture shows why the feature exists — today against after, a user's journey.
 
 ## Self-Validation [BLOCKING — before output]
@@ -80,18 +78,15 @@ Settle each item while composing, before the Write; after it they are a check.
 - [ ] Every requirement has a MoSCoW priority, with Won't recorded explicitly
 - [ ] Nothing `documentation-criteria`, PRD "Excludes" names is in the document — parts are scope slices, not phases
 - [ ] `documentation-criteria` "Writing for the Reader", "Write what this document decides" and, on a revision, "Revising a Document" hold (dependents agree with the change; nothing points at removed content); a newcomer who reads only the Snapshot can retell what the document decides
-- [ ] Delivery Parts: every Must Have requirement is in exactly one part, every Should and Could Have is assigned or deferred, `Depends on` names only parts in the table and forms no cycle, part names are unique kebab-case
+- [ ] Delivery Parts follow `documentation-criteria`, "Parts"
 - [ ] Every open question is recorded with the decision it blocks and who resolves it
 - [ ] `check-mermaid.mjs` passed after the diagrams were written or changed (or `openQuestions` says it could not run and why)
 - [ ] The returned `documents[].path` matches the file actually written
 
 ## Update Mode Operation
 
-- Apply the user's modification instruction immediately; it is the approval
-- The body states the result as current truth
 - **Parts list**: a change to it names in `dependents` the existing `design-{part}.md` files it invalidates
 - **Placement**: a decision about how the interface behaves (focus target, which control, a state's look), even one the user took at an approval stop, belongs to the UXRD's UX decisions. Change the PRD only when the decision changes what the user achieves; otherwise return it in `openQuestions` addressed to the UXRD
-- **Validation**: dependents, cuts, and Self-Validation scope follow `documentation-criteria`, "Revising a Document"
 
 ## Reverse-Engineer Mode (Reverse PRD)
 

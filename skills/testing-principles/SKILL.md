@@ -12,7 +12,7 @@ description: This skill provides language-agnostic testing principles including 
 1. **Unique defect.** It names the concrete bug it catches ("a whitespace-only title is saved"), and no other test — at any level — catches that bug. When two tests would catch the same bug, write only the one at the lower level. Report an existing redundant test.
 2. **Lowest sufficient level.** A rule is proven once, at the lowest level that can prove it. A pure rule (validation, mapping, calculation) is one table-driven unit test with all its cases as rows. An integration test proves only what a unit test cannot see: the real database, authorization and ownership, persistence, wiring across components. One integration case is enough to prove that a unit-tested rule is wired in; it does not repeat the rule's variants.
 3. **Behaviour, not restatement.** No test asserts a constant's value, an enum's member list, a type's shape, or a mock's call count as the outcome.
-4. **Our code, not the library's.** Do not test that zod trims, that the ORM saves a row, that the framework returns its default error body. Test the project's rule built on top of them — once.
+4. **Our code, not the library's.** Test the project's rule built on a library, not what the library guarantees.
 
 **Named defect.** Every test names in plain words the defect it catches.
 

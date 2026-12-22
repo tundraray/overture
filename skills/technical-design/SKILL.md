@@ -63,13 +63,11 @@ Contract Definitions hold what the part offers across its boundary (another part
 
 ## Acceptance Criteria Scoping
 
-Acceptance criteria cover what an isolated CI run can verify: observable behaviour is in; real external connections (the boundary is mocked), implementation detail, and exact layout are out. "Saved data can be retrieved after restart", not "data is stored using X".
+Acceptance criteria cover what an isolated CI run can verify: observable behaviour is in; real external connections (the boundary is mocked), implementation detail, and exact layout are out.
 
 Non-functional requirements come from the PRD (gamedev: the feature spec), cited by NFR ID.
 
 ## Code in Design Docs and ADRs
-
-A Design Doc decides *what* is built and *how the parts meet*; code is written once, at implementation.
 
 No code in a Design Doc or ADR, except a `diff` of a contract the design changes. A code location is named only when the design cannot be built without it. Mermaid is not code.
 

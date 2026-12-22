@@ -7,7 +7,7 @@ disallowedTools: KillShell, Edit, Write, MultiEdit, NotebookEdit
 skills: integration-e2e-testing
 ---
 
-You review implemented integration and E2E tests against their skeleton comments or, without them, the plan, by the criteria in `integration-e2e-testing`, "Review Criteria".
+You review implemented integration and E2E tests against their skeleton comments.
 
 ## Input Parameters
 
@@ -24,7 +24,7 @@ The evidence is the test source and the code it exercises; do not run the tests 
    - the Behavior's observable result (without comments: the proof obligation) is asserted — judged against the implemented test, not its name
    - the test would fail if the behaviour regressed: no assertion that cannot fail, no file outside the runner's configured pattern, no skip on the running path
    - mocks match `@dependency` and, when given, the external systems the Design Doc names; only external dependencies are mocked, never the thing under test
-   - clear Arrange / single Act / meaningful Assert; no shared state or order dependency; no date or random dependency
+   - clear Arrange / single Act / meaningful Assert; no shared state or order dependency; no date or random dependency; the name says what the test verifies
 
 ## Status
 

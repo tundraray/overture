@@ -15,7 +15,7 @@ Stop and reconsider the design on any of these:
 4. Code disabled with comments
 5. Error suppression, or bypassing type systems, validation or contracts to silence an error
 6. A "make it work for now" patch or a symptomatic fix that leaves the root cause
-7. Building on a technology behaviour assumed, not verified
+7. Building on a technology behaviour that no minimal check has proved
 
 ## Fail-Fast Fallback Design Principles
 
@@ -28,21 +28,11 @@ Stop and reconsider the design on any of these:
 
 ## Code Duplication
 
-On the second occurrence of the same logic, reuse or extract it when both places change for the same reason. Leave code that only looks alike.
-
-## Common Failure Patterns and Avoidance Methods
-
-1. **Error fix chain**: name the root cause (5 Whys) before fixing; a surface fix causes new errors
-2. **Circumventing correctness guarantees**: use static types, runtime validation, contracts, assertions; a property test for a clear invariant
-3. **Implementation without tests**: start each behaviour change with a failing test
-4. **Ignoring technical uncertainty**: an unverified behaviour ("the docs say it works") is an assumption — prove it with minimal verification code before building on it
-
-### Pattern 5: Insufficient Existing Code Investigation
-**Avoidance**: before implementing, search for similar functionality by domain, responsibility and configuration pattern. Found → reuse or extend it, even when imperfect; reuse that needs a contract change → escalate as `design_compliance_violation`; none → implement following the existing design.
+Before implementing, search for similar functionality by domain and responsibility, and reuse or extend it. On the second occurrence of the same logic, reuse or extract it when both places change for the same reason. Leave code that only looks alike.
 
 ## Debugging Techniques
 
-Read the error's first line and the first stack frame in your code; ask 5 Whys until the root cause is named; isolate with a minimal reproduction (remove unrelated parts, mock external dependencies).
+Name the root cause before fixing. Isolate it with a minimal reproduction.
 
 ## Situations Requiring Technical Decisions
 
@@ -51,7 +41,7 @@ Read the error's first line and the first stack frame in your code; ask 5 Whys u
 ## Implementation Completeness Assurance
 
 ### Impact Before Change
-Before changing code whose callers are unknown, resolve its consumers. The change stays inside the phase's part. A consumer in another part, or a change to an exported signature, shared type, schema or route consumed outside this part that the Design Doc (at `design: none`, the PRD) does not state, is an escalation (`out_of_scope_file`), not a silent edit.
+Before changing code whose callers are unknown, resolve its consumers.
 
 ### Finished Change
 A change is finished when everything in the part that depends on it is updated, integration and E2E tests included. When you replace code, delete the old code unless the design keeps it.

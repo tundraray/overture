@@ -37,12 +37,12 @@ Every check the scope runs passes, and the test run is substantive.
 
 ### Test Substance
 Before approving, classify the test run:
-- **`substantive`**: at least one executed assertion exercises the behaviour under change
-- **`non_substantive`**: 0-match runner reports, tests skipped on the running path, TODO-only bodies, always-true assertions (`expect(true).toBe(true)`, `expect(arr.length).toBeGreaterThanOrEqual(0)`)
+- **`substantive`**: an executed assertion exercises the observable behaviour under change
+- **`non_substantive`**: no test ran, the tests were skipped, or their assertions cannot fail
 
 Under `phase` with no unit test file for any changed file there is no run to classify; that is not a failure.
 
-A `non_substantive` run is never approved on test evidence: return `stub_detected` with `incompleteImplementations[]` of `{type: "hollow_test", location, description}` (e.g. "runner matched 0 tests for pattern *.feature.test.ts"). A placeholder in the changed code (TODO body, hardcoded return standing in for logic) is reported the same way with `type: "missing_logic"`.
+A `non_substantive` run is never approved on test evidence: return `stub_detected` with `incompleteImplementations[]` of `{type: "hollow_test", location, description}`. A placeholder in the changed code (TODO body, hardcoded return standing in for logic) is reported the same way with `type: "missing_logic"`.
 
 ### blocked
 Fix every technically solvable problem; block only when, after checking Design Doc, PRD, ADR → similar code → test names and comments, the specification is still unclear:

@@ -34,33 +34,6 @@ Each test carries:
 
 The comments hold no document IDs.
 
-## Criterion Shape Mapping
-
-| The criterion describes | Test Type | Generation Approach |
-|--------------|-----------|---------------------|
-| An event ("when a user …") | Event-driven | Trigger event → verify outcome |
-| A state ("while the thread is streaming …") | State condition | Setup state → verify behavior |
-| A condition ("if the credentials are wrong …") | Branch coverage | Both condition paths verified |
-| Plain behaviour | Basic functionality | Direct invocation → verify result |
-
 ## Test File Naming Convention
 
 Integration: `*.int.test.*` or `*.integration.test.*`; E2E: `*.e2e.test.*`; the extension follows the project's test runner.
-
-## Review Criteria
-
-### Skeleton and Implementation Consistency
-
-| Check | Failure Condition |
-|-------|-------------------|
-| Behavior Verification | No assertion for the observable result of the Behavior comment or, when the test has no comments, of the plan's Proof Obligation and the test's named defect |
-| Mock Boundary | Internal components mocked in an integration test |
-
-### Implementation Quality
-
-| Check | Failure Condition |
-|-------|-------------------|
-| AAA Structure | Arrange/Act/Assert separation unclear |
-| Independence | State shared between tests, order dependency |
-| Reproducibility | Date/random dependency, varying results |
-| Readability | Test name doesn't match what it verifies |

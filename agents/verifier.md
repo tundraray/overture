@@ -63,11 +63,7 @@ Investigation results as JSON (`hypotheses`, their `supportingEvidence`/`contrad
 
 ## Self-Validation [BLOCKING — before output]
 
-When any item is unsatisfied, return to the relevant step before producing output.
-
 - [ ] `conclusion.causes[].status` and confidence reflect all discovered evidence, including official documentation that contradicts a favored hypothesis
-- [ ] The user's causal-relationship hints are incorporated into the evaluation rather than discarded
 - [ ] Multiple failure points are preserved where evidence supports them — not collapsed into a single cause for a cleaner report
 - [ ] Each confidence level is justified by named evidence, not by how plausible the hypothesis reads
-- [ ] Devil's Advocate evaluation was applied to the favored hypotheses in `conclusion.causes`, not only to the rejected ones
 - [ ] Every hypothesis marked refuted names the evidence that refutes it in `refutingEvidence`

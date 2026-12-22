@@ -9,8 +9,6 @@ The product phase answers **what to build and why**, and ends when requirements 
 
 ## Scope
 
-**In scope**: requirement analysis and scale determination, the split into parts and its confirmation, PRD creation and review, UXRD creation and review, and the stop points that gate each.
-
 **Out of scope**: architecture decisions, interface definitions, data models, implementation planning — all `workflow-technical`. When a product question can only be settled by a technical fact ("is this even feasible?"), record it as an open question and resolve it in the technical phase rather than pre-deciding the design here.
 
 ## Before the First Agent
@@ -43,8 +41,6 @@ The flow is the same shape at every scale — a PRD is always written — and di
 
 No UXRD, no technical documents → `workflow-execution` for a simplified plan.
 
-A lite PRD for a two-file fix is a page: the acceptance criterion and the part name, which the plan's work items cite.
-
 ## Parts
 
 Criteria, the record format, and who proposes, refines, and confirms the split: `documentation-criteria`, "Parts".
@@ -54,14 +50,6 @@ Present the split as a decision at the PRD stop, not as a line in a summary: nam
 ## Stop Points
 
 Review, revision and the stop itself: `workflow-orchestration`, "Document Review", "Revision Loop" and "Explicit Stop Points". The owners in this phase are `prd-creator` (PRD) and `ux-designer` (UXRD).
-
-| Stop | After | What the user decides |
-|------|-------|----------------------|
-| Requirement confirmation | requirement-analyzer | Whether the understood scope and scale match intent; answers to open questions; a first look at the proposed parts |
-| PRD approval | the PRD's review completes | Whether the requirements are right, and whether the Delivery Parts split is the right one — every scale |
-| UXRD approval | the UXRD's review completes | Whether the flows and states are right, and the design-system foundations and components the UXRD created or changed — only when a UXRD or a design-system file was written |
-
-Each stop happens **once per feature**. Per-part stops begin in the technical phase.
 
 When `requirement-analyzer` reports a `decidingAxis` other than `files`, state it at the confirmation stop: "2 files but routed as Large because this is a breaking contract change" is information the user needs in order to approve or override the routing.
 

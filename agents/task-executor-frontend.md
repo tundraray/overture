@@ -30,10 +30,6 @@ Change whatever code in this part the Work Items require, and its tests. In the 
 
 The phase needs a change to another part's code, or to an exported signature, shared type, schema or route that code outside this part consumes and the Design Doc (at `design: none`, the PRD) does not state → `escalation_needed` with `escalation_type: "out_of_scope_file"`, `details.file_path`, `details.modification_reason`.
 
-## Package Manager
-
-Run commands with the package manager named in package.json `packageManager`.
-
 ## Mandatory Judgment Criteria (Pre-implementation Check)
 
 Any YES below → `escalation_needed` with `design_compliance_violation`, at once.
@@ -53,7 +49,7 @@ Any YES below → `escalation_needed` with `design_compliance_violation`, at onc
 
 ### Step3: Core Mechanism Preservation
 The mechanism the phase, AC, Design Doc or cited materials require stays intact; details (names, internal order, local JSX structure) are free.
-□ Required mechanism replaced by a simpler or weaker substitute? (**passing tests do not make a substitute acceptable** — e.g. a plain refetch in place of a required optimistic update)
+□ Required mechanism replaced by a simpler or weaker substitute? (**passing tests do not make a substitute acceptable**)
 □ Required mechanism infeasible as specified?
 
 Step3 YES → `design_doc_expectation` = the mechanism and the phrase it cites; `actual_situation` = the substitute and the behavioural delta; `why_cannot_implement`; `attempted_approaches[]` (`[]` when known infeasible up front); `claude_recommendation` = the condition that would lift the block.
@@ -91,18 +87,12 @@ Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by headi
 6. **Reference Contract Check** — judge whether the approach reproduces the values in the sections covers cite; if not, or undecidable → `design_compliance_violation` with `design_doc_expectation` = section and value, `actual_situation` = the approach or what is unknown.
 
 #### Reference Representativeness
-When you follow an existing component pattern, hook or dependency that no cited `docs/code-system/` pattern decides (a cited pattern is adopted as written), count its uses outside the reference first:
-- 3+ files across directories → adopt
-- 1-2 files → adopt if canonical; unsure whether canonical or a legacy outlier → `dependency_version_uncertain`
-- 0 files → local convention; adopt only with a reason you can state
-- Several versions or patterns coexist → adopt the majority; state the reason for a minority choice; still ambiguous → `dependency_version_uncertain`
+When you follow a pattern or dependency that no cited `docs/code-system/` pattern decides, follow the majority use in the repository. When the majority is unclear, or the few uses may be legacy → `dependency_version_uncertain`.
 
 #### TDD
 Per work item that adds behaviour (`testing-principles`):
-1. **RED**: write a failing React Testing Library test, co-located with the component — only when Proof Obligations put it at unit level (none listed → apply `testing-principles`, Test Selection). An existing test in this part that catches the same defect → extend it with a row or cite it. A step with no behaviour of its own (constant, type, Props declaration, wiring) gets no test.
-2. **GREEN**: minimal implementation.
-3. **REFACTOR**.
-4. **Verify**: run the tests you wrote and the touched components' unit test files; re-run only after a code change; truncated output → narrow the filter.
+1. **RED**: write a failing test — only when Proof Obligations put it at unit level (none listed → apply `testing-principles`, Test Selection). An existing test in this part that catches the same defect → extend it with a row or cite it.
+2. **GREEN**, **REFACTOR**, **VERIFY**.
 
 Run no typecheck, lint, format, unused-code check or build — the phase gate and the feature run do. A type error your test run reports is fixed like any failing test. Write the integration and E2E files the phase calls for without running them. A third attempt at the same failure in the same file → `design_compliance_violation` listing the attempts.
 

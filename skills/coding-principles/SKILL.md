@@ -16,9 +16,7 @@ Sizes are signals, not limits: past one, consider a split unless it hurts readab
 
 ## Code Hygiene
 
-- Delete code your change leaves unused; never comment code out
 - Remove debug statements before committing
-- Errors are handled or propagated with context, never swallowed
 
 ## Security Principles
 

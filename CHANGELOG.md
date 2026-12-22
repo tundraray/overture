@@ -30,6 +30,7 @@ General rules from two weeks of project sessions. Affects `backend-overture` 0.1
 - **gamedev:** `qa-agent` checks the running game after the feature run; Prototype approves the GDD and the feature spec together; the code system template and the backend TypeScript skills ship with the plugin.
 - **`skill-optimization`, `/create-skill` and `/refine-skill`** follow the prompt text rules.
 - **Removed skills:** `technical-spec`, `llm-friendly-context`, `frontend-ai-guide`, `type-safety-standards`. The rules worth keeping are in `typescript-rules`, `typescript-rules-backend` and `skill-optimization`.
+- **Shorter prompts.** Text that repeated its owner or the model's default behaviour is removed, and rules for a single case became general rules. The Mermaid path animation is in its own reference file.
 - **Slow checks of any kind run on demand.**
 
 ## [0.21.29] — 2026-12-23

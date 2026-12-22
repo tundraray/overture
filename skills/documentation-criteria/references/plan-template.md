@@ -6,7 +6,6 @@ temporary: true                   # AI working file — see documentation-criter
 ---
 
 <!--
-Temporary AI working file — not in git, deleted after the feature ships. It owns the order of work and cites the documentation for what is built; it is judged only by consistency with what it cites.
 Text inside these comments is guidance for the author; it is not copied into the document.
 When the part has more than one plan, the frontmatter also carries `plan: N of M` and, after the first plan, `depends-on: [previous plan filename]`.
 A section with nothing to put in it is left out; every phase has Work Items. Headings stay as written, in any plan language: the executor finds sections by them.
@@ -25,7 +24,7 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 
 ## Implementation Phases
 
-<!-- One block per phase, numbered in the order the phases run. A last Quality Assurance phase is written only when the part has measurement or profiling scripts, or an end-to-end check of its journeys that no earlier phase holds; it is a phase like any other. -->
+<!-- One block per phase, numbered in the order the phases run. -->
 
 ### Phase 1: [Phase Name]
 **Purpose**: [what this phase delivers, in one or two sentences]
@@ -38,7 +37,7 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 - [docs/code-system/patterns/{pattern-name}.md — the block in this phase it shapes; a `new` block cites the Design Doc Key Decision and pattern path, when it created one]
 
 #### Work Items
-<!-- In the order they are done. Each is one outcome the phase must leave true — a behaviour, capability or state that exists once it is done — named in a few words in the terms of the PRD and Design Doc, and what it covers; the cited section holds the substance (the PRD's requirement IDs when `design: none`). It names no file, function, signature or implementation step. An item that implements or consumes a contract cites that Design Doc section in its covers; an item that rests on a UXRD, ADR or another part's design cites that ID too. -->
+<!-- In the order they are done. When `design: none`, covers cites the PRD's requirement IDs. -->
 - [ ] 1. [the outcome] — covers DD §[Section] / AC-[n]
 - [ ] 2. [the outcome] — covers DD §[Section] / AC-[n]
 

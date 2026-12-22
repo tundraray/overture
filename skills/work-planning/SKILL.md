@@ -1,6 +1,6 @@
 ---
 name: work-planning
-description: 'This skill governs how a work plan is written — what a plan holds, frontmatter rules within a part, phase design, test placement, the response to the caller, self-validation, and update mode. Automatically loaded when creating or updating a work plan, or when "work plan", "phase breakdown", "phase design", "work items", "test placement", "plan frontmatter", or "plan: N of M" are mentioned.'
+description: 'This skill governs how a work plan is written — what a plan holds, phase design, test placement, the response to the caller, self-validation, and update mode. Automatically loaded when creating or updating a work plan, or when "work plan", "phase breakdown", "phase design", "work items", "test placement", or "plan update" are mentioned.'
 ---
 
 # Work Planning
@@ -15,7 +15,6 @@ A plan decomposes what must be done into phases and work items, from the PRD and
 
 Written to `{part}/{plan-name}.md` in the feature folder, with checkboxes for progress tracking.
 
-- **`plan: N of M` and `depends-on` only when the part has more than one plan.** Then every plan in the part gets `plan: N of M` and each after the first its `depends-on`, which fixes the order (never filename sort).
 - **`design` points at `design-{part}.md`**, `part` from the Delivery Parts (PRD; gamedev: feature spec). No approved design → stop and report instead of writing a plan. The one exemption is the simplified plan — small scale, or gamedev Prototype mode at any scale: `design: none`, work items cite the PRD's requirements (the feature spec's acceptance criteria), and Patterns is absent.
 
 ## Phase Design
@@ -25,11 +24,6 @@ The executor gets the plan and a phase number and reads that phase cold; nothing
 1. **Phase size**: one committable outcome that a single executor run finishes. More work means more phases
 2. **Work items**: each is one outcome the phase must leave true — a behaviour, capability or state — derived from the Design Doc and stated in its and the PRD's terms, in the order they are done, ending with what it covers: the AC or Design Doc section, and another document's ID when it rests on one. It names no file, function, signature or implementation step; a design decision is cited by its section, not restated
 3. **Built-in Quality**: a work item's unit tests are written test-first with it; the phase's Proof Obligations say which ACs they prove
-
-**Phase completion — 3 elements**:
-1. **Implementation Complete**: Code functions
-2. **Quality Complete**: Unit tests written test-first and passing
-3. **Integration Complete**: Coordination with other components verified
 
 **Implementation approach**: select it, and divide the work into phases by that approach and the dependencies the Design Doc's components and contracts show.
 
@@ -41,17 +35,14 @@ The executor gets the plan and a phase number and reads that phase cold; nothing
 
 **Test skeletons** (when provided): read them; `// @category:` classifies, and `// @dependency:` places: `none` → earlier phases; `[component names]` → the phase that completes the last of them; `full-system` → the phase that completes the journey
 
-**Test budget (per part)**:
-- Every AC maps to exactly one proving test at the lowest sufficient level; ACs on one rule share one table-driven test
-- Integration and E2E counts stay within the per-part limits; an over-budget skeleton set is merged before placement, and each extra test states the defect only it catches
-- No phase carries a test another phase's test already proves — it cites it
+**Test budget**: when the skeletons exceed the per-part limits, merge them before you place them.
 
 **Test classification**:
 - Integration and E2E tests → written in the phase whose code they exercise (E2E: the phase completing its journey). No phase runs them; the feature's one full run does
 - Non-functional checks (performance, latency, frame budget, memory) → final phase, as profiling or measurement scripts run on demand, outside the regular suite
 - High-risk or "required" items → earlier phases
 
-**Property-based tests** named by the Design Doc or acceptance-test-generator get dedicated work items in the phase of the related integration tests, never the final phase; each names the property that must hold.
+**Property-based tests** go in the phase that builds the rule they prove; each names the property that must hold.
 
 **Proof Obligations** (per phase): each entry maps an AC or risk to its proof level (unit / integration / e2e), the skeleton path where one exists, and the regression it turns red on. An AC is proven once; ACs on one rule share one entry.
 

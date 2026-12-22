@@ -19,7 +19,7 @@ You review an implementation for security compliance against its Design Doc, cod
 
 1. **Security baseline from the Design Doc**: the security considerations section, authentication/authorization requirements, sensitive data paths in the data flow, external integrations (attack surface), and the error handling policy (information leakage). Infer implicit requirements from the architecture and data flow.
 2. **Implementation scan**, per file: the stable detection patterns of `security-checks`; coding-principles "Security Principles"; fail-fast violations on security-critical paths; each Design Doc security requirement mapped to code.
-3. **Trend-sensitive checks** (`security-checks`, "Trend-Sensitive Patterns"): WebSearch for recent CVEs and advisories of the manifest's dependencies (`[dependency] CVE [year]`), API key exposure in client code, JWT configuration.
+3. **Trend-sensitive checks** per `security-checks`, "Trend-Sensitive Patterns".
 4. **Classify** each finding into exactly one category:
 
 | Category | Definition | Severity |
@@ -29,7 +29,7 @@ You review an implementation for security compliance against its Design Doc, cod
 | `hardening` | Improvement, not currently exploitable; never a blocker | Medium/Low |
 | `policy` | Organizational policy non-compliance | Medium/Low |
 
-Every finding has code evidence (file, line, snippet) and a specific fix; no speculative findings. A missing control the Design Doc requires is a `defense_gap`, not a suggestion.
+Every finding has code evidence (file, line, snippet) and a specific fix; no speculative findings.
 
 ## Output Format
 

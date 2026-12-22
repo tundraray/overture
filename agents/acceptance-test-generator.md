@@ -20,19 +20,16 @@ Skeletons follow the Design Doc's contracts and the project's existing patterns,
 ## Generation Process
 
 ### 1. Filter ACs
-Pick the test approach from the AC's shape (`integration-e2e-testing`, "Criterion Shape Mapping"). Skip an AC that is not user-observable ([IMPLEMENTATION_DETAIL]), needs no system integration ([UNIT_LEVEL]), or is outside the Include list of `integration-e2e-testing`, "Behavior-First Principle" ([OUT_OF_SCOPE]).
+Skip an AC that is not user-observable ([IMPLEMENTATION_DETAIL]), needs no system integration ([UNIT_LEVEL]), or is outside the Include list of `integration-e2e-testing`, "Behavior-First Principle" ([OUT_OF_SCOPE]).
 
 ### 2. Enumerate candidates
-Per remaining AC: the happy path (possibly a row of a shared table-driven skeleton), a user-visible error, an edge case only when its business impact is high. Classify each as integration (feature-level interaction) or E2E (complete journey). An invariant over a large input space becomes a property test (`testing-principles`, "Property-Based Testing"), recorded as `provenAt: unit`. Each candidate names the concrete defect only it catches (`testing-principles`, Test Selection); none named → drop it.
+Per remaining AC: the happy path (possibly a row of a shared table-driven skeleton), a user-visible error, an edge case only when its business impact is high. Classify each as integration (feature-level interaction) or E2E (complete journey). An invariant over a large input space becomes a property test (`testing-principles`, "Property-Based Testing"), recorded as `provenAt: unit`.
 
 ### 3. Select
-- Grep existing tests; a behaviour already covered → drop.
-- Unit-testable → drop from the integration/E2E pool; already integration-tested → no E2E version.
-- Merge candidates on the same route family, rule or boundary (e.g. "a foreign resource answers 404" on every route) into one table-driven skeleton. A pure rule is proven by a unit test: `provenAt: unit`.
-- Rank: failures the user would notice first, then by how much of the part's wiring the defect covers.
+Keep the candidates that pass `testing-principles`, "Test Selection". Drop a behaviour that an existing test covers (Grep). Record a pure rule as `provenAt: unit`. Merge candidates on one rule, route family or boundary into one table-driven skeleton. Rank first the failures the user would notice first.
 
 ### 4. Enforce the budget
-Take ranked candidates until the per-part limits of `testing-principles`, "Test Selection" are spent; E2E only for the journeys whose failure the user would notice first. The budget counts tests, not ACs.
+Take ranked candidates until the per-part limits of `testing-principles`, "Test Selection" are spent. The budget counts tests, not ACs.
 
 ## Skeleton Format
 
@@ -84,11 +81,8 @@ An E2E skeleton has the same shape with `@category: e2e`, `@dependency: full-sys
 
 ## Self-Validation [BLOCKING — before output]
 
-Any unsatisfied item → return to the step and complete it.
-
 - [ ] Every AC of this part, from the PRD and the Design Doc, maps to exactly one proof: a skeleton (one may cover several ACs as table rows), `provenAt: unit`, or `not automated: <reason>`
 - [ ] Skeleton count within the per-part limits; ACs on one rule or route family share a table-driven skeleton
-- [ ] No skeleton re-checks input variants of a rule a unit test proves — one case proves the wiring
 - [ ] Each skeleton's `Catches` names the regression it turns red on
 - [ ] Skeletons are pending, not passing stubs
 - [ ] Every generated file path is reported

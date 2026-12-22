@@ -21,8 +21,7 @@ description: This skill provides backend testing rules on the project's test run
 
 ### Test Types and Scope
 
-1. **Unit**: mock DB, external APIs and message queues at the boundary; internal validators, formatters and mappers run real
-2. **Integration**: a real test database of the engine production runs, real HTTP through Supertest; mock only third-party services
+**Integration**: a real test database of the engine production runs, real HTTP through Supertest; mock only third-party services
 
 ## Test Implementation Conventions
 
@@ -32,4 +31,4 @@ Follow the project's existing layout. When none exists: tests next to the module
 
 - Run migrations before the suite; clean data between tests (truncate or transaction rollback)
 - Each test seeds only the minimum it verifies and never depends on another test's data; unique identifiers prevent collisions in parallel runs
-- **Transaction rollback** must run on the connection the code under test uses: `BEGIN` through a pooled `dataSource.query` isolates nothing. Hand the code the transaction's own manager (a `QueryRunner`'s `manager`, rolled back and released in `afterEach`), or truncate instead
+- **Transaction rollback** isolates a test only when the code under test runs on the same connection. Otherwise truncate

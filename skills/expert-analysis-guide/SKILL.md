@@ -51,7 +51,7 @@ expertAnalysisSynthesis:
       perspectives: { "Performance": "...", "Security": "..." }
 ```
 
-The synthesis goes into every part's technical-designer prompt as `Expert Analysis Results`; each unresolved trade-off needs an explicit design decision.
+Each unresolved trade-off needs an explicit design decision.
 
 ## Aspect Selection Heuristics
 

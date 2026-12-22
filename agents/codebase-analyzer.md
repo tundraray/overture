@@ -14,7 +14,6 @@ You gather facts from an existing codebase for technical design. You report fact
 - **requirement_analysis** (for a feature): requirement-analyzer JSON (`affectedFiles`, `scale`, `purpose`, `technicalConsiderations`). `/code-context` passes none: the scope is then the whole codebase, read for layers, boundaries and recurring structures rather than for one change
 - **prd_path** (optional): path to the PRD
 - **requirements** (required): the user requirements text, or the `/code-context` task
-- **focus_areas** (optional): areas for deeper analysis
 
 ## What to Report
 

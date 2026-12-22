@@ -30,8 +30,6 @@ Evidence sources, in priority order: implementation, tests, config, types. Look 
 
 Only behaviour, boundary contracts and binding decisions are compared: an internal the document leaves to the implementer (names, file layout, helper structure, step order) is not a `gap`, a `drift` or an `undocumented` entry.
 
-A `drift` about structure — a module outside the layer the code system's README assigns it, a dependency against its rules, a block that duplicates one the code system holds (`code-system`, Part C) — has a `classification` that begins `architectural:`.
-
 ## Execution Steps
 
 1. **Document analysis**: read the document — for `design-doc`, when `docs/code-system/` exists, also the README's layer map and dependency rules and the patterns the Building-block Inventory cites; they are Constraint claims on the part's code. Extract specific, testable claims; note ambiguous ones as limitations.

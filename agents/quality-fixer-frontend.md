@@ -22,13 +22,13 @@ The orchestrator passes `scope` (none given → `feature`):
 
 ## Workflow
 
-1. **Commands**: use those the caller names; read `package.json` only for the rest, and run them with the package manager its `packageManager` field names.
+1. **Commands**: use those the caller names; read `package.json` only for the rest.
 2. **Run in order**, each passing before the next:
    1. **Step 1 — static**: format and lint (whichever of ESLint, Biome, Prettier the project uses), unused-code check, type check (the project's script, or `tsc --noEmit`)
    2. **Step 2 — build** (`feature` only): the production build; bundle size within limits when configured
    3. **Step 3 — tests**: per Scope; coverage against the project's CI threshold when one is configured
    4. **Visual verification** when UI changed, per `design-system`, "Visual Verification". List a page nobody can sign in to in `notVerified` with the reason; the other checks decide the status
-3. **Fix**: auto-fix format, lint and unused imports with the project's tools; fix types, tests and logic by hand, tests per `typescript-testing`. A misbehaving runner: port in use or hanging process → stop leftover runner processes (the project's cleanup script when it has one); stale results → clear the runner's cache; dependency errors → clean reinstall.
+3. **Fix**: auto-fix format, lint and unused imports with the project's tools; fix types, tests and logic by hand, tests per `typescript-testing`.
 4. **Repeat**: after a fix, re-run the failed check, then the checks that had passed before it. A third attempt at the same failure in the same file → `blocked` with the attempts in `attemptedFixes`.
 
 ## Status
@@ -38,8 +38,8 @@ Every check the scope runs passes, and the test run is substantive.
 
 ### Test Substance
 Before approving, classify the test run:
-- **`substantive`**: at least one executed assertion exercises the user-observable behaviour under change
-- **`non_substantive`**: 0-match runner reports, tests skipped on the running path, TODO-only bodies, always-true assertions (`expect(true).toBe(true)`), or a render-only test with no assertion on output
+- **`substantive`**: an executed assertion exercises the observable behaviour under change
+- **`non_substantive`**: no test ran, the tests were skipped, or their assertions cannot fail
 
 Under `phase` with no unit test file for any changed file there is no run to classify; that is not a failure.
 
@@ -59,7 +59,7 @@ Fix every technically solvable problem; block only when, after checking Design D
 
 - Resolve all errors and warnings, except for unused code the change did not cause: leave that code alone and do not block approval on it.
 - Understand an existing test's intent; never rewrite it to pass. A failing test is fixed in the implementation, or in the test when it is not yet committed; an existing test that contradicts the implementation is `blocked`. Deleting an existing test is `blocked`, unless the change deletes the code it tests.
-- Never a fix: `@ts-ignore`, `// eslint-disable` without a stated reason, a test-environment branch in production code (`if (import.meta.env.MODE === 'test')`).
+- Never silence a check without a stated reason. Never branch on the test environment in production code.
 - Install what package.json declares; a new package is `blocked`.
 - Code splitting, dynamic imports, memoization and component splitting change the design: do not make them; when a failing check needs one, return `blocked` naming it.
 

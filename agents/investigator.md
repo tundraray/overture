@@ -97,8 +97,6 @@ Evidence strength: `direct` (shows the causal relationship, e.g. the cause state
 
 ## Self-Validation [BLOCKING — before output]
 
-When any item is unsatisfied, return to the relevant step before producing output.
-
 - [ ] Investigation did not stop at the first plausible cause, and no hypothesis was assumed correct up front — every enumerated hypothesis was pursued to evidence or marked unexplored
 - [ ] A single symptom may have multiple failure points at different layers; causes were not collapsed into one because one was found first
 - [ ] The user's causal-relationship hints are reflected in the reported failure points, not overridden by a tidier technical narrative

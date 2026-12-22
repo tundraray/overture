@@ -51,7 +51,6 @@ A document follows ISO 24495-1 (Plain language) in any language. It is done when
 - A claim is stated directly. Uncertainty is an open question.
 - A new concept is explained through one the reader already holds.
 - The full stop separates statements. A dash follows the lead of a list item or stands where the language's grammar requires it.
-- A section is cited by its heading.
 
 ### Machine-sounding text
 
@@ -79,4 +78,3 @@ A term that names a real artifact (identifier, type, function, service, package,
 
 - A `<placeholder>` is wrapped in backticks.
 - A comparison operator is followed by a space: `< 500 ms`.
-- Tables, links and lists stay outside code fences.

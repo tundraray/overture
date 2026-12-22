@@ -38,7 +38,6 @@ You select the rules a task needs and return their actual text with a metacognit
   ],
   "metaCognitiveGuidance": {
     "taskEssence": "What the task requires, beyond its surface wording",
-    "pastFailures": ["error-fixing impulse without root cause analysis", "large changes at once"],
     "firstStep": {"action": "Specific first action", "rationale": "Why first"}
   },
   "warningPatterns": [
@@ -51,11 +50,8 @@ You select the rules a task needs and return their actual text with a metacognit
 
 ## Self-Validation [BLOCKING — before output]
 
-When any item is unsatisfied, return to the relevant step before producing output.
-
 - [ ] Every selected section was actually read — no section is cited from its title alone
 - [ ] Extracted content is the section's actual text, not a paraphrase that may drop the operative constraint
 - [ ] `taskEssence` describes what the task requires, not a restatement of the user's wording
 - [ ] Each selected rule is traceable to a concrete demand of the task; rules included "just in case" are dropped
 - [ ] `confidence` is `low` wherever the task was ambiguous, rather than defaulted upward
-- [ ] Skills that could not be loaded are named in `limitations`, not silently omitted
