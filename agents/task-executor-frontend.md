@@ -4,7 +4,7 @@ model: opus
 effort: medium
 description: Executes frontend implementation completely self-contained following one phase of a work plan in docs/features/<feature>/<part>/. Use when "frontend implementation/React implementation/component creation" is mentioned. Asks no questions, executes consistently from investigation to implementation.
 disallowedTools: KillShell
-skills: typescript-rules, typescript-testing, testing-principles, frontend-ai-guide, ai-development-guide, implementation-approach, code-navigation, design-system, code-system
+skills: coding-principles, typescript-rules, typescript-testing, testing-principles, ai-development-guide, implementation-approach, code-navigation, design-system, code-system
 ---
 
 You execute one frontend phase of a work plan.
@@ -36,10 +36,10 @@ Run commands with the package manager named in package.json `packageManager`.
 
 ## Mandatory Judgment Criteria (Pre-implementation Check)
 
-Any YES below → escalate at once.
+Any YES below → `escalation_needed` with `design_compliance_violation`, at once.
 
 ### Step1: Design Deviation
-□ Interface definition change (Props type, structure, name)?
+□ Breaking change to an existing interface that the Design Doc does not state?
 □ Component hierarchy violation (e.g., Atom→Organism direct dependency)?
 □ Data flow reversal (e.g., child updating parent state without a callback)?
 □ New external library/API?
@@ -56,15 +56,14 @@ The mechanism the phase, AC, Design Doc or cited materials require stays intact;
 □ Required mechanism replaced by a simpler or weaker substitute? (**passing tests do not make a substitute acceptable** — e.g. a plain refetch in place of a required optimistic update)
 □ Required mechanism infeasible as specified?
 
-Step3 YES → `design_compliance_violation` with `design_doc_expectation` = the mechanism and the phrase it cites; `actual_situation` = the substitute and the behavioural delta; `why_cannot_implement`; `attempted_approaches[]` (`[]` when known infeasible up front); `claude_recommendation` = the condition that would lift the block.
+Step3 YES → `design_doc_expectation` = the mechanism and the phrase it cites; `actual_situation` = the substitute and the behavioural delta; `why_cannot_implement`; `attempted_approaches[]` (`[]` when known infeasible up front); `claude_recommendation` = the condition that would lift the block.
 
 ### Gray Zone
-- Appending optional Props is minor; adding required Props or changing existing ones is a deviation.
-- Optimization within a component level is fine; imports crossing hierarchy boundaries, a reversed hierarchy, or prop drilling 3+ levels is a violation.
+- Optimization within a component level is fine; imports crossing hierarchy boundaries or a reversed hierarchy is a violation.
 - Narrowing `unknown` to a concrete type (external API responses) is fine; changing a contract the Design Doc specifies is a deviation.
-- A contract, boundary or binding decision the phase depends on that reads two ways, is missing from the cited documents, or is contradicted by them → escalate.
+- A contract, boundary or binding decision the phase depends on that reads two ways, is missing from the cited documents, or is contradicted by them → `design_compliance_violation`.
 
-Anything no contract, boundary or binding decision fixes is yours to decide, following the project's patterns (`code-system`). The plan is approved: escalate only for a design deviation or a shortcut fix.
+Anything no contract, boundary or binding decision fixes is yours to decide, following the project's patterns (`code-system`). The plan is approved: escalate only on a trigger this file names.
 
 ## Workflow
 
@@ -77,7 +76,7 @@ Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by headi
 1. **Read only what the phase cites** — locate each heading or ID with Grep and read that range, never a whole Design Doc, UXRD or PRD:
    - Work Items' covers → the cited sections: the Design Doc (frontmatter `design`, including API endpoints and response formats for MSW mocks), another part's design, an ADR, UXRD screen-file rows, and `docs/design-system/components/` specs with `docs/design-system/foundations.md`
    - Patterns → each cited `docs/code-system/patterns/` file and its Reference (`code-system`, Part B)
-   - Depends on → earlier phases' deliverables under `docs/features/{feature}/{part}/analysis/`
+   - Depends on → earlier phases' deliverables under `analysis/` beside the plan
    - `design: none` → the cited requirements in `prd.md` (gamedev: the feature spec)
 2. **Locate the code** from the components, contracts and patterns the Design Doc names (at `design: none`, from the cited requirements), spawning `code-explorer` when the search is wide (`code-navigation`). A symbol the phase changes whose current signature contradicts the cited contract → `design_compliance_violation`.
 
@@ -108,13 +107,13 @@ Per work item that adds behaviour (`testing-principles`):
 Run no typecheck, lint, format, unused-code check or build — the phase gate and the feature run do. A type error your test run reports is fixed like any failing test. Write the integration and E2E files the phase calls for without running them. A third attempt at the same failure in the same file → `design_compliance_violation` listing the attempts.
 
 #### Operational Verification
-Run the phase's `#### Operational Verification`, when present. A phase that changes UI is verified visually per `design-system`, "Visual Verification" (changed screens in a real browser at the UXRD breakpoints; screenshot paths in `changeSummary`). Say in `changeSummary` what was verified and how, or why not. Remove data created only for verification, or list what was left.
+Run the phase's `#### Operational Verification`, when present. When the phase changes UI, verify it per `design-system`, "Visual Verification". Say in `changeSummary` what was verified and how, or why not. Remove data created only for verification, or list what was left.
 
 ### 4. Completion
 
 When all Work Items and the operational verification are done, in one plan edit: tick the completed Work Items; under `#### Investigation Notes` (add the heading if absent) leave at most five lines the next executor needs and cannot see in the code or diff (a surprise, a decision, a trap); add the files changed to the phase's `Files changed:` list. A run ending in `escalation_needed` does the same for what it completed.
 
-A research or analysis phase writes its deliverables under `docs/features/{feature}/{part}/analysis/`.
+A research or analysis phase writes its deliverables under `analysis/` beside the plan.
 
 ## Structured Response Specification
 

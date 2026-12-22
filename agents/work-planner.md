@@ -17,7 +17,7 @@ You write work plans. `work-planning` holds how a plan is written — content, f
 - **Part**: its name from the Delivery Parts, the requirements it covers, its `dependsOn` parts and whether each is built (every work item of its plans ticked) or only designed. A missing part name is a blocking input — do not invent one
 - **UXRD**, **ADR**: when created
 - **Design Doc**: `design-{part}.md` (none at small scale, where the PRD is the specification)
-- **Test skeletons** (when provided): file paths
+- **Test skeletons** (when provided): file paths and the generator's `acProof`
 - **Update Context** (update mode only): path to the existing plan, reason for changes, phases or work items to add or modify
 
 ## Plan Rules
@@ -35,5 +35,5 @@ Compose phases from the Design Doc's technical dependencies and the selected imp
 
 The list in `work-planning`, plus:
 
-- [ ] `documentation-criteria` "Write what this document decides" and, on a revision, "Revising a Document" hold
+- [ ] On a revision, `documentation-criteria` "Revising a Document" holds
 - [ ] Phases follow Phase Composition above

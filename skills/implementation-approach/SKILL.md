@@ -1,6 +1,6 @@
 ---
 name: implementation-approach
-description: This skill provides implementation strategy selection framework (vertical, horizontal, hybrid), verification levels, and integration point definitions. Automatically loaded when planning implementation strategy, selecting development approach, defining verification criteria, or when "vertical slice", "horizontal slice", "verification level", or "implementation strategy" are mentioned.
+description: This skill provides implementation strategy selection framework (vertical, horizontal, hybrid) and verification levels. Automatically loaded when planning implementation strategy, selecting development approach, defining verification criteria, or when "vertical slice", "horizontal slice", "verification level", or "implementation strategy" are mentioned.
 ---
 
 # Implementation Strategy Selection Framework
@@ -23,8 +23,4 @@ Each phase's completion is verified at the highest level that applies (L1 > L2 >
 
 - **L1: Functional Operation Verification** — works as an end-user feature (e.g. search runs)
 - **L2: Test Operation Verification** — the unit tests proving the phase's obligations pass (those files, not the suite)
-- **L3: Build Success Verification** — the phase gate's static checks pass (run by quality-fixer, not the executor)
-
-## Integration Point Definitions
-
-The integration point is reached when: the feature switches from old to new (strangler); users can use the feature (vertical); all layers are ready and E2E tests pass (horizontal); each phase's own goal is met (hybrid).
+- **L3: Static Verification** — the phase gate's static checks pass (run by quality-fixer, not the executor)

@@ -9,7 +9,7 @@ description: This skill provides technical decision criteria, anti-pattern detec
 
 Stop and reconsider the design on any of these:
 
-1. Similar code written a third time (Rule of Three)
+1. The same logic written a second time
 2. Several responsibilities in one file, or the same content defined in several files
 3. A change made without checking its dependencies
 4. Code disabled with comments
@@ -26,9 +26,9 @@ Stop and reconsider the design on any of these:
 
 **Design review triggers**: a 3rd error handler in one feature; several or nested error-handling blocks in one function; a handler that returns a default without logging.
 
-## Rule of Three - Criteria for Code Duplication
+## Code Duplication
 
-1st occurrence: inline. 2nd: note it. 3rd: extract. Extract business logic, algorithms, validation rules and code likely to change together; leave accidental matches, code likely to diverge, and simple test helpers. Extract an abstraction only after the 3rd concrete use (YAGNI).
+On the second occurrence of the same logic, reuse or extract it when both places change for the same reason. Leave code that only looks alike.
 
 ## Common Failure Patterns and Avoidance Methods
 
@@ -38,7 +38,7 @@ Stop and reconsider the design on any of these:
 4. **Ignoring technical uncertainty**: an unverified behaviour ("the docs say it works") is an assumption — prove it with minimal verification code before building on it
 
 ### Pattern 5: Insufficient Existing Code Investigation
-**Avoidance**: before implementing, search for similar functionality by domain, responsibility and configuration pattern. Found → reuse or extend it, even when imperfect; reuse that needs a contract change → escalate as `design_compliance_violation`; none → implement following the existing design. At design time these decisions go into the Design Doc's Key Decisions.
+**Avoidance**: before implementing, search for similar functionality by domain, responsibility and configuration pattern. Found → reuse or extend it, even when imperfect; reuse that needs a contract change → escalate as `design_compliance_violation`; none → implement following the existing design.
 
 ## Debugging Techniques
 
@@ -63,4 +63,4 @@ A comment says in one short line what the code does. Reasons, history and docume
 Work in the folder you were given. When your work ends, stop every process you started and remove every temporary file or copy you made that your response does not name.
 
 ### Unused and Broken Code
-Within the code the phase changes, code this work leaves unused is deleted, and code that does not work is fixed or replaced rather than patched around. Unused or broken code outside it is reported, not touched.
+Within the code the phase changes, code this work leaves unused is deleted, and code that does not work is fixed or replaced rather than patched around. Unused code and unrelated defects outside it are reported, not touched.

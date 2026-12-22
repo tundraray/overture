@@ -11,7 +11,7 @@ Design Doc path: $ARGUMENTS
 ## Steps
 
 1. **Design Doc**: `ls $ARGUMENTS || ls docs/features/*/design-*.md docs/mechanics/*/design-*.md 2>/dev/null | grep -v template | tail -1`
-2. **acceptance-test-generator**: `prompt: "Generate test skeletons from Design Doc at [path]"` → `generatedFiles`
+2. **acceptance-test-generator**: `prompt: "Generate test skeletons for part [part, from the design-{part}.md name]. Design Doc: [path]. PRD: [path, if any]"` → `generatedFiles`
 3. **task-executor** in Fix Mode, no plan phase (skeleton cases are hollow tests): `prompt: "incompleteImplementations: [one {type: hollow_test, location: <skeleton file>, description: 'implement every test case in this skeleton; skip a case an existing test already catches (testing-principles, Test Selection) and say so'} per generatedFiles path]. Design Doc: [path]."` → `status`, `changeSummary` (`testsAdded` may be empty: the skeleton files already exist)
 4. **integration-test-reviewer**: `prompt: "testFiles: [generatedFiles]. designDoc: [path]"`
    - `approved` → step 5

@@ -66,7 +66,7 @@ ADR, Design Doc and Work Plan definitions: `references/authoring-rules.md`, "Doc
 | Depth | When | Sections |
 |-------|------|----------|
 | `full` | Large scale | Every template section that has something to say |
-| `lite` | Medium and small scale | Snapshot, Background, Users and Use Cases, Functional Requirements with MoSCoW and acceptance criteria, Non-Functional Requirements, Delivery Parts, Success Criteria and Constraints and Risks when the feature has any, Undetermined Items while any remain |
+| `lite` | Medium and small scale | Snapshot, Background, Users and Use Cases, Functional Requirements with MoSCoW and acceptance criteria, Non-Functional Requirements, Delivery Parts, Success Criteria and Constraints and Risks when the feature has any, Open Questions while any remain |
 
 In a lite PRD every requirement still carries an acceptance criterion and a MoSCoW priority, and every Must Have belongs to a part. An existing PRD is updated rather than duplicated, at the depth it already has.
 
@@ -147,7 +147,7 @@ The feature folder is `docs/features/{feature}/`. A UXRD with several screens al
 
 A **part** is one independently designable slice of a feature, named in short kebab-case (`core`, `api`, `checkout-ui`, `migration`); every feature has at least one. `design-{part}.md` states what to build; the directory `{part}/` holds the plans that build it.
 
-Parts are settled in the product phase, before any design: `requirement-analyzer` proposes `parts[]`, `prd-creator` refines it into the PRD's "Delivery Parts" section — the authoritative record — and the user confirms it at PRD approval. Small scale has one part; medium rarely more than two. The confirmed Delivery Parts section is the **parts list** and the only source of part names: a designer does not invent one, and a plan's `part:` frontmatter names one from it.
+Parts are settled in the product phase, before any design: `requirement-analyzer` proposes `parts[]`, `prd-creator` refines it into the PRD's "Delivery Parts" section — the authoritative record — and the user confirms it at PRD approval. Small scale has one part; medium rarely more than two. The confirmed Delivery Parts section is the **parts list** and the only source of part names: a designer does not invent one, and a plan's `part:` frontmatter names one from it. When a feature has no parts list, the caller names one part.
 
 A part record carries:
 
@@ -172,9 +172,10 @@ Keep **one part** — the common case — when the requirements share one layer 
 #### Rules
 
 - **Every Must Have requirement belongs to exactly one part.** Should Have and Could Have requirements belong to a part or are explicitly deferred.
-- **Dependencies are acyclic, and design order is dependency order.** A part is designed only after every part in its `dependsOn` has an approved design.
+- **Dependencies are acyclic, and design order is dependency order.** A part is designed only after every part in its `dependsOn` is built.
 - **PRD and UXRD sit at feature level**; a UI part reads the screen files it builds.
-- **Changing the parts list is a PRD change** (`prd-creator`, `update` mode, back to the PRD approval stop). Designs of untouched parts stay approved; an implemented part is frozen — altering it is a new feature.
+- **Changing the parts list restarts from `requirement-analyzer`** and returns to the PRD approval stop. Designs of untouched parts stay approved.
+- **A built part changes through a new plan in its folder.**
 
 ### Plans within a part
 
@@ -199,8 +200,6 @@ The frontmatter is the single source of truth for plan sequencing: the part has 
 
 PRDs `docs/features/*/prd.md` (parts list: its "Delivery Parts" section); UXRDs `docs/features/*/uxrd*.md`; Design Docs `docs/features/*/design-*.md`; work plans `docs/features/*/*/*.md` (one part: `docs/features/{feature}/{part}/*.md`); ADRs `docs/adr/ADR-*.md`; component specs `docs/design-system/components/*.md`; pattern specs `docs/code-system/patterns/*.md`.
 
-A design's layer is not in its filename: read the document (React/component/UI versus API/data/infrastructure signals) or take it from a layer-defined part name.
-
 ### Small scale
 
 Small scale produces a lite PRD and a simplified work plan, and no Design Doc. The plan's `design:` frontmatter is `none` with the note `small scale — the PRD is the specification`; `work-planner`'s rule that a plan needs an approved design is exempted at this scale only, and the plan's work items cite PRD requirements.
@@ -210,5 +209,6 @@ Small scale produces a lite PRD and a simplified work plan, and no Design Doc. T
 | Document | Required Diagrams |
 |----------|------------------|
 | PRD | Part dependency diagram (three or more parts, either depth) |
+| UXRD | A wireframe and a user flow per screen |
 | ADR | Option comparison diagram (when needed) |
-| Design Doc | The C1–C4 levels the change touches, at least one; a sequence diagram per AC that crosses a container boundary or has a failure path that changes state |
+| Design Doc | The C1–C4 levels the change touches, at least one; each AC that crosses a container boundary, or has a failure path that changes state, is shown in a sequence diagram |

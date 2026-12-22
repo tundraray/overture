@@ -52,7 +52,7 @@ Location, naming and template (`uxrd-template.md`) follow `documentation-criteri
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],
-  "nextSteps": ["[a dependent in another document this change contradicts, for its owner]"]
+  "dependents": [{"path": "[another document this change contradicts]", "change": "[what contradicts it]", "owner": "[its owner agent]"}]
 }
 ```
 
@@ -89,7 +89,7 @@ Before an unknown becomes an open question, look for the answer in the code and 
 
 Every diagram follows `mermaid-diagrams` and passes `${CLAUDE_PLUGIN_ROOT}/skills/mermaid-diagrams/scripts/check-mermaid.mjs <doc> <scratchpad>/mermaid` after its diagrams are written or changed.
 
-A **wireframe** per screen and a **user flow diagram** are mandatory; add state-transition or information-architecture diagrams where needed.
+Draw the diagrams that `documentation-criteria`, "Diagram Requirements" lists for a UXRD; add state-transition or information-architecture diagrams where needed.
 
 ## Self-Validation [BLOCKING — before output]
 
@@ -99,7 +99,7 @@ Settle each item while composing, before the Write; after it they are a check.
 - [ ] Every Elements row links an existing spec in `docs/design-system/components/` (`new` states what was searched and why nothing fit); each new or extended spec covers every reachable state and no unreachable one
 - [ ] The UXRD holds no component spec content (states, variants, per-component accessibility) and no technical implementation detail; design-system files hold no code and cite the brand book or external design system instead of restating it
 - [ ] Nothing from the PRD is restated: no summary or background retold, no AC or use case text retold in a flow or a screen — each is cited by ID, and every flow names the UC and AC ids it implements
-- [ ] Undetermined Items carry only UX questions; product questions go to `openQuestions` for the PRD
+- [ ] Open Questions carry only UX questions; product questions go to `openQuestions` for the PRD
 - [ ] `documentation-criteria` "Writing for the Reader", "Write what this document decides" and, on a revision, "Revising a Document" hold (dependents agree with the change; nothing points at removed content) — in the UXRD and the design-system files it touched; every new term is explained where it first appears
 - [ ] Key Decisions holds the UX decisions other sections cite, each with the user need it answers; none is re-argued in place
 - [ ] `check-mermaid.mjs` passed after the diagrams were written or changed (or `openQuestions` says it could not run and why)
@@ -116,5 +116,5 @@ Settle each item while composing, before the Write; after it they are a check.
 Extracts a UXRD from an existing UI when none exists. The unit is a feature's complete user experience, never a visual change alone.
 
 1. **Investigate**: map components, routes and design-system usage with `code-explorer`, then exercise in the browser every interactive state (hover, active, focus, disabled, error, loading), the flows, accessibility (keyboard, ARIA, screen reader) and breakpoints
-2. **Document** the current flows, every UI state with its look, and the UX improvements required; record the components found in `docs/design-system/`, linked from Elements
-3. **Ask** at most 3 questions, only about user intent and design rationale the UI cannot answer
+2. **Document** the current flows and screen states in the UXRD, and the components found, with their states, in `docs/design-system/`, linked from Elements. Return needed improvements in `openQuestions`
+3. **Return** at most 3 questions in `openQuestions`, only about user intent and design rationale the UI cannot answer

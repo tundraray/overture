@@ -24,7 +24,7 @@ ls docs/code-system/README.md 2>/dev/null                     # code system, if 
 
 ## Step 3: Verdict
 
-Pass at 70%+ for a prototype, 90%+ for production; critical items (security and the like) are required at any rate. Below the bar:
+Pass at 70%+ for a prototype, 90%+ for production; critical items (security and the like) are required at any rate. Below the bar, or when security-reviewer returns `needs_revision`:
 ```
 Validation Result: [X]% compliance
 Unfulfilled items: [list]
@@ -34,7 +34,7 @@ Execute fixes? (y/n)
 ## Step 4: Fix (on `y`)
 
 1. **rule-advisor**: the essence of the fix (symptom vs root cause)
-2. **task-executor-frontend** in Fix Mode, no plan phase: `prompt: "Design Doc: [path]. requiredFixes: [code-reviewer's unfulfilledItems and qualityIssues, as returned]"` — `candidatePatterns` stay out
+2. **task-executor-frontend** in Fix Mode, no plan phase: `prompt: "Design Doc: [path]. requiredFixes: [code-reviewer's unfulfilledItems and qualityIssues, and security-reviewer's confirmed_risk and defense_gap findings, as returned]"` — `candidatePatterns` stay out
 3. **quality-fixer-frontend**: `prompt: "scope: phase. changedFiles: [files the fix changed]"`
 4. **code-reviewer** again
 

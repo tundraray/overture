@@ -28,13 +28,13 @@ skills:
 
   ai-development-guide:
     skill: "ai-development-guide"
-    tags: [anti-patterns, debugging, fail-fast, technical-decisions, rule-of-three, error-handling]
+    tags: [anti-patterns, debugging, fail-fast, technical-decisions, duplication, error-handling]
     typical-use: "Technical decision criteria, anti-pattern detection, debugging techniques, implementation completeness"
     size: small
     sections:
       - "Technical Anti-patterns (Red Flag Patterns)"
       - "Fail-Fast Fallback Design Principles"
-      - "Rule of Three - Criteria for Code Duplication"
+      - "Code Duplication"
       - "Common Failure Patterns and Avoidance Methods"
       - "Debugging Techniques"
       - "Situations Requiring Technical Decisions"
@@ -92,7 +92,6 @@ skills:
       - "Before Selecting"
       - "Implementation Approach Decision"
       - "Verification Level Definitions"
-      - "Integration Point Definitions"
 
   integration-e2e-testing:
     skill: "integration-e2e-testing"
@@ -133,16 +132,6 @@ skills:
     sections:
       - "Basic Configuration"
 
-  technical-spec:
-    skill: "technical-spec"
-    tags: [architecture, environment-variables, data-flow, quality-check, security]
-    typical-use: "Technical design, environment configuration, quality check execution"
-    size: small
-    sections:
-      - "Basic Technology Stack Policy"
-      - "Environment Variables"
-      - "Build and Testing"
-
   task-analyzer:
     skill: "task-analyzer"
     tags: [task-analysis, skill-selection, scale-estimation, metacognition, tag-matching]
@@ -151,7 +140,6 @@ skills:
     sections:
       - "Skills Index"
       - "Task Analysis Process"
-      - "Output Format"
       - "Metacognitive Question Design"
 
   # Backend-Specific Skills
@@ -181,7 +169,7 @@ skills:
   # Frontend-Specific Skills
   typescript-rules:
     skill: "typescript-rules"
-    tags: [frontend, react, typescript, type-safety, component-design, state-management, props-design, error-handling]
+    tags: [frontend, react, typescript, type-safety, runtime-validation, zod, discriminated-unions, branded-types, component-design, state-management, props-design, error-handling]
     typical-use: "Frontend TypeScript development rules, React function components, Props-driven design, type safety, state management patterns"
     size: small
     sections:
@@ -203,17 +191,6 @@ skills:
       - "Test Quality Criteria"
       - "Mock Type Safety Enforcement"
 
-  frontend-ai-guide:
-    skill: "frontend-ai-guide"
-    tags: [frontend, react, anti-patterns, debugging, component-quality, fail-fast, rule-of-three]
-    typical-use: "Frontend technical decision criteria, React anti-pattern detection, React debugging"
-    size: large
-    sections:
-      - "Technical Anti-patterns (Red Flag Patterns)"
-      - "Fallback Design Principles"
-      - "Debugging Techniques"
-      - "Situations Requiring Technical Decisions"
-
   design-system:
     skill: "design-system"
     tags: [design-system, design-tokens, foundations, components, branding, typography, colors, dark-mode, accessibility, wcag, visual-verification, screenshots]
@@ -224,14 +201,17 @@ skills:
       - "Part A — Designing (ux-designer; gamedev: game-ui-designer)"
       - "Part B — Implementing (frontend designer, executor, quality-fixer)"
 
-  llm-friendly-context:
-    skill: "llm-friendly-context"
-    tags: [prompt-quality, handoff, delegation, ambiguity, output-shape, escalation, subagent-prompts]
-    typical-use: "Writing subagent prompts, agent handoffs, or generated instructions"
-    size: small
+  code-system:
+    skill: "code-system"
+    tags: [code-system, architecture, layers, module-boundaries, patterns, building-blocks, conformance]
+    typical-use: "Designing or extending the project code system, building new code to its patterns, reviewing an implementation for architectural conformance"
+    size: medium
     sections:
-      - "Core Rules"
-      - "Rewrite Patterns"
+      - "Reading the System"
+      - "Style"
+      - "Part A — Designing (technical-designer, technical-designer-frontend)"
+      - "Part B — Implementing (task-executor, task-executor-frontend)"
+      - "Part C — Reviewing (code-reviewer)"
 
   expert-analysis-guide:
     skill: "expert-analysis-guide"
@@ -243,7 +223,6 @@ skills:
       - "Fan-Out Pattern (Parallel Spawning)"
       - "Fan-In Synthesis (Merging Results)"
       - "Aspect Selection Heuristics"
-      - "Skip Conditions"
 
   security-checks:
     skill: "security-checks"
@@ -257,23 +236,12 @@ skills:
 
   skill-optimization:
     skill: "skill-optimization"
-    tags: [skill-quality, optimization, grading, bp-patterns, skill-assessment, prompt-engineering, skill-creation]
+    tags: [skill-quality, optimization, ears, skill-assessment, prompt-engineering, prompt-quality, skill-creation]
     typical-use: "Creating new skills, evaluating skill quality, improving existing skills, skill review"
     size: small
     sections:
-      - "BP Patterns (Best Practice Patterns)"
-      - "Editing Principles"
-      - "Grading System"
+      - "Rules"
       - "Assessment Checklist"
-
-  type-safety-standards:
-    skill: "type-safety-standards"
-    tags: [type-safety, typescript, react, zod, runtime-validation, type-guards, branded-types, discriminated-unions]
-    typical-use: "Ensuring type safety in React components, API boundaries, form handling, and state management"
-    size: small
-    sections:
-      - "Runtime Validation"
-      - "Zod Performance"
 
   workflow-execution:
     skill: "workflow-execution"
@@ -309,7 +277,7 @@ skills:
   workflow-technical:
     skill: "workflow-technical"
     tags: [technical-design, adr, design-doc, fact-gathering, design-sync, test-skeletons]
-    typical-use: "Codebase fact gathering, Design Doc creation, consistency verification, and a conditional ADR, up to Design Doc approval"
+    typical-use: "Codebase fact gathering, Design Doc creation, consistency verification, and a conditional ADR"
     size: medium
     sections:
       - "Domain Independence"

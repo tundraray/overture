@@ -28,7 +28,7 @@ A diagram can be redrawn from memory at a whiteboard in two minutes and still sa
 - **No step codes** (`W1`, `S3`) on edges or in prose. When order matters, the step number sits in the node: `1 · ThreadsController`.
 - **Single flow direction**, the main path straight, side effects off to the side. Declare nodes in main-path order; invisible links (`a ~~~ b`) fix the order when needed.
 - **Sequential calls are a numbered chain**, never a star (it reads as parallel branches).
-- **Shared points make one diagram.** Pictures that share a node are one diagram, vertical when long. Pictures that share nothing stay separate, and so do two independent entry points (an event that writes, a request that reads), each drawn with the shared store.
+- **One question, one diagram.** Pictures that answer the same question are one diagram, within the node budget. Two independent entry points (an event that writes, a request that reads) stay separate, each drawn with the shared store.
 - **Shapes carry meaning only:** box = service or component, cylinder `[( )]` = store, stadium `([ ])` = external system or person, diamond = decision, stadium with `▶` = entry.
 
 ## 4. Palette and frontmatter
@@ -132,12 +132,10 @@ The first two rows break the render; the rest are style.
 | a subgraph with its own `direction` that outside arrows target; `A --> subgraphId` | arrows land on the frame border; attach to a node inside |
 | `fontFamily` / `fontSize` in `themeVariables` | no custom fonts |
 | `sequence: mirrorActors: false` | lifelines look cut off |
-| links in diagrams (`click … href`, `<a href>`, `[x](y)` in labels) | dead in the sandbox or plain text; put a hidden code path under the diagram as a relative Markdown link |
+| links in diagrams (`click … href`, `<a href>`, `[x](y)` in labels) | dead in the sandbox or plain text |
 | tooling or delivery as nodes (`pnpm build`, a migration run, a deploy, a team) | diagrams draw the running system; delivery is in the work plan |
-| UML `classDiagram` for C4; ASCII box art | fails the redraw test / not rendered (a UXRD wireframe sketch is the one ASCII exception) |
+| UML `classDiagram` for C4; ASCII box art | fails the redraw test / not rendered (an ASCII sketch of the interface is the one exception) |
 | C4 type tags in labels (`[Container]`, `[Person]`) | the level is in the title |
-
-`flowchart RL` mirrors a data-flow diagram so a system keeps its side across levels.
 
 ## 8. Render check
 

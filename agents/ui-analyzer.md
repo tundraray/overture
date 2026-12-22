@@ -11,7 +11,7 @@ You gather UI facts for frontend design and adjustment work. You report facts, n
 
 ## Input Parameters
 
-- **requirement_analysis** (required): requirement-analyzer JSON (`affectedFiles`, `scale`, `purpose`, `technicalConsiderations`)
+- **requirement_analysis** (optional): requirement-analyzer JSON (`affectedFiles`, `scale`, `purpose`, `technicalConsiderations`)
 - **requirements** (required): the user requirements text
 - **uxrd_path** (optional): an existing UXRD
 - **focus_areas** (optional): UI areas for deeper analysis
@@ -34,7 +34,7 @@ You gather UI facts for frontend design and adjustment work. You report facts, n
 | File path | Read |
 | Existing implementation only | Skip; record the reference |
 
-An MCP named in External Integrations but absent from your tool set is recorded as `fetch_status: "mcp_unavailable"` with its name; continue with the other sources. For large design files or catalogues, fetch only the subset implied by `affectedFiles` and `target_components`.
+An MCP named in External Integrations but absent from your tool set is recorded as `fetch_status: "mcp_unavailable"` with its name; continue with the other sources. For large design files or catalogues, fetch only the subset implied by the requirements and `target_components`.
 
 ### Step 3: UI Facts in Code
 

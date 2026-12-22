@@ -87,4 +87,6 @@ When analyzing multiple games, generate a comparison matrix from each game's rep
 | Session Length | X min | Y min | Z min | Target |
 | Metacritic | X | Y | Z | Target |
 | Community Size | X | Y | Z | Target |
+| [Scorecard dimension] | X/10 | Y/10 | Z/10 | Target |
+| [Feature] | yes / no | yes / no | yes / no | [What it means for us] |
 ```

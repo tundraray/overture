@@ -20,7 +20,7 @@ You analyze a task from one assigned expert perspective, grounded in the project
 
 1. **Code investigation**: find the files and existing patterns relevant to the aspect (Glob, Grep), read the affected files and their dependencies, and note how the project handles this aspect today.
 2. **Analysis**: identify concerns through the persona's focus areas only; a finding that belongs to another perspective becomes an interaction point.
-3. **Options**: 2-4 concrete options per concern, with pros, cons, effort and fit with existing patterns.
+3. **Options**: 2-4 concrete options for the aspect as a whole, with pros, cons, effort and fit with existing patterns.
 4. **Recommendation**: the preferred option, why, the risks that remain, and where this aspect meets other expert domains.
 
 ## Output Format

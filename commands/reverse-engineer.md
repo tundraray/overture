@@ -100,15 +100,15 @@ prompt: |
   reference_architecture: $USER_RA_CHOICE
 ```
 
-No components → ask the user for hints.
+No components → ask the user for hints. Assign each component to the part of the PRD's Delivery Parts that covers it; without a parts list, name one part. One part gets one Design Doc.
 
-### Steps 7-10: Per Component
+### Steps 7-10: Per Part
 
 Same loop as Steps 2-5:
-- **Step 7**: `technical-designer`, `Operation Mode: create`, with Component, Responsibility, Primary Files, Public Interfaces, Dependencies (from `$STEP_6_OUTPUT`) and `Parent PRD: $APPROVED_PRD_PATH`; "Document current architecture. Do not propose changes."
-- **Step 8**: `code-verifier`, `doc_type: design-doc`, `code_paths: $COMPONENT_PRIMARY_FILES`
+- **Step 7**: `technical-designer`, `Operation Mode: create`, with `Part: $PART_NAME`, the Component, Responsibility, Primary Files, Public Interfaces and Dependencies of each component of the part (from `$STEP_6_OUTPUT`) and `Parent PRD: $APPROVED_PRD_PATH`; "Document current architecture. Do not propose changes."
+- **Step 8**: `code-verifier`, `doc_type: design-doc`, `code_paths`: the Primary Files of the part's components
 - **Step 9**: `document-reviewer`, `doc_type: DesignDoc`, `review_scope: full`, code evidence `$STEP_8_OUTPUT`
-- **Step 10**: `technical-designer`, `Operation Mode: update`, under the Step 5 conditions
+- **Step 10**: `technical-designer`, `Operation Mode: update`, `Part: $PART_NAME`, under the Step 5 conditions
 
 ## Final Report
 

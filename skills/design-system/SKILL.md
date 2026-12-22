@@ -25,7 +25,7 @@ Run before writing the UXRD body.
 
 Decided once per project, in the README: a **brand book** (foundations cite its sections), an **external design system** (link and version; cite its components and tokens), or **defined here**. Cite, never copy values. With mixed sources, the "Covers" column says which source decides what.
 
-When the user gives a mockup or a prototype of the screen, it is a requirement. Record its path in the UXRD or the README, copy it, and return each difference as an open question.
+When the user gives a mockup or a prototype of the screen, it is a requirement. Record its path in the UXRD or the README, follow it, and return each difference as an open question.
 
 ### Direction
 
@@ -84,9 +84,9 @@ After implementing or fixing UI:
 3. Confirm the computed font family and key colors come from the tokens.
 4. Keep a screenshot per screen and width; give the paths in your response.
 
-Use an isolated browser session. When a page needs sign-in, sign in with the project's test account. A screen that cannot be opened is reported with the reason, as not verified.
+Use an isolated browser session. When a page needs sign-in, sign in with the project's test account. A screen that cannot be opened is reported with the reason, as not verified; it does not block.
 
 ### Mismatch or Gap
 
 - **Mismatch with the spec** — fix it as a defect.
-- **Gap in the spec** — the spec does not decide something you need (a state, a size, a breakpoint behaviour): don't invent design. Report it (executor: escalation; quality-fixer: `blocked`); the orchestrator routes it to `ux-designer`.
+- **Gap in the spec** — the spec does not decide something you need (a state, a size, a breakpoint behaviour): don't invent design. Report it (executor: `escalation_needed` with `design_compliance_violation`; quality-fixer: `blocked`); the orchestrator routes it to `ux-designer`.

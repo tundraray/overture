@@ -10,15 +10,9 @@ These rules apply to every PRD, UXRD, Design Doc, and ADR. In gamedev they also 
 
 **Purpose first.** Say why a thing is there before you say what it is. Name the problem it answers and what it buys. Do this in the Snapshot for the document, and in each Key Decision for that decision.
 
-**Order.** Write a short header first: the date and links to the neighbouring documents. Then write the **Snapshot**, then the body. A UXRD screen file has no Snapshot. In an ADR, the Status and Decision sections are the header and the Snapshot. If a decision changes, write a new ADR that supersedes the old one.
+**Order.** Write a short header first: the date and links to the neighbouring documents. Then write the **Snapshot**, then the body. A UXRD screen file has no Snapshot. In an ADR, the Status and Decision sections are the header and the Snapshot.
 
-**Snapshot.** Keep it to one screen at the top. The reader decides from it whether to read on.
-
-1. Open with the **Overview**: a few plain sentences that tell a colleague what this document decides. Do not use code names that the reader has not met.
-2. Say what does not change.
-3. Name the biggest risk.
-4. Say whether questions are open, and link to them.
-5. In a Design Doc and a UXRD, add **Key Decisions**.
+**Snapshot.** Keep it to one screen at the top. The reader decides from it whether to read on. The template lists its items. Open with the **Overview**: a few plain sentences that tell a colleague what this document decides. Do not use code names that the reader has not met.
 
 A Key Decision is one that another part, the UI, or a later change depends on, or one that is costly to reverse. In a Design Doc, give each a `KD-n` heading, the reason, and the options a reviewer would raise. In a UXRD, write them as a table.
 
@@ -79,9 +73,11 @@ A work plan is temporary AI working state. Its frontmatter has `temporary: true`
 An edit is finished when nothing else in the document still says the old thing.
 
 - **Bounds.** Edit only what you were asked to change and the passages that depend on it. Keep every other passage byte-for-byte. Do not reword sound text, and do not run a stylistic pass over the document.
-- **Dependents.** After an edit, find every place in this document that cites or depends on the change, and make it agree. Another document must change only if you removed or renamed an ID it cites, or if its text contradicts the change. Search for the ID to find such a document. Do not edit it. Name it in the response, and the orchestrator sends it to its owner.
+- **Dependents.** After an edit, find every place in this document that cites or depends on the change, and make it agree. Another document must change only if you removed or renamed an ID it cites, or if its text contradicts the change. Search for the ID to find such a document. Do not edit it. Name it in `dependents` in the response, and the orchestrator sends it to its owner.
+- **IDs.** Never renumber or reuse an ID.
+- **After the build.** Update a Design Doc only when its contract or observable behaviour changes.
 - **Cuts.** When you remove or merge content, leave no reference to what you removed. If two passages share words but make different claims, keep both.
-- **Self-check scope.** For a new document, settle every item of your Self-Validation before the Write. After the Write, the items are a check, not an edit pass. If you change sections, numbering, or IDs, check every item again. After a targeted edit, check the items it touched and the dependents.
+- **Self-check scope.** For a new document, settle every item of your Self-Validation before the Write. After the Write, the items are a check, not an edit pass. If you add or remove sections or IDs, check every item again. After a targeted edit, check the items it touched and the dependents.
 
 ## Document Definitions
 
@@ -103,10 +99,10 @@ An edit is finished when nothing else in the document still says the old thing.
 
 **Includes**:
 - **Existing codebase analysis** (required), as the ground the design stands on. Key Decisions show what the design changes or removes. "Does not change" in the Snapshot shows what it leaves alone.
-- Key decisions, each with its reason and the options a reviewer would raise. A breaking change to an existing contract is a decision. A data migration is a decision.
+- Key decisions, each with its reason and the options a reviewer would raise. A change to an existing contract is a decision. A data migration is a decision.
 - Contract definitions: what crosses the part's boundary. Write a change to an existing contract as a `diff` of its declaration.
 - Architecture and runtime flows, as diagrams
-- **Acceptance criteria**: plain sentences, only where the design refines a criterion of the PRD (gamedev: of the feature spec). Do not list a criterion that holds as written.
+- **Acceptance criteria**: Given/When/Then, only where the design refines a criterion of the PRD (gamedev: of the feature spec). Do not list a criterion that holds as written.
 - Scope agreed with the user: what does not change (Snapshot), and the constraints that the PRD or feature spec does not state
 - **Prerequisite ADRs** (including common ADRs)
 

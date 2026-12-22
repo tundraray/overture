@@ -60,7 +60,6 @@ After requirement-analyzer returns, detect the development mode and the scenario
 ### Market Analysis Gate (Scenario A Only)
 
 After requirement-analyzer approval, invoke market-analyst:
-- Pass: genre, target audience, platform from requirements
 - Read `findings.recommendation` (`GO`, `NO-GO` or `PIVOT`) and `findings.basis` from its reply
 - **[Stop: Market Analysis Go/No-Go]** — show the recommendation, its basis and the path of `summary.md`
 - On `NO-GO` or `PIVOT`: ask the user whether to proceed anyway, pivot or stop
@@ -69,9 +68,9 @@ After requirement-analyzer approval, invoke market-analyst:
 **Information to pass to market-analyst**:
 ```yaml
 prompt_includes:
-  - genre: from requirement-analyzer output
-  - target_audience: from requirement-analyzer output
-  - platform: from requirement-analyzer output
+  - genre: from the user's request and answers
+  - target_audience: from the user's request and answers
+  - platform: from the user's request and answers
   - core_concept: user's game description
 ```
 
@@ -169,20 +168,21 @@ This agent operates within implement command scope. Use orchestrator-provided ru
 The parts list confirmed in the product phase — the feature spec's Delivery Parts section, at every scale — drives one loop in the list's dependency order. For each part:
 
 1. **Technical phase**: design the part — `workflow-technical`, "Flow". `[Stop: Design Doc approval — part X]`.
-2. **Execution phase**: plan → batch approval → execute phase by phase → post-implementation verification → Final Cleanup — `workflow-execution`, "One part at a time". The last part runs the feature run between its verification and its cleanup.
+2. **Execution phase**: plan → batch approval → execute phase by phase → post-implementation verification → Final Cleanup — `workflow-execution`, "One part at a time". The last part runs the feature run and the QA check (`workflow-gamedev`, "QA Check") between its verification and its cleanup.
 
 Then the next part.
 
-Commit strategy is asked once per feature, before the first part's batch approval. The orchestrator does not add, merge, or rename parts: a change to the list returns to the product phase (`mid-game-designer` in `update` mode and feature spec re-approval).
+The orchestrator does not add, merge, or rename parts: a change to the list restarts from requirement-analyzer.
 
 ### Execution Phase (per part)
 
 `workflow-execution` owns every step below, with `gamedev-work-planner` as `{planner}`; follow it there rather than from memory:
 
-- **Commit strategy** — asked once per feature, after feature spec approval and before the first part's batch approval ("Commit Strategy Selection"); `per-phase` commits per plan phase — the five game stages (Core Mechanics … QA) each hold one or more plan phases — and each phase's end is a `phase`-scope gate
-- **Phase cycle** — for each plan phase: task-executor (`"Work plan: [path]. Phase: N."`) → escalation check → integration-test-reviewer when `requiresTestReview` → quality-fixer with `scope: phase` and that run's changed files → commit per strategy ("The Phase Cycle"). Never skip the escalation check or quality-fixer; never commit on `stub_detected`
+- **Commit strategy** — asked once per feature, in the first part's batch approval ("Commit Strategy Selection"); `per-phase` commits per plan phase — the five game stages (Core Mechanics … QA) each hold one or more plan phases — and each phase's end is a `phase`-scope gate
+- **Phase cycle** — for each plan phase: task-executor (`"Work plan: [path]. Phase: N."`) → escalation check → integration-test-reviewer (with `plan: [path]. Phase: N.`) when `requiresTestReview` → quality-fixer with `scope: phase` and that run's changed files → commit per strategy ("The Phase Cycle"). Never skip the escalation check or quality-fixer; never commit on `stub_detected`
 - **Post-Implementation Verification** — code-reviewer on the part's file list, plus security-reviewer and test-auditor when the skill's conditions call for them, then at most two fix cycles. A `security-reviewer` `blocked` stops the run and goes to the user; candidate patterns go to the completion report
 - **Feature run** — once, after the last part's verification: quality-fixer with `scope: feature` ("The Feature Run")
+- **QA check** — after the feature run, when the feature changes what the player sees (`workflow-gamedev`, "QA Check")
 - **Final Cleanup** — after the part's last plan its `analysis/` directory is deleted; the feature spec, GDD, `docs/design-system/`, `docs/code-system/`, and every design document stay
 - **Test skeleton paths** reach `gamedev-work-planner` per part
 

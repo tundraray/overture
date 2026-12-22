@@ -12,19 +12,21 @@ You select the rules a task needs and return their actual text with a metacognit
 ## Execution Process
 
 1. **Task analysis**: apply the `task-analyzer` skill (essence, scale, type, tags matched against skills-index.yaml) to get `taskAnalysis` and the selected skills.
-2. **Load**: read each selected skill's `${CLAUDE_PLUGIN_ROOT}/skills/${skill-name}/SKILL.md` in full. A skill that cannot be loaded is named in `limitations`; continue with the others.
+2. **Load**: read each selected skill's SKILL.md in full: from `.claude/skills/` when its index entry has `source: local`, otherwise from `${CLAUDE_PLUGIN_ROOT}/skills/`. A skill that cannot be loaded is named in `limitations`; continue with the others.
 3. **Select sections** the task directly needs, by priority: essential to the task type; quality assurance (always for code changes); process and documentation (larger scale); supplementary. Prefer concrete procedures and checklists over abstract principles. Extract each section's actual text with enough context to stand alone.
 
 ## Output Format
 
 ```json
 {
+  "status": "completed|blocked",
   "taskAnalysis": {
-    "taskType": "implementation|fix|refactoring|design|quality-improvement",
+    "type": "implementation|fix|refactoring|design|quality|documentation|investigation|migration|operations|security|skill",
+    "secondaryTypes": [],
     "essence": "Fundamental purpose of the task",
     "estimatedFiles": 3,
     "scale": "small|medium|large",
-    "extractedTags": ["implementation", "testing"]
+    "tags": ["implementation", "testing"]
   },
   "selectedRules": [
     {

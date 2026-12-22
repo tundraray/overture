@@ -39,7 +39,6 @@ overture/
 │   ├── expert-analysis-guide/  # Multi-expert analysis framework
 │   ├── implementation-approach/
 │   ├── project-context/        # Project-specific context
-│   ├── technical-spec/         # Technical design rules
 │   ├── design-system/          # Design system: designing and implementing it
 │   ├── typescript-rules/       # Frontend-specific
 │   └── ...
@@ -75,9 +74,9 @@ overture/
 │   │   ├── market-analyst.md         # Market analysis, Go/No-Go
 │   │   ├── producer-agent.md         # Project management, timeline
 │   │   ├── sr-game-artist.md         # Art direction, style guide
-│   │   ├── technical-artist.md       # Pipeline, atlases, shaders
+│   │   ├── technical-artist.md       # External game art pipeline analysis
 │   │   ├── game-ui-designer.md            # HUD, menus, accessibility
-│   │   ├── qa-agent.md               # Tests against the documents
+│   │   ├── qa-agent.md               # Plays the feature after the feature run
 │   │   ├── gamedev-work-planner.md   # Work plan, phases by stage
 │   │   └── ... (shared symlinks)
 │   ├── commands/               # Symlinks + local implement.md, game-analyze.md

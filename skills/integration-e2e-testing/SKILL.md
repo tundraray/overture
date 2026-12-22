@@ -16,7 +16,7 @@ description: This skill provides integration and E2E test design principles, tes
 
 A test covers user-observable behaviour verifiable in an isolated CI run.
 
-- **Include**: business logic (calculations, state transitions, data transformations), data integrity and persistence, user-visible functionality, error handling as the user experiences it
+- **Include**: data integrity and persistence, user-visible functionality, error handling as the user experiences it
 - **Exclude**: real external services (verify the contract), performance metrics, implementation details, UI layout (verify information availability)
 
 ## Test Skeleton Specification
@@ -32,7 +32,7 @@ Each test carries:
 // @dependency: none | [component names] | full-system
 ```
 
-Optionally, when verification points need listing: `// Verification items:` followed by one `// - [item]` line each.
+The comments hold no document IDs.
 
 ## Criterion Shape Mapping
 
@@ -53,8 +53,7 @@ Integration: `*.int.test.*` or `*.integration.test.*`; E2E: `*.e2e.test.*`; the 
 
 | Check | Failure Condition |
 |-------|-------------------|
-| Behavior Verification | No assertion for the skeleton's "observable result" |
-| Verification Item Coverage | Listed items not all covered by assertions |
+| Behavior Verification | No assertion for the observable result of the Behavior comment or, when the test has no comments, of the plan's Proof Obligation and the test's named defect |
 | Mock Boundary | Internal components mocked in an integration test |
 
 ### Implementation Quality

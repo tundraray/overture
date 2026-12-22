@@ -49,4 +49,4 @@ Items marked **Deprecate** → task-executor in Fix Mode with `requiredFixes`: o
 
 ## Step 5: Report
 
-The branch; tables of removed, reverted (with reason), deprecated and deferred items (file, category); build and test status; next step: review and merge the branch.
+The branch; tables of removed, not removed (`notRemoved`, with reason), deprecated and deferred items (file, category); build and test status; next step: review and merge the branch.

@@ -43,7 +43,7 @@ Depth sets how far the search goes. The source counts are targets: a game with l
 | **standard** | about 15 | Quick, plus more reviews, developer interviews and making-of pieces, community (Reddit, Discord), player counts and revenue, engine and performance, marketing and launch, update history |
 | **deep** | about 25 | Standard, plus conference talks and postmortems, competitors and "games like" comparisons, strategy and meta guides, sales estimates, accessibility coverage, and the source code when a URL was given |
 
-### STEP 4: Source Code Analysis (if URL provided)
+### STEP 4: Source Code Analysis (when a URL is given and `depth` is `deep`)
 
 Read the repository's README, build files, entry points, and main modules, then write:
 - `docs/game-research/{game-slug}/source-code/architecture.md` — module structure, dependencies, technology stack

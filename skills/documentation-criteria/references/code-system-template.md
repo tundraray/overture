@@ -74,7 +74,7 @@ docs/code-system/
 
 ## Shape
 
-<!-- The parts and their names, the layer each lives in, what each may depend on, where data crosses a boundary. Prose and names; a small ASCII sketch is welcome. -->
+<!-- The parts and their names, the layer each lives in, what each may depend on, where data crosses a boundary. Prose and names. -->
 
 - [Part 1 — e.g. the handler: lives in …, receives …, calls …]
 - [Part 2 — e.g. the service: owns …, never imports …]

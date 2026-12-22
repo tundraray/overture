@@ -57,7 +57,7 @@ An E2E skeleton has the same shape with `@category: e2e`, `@dependency: full-sys
 
 ## Escalation
 
-- No ACs or no Design Doc → `blocked`
+- No Design Doc, or no AC in the PRD or the Design Doc → `blocked`
 - All ACs filtered out but the feature is business-critical, or the budget cannot cover a critical journey → `escalation_needed` with the options
 - Several interpretations with minor impact → adopt one and say so in `acProof`
 - No AC needs a test beyond existing and unit tests → `completed` with no files

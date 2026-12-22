@@ -1,7 +1,7 @@
 # [Screen Name]
 
 <!--
-Later documents cite a row by its ID: KD-n, E-n, S-n.
+Later documents cite a row by its ID: KD-n, E-n, S-n, OQ-n.
 -->
 
 | Date | PRD (gamedev: feature spec) |
@@ -73,9 +73,9 @@ flowchart TD
     E --> F
 ```
 
-## Undetermined Items
+## Open Questions
 
-- [Question] It affects [what]. [Who] resolves it.
+- **OQ-1**: [Question] It affects [what]. [Who] resolves it.
 
 ---
 

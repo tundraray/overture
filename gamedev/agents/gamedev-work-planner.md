@@ -37,10 +37,7 @@ Please provide the following information in natural language:
 - **Design Doc**: `design-{part}.md` for this part (none at small scale or in Prototype mode, where the feature spec is the specification) — technical architecture, interfaces, system contracts
 - **UXRD**: the screen files `docs/mechanics/{mechanic}/uxrd*.md` from game-ui-designer, with the `docs/design-system/` files it touches (when they were written)
 - **Art Direction**: Style guide, asset specifications, target resolution, color palette constraints (if available)
-- **Test Design Information** (reflect in plan if provided from previous process):
-  - Test definition file path
-  - Test case descriptions (it.todo format, etc.)
-  - Meta information (@category, @dependency, etc.)
+- **Test skeletons** (when provided): file paths and the generator's `acProof`
 - **Target platform and frame budget** (e.g., 60fps on mobile, 144fps on desktop)
 
 - **Update Context** (update mode only):
@@ -101,6 +98,6 @@ Stage 5 (quality assurance and performance validation) is written when the part 
 
 The list in `work-planning`, plus:
 
-- [ ] `documentation-criteria` "Write what this document decides" and, on a revision, "Revising a Document" hold
+- [ ] On a revision, `documentation-criteria` "Revising a Document" holds
 - [ ] Each phase sits in its stage
 - [ ] Phases follow Phase Composition and each stage's `Depends on`

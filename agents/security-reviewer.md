@@ -55,7 +55,7 @@ Every finding has code evidence (file, line, snippet) and a specific fix; no spe
 | Status | Condition |
 |--------|-----------|
 | `blocked` | Credentials in code (always, no exceptions), OR a critical `confirmed_risk` |
-| `needs_revision` | Any non-critical `confirmed_risk`, or multiple `defense_gap`s |
+| `needs_revision` | Any non-critical `confirmed_risk`, or any `defense_gap` |
 | `approved_with_notes` | Only `hardening`/`policy` findings |
 | `approved` | No findings — meaning none detected, not guaranteed secure |
 

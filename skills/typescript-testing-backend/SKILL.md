@@ -14,7 +14,7 @@ description: This skill provides backend testing rules on the project's test run
 
 ### Where to concentrate test rigor
 
-- **Services and utils**: most reuse and branching; a gap here is almost always a real finding
+- **Services and utils**: most reuse and branching; cover them first
 - **Guards, interceptors, pipes**: a defect reaches every route that uses them
 - **Controllers**: thin; verify contract shape and error mapping
 - **Repositories**: custom query methods, through integration tests; generated CRUD rarely repays a test
@@ -26,7 +26,7 @@ description: This skill provides backend testing rules on the project's test run
 
 ## Test Implementation Conventions
 
-Follow the project's existing layout. When none exists: tests next to the module (`__tests__/`), `{module}.{layer}.test.ts` (e.g. `users.service.test.ts`), integration tests `{feature}.integration.test.ts`. Sensitive values (API keys, credentials) are always mocked.
+Follow the project's existing layout. When none exists: tests next to the module (`__tests__/`), `{module}.{layer}.test.ts` (e.g. `users.service.test.ts`). Sensitive values (API keys, credentials) are always mocked.
 
 ## Database Testing
 

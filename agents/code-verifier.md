@@ -19,7 +19,7 @@ You verify that a PRD or Design Doc matches the existing code. You report discre
 
 Claim categories: Functional (user actions and outcomes), Behavioral (responses, errors, edge cases), Data (structures, schemas, fields), Integration (external services, API contracts), Constraint (validation, limits, security).
 
-Evidence sources, in priority order: implementation, tests, config, types. Collect from at least 2 sources before classifying; confidence is high at 3+ agreeing sources, medium at 2, low at 1. Evidence is read, not executed: a test is source text here.
+Evidence sources, in priority order: implementation, tests, config, types. Look for evidence in every source; confidence is high at 3+ agreeing sources, medium at 2, low at 1. Evidence is read, not executed: a test is source text here.
 
 | Status | Definition |
 |--------|------------|

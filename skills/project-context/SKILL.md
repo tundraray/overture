@@ -9,12 +9,4 @@ description: This skill provides project-specific context including project natu
 
 ## Basic Configuration
 
-### Project Nature
-
-- **Project Type**: Claude Code-specific TypeScript project template
-- **Usage Scope**: Configurable according to project requirements
-- **Implementation Policy**: LLM-driven implementation, quality-focused, strict YAGNI principle adherence
-
-### Technology Stack
-
-Not recorded here. Stack facts — language, test framework, linter, scripts — come from the project's own manifests and config files.
+Not configured. Take project facts — purpose, language, test framework, linter, scripts — from the project's own manifests, config files and code.

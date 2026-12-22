@@ -23,14 +23,14 @@ A game feature and a service endpoint need the same design rigour, the same code
 | **market-analyst** | Market analysis, competitor research, Go/No-Go |
 | **sr-game-designer** | Game vision — GDD (pillars, core loop, list of mechanics) |
 | **mid-game-designer** | Feature specifications derived from GDD systems |
-| **sr-game-artist** | Art direction, style guide, colour palette — *what* |
+| **sr-game-artist** | Art direction, style guide, colour palette |
 | **game-ui-designer** | Game UI/UX — HUD, menus, interaction, accessibility |
+| **qa-agent** | The played feature against its documents, after the feature run |
 
 ### Principles
 
 - **The GDD holds the vision, the core loop and the list of mechanics**; changes to it require the user's approval at the GDD stop. How a mechanic works is in its feature spec.
-- **Art has two owners.** `sr-game-artist` defines what it looks like; `technical-artist` defines how it ships. Consult both before any art-related implementation task — a style decision with no pipeline behind it produces assets the build cannot use.
-- **producer-agent holds scope authority.** When a design decision expands scope or timeline, it routes there rather than being absorbed silently.
+- **producer-agent holds scope authority.** When a design decision expands scope or timeline, ask it for a scope ruling before the document's stop; what it escalates goes to the user.
 
 ## Scenario Detection
 
@@ -44,11 +44,11 @@ scenarioDetection:
   rules:
     - condition: "No project-config.json AND no GDD"
       scenario: "A (New Project)"
-    - condition: "project-config.json exists AND GDD exists"
+    - condition: "GDD exists"
       scenario: "B (Existing Project)"
     - condition: "project-config.json exists AND no GDD"
       scenario: "B (Existing Project, pre-GDD)"
-      note: "Consider creating the GDD first — feature specs derive from it"
+      note: "Ask at the first stop whether to create the GDD first — feature specs derive from it"
 ```
 
 ## Development Mode Routing
@@ -65,7 +65,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
 |------|-------------|-------------------|
 | **Full Development** | Standard scale-based flow | None |
 | **Design Only** | Run the product phase to completion, stop before technical design | Deliver the design package; no implementation |
-| **Prototype** | requirement-analyzer → sr-game-designer (core loop only) → mid-game-designer (lite feature spec, one part, then its review) → [Stop: Feature Spec approval] → simplified plan with `design: none`, at any scale | Skip market analysis, art direction, UI, and the technical phase; the lite spec still exists, so the parts list holds, and the plan's traceability maps to the spec's acceptance criteria |
+| **Prototype** | requirement-analyzer → [Stop: requirements + development mode] → sr-game-designer (core loop only) → mid-game-designer (lite feature spec, one part) → one review over both → [Stop: GDD and Feature Spec approval] → simplified plan with `design: none`, at any scale | Skip market analysis, art direction, UI, and the technical phase; the lite spec still exists, so the parts list holds, and the plan's traceability maps to the spec's acceptance criteria |
 
 ## Flow
 
@@ -80,8 +80,8 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: GDD approval]**
 5. **mid-game-designer** (`depth: full`) → one feature spec per mechanic in scope, each with its **Delivery Parts** section refining the part proposal, then its review
    **[Stop: Feature Spec approval — includes the parts split]** — once per feature
-6. **sr-game-artist** → art direction, style guide, palette
-7. **game-ui-designer** → UXRD for the game UI (HUD, menus, interaction, accessibility) and the `docs/design-system/` files it touches, then its review
+6. *[When producer-agent's `disciplines` marks it needed]* **sr-game-artist** → art direction, style guide, palette
+7. *[When producer-agent's `disciplines` marks it needed]* **game-ui-designer** → UXRD for the game UI (HUD, menus, interaction, accessibility) and the `docs/design-system/` files it touches, then its review
    **[Stop: UXRD approval]**
 
 **Design Only mode stops here** — deliver the design package.
@@ -96,7 +96,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: GDD approval]**
 3. **mid-game-designer** (`depth: full`, or `update` when a spec already covers the feature) → feature spec with Delivery Parts, then its review
    **[Stop: Feature Spec approval — includes the parts split]**
-4. *[Conditional, by feature type]* **sr-game-artist**, **game-ui-designer** (UXRD, its review, **[Stop: UXRD approval]**)
+4. *[Conditional]* **sr-game-artist** (when the art direction changes), **game-ui-designer** (as in "Medium scale", step 4)
 
 → hand off to `workflow-technical`
 
@@ -165,6 +165,16 @@ Run before handing off to `workflow-technical`. It stands in for `workflow-produ
 **Design Only mode terminates here** — deliver the payload as the design package rather than handing off.
 
 **ENFORCEMENT**: an unchecked item means the phase is not finished. A discipline left neither produced nor marked N/A becomes an unowned gap that surfaces during implementation.
+
+## QA Check
+
+When the feature changes what the player sees, run **qa-agent** after the feature run and before Final Cleanup. Pass it the paths of the feature spec, the UXRD, the Design Docs and the GDD that exist, the files the feature changed, and the run command.
+
+- `pass` → Final Cleanup.
+- `fail` → `task-executor` Fix Mode with `findings` as `requiredFixes`, under the steps and the limit of `workflow-execution`, "Fix cycle"; then qa-agent checks the fixes. What is left after the limit goes to the user.
+- `blocked` → the user.
+
+`notTested` goes to the completion report. Under `per-feature`, the feature's commit waits for this check.
 
 ## Phase Note for Execution
 

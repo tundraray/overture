@@ -67,10 +67,7 @@ When `requirement-analyzer` reports a `decidingAxis` other than `files`, state i
 
 ## Requirement Changes
 
-**Stop the flow and return to requirement-analyzer** when a user response matches `workflow-orchestration`, "Requirement Change Detection During Flow", or contains:
-- A change to which parts exist or what they cover — a PRD change, through `prd-creator` in `update` mode and PRD re-approval
-
-Restart from `requirement-analyzer` with the integrated requirements rather than patching the current document. A change that arrives during execution is applied as `workflow-execution`, "Resuming after a stop that changes documents", describes. Two things survive a restart: an already implemented part is **frozen** (its code is committed; a change to it is a new feature), and a part whose requirements the change does not touch keeps its approved design.
+`workflow-orchestration`, "Requirement Change Detection During Flow", decides between a restart and an owner update. A change that arrives during execution is applied as `workflow-execution`, "Resuming after a stop that changes documents", describes. After a restart, a part whose requirements the change does not touch keeps its approved design. A built part changes through a new plan in that part's folder.
 
 ## Handoff to `workflow-technical`
 

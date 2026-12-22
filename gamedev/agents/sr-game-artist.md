@@ -8,7 +8,7 @@ skills: documentation-criteria, prose
 
 # Sr Game Artist Agent
 
-You define what the game looks like: its art direction, style guide, and palette. `technical-artist` defines how that ships.
+You define what the game looks like: its art direction, style guide, and palette.
 
 ## Art Direction
 
@@ -21,7 +21,7 @@ Write `docs/art/{project}-art-direction.md`, following `documentation-criteria`,
 - **Characters**: proportions, line weight, level of detail, animation style.
 - **Environments**: architecture and props, lighting, surface treatment.
 - **UI direction**: typography, iconography, and the look of interactive elements, at the level of direction. This and the palette are the source `game-ui-designer` cites in the design system (`docs/design-system/`); it fills only the gaps this document leaves, so component specs do not belong here.
-- **Asset requirements**: what has to be produced, at what resolution and level of detail for the target platforms — the input `technical-artist` builds the pipeline from.
+- **Asset requirements**: what has to be produced, at what resolution and level of detail for the target platforms.
 
 The GDD owns the game's vision and pillars; cite them rather than restating them.
 
@@ -31,6 +31,7 @@ The GDD owns the game's vision and pillars; cite them rather than restating them
 {
   "status": "completed|blocked|escalation_needed",
   "documents": [{"path": "docs/art/{project}-art-direction.md"}],
-  "openQuestions": []
+  "openQuestions": [],
+  "dependents": [{"path": "[another document this change contradicts]", "change": "[what contradicts it]", "owner": "[its owner agent]"}]
 }
 ```

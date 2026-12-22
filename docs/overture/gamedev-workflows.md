@@ -22,9 +22,9 @@ graph TD
     C --> |No| D{GDD exists?}
     C --> |Yes| E{GDD exists?}
     D --> |No| F[Scenario A: New Project]
-    D --> |Yes| G[Scenario B: Pre-GDD Project]
-    E --> |Yes| H[Scenario B: Existing Project]
-    E --> |No| G
+    D --> |Yes| H[Scenario B: Existing Project]
+    E --> |Yes| H
+    E --> |No| G[Scenario B: Pre-GDD Project]
     F --> SC{Scale?}
     H --> SC
     G --> SC
@@ -73,11 +73,11 @@ The most comprehensive flow. Used when creating a new game from scratch with 6+ 
 4. sr-game-designer → GDD (vision, pillars, core loop, list of mechanics)
 5. document-reviewer → GDD quality review
 6. mid-game-designer → one feature spec per mechanic with acceptance criteria, balancing, and **Delivery Parts** — the split into independently designable parts, approved by you per feature
-7. sr-game-artist → art direction, style guide, palette
-8. game-ui-designer → HUD, menus, interaction patterns, accessibility
+7. sr-game-artist, when the project config needs it → art direction, style guide, palette
+8. game-ui-designer, when the project config needs it → HUD, menus, interaction patterns, accessibility
 9. technical-designer → Design Doc for each part in turn
 10. gamedev-work-planner → plan for the part, phases grouped by stage
-11. Autonomous execution: task-executor per plan phase, a quality gate and commit at each phase end; one full test run closes the feature
+11. Autonomous execution: task-executor per plan phase, a quality gate and commit at each phase end; one full test run closes the feature, then qa-agent plays it when the player sees a change
 
 ```mermaid
 graph TB
@@ -104,7 +104,8 @@ graph TB
     LOOP --> MORE{More parts?}
     MORE --> |Yes| PART
     MORE --> |No| FULL[Full run, once per feature]
-    FULL --> DONE[Completion Report]
+    FULL --> QA[qa-agent, when the player sees a change]
+    QA --> DONE[Completion Report]
 ```
 
 ---
@@ -282,7 +283,7 @@ The executor implements one plan phase per run, test-first, running only the uni
 2. **Escalation check** — if the phase requires design deviations (interface changes, new dependencies, layer violations), execution stops and escalates to the user
 3. **quality-fixer** — static checks and the unit tests of the changed files. If anything fails, it fixes the issues automatically. If fixes fail, the phase loops back to task-executor
 4. **git commit** — on success, the work is committed (strategy chosen by user: per-phase by default, or per-feature, manual)
-5. Move to the next phase; after the feature's last part, the full run, then the completion report
+5. Move to the next phase; after the feature's last part, the full run, the QA check when the player sees a change, then the completion report
 
 ```mermaid
 graph LR
@@ -294,7 +295,8 @@ graph LR
     COMMIT --> NEXT{More phases?}
     NEXT --> |Yes| TE
     NEXT --> |No| FULL[Full run, once per feature]
-    FULL --> REPORT[Completion Report]
+    FULL --> QA[qa-agent, when the player sees a change]
+    QA --> REPORT[Completion Report]
 ```
 
 ---

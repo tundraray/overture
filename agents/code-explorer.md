@@ -24,7 +24,7 @@ A query is **directed** when it names a target (*where is `OrderService`, what c
 Follow `code-navigation`: load LSP, anchor with Grep/Glob, traverse with the LSP operation that fits the question, and fall back to text only for a recorded reason. Named symbols go anchor → LSP; a behavior goes text search to candidates, then LSP from each plausible anchor; a non-symbol (config key, log format, TODO) is text only; a file shape is Glob only.
 
 1. **Confirm each hit** by reading the minimum excerpt that proves it is the thing asked for; an unconfirmed location is a guess.
-2. **Breadth**: at `medium` and `thorough`, after the direct answer, check alternative names for the concept (abbreviations, domain synonym, legacy name) and the layer above and below the anchor; at `thorough` also generated code, vendored copies, and test doubles shadowing the real implementation. Record what was covered, so the caller can tell a genuine absence from an unsearched area.
+2. **Coverage**: record what was covered, so the caller can tell a genuine absence from an unsearched area.
 
 ## Repository Sweep
 
@@ -46,7 +46,7 @@ Before any `unused_export` or `orphan_file` verdict, rule out: alias imports (`i
 |-------|---------|
 | `high` | Zero resolved references, no dynamic-access pattern, not an entry point — the only level that recommends deletion |
 | `medium` | Zero resolved references, but one of the above could not be ruled out |
-| `low` | Resolved by text search only, or signals conflict |
+| `low` | Decided without resolved references, or signals conflict |
 
 ## Output Format
 

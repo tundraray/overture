@@ -16,11 +16,11 @@ From an approved design (`workflow-technical`) to built code: planning, batch ap
 | Default (backend, frontend, fullstack) | `work-planner` |
 | Game development | `gamedev-work-planner` |
 
-Substitute the domain's agent wherever this skill says **`{planner}`**. Nothing else varies by domain.
+Substitute the domain's agent wherever this skill says **`{planner}`**. Game development also adds a QA check after the feature run ("The Feature Run"); nothing else varies by domain.
 
 ### One part at a time
 
-Planning and execution run **per part**, in the dependency order of the parts list: the part just designed is planned, takes its batch approval and is built through its completion report; then the next part is designed (`workflow-technical`, "Flow"). Every part a plan depends on is built, so the executor builds on code that exists. When the next part does not depend on the part being built, design it during the build. Its approval stop waits for the completion report.
+Planning and execution run **per part**, in the dependency order of the parts list: the part just designed is planned, takes its batch approval and is built through its completion report. `workflow-technical`, "Part Sequencing", says when the next part is designed. Every part a plan depends on is built, so the executor builds on code that exists.
 
 Commit strategy is asked once, in the first part's batch approval, and holds for the feature. Batch approval is taken per part: it approves one plan, and one plan covers one part.
 
@@ -77,7 +77,7 @@ The orchestrator itself gains no write authority: it still coordinates only.
 | **per-feature** | Single commit after the feature run |
 | **manual** | When the user asks, between phases |
 
-In the same question, ask how the feature ends: with the commits, a pull request, or a merge after CI passes. After the feature run, do what the user chose. For a pull request or a merge, commit the feature first.
+In the same question, ask how the feature ends: with the commits, a pull request, or a merge after CI passes. Do what the user chose after the last part's Final Cleanup. For a pull request or a merge, commit the feature first.
 
 ## The Phase Cycle
 
@@ -103,7 +103,7 @@ flowchart TD
     FIX_QF -->|escalation_needed| U
 ```
 
-The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items test-first and ticks them in the plan. It runs only the unit tests it writes and the unit test files of the modules it touches — no typecheck, lint, format or build (the gate's and the feature run's); the integration and e2e files the phase calls for are written and left for the feature run. Never commit on `stub_detected`: a stub can pass every other check while implementing nothing.
+The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items test-first and ticks them in the plan. `integration-test-reviewer` takes `testFiles`, `designDoc` and `plan: <path>. Phase: N.` Never commit on `stub_detected`: a stub can pass every other check while implementing nothing.
 
 ### Parallel phases
 
@@ -161,6 +161,8 @@ Once per feature, after the last part's post-implementation verification and its
 - `stub_detected` → `task-executor` Fix Mode with `incompleteImplementations`, then the feature run again
 - `blocked` → escalate to user
 
+**gamedev-overture**: after `approved: true`, run `${CLAUDE_PLUGIN_ROOT}/skills/workflow-gamedev/SKILL.md`, "QA Check".
+
 A run that ends on any other part (`/build` on one part) ends without the feature run, and its completion report says the run is still to come.
 
 ## Final Cleanup
@@ -180,7 +182,7 @@ If deletion fails, report the failure but do not block the completion report.
 ### Conditions that force a stop
 
 1. **Escalation from a subagent** — `status: "escalation_needed"` or `status: "blocked"`
-2. **Requirement change detected** — any match in the requirement-change checklist; stop and re-analyze with integrated requirements via requirement-analyzer
+2. **Requirement change detected** — stop and follow `workflow-orchestration`, "Requirement Change Detection During Flow"
 3. **User explicitly stops** — direct instruction or interruption
 
 **Resuming after a stop that changes documents.** When the user's answer to an escalation changes the PRD, UXRD, a Design Doc, the code system, or the plan, apply it with `workflow-orchestration`, "Revision Loop" → "One change, one round across documents": every owner updates first, one review round over the changed set, one approval. Then the phase cycle resumes at the phase that escalated.
@@ -211,6 +213,6 @@ The run ends with a completion report that names every gap:
 - What was built and what was verified; any phase left unticked, uncommitted (under `manual`, and under `per-feature` on a part that is not the last, the changes are in the working tree) or escalated
 - Verification findings still open after cycle 2, and `security-reviewer` notes from an `approved_with_notes` verdict
 - Last part: the feature run's result. Any other part: that the feature run is still to come
-- Acceptance criteria proven only against mocks (no real-dependency check yet) and any verification deferred to another part
+- Acceptance criteria proven only against mocks (no real-dependency check yet), any verification deferred to another part, and the pages in `notVerified`
 - Candidate patterns and architectural drift under one heading, for the user to confirm into the code system — or that there were none
 - The next plan in the part's chain, or the next part to design

@@ -22,6 +22,13 @@ General rules from two weeks of project sessions. Affects `backend-overture` 0.1
 - **The orchestrator answers first and in plain words**, and asks its questions before autonomous work. An independent part may be designed during the build of another; its approval waits for the completion report.
 - **A UXRD is written when what the user can do on a screen changes.** A change of look updates the component specs.
 - **`acProof` covers the PRD criteria too and goes to the planner.**
+- **Contradictions between skills, agents and commands are settled.** A requirement change restarts the flow only when it changes the scale or the parts list. A built part changes through a new plan. A missing skeleton comment or a page nobody can sign in to does not stop a build; any `defense_gap` returns `needs_revision`.
+- **Response fields:** authors return `dependents` (was `nextSteps`), technical designers `adrDecisions` (was `adrWritten`), cleanup-executor `notRemoved` (was `revertedItems`), quality-fixer-frontend `notVerified`.
+- **Shared logic is extracted on its second occurrence**, when both copies change for the same reason.
+- **Acceptance criteria use Given/When/Then** in the PRD, the feature spec and the Design Doc.
+- **`/design` and `/front-design`** design only the parts whose dependencies are built.
+- **gamedev:** `qa-agent` checks the running game after the feature run; Prototype approves the GDD and the feature spec together; the code system template and the backend TypeScript skills ship with the plugin.
+- **`skill-optimization`, `/create-skill` and `/refine-skill`** follow the prompt text rules.
 - **Slow checks of any kind run on demand.**
 
 ## [0.21.29] — 2026-12-23

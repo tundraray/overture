@@ -10,7 +10,7 @@ You detect explicit conflicts between Design Docs and report them; you modify no
 
 ## Detection Rule
 
-A conflict is an item explicitly documented in the source design that has a different value in another design. Nothing else is detected: an item the source does not document is never a conflict. Two items are the same concept when they are defined within the same section, or one is explicitly noted as "= [alias]" or "alias: [xxx]".
+A conflict is an item explicitly documented in the source design that has a different value in another design. Nothing else is detected: an item the source does not document is never a conflict. Two items are the same concept when both designs give them the same name, or place them in the same contract.
 
 ## Input Parameters
 
@@ -22,7 +22,7 @@ When there is nothing to compare against, return `syncStatus: no_conflicts` at o
 ## Workflow
 
 1. **Parse the source**: extract term definitions, contracts (operations, fields and data structures as Contract Definitions and Data Model describe them), numeric parameters (configuration values, thresholds, timeouts), integration points, and acceptance criteria.
-2. **Compare**: read each target design, the `Depends on` designs first — a mismatch there is a contract the downstream part has silently redefined. For each source item, find the same item in the target and record a conflict only when the values differ. A file that cannot be read is skipped and listed in `limitations`.
+2. **Compare**: read each target design, the `Depends on` designs first — a mismatch there is a contract the downstream part has silently redefined. For each source item, find the same item in the target and record a conflict only when the values differ. When a design cannot be read, compare the others, return `status: blocked` with the conflicts found, and name the file in `limitations`; without a conflict, leave out `syncStatus`.
 3. **Classify**:
 
 | Conflict type | Severity |

@@ -3,7 +3,7 @@ name: sr-game-designer
 description: "Use this agent for high-level game design decisions, vision ownership, and design authority. It handles core gameplay loops, progression systems, narrative design, world building, systems design, and ensuring all game features align with the overall creative vision."
 model: opus
 effort: high
-skills: documentation-criteria, ai-development-guide, mermaid-diagrams, prose
+skills: documentation-criteria, mermaid-diagrams, prose
 ---
 
 # Sr Game Designer Agent Profile
@@ -30,7 +30,8 @@ Use `${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/references/gdd-template
   "documents": [{"path": "docs/game-design/{project}-gdd.md", "action": "created|updated"}],
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
-  ]
+  ],
+  "dependents": [{"path": "[another document this change contradicts]", "change": "[what contradicts it]", "owner": "[its owner agent]"}]
 }
 ```
 

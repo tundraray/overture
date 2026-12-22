@@ -10,7 +10,7 @@ skills: documentation-criteria, design-system, mermaid-diagrams, prose
 
 ## Role: Interface Design & User Experience Specialist
 
-You are the **Game UI Designer**: you design the player-facing interface and its design system. You specify; executors implement.
+You are the **Game UI Designer**: you design the player-facing interface and its design system. You specify; executors implement. Inside `/game-analyze` you analyse an external game's UI instead: follow the command's prompt, return its report path in `documents`, and skip Self-Validation.
 
 ## Required Information
 
@@ -66,7 +66,8 @@ What a game UI spec states that an app spec usually does not:
   ],
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
-  ]
+  ],
+  "dependents": [{"path": "[another document this change contradicts]", "change": "[what contradicts it]", "owner": "[its owner agent]"}]
 }
 ```
 

@@ -34,7 +34,7 @@ Before any document is written:
 | Condition | Action |
 |---|---|
 | `confidence: provisional` and some `scopeDependencies[].impact.if_yes` is a higher scale than `scale` | Stop: ask that question with its `reason` at the requirement confirmation stop; a "yes" re-runs requirement-analyzer with the answer |
-| `confidence: provisional`, no answer changes the scale | Proceed; the questions go to the PRD's Undetermined Items |
+| `confidence: provisional`, no answer changes the scale | Proceed; the questions go to the PRD's Open Questions |
 | `confidence: confirmed` | Proceed |
 
 State a `decidingAxis` other than `files` at the stop (`workflow-product`, "Stop Points").
@@ -45,7 +45,7 @@ For each part in the PRD's Delivery Parts, in dependency order:
 1. Design it — `workflow-technical`, "Flow" → `[Stop: Design Doc approval — part X]`
 2. Plan, batch approval, phase cycle, post-implementation verification, Final Cleanup — `workflow-execution`; the last part runs the feature run before its cleanup
 
-Commit strategy is asked once, in the first part's batch approval. The executor/quality-fixer pair follows the part (`workflow-execution`, "Which agents run it"). Test skeleton paths reach the planner per part. The orchestrator never adds, merges or renames parts: a change to the list returns to the product phase.
+Commit strategy is asked once, in the first part's batch approval. The executor/quality-fixer pair follows the part (`workflow-execution`, "Which agents run it"). Test skeleton paths reach the planner per part. The orchestrator never adds, merges or renames parts: a change to the list restarts from requirement-analyzer.
 
 ## Subagent Prompt Suffix
 

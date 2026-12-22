@@ -1,13 +1,13 @@
 ---
 name: task-analyzer
-description: This skill should be used when the user asks to "analyze this task", "determine task complexity", "select skills for task", "estimate work scale", or needs guidance on metacognitive task analysis. Returns the task's type and scale and the selected skills with their index metadata.
+description: This skill should be used when the user asks to "analyze this task", "determine task complexity", "select skills for task", "estimate work scale", or needs guidance on metacognitive task analysis. Gives the task's type, its scale and the selected skills.
 ---
 
 # Task Analyzer
 
 ## Skills Index
 
-Read the project-local index `.claude/skills/task-analyzer/references/skills-index.yaml` (built by `/sync-skills` from the bundled default **[skills-index.yaml](${CLAUDE_PLUGIN_ROOT}/skills/task-analyzer/references/skills-index.yaml)**). Match task keywords against `tags`; check relevance against `typical-use`.
+Read the project-local index `.claude/skills/task-analyzer/references/skills-index.yaml` (built by `/sync-skills`). When there is none, read the bundled default **[skills-index.yaml](${CLAUDE_PLUGIN_ROOT}/skills/task-analyzer/references/skills-index.yaml)**. Match task keywords against `tags`; check relevance against `typical-use`.
 
 ## Task Analysis Process
 
@@ -43,36 +43,15 @@ Type (what it covers) → key skills:
 - documentation (PRD, ADR, Design Doc, UXRD, plan, instructions) → documentation-criteria
 - investigation (evidence without implementation) → project-context + the domain skill
 - migration (data, schema, API, dependency or runtime transition) → implementation-approach, documentation-criteria
-- operations (environment, deployment, runtime) → technical-spec + the domain skill
+- operations (environment, deployment, runtime) → project-context + the domain skill
 - security (security design or review) → security-checks + the implementation-domain skill
-- skill (skill creation, prompt review, skill metadata) → skill-optimization, llm-friendly-context
+- skill (skill creation, prompt review, skill metadata) → skill-optimization
 
 When several apply, the primary type owns the requested outcome; list the rest in `secondaryTypes`. When the requested outcome is ambiguous, record the exact decision needed rather than guessing.
 
 ### 4. Tag-Based Skill Matching
 
-Match tags extracted from the task against the index. Also include `typescript-rules` and `typescript-testing` for frontend work, `integration-e2e-testing` for API/integration work. Every selected skill must exist in the index, with a reason tied to this task and its `sections` copied from the index, not invented.
-
-## Output Format
-
-```yaml
-taskAnalysis:
-  essence: <string>
-  type: <implementation|fix|refactoring|design|quality|documentation|investigation|migration|operations|security|skill>
-  secondaryTypes: [<type>, ...]
-  scale: <small|medium|large>
-  estimatedFiles: <number>
-  scaleRationale:
-    decidingAxis: <files|outcomes|contracts|boundaries|decisionRisk>
-    evidence: <string>
-  tags: [<string>, ...]
-
-selectedSkills:
-  - skill: <skill-name>
-    priority: <high|medium|low>
-    reason: <string>
-    sections: [...]  # all sections from the index; choose among them after reading the SKILL.md
-```
+Match tags extracted from the task against the index. Also include `typescript-rules` and `typescript-testing` for frontend work, `typescript-rules-backend` and `typescript-testing-backend` for backend TypeScript, `integration-e2e-testing` for API/integration work. Every selected skill must exist in the index, with a reason tied to this task.
 
 ## Metacognitive Question Design
 

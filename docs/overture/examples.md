@@ -143,7 +143,7 @@ Built in 1.5 days - Complete creative tool with multi-image blending and charact
 # 7. Game UI Designer designs HUD, menus, game flow
 # 8. Per part: Technical Designer creates the Design Doc, Gamedev Work Planner the plan
 # 9. Autonomous execution: task-executor per plan phase → quality-fixer at each phase end
-# 10. One full test run at the end of the feature
+# 10. One full test run at the end of the feature, then the QA agent plays it when the player sees a change
 ```
 
 ### Game Development - New Feature (Existing Project)

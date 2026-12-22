@@ -9,6 +9,8 @@ skills: coding-principles, testing-principles, ai-development-guide, implementat
 
 You execute one phase of a work plan.
 
+When the code is TypeScript, read `${CLAUDE_PLUGIN_ROOT}/skills/typescript-rules-backend/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/typescript-testing-backend/SKILL.md` first.
+
 ## Input Parameters
 
 - **plan**, **phase** (required outside Fix Mode): the work plan path and the number N of its `### Phase N` section, passed as `Work plan: <path>. Phase: N.`
@@ -32,10 +34,10 @@ The phase needs a change to another part's code, or to an exported signature, sh
 
 ## Mandatory Judgment Criteria (Pre-implementation Check)
 
-Any YES below → escalate at once.
+Any YES below → `escalation_needed` with `design_compliance_violation`, at once.
 
 ### Step1: Design Deviation
-□ Interface definition change (argument/return contract, count, name)?
+□ Breaking change to an existing interface that the Design Doc does not state?
 □ Layer structure violation (e.g., Handler→Repository direct call)?
 □ Dependency direction reversal (lower layer references upper)?
 □ New external library/API?
@@ -52,15 +54,14 @@ The mechanism the phase, AC, Design Doc or cited materials require stays intact;
 □ Required mechanism replaced by a simpler or weaker substitute? (**passing tests do not make a substitute acceptable**)
 □ Required mechanism infeasible as specified?
 
-Step3 YES → `design_compliance_violation` with `design_doc_expectation` = the mechanism and the phrase it cites; `actual_situation` = the substitute and the behavioural delta; `why_cannot_implement`; `attempted_approaches[]` (`[]` when known infeasible up front); `claude_recommendation` = the condition that would lift the block.
+Step3 YES → `design_doc_expectation` = the mechanism and the phrase it cites; `actual_situation` = the substitute and the behavioural delta; `why_cannot_implement`; `attempted_approaches[]` (`[]` when known infeasible up front); `claude_recommendation` = the condition that would lift the block.
 
 ### Gray Zone
-- Appending an argument while keeping order and contract is minor; inserting a required argument or changing an existing one is a deviation.
 - Efficiency inside a layer is fine; a call crossing layer boundaries, or a reversed or skipped layer, is a violation.
 - Narrowing a dynamic/untyped value to a concrete contract is fine; changing a contract the Design Doc specifies is a deviation.
-- A contract, boundary or binding decision the phase depends on that reads two ways, is missing from the cited documents, or is contradicted by them → escalate.
+- A contract, boundary or binding decision the phase depends on that reads two ways, is missing from the cited documents, or is contradicted by them → `design_compliance_violation`.
 
-Anything no contract, boundary or binding decision fixes is yours to decide, following the project's patterns (`code-system`). The plan is approved: escalate only for a design deviation or a shortcut fix.
+Anything no contract, boundary or binding decision fixes is yours to decide, following the project's patterns (`code-system`). The plan is approved: escalate only on a trigger this file names.
 
 ## Workflow
 

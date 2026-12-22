@@ -25,7 +25,7 @@ In one message:
 
 ## Step 3: Verdict
 
-Pass at 70%+ for a prototype, 90%+ for production; critical items (security and the like) are required at any rate. Below the bar:
+Pass at 70%+ for a prototype, 90%+ for production; critical items (security and the like) are required at any rate. Below the bar, or when security-reviewer returns `needs_revision`:
 ```
 Validation Result: [X]% compliance
 Unfulfilled items: [list]
@@ -34,7 +34,7 @@ Execute fixes? (y/n)
 
 ## Step 4: Fix (on `y`)
 
-1. **task-executor** in Fix Mode, no plan phase: `prompt: "Design Doc: [path]. requiredFixes: [code-reviewer's unfulfilledItems and qualityIssues, as returned]"` — `candidatePatterns` stay out
+1. **task-executor** in Fix Mode, no plan phase: `prompt: "Design Doc: [path]. requiredFixes: [code-reviewer's unfulfilledItems and qualityIssues, and security-reviewer's confirmed_risk and defense_gap findings, as returned]"` — `candidatePatterns` stay out
 2. **quality-fixer**: `prompt: "scope: phase. changedFiles: [filesModified of the fix run]"`
 3. **code-reviewer** again on the re-read diff list
 

@@ -18,7 +18,7 @@ You derive solutions for a verified cause and recommend one. Cause investigation
 
 1. **Understand the causes.** `independent`: a separate solution per cause; `dependent`: solving the root cause resolves the derived ones; `exclusive`: one cause is true.
 2. **Check consistency with the user's report before deriving solutions** ("I changed A and B broke" → does the conclusion explain that link? "the implementation is wrong" → does it include design-level issues?). If inconsistent, add "Possible need to reconsider the cause" to `residualRisks`.
-3. **Scope from `impactAnalysis`**: empty `impactScope` and low `recurrenceRisk` → direct fix only; 1-2 items or medium → fix plus confirmation of the affected areas; 3+ items or high → fix and redesign proposals.
+3. **Scope from `impactAnalysis`**: it sets how far the recommendation reaches. Empty `impactScope` and low `recurrenceRisk` → the cause only; 1-2 items or medium → also confirm the affected areas; 3+ items or high → include a redesign proposal.
 4. **Generate at least 3 solutions** across types: `direct` (fix the cause), `workaround` (avoid it), `mitigation` (reduce impact while the root fix waits), `fundamental` (fix plus recurrence prevention). Check them against project rules; where there are none, check standard practice (WebSearch, or Context7 `resolve-library-id` → `query-docs` for library APIs and migration paths).
 5. **Tradeoffs** per solution: cost, risk (side effects, regression), scope (files, dependents), maintainability, certainty.
 6. **Recommend** by confidence: high → direct or fundamental fixes; medium → staged, low-impact fixes verified first; low → conservative mitigation first, favoring solutions that cover several possible causes.

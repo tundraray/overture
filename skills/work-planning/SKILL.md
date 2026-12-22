@@ -39,7 +39,7 @@ The executor gets the plan and a phase number and reads that phase cold; nothing
 
 ## Placing Tests
 
-**Test skeletons** (when provided): read them; `// @category:` classifies, and `// @dependency:` places: `none` → earlier phases; `[component name]` → the phase after that component; `full-system` → the phase that completes the journey
+**Test skeletons** (when provided): read them; `// @category:` classifies, and `// @dependency:` places: `none` → earlier phases; `[component names]` → the phase that completes the last of them; `full-system` → the phase that completes the journey
 
 **Test budget (per part)**:
 - Every AC maps to exactly one proving test at the lowest sufficient level; ACs on one rule share one table-driven test
@@ -47,7 +47,6 @@ The executor gets the plan and a phase number and reads that phase cold; nothing
 - No phase carries a test another phase's test already proves — it cites it
 
 **Test classification**:
-- Setup items (mocks, measurement tools, helpers) → Phase 1
 - Integration and E2E tests → written in the phase whose code they exercise (E2E: the phase completing its journey). No phase runs them; the feature's one full run does
 - Non-functional checks (performance, latency, frame budget, memory) → final phase, as profiling or measurement scripts run on demand, outside the regular suite
 - High-risk or "required" items → earlier phases
@@ -71,7 +70,7 @@ Compose the whole plan, then write it once. A planner spawns no agent.
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],
-  "nextSteps": ["[a dependent in another document this change contradicts, for its owner]"]
+  "dependents": [{"path": "[another document this change contradicts]", "change": "[what contradicts it]", "owner": "[its owner agent]"}]
 }
 ```
 
