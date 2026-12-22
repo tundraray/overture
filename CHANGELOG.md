@@ -18,7 +18,7 @@ Documents are written in ASD-STE100. Affects `backend-overture` 0.18.31,
 - **`authoring-rules.md` is written in ASD-STE100.** The rule names are the same. Prose cites another place only when the reader must open it.
 - **Templates and `authoring-rules.md` agree with it**: slots that packed several statements into one sentence are split, a Key Decision may take several paragraphs, a list item may hold several sentences.
 - **Gamedev: `market-analyst` and `sr-game-artist` load `prose`.**
-- **`CLAUDE.md`: prompts are written in ASD-STE100, and a skill stands alone.**
+- **`CLAUDE.md`: a prompt rule is abstract and in the EARS form, and a skill stands alone.**
 
 ## [0.21.27] — 2026-12-18
 
