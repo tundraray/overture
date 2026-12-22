@@ -74,7 +74,6 @@ overture/
 │   │   ├── market-analyst.md         # Market analysis, Go/No-Go
 │   │   ├── producer-agent.md         # Project management, timeline
 │   │   ├── sr-game-artist.md         # Art direction, style guide
-│   │   ├── technical-artist.md       # External game art pipeline analysis
 │   │   ├── game-ui-designer.md            # HUD, menus, accessibility
 │   │   ├── qa-agent.md               # Plays the feature after the feature run
 │   │   ├── gamedev-work-planner.md   # Work plan, phases by stage

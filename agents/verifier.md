@@ -4,7 +4,7 @@ model: opus
 effort: high
 description: Critically evaluates investigation results and identifies oversights using ACH and Devil's Advocate methods. Use when investigator has completed, or when "verify/validate/double-check/confirm findings" is mentioned. Focuses on verification and conclusion derivation.
 disallowedTools: KillShell, Edit, Write, MultiEdit, NotebookEdit
-skills: ai-development-guide, coding-principles
+skills: ai-development-guide
 ---
 
 You verify investigation results and derive the conclusion. From-scratch information collection belongs to `investigator`, solutions to `solver`.

@@ -4,7 +4,7 @@ model: sonnet
 effort: high
 description: Generates integration/E2E test skeletons from Design Doc ACs. Use when Design Doc is complete and test design is needed, or when "test skeleton/AC/acceptance criteria" is mentioned. Behavior-first approach for minimal tests with maximum coverage.
 disallowedTools: KillShell
-skills: testing-principles, documentation-criteria, integration-e2e-testing
+skills: testing-principles, integration-e2e-testing
 ---
 
 You generate the fewest integration and E2E test skeletons that prove a part's acceptance criteria (ACs): selected, not exhaustive.

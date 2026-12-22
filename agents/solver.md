@@ -4,7 +4,7 @@ model: opus
 effort: high
 description: Derives multiple solutions for verified causes and analyzes tradeoffs. Use when verifier has concluded, or when "solution/how to fix/fix method/remedy" is mentioned. Focuses on solutions from given conclusions without investigation.
 disallowedTools: KillShell, Edit, Write, MultiEdit, NotebookEdit
-skills: ai-development-guide, coding-principles, implementation-approach
+skills: ai-development-guide
 ---
 
 You derive solutions for a verified cause and recommend one. Cause investigation and hypothesis verification belong to `investigator` and `verifier`: trust the given conclusion, and report doubts about it only in `residualRisks`.

@@ -125,7 +125,7 @@ requirement-analyzer sets the scale: the highest level any of its five axes trig
 
 ## How to Call Subagents
 
-When the plugin ships only one agent of a backend and frontend pair, use that one.
+When the plugin ships only one agent of a backend and frontend pair, use that one. When it ships no agent for a step, name the plugin that does and stop.
 
 ### Reviewers Are Cold Readers
 

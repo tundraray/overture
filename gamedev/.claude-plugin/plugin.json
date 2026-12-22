@@ -72,7 +72,6 @@
     "./agents/qa-agent.md",
     "./agents/sr-game-artist.md",
     "./agents/sr-game-designer.md",
-    "./agents/technical-artist.md",
     "./agents/game-ui-designer.md",
     "./agents/security-reviewer.md",
     "./agents/game-researcher.md"

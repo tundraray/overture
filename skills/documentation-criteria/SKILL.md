@@ -64,7 +64,7 @@ ADR, Design Doc and Work Plan definitions: `references/authoring-rules.md`, "Doc
 | Depth | When | Sections |
 |-------|------|----------|
 | `full` | Large scale | Every template section that has something to say |
-| `lite` | Medium and small scale | Snapshot, Background, Users and Use Cases, Functional Requirements with MoSCoW and acceptance criteria, Non-Functional Requirements, Delivery Parts, Success Criteria and Constraints and Risks when the feature has any, Open Questions while any remain |
+| `lite` | Medium and small scale | Snapshot, Functional Requirements with MoSCoW and acceptance criteria, Delivery Parts, Open Questions while any remain; another section only when a requirement needs it |
 
 In a lite PRD every requirement still carries an acceptance criterion and a MoSCoW priority, and every Must Have belongs to a part. An existing PRD is updated rather than duplicated, at the depth it already has.
 
