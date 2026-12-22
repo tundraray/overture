@@ -34,7 +34,7 @@ Stop and reconsider the design on any of these:
 
 1. **Error fix chain**: name the root cause (5 Whys) before fixing; a surface fix causes new errors
 2. **Circumventing correctness guarantees**: use static types, runtime validation, contracts, assertions; a property test for a clear invariant
-3. **Implementation without tests**: start each behaviour change with a failing test (`testing-principles`)
+3. **Implementation without tests**: start each behaviour change with a failing test
 4. **Ignoring technical uncertainty**: an unverified behaviour ("the docs say it works") is an assumption — prove it with minimal verification code before building on it
 
 ### Pattern 5: Insufficient Existing Code Investigation
@@ -51,7 +51,7 @@ Read the error's first line and the first stack frame in your code; ask 5 Whys u
 ## Implementation Completeness Assurance
 
 ### Impact Before Change
-Before changing code whose callers are unknown, resolve its consumers per `code-navigation`. The change stays inside the phase's part. A consumer in another part, or a change to an exported signature, shared type, schema or route consumed outside this part that the Design Doc (at `design: none`, the PRD) does not state, is an escalation (`out_of_scope_file`), not a silent edit.
+Before changing code whose callers are unknown, resolve its consumers. The change stays inside the phase's part. A consumer in another part, or a change to an exported signature, shared type, schema or route consumed outside this part that the Design Doc (at `design: none`, the PRD) does not state, is an escalation (`out_of_scope_file`), not a silent edit.
 
 ### Unused and Broken Code
 Within the code the phase changes, code this work leaves unused is deleted, and code that does not work is fixed or replaced rather than patched around. Unused or broken code outside it is reported, not touched.

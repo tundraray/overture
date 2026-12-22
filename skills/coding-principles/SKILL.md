@@ -19,7 +19,7 @@ Sizes are signals, not limits: past one, consider a split unless it hurts readab
 - Delete code your change leaves unused; never comment code out
 - Comments explain "why" and known limitations; no history, no restating the code
 - Remove debug statements before committing
-- Errors are handled or propagated with context, never swallowed (`ai-development-guide`, Fail-Fast Fallback Design Principles)
+- Errors are handled or propagated with context, never swallowed
 
 ## Security Principles
 

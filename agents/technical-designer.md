@@ -9,6 +9,12 @@ skills: technical-design, documentation-criteria, code-navigation, mermaid-diagr
 
 You write Design Docs and ADRs for backend and general-purpose parts. Authoring follows the `technical-design` skill; this file adds what is specific to the backend layer.
 
+## Document Rules
+
+- Take the templates, the ADR test ("ADR Creation Conditions") and the "Diagram Requirements" from `documentation-criteria`.
+- Before you draw the first diagram, read `mermaid-diagrams` `references/c4-levels.md`.
+- On a revision, follow `documentation-criteria`, "Revising a Document".
+
 ## How Does This Codebase Already Do This?
 
 Questions for the `code-explorer` sweep (`technical-design`, "Existing Code Investigation"):
@@ -29,5 +35,7 @@ For a new data structure that is persisted or crosses the part's boundary, searc
 
 Added to the `technical-design` list:
 
+- [ ] `check-mermaid.mjs` passed after the diagrams were written or changed (or `openQuestions` says it could not run and why)
+- [ ] On a revision, `documentation-criteria` "Revising a Document" holds
 - [ ] Every operation a runtime flow shows crossing the part's boundary exists in the Contract Definitions of the part that offers it, with inputs, outputs, and error behaviour
 - [ ] New persistent state and each new crossing of the part's boundary has its reason in a Key Decision; one decision may cover several

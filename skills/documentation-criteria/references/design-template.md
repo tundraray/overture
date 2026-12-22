@@ -38,7 +38,7 @@
 
 <!-- Only agreements not already stated in the PRD or feature spec. -->
 
-- [each constraint agreed for this part — parallel operation, backward compatibility, performance measurement — in a sentence. Then how the design meets it. The project's standing rules stay in project-context and the code system]
+- [each constraint agreed for this part — parallel operation, backward compatibility, performance measurement — in a sentence. Then how the design meets it. The project's standing rules are not repeated here]
 
 ## Building-block Inventory
 
@@ -64,27 +64,19 @@ Follows the [code system](../../code-system/README.md).
 
 ### Architecture (C1–C4)
 
-<!-- Answers: how does it work? Every diagram follows the `mermaid-diagrams` skill; which levels are drawn, and how, is in its `references/c4-levels.md`. Delete the subsection of a level not drawn. -->
+<!-- Answers: how does it work? Delete the subsection of a level not drawn. -->
 
 #### C1 · Context
 
-<!-- `references/c4-levels.md`, "C1 · Context". -->
-
 #### C2 · Containers
-
-<!-- `references/c4-levels.md`, "C2 · Containers". -->
 
 #### C3 · Components: [container]
 
-<!-- `references/c4-levels.md`, "C3 · Components". -->
-
 #### C4 · Code flow: [scope]
-
-<!-- `references/c4-levels.md`, "C4 · Code flow". -->
 
 ### Runtime Flows
 
-<!-- Answers: what happens, step by step, when the system runs? One flow per acceptance criterion that crosses a container boundary or has a failure path that changes state, drawn per the `mermaid-diagrams` skill. -->
+<!-- Answers: what happens, step by step, when the system runs? One flow per acceptance criterion that crosses a container boundary or has a failure path that changes state. -->
 
 #### Flow 1: [name]
 

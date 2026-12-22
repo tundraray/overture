@@ -5,8 +5,6 @@ description: This skill provides backend TypeScript development rules including 
 
 # TypeScript Development Rules (Backend)
 
-General code and error rules are `coding-principles` and `ai-development-guide` (Fail-Fast Fallback Design Principles); this skill adds what the backend changes.
-
 ## Basic Principles
 
 - **Functions over classes**: pure functions and composition; classes only where the framework requires them (NestJS controllers/services, TypeORM entities). Non-NestJS modules take dependencies through factory function parameters

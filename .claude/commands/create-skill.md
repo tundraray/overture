@@ -82,7 +82,7 @@ Wait for user response before proceeding.
 ```
 Final details for integration:
 
-1. **Related skills**: Which existing skills does this complement? (I'll add cross-references)
+1. **Related skills**: Which existing skills does this complement? (I will keep the new skill free of their rules)
 2. **Escalation patterns**: When should agents STOP and ask the user instead of following this skill?
 3. **Tags for discovery**: Suggest 5-10 tags for skills-index.yaml
 ```
@@ -104,7 +104,7 @@ Apply the following principles from skill-optimization and llm-friendly-context:
 8. Decompose complex rules (BP-6)
 9. Include success AND failure examples (BP-7)
 10. Define escalation criteria (BP-8)
-11. Cross-reference related skills by name, never duplicate content
+11. Keep the skill standalone: do not copy a rule of another skill or refer to it
 
 **Size guidelines**:
 - Target: 100-300 lines for SKILL.md

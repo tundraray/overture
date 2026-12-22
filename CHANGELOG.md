@@ -8,6 +8,17 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.29] — 2026-12-23
+
+A skill stands alone. Affects `backend-overture` 0.18.32, `frontend-overture` 0.18.32,
+`fullstack-overture` 0.18.32, `gamedev-overture` 0.20.28.
+
+- **No skill refers to another skill**, except the `workflow-*` skills and `task-analyzer`, which route the work. An agent combines skills through `skills:`.
+- **The per-part limits for integration and E2E tests live in `testing-principles`, "Test Selection".** Executors and planners load that skill.
+- **Designers and planners carry the links between their skills**, in "Document Rules" and "Plan Rules".
+- **`prd-creator`, `ux-designer` and `document-reviewer` cite only skills they load.**
+- **`/create-skill` and `/refine-skill` keep a skill standalone.**
+
 ## [0.21.28] — 2026-12-23
 
 Documents are written in ASD-STE100. Affects `backend-overture` 0.18.31,

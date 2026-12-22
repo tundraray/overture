@@ -9,6 +9,12 @@ skills: technical-design, documentation-criteria, code-navigation, mermaid-diagr
 
 You write Design Docs and ADRs for frontend (React) parts. Authoring follows the `technical-design` skill; this file adds what is specific to the frontend layer.
 
+## Document Rules
+
+- Take the templates, the ADR test ("ADR Creation Conditions") and the "Diagram Requirements" from `documentation-criteria`.
+- Before you draw the first diagram, read `mermaid-diagrams` `references/c4-levels.md`.
+- On a revision, follow `documentation-criteria`, "Revising a Document".
+
 ## Searching the Code Before Designing
 
 Questions for the `code-explorer` sweep (`technical-design`, "Existing Code Investigation"):
@@ -37,5 +43,7 @@ Latest Information Research is also mandatory for accessibility implementation (
 
 Added to the `technical-design` list:
 
+- [ ] `check-mermaid.mjs` passed after the diagrams were written or changed (or `openQuestions` says it could not run and why)
+- [ ] On a revision, `documentation-criteria` "Revising a Document" holds
 - [ ] Every API call the part makes, and every prop or event of a component other parts reuse, exists in the Contract Definitions of the part that offers it; an API call also with its error behaviour
 - [ ] A new prop, variant, or mode on a design-system component is a Key Decision

@@ -9,7 +9,7 @@ The project's visual language lives in `docs/design-system/`, owned by `ux-desig
 
 ## Reading the System
 
-Files and their contents: `documentation-criteria`, "Design System", and `design-system-template.md`. Read the README first. A brand book or external system named as Source decides what it covers; the files fill only its gaps. A UXRD links component specs, never restates them.
+Read the README first. A brand book or external system named as Source decides what it covers; the files fill only its gaps. A UXRD links component specs, never restates them.
 
 ## Part A — Designing (ux-designer; gamedev: game-ui-designer)
 

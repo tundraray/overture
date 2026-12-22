@@ -9,7 +9,7 @@ The project's way of structuring code lives in `docs/code-system/`, owned by `te
 
 ## Reading the System
 
-Files and their contents: `documentation-criteria`, "Code System", and `code-system-template.md`. Read the README first. A pattern file decides how a recurring problem is solved here; read its Reference before writing a new instance. A Design Doc cites patterns by path, never restates them.
+Read the README first. A pattern file decides how a recurring problem is solved here; read its Reference before writing a new instance. A Design Doc cites patterns by path, never restates them.
 
 ## Style
 

@@ -16,7 +16,7 @@ description: This skill provides language-agnostic testing principles including 
 
 **Traceability.** Every test links to an acceptance criterion or a named risk (in its title or a one-line comment). A test that links to neither and names no unique defect is deleted.
 
-**Budget per part.** Integration and E2E tests: the per-part limits in `integration-e2e-testing` (Test Type Definition and Limits), table-driven cases encouraged; E2E only for the journeys whose failure the user would notice first. Unit tests: one per unit with branching logic, cases as rows. A plan that needs more states which defect each extra test catches that the budget's tests do not.
+**Budget per part.** Integration tests: at most 3, or up to 5 when each extra test names the defect no other test catches. E2E tests: at most 2, only for the journeys whose failure the user would notice first. Table-driven cases are encouraged. Unit tests: one per unit with branching logic, cases as rows. A plan that needs more states which defect each extra test catches that the budget's tests do not.
 
 **Timing-sensitive checks** (latency, throughput) live in a separate script run on demand, not in the regular suite.
 
@@ -39,7 +39,7 @@ Coverage is a map of untested logic, not a target; add a test only when Test Sel
 
 ## Property-Based Testing
 
-For an invariant over a large input space: roundtrips (`decode(encode(x)) === x`), idempotency, ordering or length invariants, boundaries hard to enumerate. Not for UI interaction, rules with known expected outputs, or external APIs; it complements example tests.
+For an invariant over a large input space: roundtrips (`decode(encode(x)) === x`), idempotency, ordering or length invariants, boundaries hard to enumerate. Not for UI interaction, rules with known expected outputs, or external APIs; it complements example tests. A property test is unit-level proof and does not count against the integration limit.
 
 ## Keep Tests Active
 

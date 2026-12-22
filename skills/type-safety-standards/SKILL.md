@@ -5,8 +5,6 @@ description: Frontend type safety patterns for React/TypeScript including runtim
 
 # Frontend Type Safety Standards
 
-Type safety patterns; general TypeScript/React rules are `typescript-rules`.
-
 ## Runtime Validation
 
 - Validate at trust boundaries: API responses, user input, URL parameters, localStorage, any external source. External data enters as `unknown`

@@ -5,8 +5,6 @@ description: This skill provides backend testing rules on the project's test run
 
 # TypeScript Testing Rules (Backend)
 
-General rules — Test Selection, TDD, coverage, failing tests, quality criteria, property tests — are `testing-principles`; this skill adds only what the backend changes.
-
 ## Test Framework
 
 - **Test runner**: the project's own (Vitest or Jest; a NestJS project defaults to Jest)

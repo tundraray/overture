@@ -5,14 +5,12 @@ description: This skill provides frontend-specific technical decision criteria, 
 
 # AI Developer Guide - Technical Decision Criteria and Anti-pattern Collection (Frontend)
 
-Adds React specifics to `ai-development-guide`.
-
 ## Technical Anti-patterns (Red Flag Patterns)
 
-1. **Type assertions (`as`) to silence the compiler** — use `unknown` and type guards (`typescript-rules`, Type Safety)
+1. **Type assertions (`as`) to silence the compiler** — use `unknown` and type guards
 2. **Prop drilling through many levels** — use composition, Context, or the project's state management
 3. **A component that renders, fetches and decides business rules at once** — split view, data hook and logic
-4. **A second date picker, fetch wrapper or hook duplicating an existing one** — search existing components and hooks by domain, responsibility and pattern first (`ai-development-guide`, Pattern 5)
+4. **A second date picker, fetch wrapper or hook duplicating an existing one** — search existing components and hooks by domain, responsibility and pattern first
 
 ## Fallback Design Principles
 

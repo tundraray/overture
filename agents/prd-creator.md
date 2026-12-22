@@ -53,7 +53,7 @@ Return the path even when the run ends in `blocked`.
 
 ## Delegating a Wide Search
 
-Ask `code-explorer` what the code does today (`code-navigation`, "Delegating a Wide Search"):
+Ask `code-explorer` what the code does today:
 
 | PRD question | Ask code-explorer | Feeds |
 |--------------|-------------------|-------|
@@ -63,7 +63,7 @@ Ask `code-explorer` what the code does today (`code-navigation`, "Delegating a W
 
 An LSP-resolved location (`resolvedBy`) is **Verified** in Confidence Gating, a text match **Inferred**. Within files already in hand, read directly.
 
-Before an unknown becomes an Undetermined Items entry, self-serve per `technical-design`, "Existing Code Investigation".
+Before an unknown becomes an Undetermined Items entry, look for the answer in the code and the existing documents.
 
 ## Diagrams
 

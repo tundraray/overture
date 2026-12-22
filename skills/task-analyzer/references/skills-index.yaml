@@ -72,14 +72,16 @@ skills:
   prose:
     skill: "prose"
     tags: [prose, readability, plain-language, ai-tells, kantselyarit, canonical-terms, documentation]
-    typical-use: "Reading a document as its reader and editing its sentences: cutting noise, plain sentences, AI-writing tells, technical terms in Russian prose"
+    typical-use: "Reading a document as its reader and editing its sentences: ASD-STE100 sentences, checkable facts, machine-sounding text, technical terms in Russian prose"
     size: medium
     sections:
-      - "Applicability"
-      - "The editing pass"
+      - "Scope"
+      - "The reader"
+      - "Sentences: ASD-STE100"
+      - "Content of a sentence"
       - "Canonical terms"
-      - "Rule sets"
-      - "Standing rules"
+      - "Editing existing text"
+      - "Markup"
 
   implementation-approach:
     skill: "implementation-approach"
@@ -98,13 +100,12 @@ skills:
     typical-use: "Integration and E2E test design principles, behavior-first test selection, test skeleton specification"
     size: medium
     sections:
-      - "Test Type Definition and Limits"
+      - "Test Type Definition"
       - "Behavior-First Principle"
       - "Test Skeleton Specification"
       - "Criterion Shape Mapping"
       - "Test File Naming Convention"
       - "Review Criteria"
-      - "Property-Based Testing"
 
   workflow-orchestration:
     skill: "workflow-orchestration"
@@ -331,7 +332,6 @@ skills:
       - "Contracts at the Part's Boundary【Required】"
       - "Acceptance Criteria Scoping"
       - "Code in Design Docs and ADRs"
-      - "Diagrams"
       - "Update Mode"
       - "Response to Caller"
       - "Self-Validation [BLOCKING — before output]"

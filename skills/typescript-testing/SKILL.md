@@ -5,8 +5,6 @@ description: This skill provides frontend testing rules with React Testing Libra
 
 # TypeScript Testing Rules (Frontend)
 
-General rules — Test Selection, TDD, failing tests, quality criteria — are `testing-principles`; this skill adds only their React forms.
-
 ## Test Framework
 - **Test runner**: the project's own (Vitest or Jest); translate `vi.*` to `jest.*` on Jest
 - **React Testing Library** for components, `@testing-library/user-event` for interaction, **MSW** for API mocking
@@ -17,7 +15,7 @@ Shared components, hooks and utilities: cover public branches, error states and 
 ## Test Types and Scope
 1. **Unit (React Testing Library)**: external dependencies mocked
 2. **Integration (React Testing Library + MSW)**: coordination between components, APIs mocked with MSW, no real database
-3. **Cross-functional E2E**: within the part's E2E limit (`integration-e2e-testing`), one journey across the "High" impact integration points: existing feature works → enable new feature → existing feature still works with unchanged content
+3. **Cross-functional E2E**: within the part's E2E limit, one journey across the "High" impact integration points: existing feature works → enable new feature → existing feature still works with unchanged content
 
 ## Conventions
 - Tests co-located: `Button/Button.test.tsx`; integration tests `{FeatureName}.integration.test.tsx`
