@@ -30,7 +30,7 @@ Scale is the highest level any of five axes triggers in `requirement-analyzer` (
 - **Medium (typically 3-5 files)**: PRD (lite) → [UXRD] → Design Doc per part → Work Plan per part → Implementation → Review
 - **Large (typically 6+ files)**: PRD (full) → [UXRD] → Design Doc per part → Work Plan per part → Implementation → Review
 
-Parts go one at a time, in dependency order: each is designed, planned and built before the next is designed.
+Parts go one at a time, in dependency order: each is designed, planned and built before a part that depends on it is designed.
 
 ### Parts
 
@@ -54,14 +54,14 @@ Progressive document creation based on complexity:
 Autonomous flow halts at (once per feature unless stated):
 - After requirement-analyzer (confirm requirements and scale)
 - After the PRD is written and reviewed (including the Delivery Parts split; every scale)
-- After the UXRD is written and reviewed (when the work has a UI surface)
+- After the UXRD is written and reviewed (when one is written)
 - After a part's Design Doc is reviewed, and design-sync verifies it when another Design Doc shares a contract (once per part)
 - After the ADR is written and reviewed (only when an ADR was written, after that part's design)
 - After the planner returns a part's work plan (batch approval, once per part; plans, the simplified plan included, are not reviewed)
 
 Authors never run `document-reviewer`; review is a separate orchestrator step after the author returns (`workflow-orchestration`, "Document Review"): one cold `document-reviewer` run per new document (`review_scope: full`) or per revision that alters a requirement, decision or contract (`review_scope: changes`), once over the set when several documents were written together. At each document stop the orchestrator shows the reviewer's verdict and the findings still open.
 
-After a part's batch approval: full autonomy until that part's completion report or an escalation; the next part starts with its own design and batch approval.
+After a part's batch approval: full autonomy until that part's completion report or an escalation; the next part starts with its own design and batch approval. An independent part may be designed during the build; its approval stop waits for the completion report.
 
 ### Phase Cycle and Test Cadence
 

@@ -108,7 +108,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: GDD approval]**
 3. **mid-game-designer** (`depth: lite`, or `update` when a spec already covers the feature) → feature spec with Delivery Parts, then its review
    **[Stop: Feature Spec approval — includes the parts split]**
-4. *[Conditional]* **game-ui-designer** (UI work; UXRD, or `update` when one already covers the screen, then its review, then **[Stop: UXRD approval]**)
+4. *[Conditional]* **game-ui-designer** (when what the player can do on a screen changes: UXRD, or `update` when one already covers the screen; when only the look changes: the component specs; then its review, then **[Stop: UXRD approval]**)
 
 → hand off to `workflow-technical`
 
@@ -129,7 +129,7 @@ No technical documents → `workflow-execution` for a simplified plan whose trac
 | Go/No-Go | market-analyst | Whether the project proceeds at all (Scenario A) |
 | GDD approval | the GDD's review completes | Whether the vision, pillars, and core loop are right (Scenario A and B) |
 | Feature Spec approval | the feature spec's review completes | Whether the acceptance criteria are right, and whether the Delivery Parts split is the right one — every scale |
-| UXRD approval | the UXRD's review completes | Whether the flows, screen states, and accessibility are right, and the design-system files the UXRD created or changed — only when the feature has a UI surface |
+| UXRD approval | the UXRD's review completes | Whether the flows, screen states, and accessibility are right, and the design-system files the UXRD created or changed — only when a UXRD or a design-system file was written |
 
 Each document is reviewed once after its author returns and before its stop, and the stop shows the verdict and the findings still open — see `workflow-orchestration`, "Document Review" and "Explicit Stop Points".
 

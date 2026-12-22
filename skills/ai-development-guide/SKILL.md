@@ -46,12 +46,21 @@ Read the error's first line and the first stack frame in your code; ask 5 Whys u
 
 ## Situations Requiring Technical Decisions
 
-- **Performance vs readability**: readability unless a measured bottleneck exists; an optimization carries a comment saying why
+- **Performance vs readability**: readability unless a measured bottleneck exists
 
 ## Implementation Completeness Assurance
 
 ### Impact Before Change
 Before changing code whose callers are unknown, resolve its consumers. The change stays inside the phase's part. A consumer in another part, or a change to an exported signature, shared type, schema or route consumed outside this part that the Design Doc (at `design: none`, the PRD) does not state, is an escalation (`out_of_scope_file`), not a silent edit.
+
+### Finished Change
+A change is finished when everything in the part that depends on it is updated, integration and E2E tests included. When you replace code, delete the old code unless the design keeps it.
+
+### Comments
+A comment says in one short line what the code does. Reasons, history and document IDs stay in the documents. A suppressed check is the one place that states its reason.
+
+### Clean Workspace
+Work in the folder you were given. When your work ends, stop every process you started and remove every temporary file or copy you made that your response does not name.
 
 ### Unused and Broken Code
 Within the code the phase changes, code this work leaves unused is deleted, and code that does not work is fixed or replaced rather than patched around. Unused or broken code outside it is reported, not touched.

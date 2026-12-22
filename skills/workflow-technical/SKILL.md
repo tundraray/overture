@@ -15,7 +15,7 @@ Layer selection between `technical-designer` and `technical-designer-frontend`, 
 
 ### Large and medium scale
 
-The flow runs **once per part**, in the dependency order of the parts list; each part is designed, planned and built before the next part is designed, so a downstream designer reads upstream contracts that are already built.
+The flow runs **once per part**, in the dependency order of the parts list; each part is designed, planned and built before a part that depends on it is designed, so a downstream designer reads upstream contracts that are already built.
 
 **Once per feature, before the first part:**
 
@@ -29,9 +29,9 @@ The flow runs **once per part**, in the dependency order of the parts list; each
    **[Stop: Design Doc approval — part `{part}`]**
 5. *[Conditional]* **technical-designer(-frontend)** → ADR, when a decision this design made passes the three-part test in `documentation-criteria`, then its review
    **[Stop: ADR approval]** — only when an ADR was written
-6. **acceptance-test-generator** → integration and E2E test skeletons for this part
+6. **acceptance-test-generator** → integration and E2E test skeletons for this part; its `acProof` goes to the planner with the skeleton paths
 
-**After step 6:** hand off to `workflow-execution`, which plans and builds this part; the next part's step 2 starts after its completion report.
+**After step 6:** hand off to `workflow-execution`, which plans and builds this part; a part that depends on it starts step 2 after its completion report.
 
 A single-part feature runs steps 2-6 once; nothing else changes.
 

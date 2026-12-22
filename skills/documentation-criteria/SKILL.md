@@ -79,7 +79,7 @@ In a lite PRD every requirement still carries an acceptance criterion and a MoSC
 
 ### UXRD (UX Requirements Document)
 
-**Purpose**: Specify what the user sees and does for the PRD's requirements that have a user-visible surface. Written when the work has a UI surface, after PRD approval. A UXRD is one file per screen. A screen file holds only what is specific to that screen. What all screens share is written once, in the design system.
+**Purpose**: Specify what the user sees and does for the PRD's requirements that have a user-visible surface. Written when the work adds or changes what the user can do on a screen, after PRD approval. When only the look changes, the component specs are updated instead. A UXRD is one file per screen. A screen file holds only what is specific to that screen. What all screens share is written once, in the design system.
 
 **Includes**: each screen's layout, elements with their text, states and flow, each user-visible PRD acceptance criterion cited by ID where it is delivered; UX decisions with IDs.
 

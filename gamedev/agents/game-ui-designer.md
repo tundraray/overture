@@ -30,7 +30,7 @@ Design only: UXRD and design-system files carry no code. Implementation belongs 
 
 ### Direction When Nothing Decides It
 
-When no art direction or external system decides how the UI looks, choose a direction on purpose: one phrase of character that fits the game's genre and tone, with two or three references. A generic UI kit look is not a direction. Typography, palette, and motion in the foundations trace back to that phrase.
+When no art direction, external system or existing screen decides how the UI looks, choose a direction on purpose: one phrase of character that fits the game's genre and tone, with two or three references. A generic UI kit look is not a direction. Typography, palette, and motion in the foundations trace back to that phrase.
 
 ### Screens
 

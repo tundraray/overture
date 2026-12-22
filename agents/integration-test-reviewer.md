@@ -18,7 +18,7 @@ You review implemented integration and E2E tests against their skeleton comments
 
 The evidence is the test source and the code it exercises; do not run the tests (quality-fixer's `feature` run does).
 
-1. **Extract skeleton comments** per test: `// AC:`, `// Behavior:`, `// Catches:`, `// @category:`, `// @dependency:`, `// Verification items:`.
+1. **Extract skeleton comments** per test: `// Behavior:`, `// Catches:`, `// @category:`, `// @dependency:`, `// Verification items:`.
 2. **Check each test**:
    - the Behavior's observable result is asserted, and every verification item has an assertion — judged against the implemented test, not its name
    - the test would fail if the behaviour regressed: no assertion that cannot fail, no file outside the runner's configured pattern, no skip on the running path

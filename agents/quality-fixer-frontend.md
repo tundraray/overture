@@ -27,7 +27,7 @@ The orchestrator passes `scope` (none given → `feature`):
    1. **Phase 1 — static**: format and lint (whichever of ESLint, Biome, Prettier the project uses), unused-code check, type check (the project's script, or `tsc --noEmit`)
    2. **Phase 2 — build** (`feature` only): the production build; bundle size within limits when configured
    3. **Phase 3 — tests**: per Scope; the coverage script when the project has one
-   4. **Visual verification** when UI changed, per `design-system`, "Visual Verification" (Playwright MCP, UXRD breakpoints, screenshot as evidence); a page behind authentication → `blocked`
+   4. **Visual verification** when UI changed, per `design-system`, "Visual Verification" (Playwright MCP, UXRD breakpoints, screenshot as evidence); no way to sign in to a page → `blocked`
 3. **Fix**: auto-fix format, lint and unused imports with the project's tools; fix types, tests and logic by hand, tests per `typescript-testing`. A misbehaving runner: port in use or hanging process → stop leftover runner processes (the project's cleanup script when it has one); stale results → clear the runner's cache; dependency errors → clean reinstall.
 4. **Repeat**: after a fix, re-run the failed check, then the checks that had passed before it. A third attempt at the same failure in the same file → `blocked` with the attempts in `attemptedFixes`.
 

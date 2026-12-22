@@ -55,7 +55,7 @@ Obtain the impact set from `code-explorer`, never assume it:
 - Removing or renaming → `query: every reference to <symbol>; breadth: thorough`
 - Claiming something is unaffected → only for what the sweep covered; check `coverage.notSearched` first
 
-The design describes the change, not a file list: new and changed elements show by node colour in the diagrams, a change to an existing contract is a Key Decision saying how existing callers keep working, and what stays untouched goes to "Does not change".
+The design describes the change, not a file list: new and changed elements show by node colour in the diagrams, a change to an existing contract is a Key Decision that names the callers that change with it, and what stays untouched goes to "Does not change". Design compatibility, recovery or a limit only when a requirement asks for it.
 
 ## Contracts at the Part's Boundary【Required】
 
@@ -100,7 +100,7 @@ Return the path even when the run ends in `blocked`.
 The agent adds its layer's items. A code-system-only run (`/code-context`) checks only identifiers, code, and the returned paths.
 
 - [ ] The design covers exactly its part's requirements; every `dependsOn` contract is linked to the upstream design's contract section, not restated, and an insufficiency there is an open question against that design
-- [ ] Scope Agreement and Change Impact hold: every agreement is recorded and none is contradicted; impact comes from a resolved consumer list and "unaffected" covers only what the sweep reached; every changed existing contract is a Key Decision saying how existing callers keep working
+- [ ] Scope Agreement and Change Impact hold: every agreement is recorded and none is contradicted; impact comes from a resolved consumer list and "unaffected" covers only what the sweep reached; every changed existing contract is a Key Decision that names the callers that change with it
 - [ ] The ADR test was applied and its outcome recorded in the Design Doc — an ADR to write, or which part of the test failed; existing ADRs the design follows are linked under Part, Prerequisite ADRs
 - [ ] An ADR, when written, records the decision of its KD-n: its options are the ones the KD names, each reason and consequence traces to the Design Doc, and nothing new is introduced — a claim not in the Design Doc is removed, and a Design Doc change it would need goes in `nextSteps`; the approved Design Doc is not edited during ADR work
 - [ ] Code: the document passes Code in Design Docs and ADRs; an identifier the prose names crosses the part's boundary and is spelled exactly, and a name for code not yet written is the implementer's

@@ -100,7 +100,7 @@ Game-specific decisions that commonly meet all three: save-file format, netcode 
 
 ### UXRD (UX Requirements Document)
 
-**Purpose**: Specify what the player sees and does for the feature spec's acceptance criteria that have a UI surface — HUD, menus, dialogs. Written by `game-ui-designer` when the feature has a UI surface, after Feature Spec approval. A UXRD is one file per screen. A screen file holds only what is specific to that screen. What all screens share is written once, in the design system.
+**Purpose**: Specify what the player sees and does for the feature spec's acceptance criteria that have a UI surface — HUD, menus, dialogs. Written by `game-ui-designer` when the feature adds or changes what the player can do on a screen, after Feature Spec approval. When only the look changes, the component specs are updated instead. A UXRD is one file per screen. A screen file holds only what is specific to that screen. What all screens share is written once, in the design system.
 
 **Includes**:
 - AC coverage: each user-visible feature-spec acceptance criterion cited by ID in the flow or screen state that delivers it

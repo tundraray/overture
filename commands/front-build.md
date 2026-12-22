@@ -16,7 +16,7 @@ Work plan: $ARGUMENTS
 
 `workflow-execution` owns each step and every status the agents return; stop at once on a requirement change ("Stopping Autonomous Execution").
 
-1. **Batch approval and commit strategy** — one question: the plan path, approval, and the commit strategy ("Commit Strategy Selection"). A strategy chosen earlier in the session is kept; a plan already approved in this session (`/implement`, `/create-plan`) is not asked again — when none was chosen with it (`/create-plan`, `/front-plan` ask none), ask the strategy alone
+1. **Batch approval and commit strategy** — one question: the plan path, approval, the commit strategy and how the feature ends ("Commit Strategy Selection"). A strategy chosen earlier in the session is kept; a plan already approved in this session (`/implement`, `/create-plan`) is not asked again — when none was chosen with it (`/create-plan`, `/front-plan` ask none), ask the strategy alone
 2. **Phase cycle** from the first phase with an unticked or `[🔄]` item ("The Phase Cycle"):
    - task-executor-frontend: `prompt: "Work plan: docs/features/{feature}/{part}/{plan-name}.md. Phase: N."`
    - integration-test-reviewer when `requiresTestReview`

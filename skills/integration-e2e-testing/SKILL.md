@@ -26,12 +26,10 @@ A test covers user-observable behaviour verifiable in an isolated CI run.
 Each test carries:
 
 ```
-// AC: [Original acceptance criteria text]
 // Behavior: [Trigger] → [Process] → [Observable Result]
 // Catches: [the defect this test catches that no other test catches]
 // @category: core-functionality | integration | edge-case | e2e
 // @dependency: none | [component names] | full-system
-// @complexity: low | medium | high
 ```
 
 Optionally, when verification points need listing: `// Verification items:` followed by one `// - [item]` line each.

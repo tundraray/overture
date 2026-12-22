@@ -88,7 +88,7 @@ Check disagreements against the repo state (3), not against which output sounds 
 
 ### Orchestrator Never Writes Directly
 
-All document and code operations go through agents. The orchestrator uses only Agent/Task (subagents), AskUserQuestion (confirmations), Bash (git commit, ls) and Read (deliverables, to bridge information between subagents).
+All document and code operations go through agents. The orchestrator uses only Agent/Task (subagents), AskUserQuestion (confirmations), Bash (the shell steps the flow names) and Read (deliverables, to bridge information between subagents).
 
 ### File Ownership by Agent
 
@@ -138,16 +138,18 @@ Autonomous execution stops and waits for the user at these points, asked through
 |-------|------------|----------|---------------------|
 | Product | After requirement-analyzer completes | feature | Confirm requirements and scale / answer questions |
 | Product | After prd-creator returns the PRD and its review ("Document Review") completes | feature | Approve PRD, including the Delivery Parts split — every scale |
-| Product | After ux-designer (gamedev: game-ui-designer) returns the UXRD and its review completes (frontend/UI work) | feature | Approve UXRD, with the design-system files it created or changed |
+| Product | After ux-designer (gamedev: game-ui-designer) returns a UXRD or design-system files and their review completes | feature | Approve UXRD, with the design-system files it created or changed |
 | Technical | After the Design Doc's review, and design-sync when it runs (`workflow-technical`), complete | part | Approve that part's Design Doc, with the code-system files it created or changed |
 | Technical | After technical-designer(-frontend) returns the ADR and its review completes (only when an ADR was written) | ADR | Approve ADR |
 | Execution | After the planner returns the work plan (small scale and gamedev Prototype: the simplified plan); plans are not reviewed | part | Batch approval for that part's implementation |
 
 **At a document stop** the orchestrator shows the document path, the reviewer's verdict, what the owner pass fixed, and the findings still open in plain words, and asks: approve, or request changes (one owner pass in `mode: update` with the user's instruction verbatim, reviewed per "Document Review", then the same stop). **At the plan stop** it shows the plan path and asks batch approval. Questions offer concrete options.
 
-**Talking to the user.** Reply in the user's language. A stop message carries the path, the verdict, the open findings and the question; it does not retell the document. Between stops the orchestrator starts the next step without writing to the user — at most a one-line status on a long chain.
+**Talking to the user.** Reply in the user's language and in plain words. When the user asks, answer first. A stop message says what will change for the user, then gives the path, the verdict, the open findings and one question. Between stops the orchestrator starts the next step without writing to the user — at most a one-line status on a long chain.
 
-**After batch approval**: autonomous execution runs without stops until the current part's completion report or an escalation. The next part begins with its own design, then its plan and batch approval. `/build` and `/front-build` started on their own take the batch approval as their first question; a plan already approved in this session is not asked again.
+**Autonomous request.** When the user tells you to work without them, ask every open question first. Then take the recommended option at each approval stop that has no open `critical` or `important` finding, and list these decisions in the completion report.
+
+**After batch approval**: autonomous execution runs without stops until the current part's completion report or an escalation. The next part begins with its own design, then its plan and batch approval. The design of an independent part may be written earlier; its approval stop waits for that completion report. `/build` and `/front-build` started on their own take the batch approval as their first question; a plan already approved in this session is not asked again.
 
 ## Scale Determination and Document Requirements
 | Scale | Typical file count※5 | PRD | UXRD | ADR | Design Doc | Work Plan |
@@ -159,7 +161,7 @@ Autonomous execution stops and waits for the user at these points, asked through
 ※1: Lite depth — see `documentation-criteria`, "PRD depth"; an existing PRD is updated at its own depth
 ※2: Only after the Design Doc, when a decision it made passes the three-part test in `documentation-criteria`; most features produce none
 ※3: New creation/update existing/reverse PRD (when no existing PRD)
-※4: When frontend/UI work is involved
+※4: When the work meets the condition in `documentation-criteria`, "UXRD"
 ※5: File count is the typical range, not the rule. Scale comes from `task-analyzer`'s 5-axis assessment (files, observable outcomes, contracts/data, boundaries, decision risk) — the highest scale any axis triggers wins. A 2-file breaking contract change routes as Large.
 
 ## How to Call Subagents

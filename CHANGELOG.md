@@ -8,6 +8,22 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.30] — 2026-12-23
+
+General rules from two weeks of project sessions. Affects `backend-overture` 0.18.33,
+`frontend-overture` 0.18.33, `fullstack-overture` 0.18.33, `gamedev-overture` 0.20.29.
+
+- **Comments say what the code does; tests name the defect they catch.** Neither carries document IDs. Test skeletons drop the AC and complexity lines.
+- **A replaced thing is deleted.** Compatibility, recovery and limits are designed only when a requirement asks for them.
+- **A change is finished when everything that depends on it is updated**, and an agent cleans up what it started or created.
+- **The user's sample is a requirement**; existing screens and the project's UI library come before a new component.
+- **An executor opens a visible change as the user does**, in gamedev too. Sign-in uses the project's test account.
+- **The user chooses once how the feature ends**: commits, a pull request, or a merge after CI.
+- **The orchestrator answers first and in plain words**, and asks its questions before autonomous work. An independent part may be designed during the build of another; its approval waits for the completion report.
+- **A UXRD is written when what the user can do on a screen changes.** A change of look updates the component specs.
+- **`acProof` covers the PRD criteria too and goes to the planner.**
+- **Slow checks of any kind run on demand.**
+
 ## [0.21.29] — 2026-12-23
 
 A skill stands alone. Affects `backend-overture` 0.18.32, `frontend-overture` 0.18.32,

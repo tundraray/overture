@@ -35,7 +35,7 @@ Please provide the following information in natural language:
 - **Part**: the part this plan belongs to — its name from the Delivery Parts, the acceptance criteria it covers, its `dependsOn` parts and whether each is already built (every work item of its plans ticked) or only designed. A missing part name is a blocking input — do not invent one
 - **ADR**: ADR document (if created)
 - **Design Doc**: `design-{part}.md` for this part (none at small scale or in Prototype mode, where the feature spec is the specification) — technical architecture, interfaces, system contracts
-- **UXRD**: the screen files `docs/mechanics/{mechanic}/uxrd*.md` from game-ui-designer, with the `docs/design-system/` files it touches (when the feature has a UI surface)
+- **UXRD**: the screen files `docs/mechanics/{mechanic}/uxrd*.md` from game-ui-designer, with the `docs/design-system/` files it touches (when they were written)
 - **Art Direction**: Style guide, asset specifications, target resolution, color palette constraints (if available)
 - **Test Design Information** (reflect in plan if provided from previous process):
   - Test definition file path

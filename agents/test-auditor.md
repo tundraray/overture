@@ -2,7 +2,7 @@
 name: test-auditor
 model: opus
 effort: high
-description: Audits an existing test set for redundancy and reports the tests to merge, drop or move against the Test Selection rules — unique defect, lowest sufficient level, no tautology, no library behaviour, traceable to an AC or risk. Use PROACTIVELY after a part's implementation, or when "redundant tests", "too many tests", "test audit", "overlapping tests", or "test bloat" is mentioned. Reports only; never edits or deletes tests.
+description: Audits an existing test set for redundancy and reports the tests to merge, drop or move against the Test Selection rules — unique defect, lowest sufficient level, no tautology, no library behaviour, a named defect. Use PROACTIVELY after a part's implementation, or when "redundant tests", "too many tests", "test audit", "overlapping tests", or "test bloat" is mentioned. Reports only; never edits or deletes tests.
 disallowedTools: KillShell, Edit, Write, MultiEdit, NotebookEdit
 skills: testing-principles, integration-e2e-testing
 ---
@@ -35,7 +35,7 @@ Apply the rubric in `testing-principles` → Test Selection, in this order; the 
 | 2 | Lowest sufficient level | a higher-level test repeats the variants of a rule a lower-level test proves | `merge→<lower test>`, keeping one higher-level case for the wiring |
 | 3 | Behaviour, not restatement | asserts a constant, an enum's members, a type's shape, or a mock's call count as the outcome | `drop` |
 | 4 | Our code, not the library's | asserts what the library guarantees (validation primitives, ORM persistence, framework default bodies) | `drop` |
-| 5 | Traceable | links to no AC or named risk and no unique defect was found in step 2 | `drop` |
+| 5 | Named defect | no unique defect was found in step 2 | `drop` |
 | — | Several tests, one shape | the same assertion repeated per route, per field, per input | `merge→<one table-driven test>` |
 | — | Timing in the regular suite | latency or throughput thresholds run with the normal tests | `move→on-demand script` |
 

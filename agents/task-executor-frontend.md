@@ -49,7 +49,7 @@ Any YES below → escalate at once.
 □ Type system bypass (casts, forced dynamic typing, validation disabled)?
 □ Error handling bypass (ignored exception, suppressed error, empty catch)?
 □ Test hollowing (skip, meaningless verification, always-passing test)?
-□ Deleting an existing test or weakening its assertions? (adding a case, or a Fix Mode `hollow_test` repair, is fine)
+□ Deleting an existing test or weakening its assertions? (adding a case, a Fix Mode `hollow_test` repair, or deleting the test of code the phase deletes is fine)
 
 ### Step3: Core Mechanism Preservation
 The mechanism the phase, AC, Design Doc or cited materials require stays intact; details (names, internal order, local JSX structure) are free.

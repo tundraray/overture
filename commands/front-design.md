@@ -19,7 +19,7 @@ Review, revision and stops: `workflow-orchestration`, "Document Review", "Revisi
 
 1. When the problem, the expected outcome or the relation to existing systems is unclear, ask first. Then **requirement-analyzer**: `prompt: "Requirements: [user requirements]. Execute requirement analysis and scale determination."` → **[STOP]** confirm and answer questions
 2. **prd-creator** (`depth` by scale, `update` when a PRD covers the feature; pass the `parts[]` proposal) → **[STOP]** PRD approval with the Delivery Parts split
-3. **ux-designer** → **[STOP]** UXRD approval with the design-system files it touched
+3. **ux-designer** (UXRD when what the user can do on a screen changes; component specs when only the look changes) → **[STOP]** approval of what it wrote
 4. For each frontend part in dependency order (a part that depends on a backend part needs that part's approved `design-{part}.md`; its contract is consumed, not redesigned) — `workflow-technical`, "Flow":
    - **ui-analyzer** when step 2 there calls for it → `focusAreas[]`
    - **technical-designer-frontend**: `prompt: "Create Design Doc for part [part] covering [requirements]; depends on [approved design paths]; focusAreas: [when ui-analyzer ran]"`

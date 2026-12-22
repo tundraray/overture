@@ -24,7 +24,7 @@ List the touched files in `affectedFiles` as evidence, found by reading the entr
 Documents (`documentation-criteria`):
 - **PRD**: every scale — depth `full` at large, `lite` at medium and small. Mode: existing PRD → `update`; large modification of an undocumented feature → `reverse-engineer`; otherwise `create`
 - **Design Doc and work plan** per part at medium and large; a simplified plan at small
-- **UXRD** at medium and large when UI components are affected, user interaction patterns change, or accessibility requirements are involved; never at small
+- **UXRD** at medium and large when the work adds or changes what the user can do on a screen; never at small
 
 State each determination as "Mandatory", "Not required", or "Conditionally mandatory" (with the condition) — never "recommended" or "consider".
 

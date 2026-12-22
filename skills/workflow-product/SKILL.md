@@ -27,7 +27,7 @@ The flow is the same shape at every scale — a PRD is always written — and di
    **[Stop: requirement confirmation / question handling]**
 2. **prd-creator** (`depth: full` at large, `lite` at medium; `update` when a PRD already covers the feature) → PRD with the **Delivery Parts** section that refines the proposal, then its review
    **[Stop: PRD approval — includes the parts split]**
-3. **ux-designer** → UXRD (when the work has a UI surface), creating or extending the project design system in `docs/design-system/` with it, then its review
+3. **ux-designer** → UXRD (when the work changes what the user can do on a screen), creating or extending the project design system in `docs/design-system/` with it, then its review. When only the look changes, it updates the component specs
    **[Stop: UXRD approval — includes the design-system files it touched]**
 
 → hand off to `workflow-technical`
@@ -38,6 +38,8 @@ The flow is the same shape at every scale — a PRD is always written — and di
    **[Stop: requirement confirmation / question handling]**
 2. **prd-creator** (`depth: lite`) → a short PRD: the requirement, its acceptance criterion, one part, then its review
    **[Stop: PRD approval]**
+3. *[Only when the look changes and the project has a design system]* **ux-designer** → the component specs, then their review
+   **[Stop: approval of the design-system files]**
 
 No UXRD, no technical documents → `workflow-execution` for a simplified plan.
 
@@ -57,7 +59,7 @@ Review, revision and the stop itself: `workflow-orchestration`, "Document Review
 |------|-------|----------------------|
 | Requirement confirmation | requirement-analyzer | Whether the understood scope and scale match intent; answers to open questions; a first look at the proposed parts |
 | PRD approval | the PRD's review completes | Whether the requirements are right, and whether the Delivery Parts split is the right one — every scale |
-| UXRD approval | the UXRD's review completes | Whether the flows and states are right, and the design-system foundations and components the UXRD created or changed — only when the work has a UI surface |
+| UXRD approval | the UXRD's review completes | Whether the flows and states are right, and the design-system foundations and components the UXRD created or changed — only when a UXRD or a design-system file was written |
 
 Each stop happens **once per feature**. Per-part stops begin in the technical phase.
 
@@ -72,12 +74,12 @@ Restart from `requirement-analyzer` with the integrated requirements rather than
 
 ## Handoff to `workflow-technical`
 
-The phase hands over once the requirements are confirmed, the PRD (and the UXRD, when the work has a UI surface) is approved, and every open question is written down. **Payload** — paths, not a summary:
+The phase hands over once the requirements are confirmed, the PRD (and the UXRD, when one is written) is approved, and every open question is written down. **Payload** — paths, not a summary:
 
 | Item | Form |
 |------|------|
 | PRD | `docs/features/{feature}/prd.md`, with its depth |
-| UXRD | `docs/features/{feature}/uxrd*.md` and `docs/design-system/`, or "no UI surface" |
+| UXRD | `docs/features/{feature}/uxrd*.md` and `docs/design-system/`, or "no UXRD" |
 | Parts list | `{name, covers, cutAlong, dependsOn}` per part, in dependency order — copied from the PRD's Delivery Parts section. `cutAlong` is what the technical phase routes on (`frontend` → `technical-designer-frontend` and `ui-analyzer`) |
 | Scale | `{small\|medium\|large}` plus `decidingAxis` |
 | Open questions | List of `question → decision it blocks → owner` |

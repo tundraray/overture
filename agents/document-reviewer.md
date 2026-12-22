@@ -86,7 +86,7 @@ Section names are the template headings. Gate 0 checks only that the sections li
 
 **ADR**: at least two real options, each with why it won or lost.
 
-**Design-system files** (reviewed with a UXRD; `revision_agent` `ux-designer`, gamedev `game-ui-designer`): anything the Design System's Excludes in `documentation-criteria` names (code; what the brand book or external design system decides) is a finding, and each new or extended spec has Purpose, Anatomy, States, and Accessibility.
+**Design-system files** (reviewed with a UXRD, or alone when only the look changes; `revision_agent` `ux-designer`, gamedev `game-ui-designer`): anything the Design System's Excludes in `documentation-criteria` names (code; what the brand book or external design system decides) is a finding, and each new or extended spec has Purpose, Anatomy, States, and Accessibility.
 
 ## Status
 

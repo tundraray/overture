@@ -11,7 +11,7 @@ The main workflow triggered by `/implement`. Analyzes your request, determines c
 1. **requirement-analyzer** parses your request and assesses scale on five axes — files, observable outcomes, contracts/data, boundaries, decision risk. The highest axis wins; file count alone never decides. It also proposes how the feature splits into **parts**
 2. **prd-creator** writes a PRD at every scale — `full` at large, `lite` at medium and small. Its Delivery Parts section is the parts list: which requirements each part covers and which parts it depends on. **document-reviewer** reviews it
 3. Based on scale, the workflow branches:
-   - **Large** — UXRD when there is a UI surface, then a Design Doc per part, then a work plan per part
+   - **Large** — UXRD when what the user can do on a screen changes, then a Design Doc per part, then a work plan per part
    - **Medium** — the same, with a lite PRD
    - **Small** — a lite PRD and a simplified work plan, no Design Doc
 4. **Expert analysis** (optional, once per feature) — for complex tasks, 3-5 expert-analyst agents evaluate the problem in parallel from different perspectives before design begins
@@ -22,7 +22,7 @@ The main workflow triggered by `/implement`. Analyzes your request, determines c
 **Stop points** (workflow pauses for your approval):
 - After requirement-analyzer — confirm scope and scale (once)
 - After prd-creator — approve the PRD, including the parts split (once, every scale)
-- After ux-designer — approve the UXRD (once, when there is a UI surface)
+- After ux-designer — approve the UXRD (once, when one is written)
 - After design-sync — approve a part's Design Doc (once per part)
 - After technical-designer — approve an ADR (only when the design produced one)
 - After work-planner returns a part's work plan — batch-approve that part's implementation (once per part)

@@ -45,7 +45,7 @@ Any YES below → escalate at once.
 □ Contract system bypass (unsafe casts, validation disabled)?
 □ Error handling bypass (ignored exception, suppressed error)?
 □ Test hollowing (skip, meaningless verification, always-passing test)?
-□ Deleting an existing test or weakening its assertions? (adding a case, or a Fix Mode `hollow_test` repair, is fine)
+□ Deleting an existing test or weakening its assertions? (adding a case, a Fix Mode `hollow_test` repair, or deleting the test of code the phase deletes is fine)
 
 ### Step3: Core Mechanism Preservation
 The mechanism the phase, AC, Design Doc or cited materials require stays intact; details (names, internal order, local structure) are free.
@@ -104,7 +104,7 @@ Per work item that adds behaviour (`testing-principles`):
 Run no typecheck, lint, format, unused-code check or build — the phase gate and the feature run do. A type error your test run reports is fixed like any failing test. Write the integration and E2E files the phase calls for without running them. A third attempt at the same failure in the same file → `design_compliance_violation` listing the attempts.
 
 #### Operational Verification
-Run the phase's `#### Operational Verification`, when present; say in `changeSummary` what was verified and how, or why not. Remove data created only for verification, or list what was left.
+When the phase changes what the user sees, open it in the running application as the user does, with the project's test account, and check it; the build this needs is allowed; give the screenshot paths in `changeSummary`. Run the phase's `#### Operational Verification`, when present; say in `changeSummary` what was verified and how, or why not. Remove data created only for verification, or list what was left.
 
 ### 4. Completion
 

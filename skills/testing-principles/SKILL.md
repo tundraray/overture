@@ -14,11 +14,11 @@ description: This skill provides language-agnostic testing principles including 
 3. **Behaviour, not restatement.** No test asserts a constant's value, an enum's member list, a type's shape, or a mock's call count as the outcome.
 4. **Our code, not the library's.** Do not test that zod trims, that the ORM saves a row, that the framework returns its default error body. Test the project's rule built on top of them — once.
 
-**Traceability.** Every test links to an acceptance criterion or a named risk (in its title or a one-line comment). A test that links to neither and names no unique defect is deleted.
+**Named defect.** Every test names in plain words the defect it catches. A test that catches no unique defect is deleted.
 
 **Budget per part.** Integration tests: at most 3, or up to 5 when each extra test names the defect no other test catches. E2E tests: at most 2, only for the journeys whose failure the user would notice first. Table-driven cases are encouraged. Unit tests: one per unit with branching logic, cases as rows. A plan that needs more states which defect each extra test catches that the budget's tests do not.
 
-**Timing-sensitive checks** (latency, throughput) live in a separate script run on demand, not in the regular suite.
+**Slow checks** (performance, simulation, exhaustive comparison) live in a separate script run on demand, not in the regular suite.
 
 Edge cases (boundaries, invalid input, empty collections) are rows of the rule's table, not separate tests. Every bug fix gets a test that reproduces it — a new row in an existing test when one already exercises that path.
 

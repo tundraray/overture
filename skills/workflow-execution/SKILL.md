@@ -20,7 +20,7 @@ Substitute the domain's agent wherever this skill says **`{planner}`**. Nothing 
 
 ### One part at a time
 
-Planning and execution run **per part**, in the dependency order of the parts list: the part just designed is planned, takes its batch approval and is built through its completion report; then the next part is designed (`workflow-technical`, "Flow"). Every part a plan depends on is built, so the executor builds on code that exists.
+Planning and execution run **per part**, in the dependency order of the parts list: the part just designed is planned, takes its batch approval and is built through its completion report; then the next part is designed (`workflow-technical`, "Flow"). Every part a plan depends on is built, so the executor builds on code that exists. When the next part does not depend on the part being built, design it during the build. Its approval stop waits for the completion report.
 
 Commit strategy is asked once, in the first part's batch approval, and holds for the feature. Batch approval is taken per part: it approves one plan, and one plan covers one part.
 
@@ -76,6 +76,8 @@ The orchestrator itself gains no write authority: it still coordinates only.
 | **per-phase** (default) | After each phase completes |
 | **per-feature** | Single commit after the feature run |
 | **manual** | When the user asks, between phases |
+
+In the same question, ask how the feature ends: with the commits, a pull request, or a merge after CI passes. After the feature run, do what the user chose. For a pull request or a merge, commit the feature first.
 
 ## The Phase Cycle
 
@@ -168,6 +170,8 @@ Before the completion report:
 - After the last plan of the part's chain, delete the part's `analysis/` folder — the executors' research deliverables are working state, not a durable artifact (a Bash `rm`, not a document edit)
 - **Preserve** sibling plans — a part may hold several, and only the executed one is finished
 - **Preserve** `prd.md`, `uxrd*.md`, `design-{part}.md`, and everything under `docs/adr/`, `docs/design-system/` and `docs/code-system/` — in gamedev also the GDD, the feature specs and `docs/ui/`
+
+- Stop every process the run started, except an application the user wants to see
 
 If deletion fails, report the failure but do not block the completion report.
 

@@ -7,7 +7,7 @@ description: This skill provides implementation strategy selection framework (ve
 
 ## Before Selecting
 
-Read the existing implementation and its patterns first. Name the risks of the change and how each is controlled (phased migration, parallel operation, rollback), and the binding constraints.
+Read the existing implementation and its patterns first. Name the risks of the change and how each is controlled, and the binding constraints.
 
 ## Implementation Approach Decision
 

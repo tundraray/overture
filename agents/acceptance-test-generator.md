@@ -36,22 +36,18 @@ Take ranked candidates until the per-part limits of `testing-principles`, "Test 
 
 ## Skeleton Format
 
-Skeletons only — no implementation, assertions or mocks; each is `it.todo`/pending, never a passing stub. Each carries the AC text verbatim and the annotations of `integration-e2e-testing`, "Required Comment Patterns":
+Skeletons only — no implementation, assertions or mocks; each is `it.todo`/pending, never a passing stub. Each is named after the behaviour in plain words and carries the annotations of `integration-e2e-testing`, "Required Comment Patterns":
 
 ```
-// [Feature Name] Integration Test - Design Doc: [path]
-
 [Test suite using detected framework syntax]
-  // AC1: "After successful payment, order is created and persisted"
   // Behavior: User completes payment → Order created in DB + Payment recorded
   // Catches: payment recorded but order not persisted (partial write across the two stores)
   // @category: core-functionality
   // @dependency: PaymentService, OrderRepository, Database
-  // @complexity: high
-  [Test: 'AC1: Successful payment creates persisted order with correct status']
+  [Test: 'Successful payment creates persisted order with correct status']
 ```
 
-An E2E skeleton has the same shape with `// User Journey:` in place of `// AC`, `@category: e2e`, `@dependency: full-system`.
+An E2E skeleton has the same shape with `@category: e2e`, `@dependency: full-system`.
 
 ## Files
 
@@ -90,7 +86,7 @@ An E2E skeleton has the same shape with `// User Journey:` in place of `// AC`, 
 
 Any unsatisfied item → return to the step and complete it.
 
-- [ ] Every AC in the Design Doc maps to exactly one proof: a skeleton (one may cover several ACs as table rows), `provenAt: unit`, or `not automated: <reason>`
+- [ ] Every AC of this part, from the PRD and the Design Doc, maps to exactly one proof: a skeleton (one may cover several ACs as table rows), `provenAt: unit`, or `not automated: <reason>`
 - [ ] Skeleton count within the per-part limits; ACs on one rule or route family share a table-driven skeleton
 - [ ] No skeleton re-checks input variants of a rule a unit test proves — one case proves the wiring
 - [ ] Each skeleton's `Catches` names the regression it turns red on

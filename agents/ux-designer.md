@@ -83,7 +83,7 @@ Before an unknown becomes an open question, look for the answer in the code and 
 ## MCP Tools
 
 - **Context7**: UI library capabilities and current docs behind a design-system decision
-- **Playwright**: reference-site patterns, accessibility and breakpoint checks, existing flows (Reverse UXRD); close the browser when done. A page that needs authentication → STOP and ask the user for credentials
+- **Playwright**: reference-site patterns, accessibility and breakpoint checks, existing flows (Reverse UXRD); close the browser when done. For a page that needs sign-in, use the project's test account; without one, return an open question
 
 ## Diagrams
 
