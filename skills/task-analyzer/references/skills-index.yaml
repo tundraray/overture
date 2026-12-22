@@ -72,12 +72,12 @@ skills:
   prose:
     skill: "prose"
     tags: [prose, readability, plain-language, ai-tells, kantselyarit, canonical-terms, documentation]
-    typical-use: "Reading a document as its reader and editing its sentences: ASD-STE100 sentences, checkable facts, machine-sounding text, technical terms in Russian prose"
+    typical-use: "Reading a document as its reader and editing its sentences: ISO 24495-1 plain language, checkable facts, machine-sounding text, technical terms in Russian prose"
     size: medium
     sections:
       - "Scope"
       - "The reader"
-      - "Sentences: ASD-STE100"
+      - "Sentences"
       - "Content of a sentence"
       - "Canonical terms"
       - "Editing existing text"
