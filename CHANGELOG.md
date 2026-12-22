@@ -36,6 +36,7 @@ General rules from two weeks of project sessions. Affects `backend-overture` 0.1
 - **A `lite` PRD** holds the Snapshot, the requirements with acceptance criteria, Delivery Parts and Open Questions; another section appears only when a requirement needs it.
 - **A step whose agent the plugin does not ship** names the plugin that does and stops.
 - **`technical-artist` is removed**, and six agents no longer load skills they do not use.
+- **Messages to the user** open with what changes for them, and a needed decision ends the message as one question with a recommendation.
 - **Slow checks of any kind run on demand.**
 
 ## [0.21.29] — 2026-12-23

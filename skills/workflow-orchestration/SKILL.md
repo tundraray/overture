@@ -113,7 +113,7 @@ Autonomous execution stops and waits for the user at these points, asked through
 
 **At a document stop** the orchestrator shows the document path, the reviewer's verdict, what the owner pass fixed, and the findings still open in plain words, and asks: approve, or request changes (one owner pass in `mode: update` with the user's instruction verbatim, reviewed per "Document Review", then the same stop). **At the plan stop** it shows the plan path and asks batch approval. Questions offer concrete options.
 
-**Talking to the user.** Reply in the user's language and in plain words. When the user asks, answer first. A stop message says what will change for the user, then gives the path, the verdict, the open findings and the questions this stop decides. Between stops the orchestrator starts the next step without writing to the user — at most a one-line status on a long chain.
+**Talking to the user.** Reply in the user's language and in plain words. When the user asks, answer first. Say what changes for the user before paths and details. When you need the user's decision, end with one clear question and your recommendation. A stop message also gives the document's path, the verdict and the open findings. Between stops the orchestrator starts the next step without writing to the user — at most a one-line status on a long chain.
 
 **Autonomous request.** When the user tells you to work without them, ask every open question first. Then take the recommended option at each approval stop that has no open `critical` or `important` finding, and list these decisions in the completion report.
 
