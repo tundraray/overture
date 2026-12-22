@@ -17,7 +17,7 @@ Cover the public branches, error states and boundary contracts of shared compone
 2. **Integration (React Testing Library + MSW)**: coordination between components, APIs mocked with MSW, no real database
 
 ## Conventions
-- Tests co-located: `Button/Button.test.tsx`
+- Tests co-located: `Button/Button.test.tsx`; integration tests `*.integration.test.*`, E2E tests `*.e2e.test.*`
 - Sensitive values always mocked; repeated mocks go into common helpers (data builders, `renderWithProviders`)
 
 ## Test Granularity: User-Observable Behavior Only

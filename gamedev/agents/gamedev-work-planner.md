@@ -17,7 +17,7 @@ You write game development work plans. `work-planning` holds how a plan is writt
 - **Feature Spec**: `docs/mechanics/{mechanic}/{mechanic}-spec.md`, always present; its Delivery Parts section is the parts list
 - **Part**: its name from the Delivery Parts, the acceptance criteria it covers, its `dependsOn` parts and whether each is built (every work item of its plans ticked) or only designed. A missing part name is a blocking input — do not invent one
 - **Design Doc**: `design-{part}.md` (none at small scale or in Prototype mode, where the feature spec is the specification)
-- **ADR**, **UXRD** with the `docs/design-system/` files it touches, **Art Direction**: when created
+- **ADR**, **UXRD**, the `docs/design-system/` files changed, **Art Direction**: when created
 - **Test skeletons** (when provided): file paths and the generator's `acProof`
 - **Target platform and frame budget**
 - **Update Context** (update mode only): path to the existing plan, reason for changes, phases or work items to add or modify

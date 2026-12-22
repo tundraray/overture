@@ -60,16 +60,18 @@ config:
 ---
 flowchart LR
     entry(["▶ user opens the chat"]) --> web["web<br/>chat shell"]
-    web -->|"list threads"| api["api<br/>threads"]
-    api -->|"read threads"| db[("Postgres")]
+    web e1@-->|"list threads"| api["api<br/>threads"]
+    api e2@-->|"read threads"| db[("Postgres")]
     classDef entry fill:#ffffff,stroke:#1f2937,stroke-width:1.5px,color:#1a1a1a
     classDef changed fill:#fde8e8,stroke:#dc2626,stroke-width:2px,color:#1a1a1a
     classDef new fill:#e6f4ea,stroke:#16a34a,stroke-width:2px,color:#1a1a1a
     classDef unchanged fill:#eef1f5,stroke:#4b5563,stroke-width:1.5px,color:#1a1a1a
+    classDef read stroke:#9ec1f7,stroke-width:2px
     class entry entry
     class web changed
     class api new
     class db unchanged
+    class e1,e2 read
 ```
 
 ## 5. Path animation

@@ -154,7 +154,7 @@ A part record carries:
 | `name` | Short kebab-case identifier; becomes `design-{name}.md` and `{name}/` |
 | `covers` | The requirements this part delivers — by id or title from the PRD or the requirement analysis |
 | `cutAlong` | The seam the slice is cut on: `backend`, `frontend`, `domain` (a bounded context), `release-unit` |
-| `dependsOn` | Parts whose approved design this part consumes as a contract; empty for the first |
+| `dependsOn` | Parts whose contract this part consumes, built before this part is designed; empty for the first |
 | `rationale` | Why this is a separate part — or why the feature is one part — in one sentence |
 
 #### How to split

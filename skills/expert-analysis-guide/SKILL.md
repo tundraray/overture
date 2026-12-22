@@ -51,8 +51,6 @@ expertAnalysisSynthesis:
       perspectives: { "Performance": "...", "Security": "..." }
 ```
 
-Each unresolved trade-off needs an explicit design decision.
-
 ## Aspect Selection Heuristics
 
 | Task Characteristics | Recommended Aspects |

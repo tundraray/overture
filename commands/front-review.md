@@ -36,9 +36,9 @@ Execute fixes? (y/n)
 1. **rule-advisor**: the essence of the fix (symptom vs root cause)
 2. **task-executor-frontend** in Fix Mode, no plan phase: `prompt: "Design Doc: [path]. requiredFixes: [code-reviewer's unfulfilledItems and qualityIssues, and security-reviewer's confirmed_risk and defense_gap findings, as returned]"` — `candidatePatterns` stay out
 3. **quality-fixer-frontend**: `prompt: "scope: phase. changedFiles: [files the fix changed]"`
-4. **code-reviewer** again
+4. Run again each verifier whose findings were fixed, on the re-read diff list
 
-Fixable here: unimplemented acceptance criteria, error handling, contract definitions, function splitting, conformance fixes with a named target (a duplicate replaced by the existing block, an instance brought to its cited pattern). Not fixable here: business logic or architecture changes, Design Doc gaps, code-system changes (a candidate pattern reaches the catalogue only through `/update-doc`).
+Fixable here: unimplemented acceptance criteria, security findings, error handling, contract definitions, function splitting, conformance fixes with a named target (a duplicate replaced by the existing block, an instance brought to its cited pattern). Not fixable here: business logic or architecture changes, Design Doc gaps, code-system changes (a candidate pattern reaches the catalogue only through `/update-doc`).
 
 Append to every subagent prompt: `[SYSTEM CONSTRAINT] This agent operates within front-review command scope.`
 

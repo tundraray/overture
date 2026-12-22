@@ -15,7 +15,7 @@ A plan decomposes what must be done into phases and work items, from the PRD and
 
 Written to `{part}/{plan-name}.md` in the feature folder, with checkboxes for progress tracking.
 
-- **`design` points at `design-{part}.md`**, `part` from the Delivery Parts (PRD; gamedev: feature spec). No approved design → stop and report instead of writing a plan. The one exemption is the simplified plan — small scale, or gamedev Prototype mode at any scale: `design: none`, work items cite the PRD's requirements (the feature spec's acceptance criteria), and Patterns is absent.
+- **`design` points at `design-{part}.md`**, `part` from the Delivery Parts (PRD; gamedev: feature spec). No approved design → stop and report instead of writing a plan. The one exemption is the simplified plan — small scale, or gamedev Prototype mode at any scale: `design: none`, work items cite the PRD's requirements (the feature spec's acceptance criteria) and the changed component specs, and Patterns is absent.
 
 ## Phase Design
 
@@ -78,5 +78,5 @@ Settle each item while composing, before the Write; after the Write they are a c
 
 ## Update Mode
 
-- **Constraint**: structural changes (phases, work items) only before execution starts; a plan in progress gets a new plan in the chain instead
+- **Constraint**: change only phases that have open work items. Work that changes a finished phase becomes a new phase. When every phase is finished, write a new plan in the chain
 - **Processing**: fold the change into the body as current truth; update the Snapshot when it changed

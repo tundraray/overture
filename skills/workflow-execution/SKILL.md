@@ -131,13 +131,11 @@ After cycle 2, escalate every remaining finding.
 
 ## The Feature Run
 
-Once per feature, after the last part's post-implementation verification and its fix cycle and before that part's Final Cleanup, `quality-fixer` runs with `scope: feature`: static checks, the build, the whole unit suite, integration, e2e, and coverage. The integration and e2e test files written during implementation execute here for the first time. The last part is the one whose plan chain is finished while every other part in the parts list is already built — every work item of its plans ticked.
+Once per feature, after the last part's post-implementation verification and its fix cycle and before that part's Final Cleanup, `quality-fixer` runs with `scope: feature`: static checks, the build, the whole unit suite, integration, e2e, and coverage. Pass it the check commands of every part, from the project manifests. The integration and e2e test files written during implementation execute here for the first time. The last part is the one whose plan chain is finished while every other part in the parts list is already built — every work item of its plans ticked.
 
-- `approved: true` → commit per strategy: the run's fixes, or under `per-feature` the feature's one commit; under `manual` the changes stay in the working tree until the user asks
+- `approved: true` → on gamedev-overture, first run `${CLAUDE_PLUGIN_ROOT}/skills/workflow-gamedev/SKILL.md`, "QA Check". Then commit per strategy: the run's fixes, or under `per-feature` the feature's one commit; under `manual` the changes stay in the working tree until the user asks
 - `stub_detected` → `task-executor` Fix Mode with `incompleteImplementations`, then the feature run again
 - `blocked` → escalate to user
-
-**gamedev-overture**: after `approved: true`, run `${CLAUDE_PLUGIN_ROOT}/skills/workflow-gamedev/SKILL.md`, "QA Check".
 
 A run that ends on any other part (`/build` on one part) ends without the feature run, and its completion report says the run is still to come.
 
@@ -158,7 +156,7 @@ If deletion fails, report the failure but do not block the completion report.
 2. **Requirement change detected** — stop and follow `workflow-orchestration`, "Requirement Change Detection During Flow"
 3. **User explicitly stops** — direct instruction or interruption
 
-**Resuming after a stop that changes documents.** Apply the change with `workflow-orchestration`, "One change, one round across documents", then resume at the phase that escalated.
+**Resuming after a stop that changes documents.** Apply the change with `workflow-orchestration`, "One change, one round across documents", the work plan included, then resume at its first open phase.
 
 ### Quantitative Auto-Stop Triggers
 

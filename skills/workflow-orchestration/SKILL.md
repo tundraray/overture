@@ -19,7 +19,7 @@ Before the first action in a new session, load the project-context skill.
 
 ## Requirement Change Detection During Flow
 
-When a user response changes the scale or the parts list, stop the flow and restart from requirement-analyzer, with the initial and the added requirements passed together as full sentences. Any other requirement change goes to the document's owner ("One change, one round across documents").
+When a user response may change the scale or the parts list, stop the flow and restart from requirement-analyzer, with the initial and the added requirements passed together as full sentences. Any other requirement change goes to the document's owner ("One change, one round across documents").
 
 ## Gamedev Substitutions
 
@@ -31,7 +31,7 @@ gamedev-overture ships the shared commands but not every shared agent or skill. 
 | `prd-creator`; the PRD (`docs/features/{feature}/prd.md`, `doc_type: PRD`) | `mid-game-designer`; the feature spec (`docs/mechanics/{mechanic}/{mechanic}-spec.md`, `doc_type: FeatureSpec`), with the GDD as context |
 | `ux-designer`; the UXRD | `game-ui-designer`; its UXRD |
 | `work-planner` | `gamedev-work-planner` |
-| `technical-designer-frontend` | `technical-designer`, with `ui-analyzer` for a part whose `cutAlong` is `ui`, `hud` or `menu` |
+| `technical-designer-frontend` | `technical-designer`, with `ui-analyzer` for a part whose `cutAlong` is `frontend` |
 | `task-executor-frontend`, `quality-fixer-frontend` | `task-executor`, `quality-fixer` |
 
 `/reverse-engineer` is the one exception: no gamedev agent writes a feature spec from code, so on gamedev it skips its PRD phase and generates Design Docs against an existing feature spec.
@@ -124,6 +124,8 @@ Autonomous execution stops and waits for the user at these points, asked through
 requirement-analyzer sets the scale: the highest level any of its five axes triggers, not the file count. The flows of the phase skills say which documents each scale gets.
 
 ## How to Call Subagents
+
+When the plugin ships only one agent of a backend and frontend pair, use that one.
 
 ### Reviewers Are Cold Readers
 

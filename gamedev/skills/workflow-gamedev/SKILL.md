@@ -63,7 +63,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
 |------|-------------|-------------------|
 | **Full Development** | Standard scale-based flow | None |
 | **Design Only** | Run the product phase to completion, stop before technical design | Deliver the design package; no implementation |
-| **Prototype** | requirement-analyzer → [Stop: requirements + development mode] → sr-game-designer (core loop only) → mid-game-designer (lite feature spec, one part) → one review over both → [Stop: GDD and Feature Spec approval] → simplified plan with `design: none`, at any scale | Skip market analysis, art direction, UI, and the technical phase; the lite spec still exists, so the parts list holds, and the plan's traceability maps to the spec's acceptance criteria |
+| **Prototype** | requirement-analyzer → [Stop: requirements + development mode] → sr-game-designer (core loop only) → mid-game-designer (lite feature spec, one part) → a review of each, the GDD as core loop only → [Stop: GDD and Feature Spec approval] → simplified plan with `design: none`, at any scale | Skip market analysis, art direction, UI, and the technical phase; the lite spec still exists, so the parts list holds, and the plan's traceability maps to the spec's acceptance criteria |
 
 ## Flow
 
@@ -114,8 +114,10 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: requirements confirmation]**
 2. **mid-game-designer** (`depth: lite`, or `update` when a spec already covers the feature) → a short feature spec: the change, its acceptance criteria, one part, then its review
    **[Stop: Feature Spec approval]**
+3. *[Only when the look changes and the project has a design system]* **game-ui-designer** → the component specs, then their review
+   **[Stop: approval of the design-system files]**
 
-No technical documents → `workflow-execution` for a simplified plan whose traceability maps to the spec's acceptance criteria.
+No technical documents → `workflow-execution` for a simplified plan, with the design-system files changed, whose traceability maps to the spec's acceptance criteria.
 
 ## Stop Points
 
@@ -161,7 +163,7 @@ Run before handing off to `workflow-technical`. It stands in for `workflow-produ
 When the feature changes what the player sees, run **qa-agent** after the feature run and before Final Cleanup. Pass it the paths of the feature spec, the UXRD, the Design Docs and the GDD that exist, the files the feature changed, and the run command.
 
 - `pass` → Final Cleanup.
-- `fail` → `task-executor` Fix Mode with `findings` as `requiredFixes`, under the steps and the limit of `workflow-execution`, "Fix cycle"; then qa-agent checks the fixes. What is left after the limit goes to the user.
+- `fail` → `task-executor` Fix Mode with `findings` as `requiredFixes`, under the steps and the limit of `workflow-execution`, "Fix cycle"; then qa-agent checks the fixes. After the last fix, repeat the feature run. What is left after the limit goes to the user.
 - `blocked` → the user.
 
 `notTested` goes to the completion report. Under `per-feature`, the feature's commit waits for this check.

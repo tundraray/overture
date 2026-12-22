@@ -52,7 +52,7 @@ Write `docs/project-config.json`:
 
 ## Scope Ruling
 
-**Inputs**: the proposed change, the document that raised it, and `docs/project-config.json`.
+**Inputs**: the proposed change, the document that raised it, and `docs/project-config.json` when it exists. Without it, rule from the GDD and the feature spec, and record nothing.
 
 Decide one of:
 - **accepted** — it fits the current scope and milestones; update the config where the change moves a feature or a milestone.
@@ -69,7 +69,8 @@ Decide one of:
     "disciplines": [{"agent": "", "needed": true}],
     "scopeRuling": "accepted|deferred|needs_user"
   },
-  "openQuestions": []
+  "openQuestions": [],
+  "dependents": [{"path": "[another document this ruling contradicts]", "change": "[what contradicts it]", "owner": "[its owner agent]"}]
 }
 ```
 

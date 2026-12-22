@@ -39,7 +39,7 @@ The flow is the same shape at every scale — a PRD is always written — and di
 3. *[Only when the look changes and the project has a design system]* **ux-designer** → the component specs, then their review
    **[Stop: approval of the design-system files]**
 
-No UXRD, no technical documents → `workflow-execution` for a simplified plan.
+No UXRD, no technical documents → `workflow-execution` for a simplified plan, with the design-system files changed.
 
 ## Parts
 

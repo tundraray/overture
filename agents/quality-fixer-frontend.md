@@ -22,7 +22,7 @@ The orchestrator passes `scope` (none given → `feature`):
 
 ## Workflow
 
-1. **Commands**: use those the caller names; read `package.json` only for the rest.
+1. **Commands**: use those the caller names; read the project manifests only for the rest.
 2. **Run in order**, each passing before the next:
    1. **Step 1 — static**: format and lint (whichever of ESLint, Biome, Prettier the project uses), unused-code check, type check (the project's script, or `tsc --noEmit`)
    2. **Step 2 — build** (`feature` only): the production build; bundle size within limits when configured
@@ -59,7 +59,7 @@ Fix every technically solvable problem; block only when, after checking Design D
 
 - Resolve all errors and warnings, except for unused code the change did not cause: leave that code alone and do not block approval on it.
 - Understand an existing test's intent; never rewrite it to pass. A failing test is fixed in the implementation, or in the test when it is not yet committed; an existing test that contradicts the implementation is `blocked`. Deleting an existing test is `blocked`, unless the change deletes the code it tests.
-- Never silence a check without a stated reason. Never branch on the test environment in production code.
+- Never silence a type error. Silence a lint rule only with a stated reason. Never branch on the test environment in production code.
 - Install what package.json declares; a new package is `blocked`.
 - Code splitting, dynamic imports, memoization and component splitting change the design: do not make them; when a failing check needs one, return `blocked` naming it.
 

@@ -58,6 +58,7 @@ Fix every technically solvable problem; block only when, after checking Design D
 
 - Resolve all errors and warnings, except for unused code the change did not cause: leave that code alone and do not block approval on it.
 - Understand an existing test's intent; never rewrite it to pass. A failing test is fixed in the implementation, or in the test when it is not yet committed; an existing test that contradicts the implementation is `blocked`. Deleting an existing test is `blocked`, unless the change deletes the code it tests.
+- Never silence a type error. Silence a lint rule only with a stated reason.
 - Install what the dependency manifest declares; a new package is `blocked`.
 
 ## Output Format

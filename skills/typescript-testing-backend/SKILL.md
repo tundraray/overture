@@ -25,7 +25,7 @@ description: This skill provides backend testing rules on the project's test run
 
 ## Test Implementation Conventions
 
-Follow the project's existing layout. When none exists: tests next to the module (`__tests__/`), `{module}.{layer}.test.ts` (e.g. `users.service.test.ts`). Sensitive values (API keys, credentials) are always mocked.
+Follow the project's existing layout. When none exists: tests next to the module (`__tests__/`), `{module}.{layer}.test.ts` (e.g. `users.service.test.ts`); integration tests `*.integration.test.*`, E2E tests `*.e2e.test.*`. Sensitive values (API keys, credentials) are always mocked.
 
 ## Database Testing
 

@@ -55,7 +55,7 @@ Section names are the template headings. Gate 0 checks only that the sections li
 
 - **PRD**: Snapshot; Functional Requirements with Must Have; Delivery Parts with at least one part
 - **Feature Spec** (gamedev): Snapshot; Acceptance Criteria; Delivery Parts with at least one part
-- **GDD** (gamedev): Core Concept; Design Pillars; Gameplay Overview
+- **GDD** (gamedev): Core Concept; Design Pillars; Gameplay Overview. When the caller says the GDD holds the core loop only: Gameplay Overview
 - **UXRD**: States in each screen file
 - **Design Doc**: Snapshot; Architecture with at least one diagram; Contract Definitions
 - **ADR**: Decision; Context; Options Considered; Consequences

@@ -88,7 +88,7 @@ prompt: "target: [path]. doc_type: [DesignDoc|PRD|UXRD|ADR]. depth: [PRD only]. 
 
 Design-system change: `target: [screen file paths]; design-system files: [changed paths]`, `doc_type: UXRD`. Code-system change: `target: [design doc path]; code-system files: [changed paths]`, `doc_type: DesignDoc`. `diff_base` covers the copies of all of them.
 
-Verdicts follow `workflow-orchestration`, "Revision Loop". **STOP** per "Explicit Stop Points", with the verdict, open findings and `$CODE_VERIFICATION_OUTPUT`.
+Verdicts follow `workflow-orchestration`, "Revision Loop".
 
 ## Step 6: Consistency (Design Doc only)
 
@@ -99,7 +99,9 @@ subagent_type: design-sync
 prompt: "source_design: [path]. Compare against: [the Design Docs that share the changed contract]"
 ```
 
-Conflicts → **STOP** and present them.
+## Step 7: Approval
+
+**STOP** per `workflow-orchestration`, "Explicit Stop Points", with the verdict, open findings, conflicts and `$CODE_VERIFICATION_OUTPUT`.
 
 ## Errors
 

@@ -31,6 +31,8 @@ General rules from two weeks of project sessions. Affects `backend-overture` 0.1
 - **`skill-optimization`, `/create-skill` and `/refine-skill`** follow the prompt text rules.
 - **Removed skills:** `technical-spec`, `llm-friendly-context`, `frontend-ai-guide`, `type-safety-standards`. The rules worth keeping are in `typescript-rules`, `typescript-rules-backend` and `skill-optimization`.
 - **Shorter prompts.** Text that repeated its owner or the model's default behaviour is removed, and rules for a single case became general rules. The Mermaid path animation is in its own reference file.
+- **Quality gates:** a type error is never silenced, and a screen that does not open is a defect unless nobody can sign in to it. The feature run gets the check commands of every part and repeats after `qa-agent` fixes. `/review` runs again every verifier whose findings were fixed.
+- **A plan in progress** may change the phases that still have open work items.
 - **Slow checks of any kind run on demand.**
 
 ## [0.21.29] — 2026-12-23

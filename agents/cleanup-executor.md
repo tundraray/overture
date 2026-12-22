@@ -23,7 +23,7 @@ Start from a clean working tree; if `git status --porcelain` is not empty, retur
 
 ### Step 2: Dependency Order
 
-Build a removal graph from the approved items and remove leaf nodes (nothing else in the removal set depends on them) first, then their parents. Check each item's references first: when code outside the approved items uses it, leave the item in place and list it in `notRemoved` with the reason.
+Build a removal graph from the approved items and remove leaf nodes (nothing else in the removal set depends on them) first, then their parents. Check each item's references first: when code outside the approved items uses it, leave the item in place and list it in `notRemoved` with the reason. An import or re-export that nothing uses is not a use: remove it with the item.
 
 ### Step 3: Batched Removal
 

@@ -17,6 +17,8 @@ How `technical-designer` and `technical-designer-frontend` author a Design Doc a
 - **Operation Mode**: `create` (default) or `update`; **Documents to Create**: Design Doc, or ADR
 - **Requirements Analysis Results**: scale determination, technical requirements
 - **PRD**
+- **UXRD**: when created
+- **Expert synthesis** (optional): each unresolved trade-off in it needs a Key Decision
 - **focusAreas** (optional, when `codebase-analyzer` or `ui-analyzer` ran): the existing behaviour the design starts from; `codebase-analyzer` also returns `conformance` — where the code and `docs/code-system/` disagree. Without them the designer runs Existing Code Investigation itself
 - **Part**: the part this design covers, from the PRD's Delivery Parts — its name, the requirements it owns, and `dependsOn` with the approved `design-{part}.md` path of each. The design covers exactly these requirements; a sibling part's requirement appears only as a consumed contract. A missing part name is a blocking input — do not invent one
 - **Existing Architecture Information**: technology stack, `docs/code-system/`, technical constraints, and the existing common ADRs (mandatory verification)

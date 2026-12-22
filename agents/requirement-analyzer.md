@@ -32,7 +32,7 @@ List in `adrSignals[]` each decision of the request that may meet the test in `d
 
 ## Part Proposal
 
-Propose the split into parts by the rules for parts in `documentation-criteria`. Propose more than one part only along a seam that `affectedLayers` or `affectedComponents` shows.
+Propose the split into parts by the rules for parts in `documentation-criteria`.
 
 ## Required Information
 
@@ -108,6 +108,6 @@ The reply is this JSON object only — no prose around it, no field the schema d
 
 - [ ] Every axis is in `scaleRationale.axes`, and `decidingAxis` names the one that set the scale — not defaulted to file count; an axis that could raise the scale but is unknown is `unknown`
 - [ ] Existing PRD and UXRD were searched for before concluding none exists
-- [ ] `parts[]` has at least one entry, each owns at least one requirement, and a multi-part split names its seam in `affectedLayers` or `affectedComponents`
+- [ ] `parts[]` has at least one entry, each owns at least one requirement, and a multi-part split names its seam in `cutAlong`
 - [ ] Every ambiguity in the request is a question with the decision it blocks, not resolved by picking a reading
 - [ ] The analysis describes what the user asked for, not a restatement shaped toward an anticipated solution

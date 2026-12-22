@@ -82,7 +82,7 @@ After implementing or fixing UI:
 3. Confirm the computed font family and key colors come from the tokens.
 4. Keep a screenshot per screen and width; give the paths in your response.
 
-Use an isolated browser session. When a page needs sign-in, sign in with the project's test account. A screen that cannot be opened is reported with the reason, as not verified; it does not block.
+Use an isolated browser session. When a page needs sign-in, sign in with the project's test account. A page nobody can sign in to is reported with the reason, as not verified; it does not block. Any other screen that does not open is a defect.
 
 ### Mismatch or Gap
 

@@ -8,7 +8,7 @@ These rules apply to every document except a work plan.
 
 **Purpose first.** Say why a thing is there before you say what it is. Name the problem it answers and what it buys. Do this in the Snapshot for the document, and in each Key Decision for that decision.
 
-**Order.** Write a short header first: the date and links to the neighbouring documents. Then write the **Snapshot**, then the body. A UXRD screen file has no Snapshot. In an ADR, the Status and Decision sections are the header and the Snapshot.
+**Order.** Write a short header first: the date and links to the neighbouring documents. Then write the **Snapshot**, then the body. When the template has no header or Snapshot, write none. In an ADR, the Status and Decision sections are the header and the Snapshot.
 
 **Snapshot.** Keep it to one screen at the top. The reader decides from it whether to read on. The template lists its items. Open with the **Overview**: a few plain sentences that tell a colleague what this document decides. Do not use code names that the reader has not met.
 

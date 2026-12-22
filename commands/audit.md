@@ -6,6 +6,8 @@ argument-hint: [scope path or keyword]
 
 **Command Context**: Interactive dead-code detection and cleanup. You orchestrate code-explorer → user review → cleanup-executor, passing each step only the previous step's JSON.
 
+Load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`.
+
 Target scope: $ARGUMENTS
 
 ## Step 1: Scan

@@ -92,7 +92,7 @@ Each requirement has an ID (`NFR-01`) and states a target that can be checked. A
 
 ### Part Dependency Diagram
 
-<!-- When applicable: three or more parts (with two, the Depends on column already says it). An arrow points from a part to the part whose approved design it consumes. -->
+<!-- When applicable: three or more parts (with two, the Depends on column already says it). An arrow points from a part to the part whose contract it consumes. -->
 
 ```mermaid
 ---

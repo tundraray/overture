@@ -44,7 +44,7 @@ Depth: `full` | `lite` — set by scale. Sections marked *(full depth)* are omit
 
 ### Part Dependency Diagram
 
-<!-- When applicable: three or more parts (with two, the Depends on column already says it). An arrow points from a part to the part whose approved design it consumes. -->
+<!-- When applicable: three or more parts (with two, the Depends on column already says it). An arrow points from a part to the part whose contract it consumes. -->
 
 ```mermaid
 ---

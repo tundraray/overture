@@ -32,7 +32,7 @@ No components → ask the user for hints. Assign each component to the part of t
 
 ## Steps 2-5: Per Part
 
-Finish 2→5 for one part before the next. `$COMPONENT_*` holds the values of all components of the part.
+Take the parts in dependency order. Finish 2→5 for one part before the next. `$COMPONENT_*` holds the values of all components of the part.
 
 **Step 2: Generate**
 ```
@@ -40,6 +40,7 @@ subagent_type: technical-designer-frontend
 prompt: |
   Operation Mode: create
   Part: $PART_NAME
+  Depends on: [Design Doc paths of its dependsOn parts, or none]
   Component: $COMPONENT_NAME
   Responsibility: $COMPONENT_RESPONSIBILITY
   Primary Files: $COMPONENT_PRIMARY_FILES
