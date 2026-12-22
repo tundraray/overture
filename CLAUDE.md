@@ -177,7 +177,10 @@ Agent, skill and command texts state only current behaviour: no "previously", "n
 
 **IMPORTANT**: Rules are short, plain sentences. No noise, no details, no lists of examples, no exceptions. A new wish becomes one sentence in one place, or a deletion — not a new marker, section or check.
 
-- Write prompts and documents in ASD-STE100 (Simplified Technical English): one instruction per sentence, the condition before the action, one name per concept.
+- Write a rule in the EARS form (Easy Approach to Requirements Syntax): "When X, do Y". If the rule always applies, write "Do Y".
+- Write an abstract rule. It covers a class of cases, not one incident.
+- Write only what changes the default behaviour of the model.
+- Use one name for one concept.
 - State the rule itself. Do not write pairs of a bad form and its replacement.
 - Each rule has one owner: one skill or one agent.
 - A skill stands alone. It does not refer to another skill. An agent combines skills through `skills:` in its frontmatter.
