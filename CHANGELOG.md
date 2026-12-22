@@ -10,12 +10,12 @@ per entry.
 
 ## [0.21.28] — 2026-12-23
 
-Documents are written in ASD-STE100. Affects `backend-overture` 0.18.31,
+Documents follow ISO 24495-1, and prompt rules follow EARS. Affects `backend-overture` 0.18.31,
 `frontend-overture` 0.18.31, `fullstack-overture` 0.18.31, `gamedev-overture` 0.20.27.
 
-- **`prose` names ASD-STE100 (Simplified Technical English) as the sentence format**, in any document language; its dictionary is optional.
+- **`prose` names ISO 24495-1 (Plain language) as the document standard**, in any document language.
 - **`prose` is one file of short rules.** The `P`, `T` and `R` codes, and the word lists are removed; the catalogue of AI-writing tells is one short section.
-- **`authoring-rules.md` is written in ASD-STE100.** The rule names are the same. Prose cites another place only when the reader must open it.
+- **`authoring-rules.md` is written in short, direct instructions.** The rule names are the same. Prose cites another place only when the reader must open it.
 - **Templates and `authoring-rules.md` agree with it**: slots that packed several statements into one sentence are split, a Key Decision may take several paragraphs, a list item may hold several sentences.
 - **Gamedev: `market-analyst` and `sr-game-artist` load `prose`.**
 - **`CLAUDE.md`: a prompt rule is abstract and in the EARS form, and a skill stands alone.**

@@ -1,6 +1,6 @@
 ---
 name: prose
-description: 'This skill governs how a PRD, UXRD, design system, Design Doc, ADR, GDD, or Feature Spec reads — the whole document read top to bottom as its reader meets it, then its sentences: ASD-STE100 (Simplified Technical English), checkable facts, canonical technical terms in non-English prose, and questions for unclear text. Automatically loaded when drafting a document''s sentences, or when the user asks for an edit with "tighten this", "make this clearer", "reads like a robot", "de-jargon", "канцелярит", "читается как робот", "сделай понятнее", or "AI tells" are mentioned.'
+description: 'This skill governs how a PRD, UXRD, design system, Design Doc, ADR, GDD, or Feature Spec reads — the whole document read top to bottom as its reader meets it, then its sentences: plain language per ISO 24495-1, checkable facts, canonical technical terms in non-English prose, and questions for unclear text. Automatically loaded when drafting a document''s sentences, or when the user asks for an edit with "tighten this", "make this clearer", "reads like a robot", "de-jargon", "канцелярит", "читается как робот", "сделай понятнее", or "AI tells" are mentioned.'
 ---
 
 # Prose
@@ -25,18 +25,22 @@ Before writing, and again when done, read the whole document top to bottom as it
 | Design Doc | a reviewer, the implementer months later | how the part works and why |
 | ADR | an engineer meeting the decision later | what was chosen, against what, and why |
 
-The document is done when the reader gets what they came for in one reading.
+A document follows ISO 24495-1 (Plain language) in any language. It is done when, in one reading, the reader:
 
-## 2. Sentences: ASD-STE100
+- gets what they need, and nothing else;
+- finds it easily;
+- understands it;
+- can act on it.
 
-Prose follows the writing rules of ASD-STE100 (Simplified Technical English) in any document language. Words are the plain, common ones of that language; the STE dictionary is optional.
+## 2. Sentences
 
-- One statement per sentence: at most 20 words in an instruction, 25 in a description; in Russian, 20 in both.
+- Words are the plain, common ones of the document's language.
+- One statement per short sentence.
 - The condition comes before the action.
 - Active voice with a named actor: «сервис отклоняет запрос».
 - A verb for an action: "deletes the thread". A verbal noun that names a thing or a term of art stays a noun.
 - A connecting word ("because", "but", "then") shows how a sentence follows from the previous one.
-- One topic per paragraph, at most six sentences; the first sentence states the topic.
+- One topic per short paragraph; the first sentence states the topic.
 - One name per concept, repeated wherever the concept appears.
 - Every pronoun points at something named in the same or the previous sentence.
 
