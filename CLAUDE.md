@@ -106,6 +106,7 @@ Skills contain structured guidance used by agents:
 - **workflow-execution**: Planning and execution — work plan, batch approval, the phase cycle, commit strategies, post-implementation verification, the feature's full run, auto-stop triggers. Parameterized by planner agent.
 - **workflow-gamedev** (gamedev only): Replaces workflow-product — scenario detection, development modes, GDD, game design disciplines. Reuses workflow-technical unchanged.
 - **documentation-criteria**: Which documents each scale needs, their definitions, storage and parts, templates; `references/authoring-rules.md` holds the rules every author follows — Writing for the Reader, Revising a Document
+- **prose**: How the sentences of a document read — ASD-STE100, checkable facts, canonical terms, no machine-sounding text
 - **technical-design**: The part `technical-designer` and `technical-designer-frontend` share — investigation, contracts, ADR process, update mode, response to caller
 - **code-system**: The project code system in `docs/code-system/` — architecture style, layer map, module boundaries, pattern catalogue; designing it, building to it, reviewing against it
 - **work-planning**: The part `work-planner` and `gamedev-work-planner` share — the plan file, phase design, test placement, response to caller, update mode
@@ -172,9 +173,16 @@ Immediate escalation required:
 
 ### Prompt Text
 
-Agent, skill and command texts state only current behaviour: no "previously", "now", "no longer", "replaced", "renamed", version notes or rationale about past behaviour. History goes only into `CHANGELOG.md`. Each rule lives in one skill or agent; others reference it by name and section.
+Agent, skill and command texts state only current behaviour: no "previously", "now", "no longer", "replaced", "renamed", version notes or rationale about past behaviour. History goes only into `CHANGELOG.md`.
 
 **IMPORTANT**: Rules are short, plain sentences. No noise, no details, no lists of examples, no exceptions. A new wish becomes one sentence in one place, or a deletion — not a new marker, section or check.
+
+- Write prompts and documents in ASD-STE100 (Simplified Technical English): one instruction per sentence, the condition before the action, one name per concept.
+- State the rule itself. Do not write pairs of a bad form and its replacement.
+- Each rule has one owner: one skill or one agent.
+- A skill stands alone. It does not refer to another skill. An agent combines skills through `skills:` in its frontmatter.
+- Only the `workflow-*` skills and `task-analyzer` name other skills, because they route the work.
+- In a document, cite another place only when the reader must open it to understand the text.
 
 ### Adding/Modifying Agents
 

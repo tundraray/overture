@@ -34,8 +34,8 @@ Reader rules: documentation-criteria, "Writing for the Reader".
 
 <!-- No separate user list: each use case names its user. One per user goal, not one per requirement: who, what they achieve, the outcome, and why it matters to them — no interface elements (buttons, menus, keys) and no system internals; the UXRD draws the path through the screens and later documents cite these IDs. -->
 
-- **UC-1**: [user] [achieves what] → [outcome], so that [value]
-- **UC-2**: [user] [achieves what] → [outcome], so that [value]
+- **UC-1**: [User] [achieves what]. [The outcome and its value to them.]
+- **UC-2**: [User] [achieves what]. [The outcome and its value to them.]
 
 ## Functional Requirements
 
@@ -133,4 +133,4 @@ graph LR
 
 <!-- When applicable: a question is open. -->
 
-- [Question] — [the options or what it affects]; blocks [what]; resolved by [who]
+- [Question] [The options or what it affects.] It blocks [what]. [Who] resolves it.

@@ -38,7 +38,7 @@
 
 <!-- Only agreements not already stated in the PRD or feature spec. -->
 
-- [each constraint agreed for this part — parallel operation, backward compatibility, performance measurement — in a sentence, with how the design meets it; the project's standing rules stay in project-context and the code system]
+- [each constraint agreed for this part — parallel operation, backward compatibility, performance measurement — in a sentence. Then how the design meets it. The project's standing rules stay in project-context and the code system]
 
 ## Building-block Inventory
 
@@ -58,7 +58,7 @@ Follows the [code system](../../code-system/README.md).
 
 ### [Requirement ID]: [short name]
 
-- When the credentials are wrong, the sign-in form shows the invalid-credentials message (`uxrd-sign-in.md` S-2) and the user stays on it (DC-1).
+- When the credentials are wrong, the sign-in form shows the invalid-credentials message (`uxrd-sign-in.md` S-2, DC-1).
 
 ## Design
 
@@ -152,4 +152,4 @@ Follows the [code system](../../code-system/README.md).
 
 <!-- When applicable. Answers: what is not decided yet? -->
 
-- [The question, in a sentence] It blocks [which decision]; [who] resolves it.
+- [The question, in a sentence] It blocks [which decision]. [Who] resolves it.

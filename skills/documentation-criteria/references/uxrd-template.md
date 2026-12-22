@@ -75,7 +75,7 @@ flowchart TD
 
 ## Undetermined Items
 
-- [Question] — [what it affects]; resolved by [who]
+- [Question] It affects [what]. [Who] resolves it.
 
 ---
 
