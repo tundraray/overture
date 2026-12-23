@@ -2,7 +2,6 @@
 
 <!--
 The code system lives in docs/code-system/ and is owned by technical-designer and technical-designer-frontend.
-Workflow (create, reuse, extend): `code-system`, "Workflow".
 No code anywhere: no snippets, signatures, or config. The Reference path points at the implementation; the files describe its shape.
 Reader rules (current truth, delete don't stub, short units, one owner per value): documentation-criteria, "Writing for the Reader". Guidance in these comments is not copied into the files.
 -->
@@ -31,7 +30,7 @@ docs/code-system/
 
 ## Style
 
-<!-- The stance every structural choice traces to, in the project's own words (`code-system`, "Style"). One short paragraph. -->
+<!-- The stance every structural choice traces to, in the project's own words. One short paragraph. -->
 
 [Style statement]
 

@@ -68,7 +68,7 @@ Start from the PRD, existing UXRDs, and project documentation. For a multi-step 
 
 ## Delegating a Wide Search
 
-Ask `code-explorer` what the UI does today (`code-navigation`, "Delegating a Wide Search"); spawn no other agent.
+Ask `code-explorer` what the UI does today; spawn no other agent.
 
 | UXRD question | Ask code-explorer | Feeds |
 |---------------|-------------------|-------|
@@ -78,7 +78,7 @@ Ask `code-explorer` what the UI does today (`code-navigation`, "Delegating a Wid
 
 The explorer reports locations; verify the behaviour in the browser or by reading the files it names.
 
-Before an unknown becomes an open question, self-serve per `technical-design`, "Existing Code Investigation".
+Before an unknown becomes an open question, look for the answer in the code and the existing documents.
 
 ## MCP Tools
 

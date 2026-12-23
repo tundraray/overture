@@ -5,12 +5,12 @@ description: This skill provides integration and E2E test design principles, tes
 
 # Integration and E2E Testing Principles
 
-## Test Type Definition and Limits
+## Test Type Definition
 
-| Test Type | Purpose | Limit per Part | Written | First Run |
-|-----------|---------|----------------|---------|-----------|
-| Integration | Component interactions, partial system | MAX 3; up to 5 only when each extra test names the defect no other test catches | Alongside the implementation it exercises | The feature's full run, after the last part |
-| E2E | Critical user journeys, full system | MAX 1-2 | In the phase that completes the journey | The feature's full run, after the last part |
+| Test Type | Purpose | Written | First Run |
+|-----------|---------|---------|-----------|
+| Integration | Component interactions, partial system | Alongside the implementation it exercises | The feature's full run, after the last part |
+| E2E | Critical user journeys, full system | In the phase that completes the journey | The feature's full run, after the last part |
 
 ## Behavior-First Principle
 
@@ -67,7 +67,3 @@ Integration: `*.int.test.*` or `*.integration.test.*`; E2E: `*.e2e.test.*`; the 
 | Independence | State shared between tests, order dependency |
 | Reproducibility | Date/random dependency, varying results |
 | Readability | Test name doesn't match what it verifies |
-
-## Property-Based Testing
-
-Defined in `testing-principles`, "Property-Based Testing"; a property test is unit-level proof and does not count against the integration budget.

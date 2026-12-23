@@ -118,8 +118,6 @@ An edit is finished when nothing else in the document still says the old thing.
 
 ### Work Plan
 
-`work-planning`, "What a Plan Holds" and "Phase Design", says what a plan holds and how to write phases and work items.
-
 **Excludes**:
 - technical rationale (→ADR)
 - restated design decisions and contracts (→Design Doc; the phase cites the section)

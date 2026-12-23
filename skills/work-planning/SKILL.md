@@ -5,7 +5,7 @@ description: 'This skill governs how a work plan is written — what a plan hold
 
 # Work Planning
 
-What every planner (`work-planner`, `gamedev-work-planner`) does the same way. The plan's sections are the plan template's (`documentation-criteria`); the inputs and the phase structure are the agent's own.
+What every planner (`work-planner`, `gamedev-work-planner`) does the same way. The plan's sections are the plan template's; the inputs and the phase structure are the agent's own.
 
 ## What a Plan Holds
 
@@ -13,7 +13,7 @@ A plan decomposes what must be done into phases and work items, from the PRD and
 
 ## The Plan File
 
-Written to `{part}/{plan-name}.md` in the feature folder, with checkboxes for progress tracking; frontmatter per `documentation-criteria`, "Plans within a part".
+Written to `{part}/{plan-name}.md` in the feature folder, with checkboxes for progress tracking.
 
 - **`plan: N of M` and `depends-on` only when the part has more than one plan.** Then every plan in the part gets `plan: N of M` and each after the first its `depends-on`, which fixes the order (never filename sort).
 - **`design` points at `design-{part}.md`**, `part` from the Delivery Parts (PRD; gamedev: feature spec). No approved design → stop and report instead of writing a plan. The one exemption is the simplified plan — small scale, or gamedev Prototype mode at any scale: `design: none`, work items cite the PRD's requirements (the feature spec's acceptance criteria), and Patterns is absent.
@@ -31,7 +31,7 @@ The executor gets the plan and a phase number and reads that phase cold; nothing
 2. **Quality Complete**: Unit tests written test-first and passing
 3. **Integration Complete**: Coordination with other components verified
 
-**Implementation approach**: select it per `implementation-approach`, and divide the work into phases by that approach and the dependencies the Design Doc's components and contracts show.
+**Implementation approach**: select it, and divide the work into phases by that approach and the dependencies the Design Doc's components and contracts show.
 
 **Dependencies**: phases run in number order; a phase carries `Depends on` only when it reads an earlier phase's deliverable. Phases that can be built at the same time carry `Parallel with` and run together as one group, numbered next to each other; a phase joins only when it needs no code or deliverable from another phase in the group, changes different modules, and shares no schema, migration, shared type or config file with them — when unsure, leave it out. Each phase leaves the code working and committable.
 
@@ -41,9 +41,9 @@ The executor gets the plan and a phase number and reads that phase cold; nothing
 
 **Test skeletons** (when provided): read them; `// @category:` classifies, and `// @dependency:` places: `none` → earlier phases; `[component name]` → the phase after that component; `full-system` → the phase that completes the journey
 
-**Test budget (per part)** — apply `testing-principles` Test Selection first:
+**Test budget (per part)**:
 - Every AC maps to exactly one proving test at the lowest sufficient level; ACs on one rule share one table-driven test
-- Integration and E2E counts stay within `integration-e2e-testing`'s per-part limits; an over-budget skeleton set is merged before placement, and each extra test states the defect only it catches
+- Integration and E2E counts stay within the per-part limits; an over-budget skeleton set is merged before placement, and each extra test states the defect only it catches
 - No phase carries a test another phase's test already proves — it cites it
 
 **Test classification**:
@@ -79,16 +79,14 @@ Return the path even when the run ends in `blocked`.
 
 ## Self-Validation [BLOCKING — before output]
 
-Settle each item while composing, before the Write (on a revision, at the scope `documentation-criteria` "Revising a Document" sets); after the Write they are a check. The planner adds its own items.
+Settle each item while composing, before the Write; after the Write they are a check. The planner adds its own items.
 
 - [ ] Every Design Doc item is cited by a work item's "covers", or listed under the Snapshot's "Design items no phase covers" with its reason
 - [ ] Frontmatter is complete; with more than one plan in the part, `plan: N of M` matches the count
 - [ ] Phases and tests follow Phase Design and Placing Tests
 - [ ] The returned `documents[].path` matches the file actually written
-- [ ] `documentation-criteria` "Write what this document decides" and, on a revision, "Revising a Document" hold
 
 ## Update Mode
 
 - **Constraint**: structural changes (phases, work items) only before execution starts; a plan in progress gets a new plan in the chain instead
 - **Processing**: fold the change into the body as current truth; update the Snapshot when it changed
-- **Validation**: dependents, cuts, and Self-Validation scope follow `documentation-criteria`, "Revising a Document"

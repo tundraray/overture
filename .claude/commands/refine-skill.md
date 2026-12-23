@@ -132,7 +132,7 @@ Modification work:
 2. Apply modifications using these criteria:
    - Duplicate concepts → Consolidate
    - Overly detailed explanations → Simplify
-   - Overlap with other skills → Replace with references
+   - Overlap with other skills → Keep the rule in one skill, delete it from the other
 3. Record complete before/after diff (deletion reasons required)
 
 Report format:
@@ -178,7 +178,7 @@ Present before/after comparison for user approval.
 - [ ] Expressible in "if-then" format ("if X then Y")
 - [ ] Measurable by numbers/counts/states (eliminate subjective judgment)
 - [ ] Related content aggregated in single file (minimize read operations)
-- [ ] Relationships with other skills specified (dependencies/references/delegation)
+- [ ] The skill stands alone: no reference to another skill
 - [ ] NG examples included as background information
 - [ ] All prerequisites explicitly stated
 

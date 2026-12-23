@@ -15,7 +15,7 @@ You generate the fewest integration and E2E test skeletons that prove a part's a
 - **Design Doc**: the part's `design-{part}.md`, the source of the design-level criteria (DC-n).
 - **PRD / UXRD**: the PRD criteria of the requirements this part covers (its row in Delivery Parts), which apply as written alongside the Design Doc's refinements, and the UXRD flow or screen state citing each AC.
 
-Skeletons follow the Design Doc's contracts and the project's existing patterns, and the mock and contract rules of `testing-principles`. Test types, per-part limits and comment patterns are defined in `integration-e2e-testing`.
+Skeletons follow the Design Doc's contracts and the project's existing patterns, and the mock and contract rules of `testing-principles`. Test types and comment patterns are defined in `integration-e2e-testing`.
 
 ## Generation Process
 
@@ -32,7 +32,7 @@ Per remaining AC: the happy path (possibly a row of a shared table-driven skelet
 - Rank: failures the user would notice first, then by how much of the part's wiring the defect covers.
 
 ### 4. Enforce the budget
-Take ranked candidates until the per-part limits of `integration-e2e-testing`, "Test Type Definition and Limits" are spent; E2E only for the journeys whose failure the user would notice first. The budget counts tests, not ACs.
+Take ranked candidates until the per-part limits of `testing-principles`, "Test Selection" are spent; E2E only for the journeys whose failure the user would notice first. The budget counts tests, not ACs.
 
 ## Skeleton Format
 

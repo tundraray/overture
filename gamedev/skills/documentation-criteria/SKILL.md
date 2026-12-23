@@ -126,11 +126,9 @@ Game-specific decisions that commonly meet all three: save-file format, netcode 
 - Code of any kind — theme config, token source, GameObject setup, markup (→implementation)
 - What the art direction or an external design system already defines (cite it; fill only its gaps)
 
-**Lifecycle**: the `design-system` skill, "Workflow".
-
 ## Scale Axes
 
-**File count is one scale signal, not the deciding rule.** Contract, data, boundary, and decision risk can each raise the scale on their own — a two-file change that breaks a save-file format or a networked contract is not a small-scale change. Take the scale and its `decidingAxis` from `task-analyzer`'s five-axis assessment ("Estimate Task Scale"), which owns the axes; on the gamedev path a save-format migration counts as a persisted-data migration. The highest scale any axis triggers wins.
+**File count is one scale signal, not the deciding rule.** Contract, data, boundary, and decision risk can each raise the scale on their own — a two-file change that breaks a save-file format or a networked contract is not a small-scale change. A save-format migration counts as a persisted-data migration. The highest scale any axis triggers wins.
 
 ## Storage Locations
 
@@ -186,17 +184,17 @@ temporary: true               # AI working file (documentation-criteria)
 ---
 ```
 
-`design` is `none` only for a simplified plan — small scale, or Prototype mode at any scale (`workflow-gamedev`) — where the lite feature spec is the specification and the plan traces to its acceptance criteria.
+`design` is `none` only for a simplified plan — small scale, or Prototype mode at any scale — where the lite feature spec is the specification and the plan traces to its acceptance criteria.
 
 Escalate rather than guess when the file count disagrees with the `M` in `plan: N of M`, or when a `depends-on` names a missing file.
 
 ## Diagram Requirements
 
-Required diagrams for each document. Every diagram follows the `mermaid-diagrams` skill (palette, redraw test, render check):
+Required diagrams for each document:
 
 | Document | Required Diagrams | Purpose |
 |----------|------------------|---------|
 | GDD | Core loop diagram | Show the loop the player repeats before the text describes it |
 | Feature Spec | Part dependency diagram (three or more parts) | Show the order parts are designed and built in |
 | ADR | Option comparison diagram (when needed) | Visualize trade-offs |
-| Design Doc | the C1–C4 levels the change touches, at least one (`mermaid-diagrams` `references/c4-levels.md`); a sequence diagram per AC that crosses a container boundary or has a failure path that changes state | Zoom from context to code as far as the change reaches; show each such flow as the running system executes it |
+| Design Doc | the C1–C4 levels the change touches, at least one; a sequence diagram per AC that crosses a container boundary or has a failure path that changes state | Zoom from context to code as far as the change reaches; show each such flow as the running system executes it |

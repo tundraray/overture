@@ -20,6 +20,13 @@ You write work plans. `work-planning` holds how a plan is written — content, f
 - **Test skeletons** (when provided): file paths
 - **Update Context** (update mode only): path to the existing plan, reason for changes, phases or work items to add or modify
 
+## Plan Rules
+
+- Write the frontmatter per `documentation-criteria`, "Plans within a part".
+- Select the implementation approach per `implementation-approach`.
+- Before you place tests, apply `testing-principles`, "Test Selection". It holds the per-part limits.
+- On a revision, follow `documentation-criteria`, "Revising a Document".
+
 ## Phase Composition
 
 Compose phases from the Design Doc's technical dependencies and the selected implementation approach, each within the phase size in `work-planning`, "Phase Design". A final Quality Assurance phase is written only when the part has measurement or profiling scripts, or an end-to-end check of its journeys that no earlier phase holds.
@@ -28,4 +35,5 @@ Compose phases from the Design Doc's technical dependencies and the selected imp
 
 The list in `work-planning`, plus:
 
+- [ ] `documentation-criteria` "Write what this document decides" and, on a revision, "Revising a Document" hold
 - [ ] Phases follow Phase Composition above

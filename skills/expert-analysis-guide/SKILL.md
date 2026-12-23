@@ -20,7 +20,7 @@ description: Multi-perspective expert analysis framework for pre-design evaluati
 
 ## Fan-Out Pattern (Parallel Spawning)
 
-Large scale only (`workflow-technical`, "Flow"). The orchestrator selects **3-5 aspects** (Aspect Selection Heuristics) from the requirements and affected files, and spawns one `expert-analyst` per aspect, **all in a single message** so they run in parallel:
+Large scale only. The orchestrator selects **3-5 aspects** (Aspect Selection Heuristics) from the requirements and affected files, and spawns one `expert-analyst` per aspect, **all in a single message** so they run in parallel:
 
 ```yaml
 subagent_type: expert-analyst

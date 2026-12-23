@@ -5,7 +5,7 @@ description: Clarifies inputs, outputs, success criteria, decisions, and unresol
 
 # LLM-Friendly Context
 
-The next agent knows what to read, what to do, what counts as success, and when to stop or escalate. Scope: prompts, handoffs, generated instructions. Documents a person reads follow `documentation-criteria`, "Writing for the Reader".
+The next agent knows what to read, what to do, what counts as success, and when to stop or escalate. Scope: prompts, handoffs, generated instructions.
 
 ## Core Rules
 

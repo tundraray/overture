@@ -16,4 +16,4 @@ TypeScript; architecture fits the project's requirements and scale.
 
 ## Build and Testing
 
-Commands come from the project's own scripts — `package.json`, run with the package manager its `packageManager` field names — or from project-context; never assume another project's script names. Quality checks run at the end of every plan phase and once per feature, in the order and scope of `quality-fixer` ("Workflow", "Scope"). Coverage follows `testing-principles`, Coverage Standards.
+Commands come from the project's own scripts: `package.json`, run with the package manager its `packageManager` field names; never assume another project's script names. Quality checks run at the end of every plan phase and once per feature, in the order and scope of `quality-fixer` ("Workflow", "Scope").

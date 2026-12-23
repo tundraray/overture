@@ -25,7 +25,7 @@ Read [authoring-rules.md](${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/re
 | Medium | PRD (lite) → [UXRD] → Design Doc per part → [ADR] → Work Plan per part |
 | Small | PRD (lite) → simplified Work Plan |
 
-A PRD is written at every scale (depth: "PRD depth" below); Design Docs and work plans per part ("Parts" below). The scale and its `decidingAxis` come from `task-analyzer`'s five-axis assessment ("Estimate Task Scale"); file count alone never decides it.
+A PRD is written at every scale (depth: "PRD depth" below); Design Docs and work plans per part ("Parts" below). File count alone never decides the scale.
 
 ## ADR Creation Conditions
 
@@ -101,8 +101,6 @@ In a lite PRD every requirement still carries an acceptance criterion and a MoSC
 - Code of any kind — CSS, token source, props, markup (→implementation)
 - What a brand book or external design system already defines (cite it; fill only its gaps)
 
-**Lifecycle**: the `design-system` skill, "Workflow".
-
 ### Code System
 
 **Purpose**: The project's way of structuring code — architecture style, layer map, module boundaries, and the canonical pattern for each recurring problem — without code. Lives in `docs/code-system/`, shared by every feature, owned by `technical-designer` and `technical-designer-frontend`. Created by `/code-context` or by the first Design Doc that needs it, extended through the Design Docs that cite it, and approved and reviewed only as part of such a Design Doc.
@@ -114,8 +112,6 @@ In a lite PRD every requirement still carries an acceptance criterion and a MoSC
 - Code of any kind — snippets, signatures, config (→implementation; the Reference path points at it)
 - A single decision taken against alternatives (→ADR, or a Key Decision in the Design Doc)
 - What a framework convention or reference architecture already defines (cite it; fill only its gaps)
-
-**Lifecycle**: the `code-system` skill, "Workflow".
 
 ## Storage Locations
 
@@ -211,10 +207,8 @@ Small scale produces a lite PRD and a simplified work plan, and no Design Doc. T
 
 ## Diagram Requirements
 
-Every diagram follows the `mermaid-diagrams` skill (palette, redraw test, render check):
-
 | Document | Required Diagrams |
 |----------|------------------|
 | PRD | Part dependency diagram (three or more parts, either depth) |
 | ADR | Option comparison diagram (when needed) |
-| Design Doc | The C1–C4 levels the change touches, at least one (`mermaid-diagrams` `references/c4-levels.md`); a sequence diagram per AC that crosses a container boundary or has a failure path that changes state |
+| Design Doc | The C1–C4 levels the change touches, at least one; a sequence diagram per AC that crosses a container boundary or has a failure path that changes state |

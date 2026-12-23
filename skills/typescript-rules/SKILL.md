@@ -5,8 +5,6 @@ description: This skill provides React/TypeScript frontend development rules inc
 
 # TypeScript Development Rules (Frontend)
 
-General code and error rules are `coding-principles` and `ai-development-guide` (Fail-Fast Fallback Design Principles); this skill adds what React and the browser change.
-
 ## Type Safety
 
 **Absolute Rule**: `any` is prohibited. Alternatives in order: `unknown` + type guards → generics → union/intersection types → type assertion (last resort, only when the type is certain). Repeated assertions signal a type mismatch to fix at its source.

@@ -85,6 +85,13 @@ A stage the part does not touch is absent.
 - **UI phases** point at the screen files they build
 - **QA phases** point at the section that sets the targets they verify (frame budget, memory ceiling)
 
+## Plan Rules
+
+- Write the frontmatter per `documentation-criteria`, "Parts and plans".
+- Select the implementation approach per `implementation-approach`.
+- Before you place tests, apply `testing-principles`, "Test Selection". It holds the per-part limits.
+- On a revision, follow `documentation-criteria`, "Revising a Document".
+
 ## Phase Composition
 
 Compose the plan's phases stage by stage, based on the game development lifecycle and technical dependencies from Design Doc.
@@ -94,5 +101,6 @@ Stage 5 (quality assurance and performance validation) is written when the part 
 
 The list in `work-planning`, plus:
 
+- [ ] `documentation-criteria` "Write what this document decides" and, on a revision, "Revising a Document" hold
 - [ ] Each phase sits in its stage
 - [ ] Phases follow Phase Composition and each stage's `Depends on`

@@ -5,12 +5,12 @@ description: 'This skill governs how a PRD, UXRD, design system, Design Doc, ADR
 
 # Prose
 
-`documentation-criteria` "Writing for the Reader" decides what a document says and in what order. This skill decides how its sentences read.
+This skill decides how the sentences of a document read.
 
 ## Scope
 
 - **Covers** narrative prose in any document language: the sentences an author drafts, and existing text when the user asks for an edit.
-- **Stays as written**: identifiers, diagrams, code, IDs, file paths, quoted text, UI strings owned by a UXRD or design system, labels a template prescribes, passages outside a revision's request (`documentation-criteria`, "Revising a Document").
+- **Stays as written**: identifiers, diagrams, code, IDs, file paths, quoted text, UI strings owned by a UXRD or design system, labels a template prescribes, passages outside a revision's request.
 - **Exempt**: work plans and instruction text in prompts and templates.
 
 ## 1. The reader
@@ -48,7 +48,7 @@ A document follows ISO 24495-1 (Plain language) in any language. It is done when
 
 - Every sentence gives the reader a fact, a reason, or a limit about the system.
 - A quality is stated as the fact or number that shows it: "answers within 200 ms".
-- A claim is stated directly. Uncertainty is an open question (`documentation-criteria`, "Undecided stays an open question").
+- A claim is stated directly. Uncertainty is an open question.
 - A new concept is explained through one the reader already holds.
 - The full stop separates statements. A dash follows the lead of a list item or stands where the language's grammar requires it.
 - A section is cited by its heading.
@@ -67,7 +67,6 @@ A document follows ISO 24495-1 (Plain language) in any language. It is done when
 A term that names a real artifact (identifier, type, function, service, package, enum value, setting, file path, ID, tool or product name) is reproduced character for character in any language. A term that may be canonical is treated as canonical.
 
 - **Non-English prose**: a generic head noun takes the grammatical ending: «в сервисе `ThreadsService`».
-- **Explanation**: where `documentation-criteria` "Terms" places it.
 
 ## 5. Editing existing text
 

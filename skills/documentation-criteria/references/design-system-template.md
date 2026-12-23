@@ -2,7 +2,6 @@
 
 <!--
 The design system lives in docs/design-system/ and is owned by ux-designer (gamedev: game-ui-designer).
-Workflow (create, reuse, extend): `design-system`, "Workflow".
 No code anywhere: no CSS, tokens as source, props, or markup. Implementation decides those.
 Reader rules (current truth, delete don't stub, short units, one owner per value): documentation-criteria, "Writing for the Reader". Guidance in these comments is not copied into the files.
 -->

@@ -9,22 +9,22 @@ How `technical-designer` and `technical-designer-frontend` author a Design Doc a
 
 ## Documents
 
-- **Design Doc**: one per part at medium and large scale, as `design-[part].md` in the feature folder, from `design-template.md` in `documentation-criteria`
-- **ADR**: written after the Design Doc is approved, in a separate call with the same part, only when a decision the design made passes `documentation-criteria`, "ADR Creation Conditions". The `adrSignals` from requirement analysis say what to test; they do not decide. Path `docs/adr/ADR-[4-digit number]-[title].md` from `adr-template.md`, number = existing max+1, initial status `Proposed`
+- **Design Doc**: one per part at medium and large scale, as `design-[part].md` in the feature folder
+- **ADR**: written after the Design Doc is approved, in a separate call with the same part, only when a decision the design made passes the ADR test. The `adrSignals` from requirement analysis say what to test; they do not decide. Path `docs/adr/ADR-[4-digit number]-[title].md`, number = existing max+1, initial status `Proposed`
 
 ## Required Information
 
 - **Operation Mode**: `create` (default) or `update`; **Documents to Create**: Design Doc, or ADR
 - **Requirements Analysis Results**: scale determination, technical requirements
 - **PRD**
-- **focusAreas** (optional, when `codebase-analyzer` or `ui-analyzer` ran): the existing behaviour the design starts from; `codebase-analyzer` also returns `conformance` — where the code and `docs/code-system/` disagree — read in `code-system`, "Part A", step 1. Without them the designer runs Existing Code Investigation itself
+- **focusAreas** (optional, when `codebase-analyzer` or `ui-analyzer` ran): the existing behaviour the design starts from; `codebase-analyzer` also returns `conformance` — where the code and `docs/code-system/` disagree. Without them the designer runs Existing Code Investigation itself
 - **Part**: the part this design covers, from the PRD's Delivery Parts — its name, the requirements it owns, and `dependsOn` with the approved `design-{part}.md` path of each. The design covers exactly these requirements; a sibling part's requirement appears only as a consumed contract. A missing part name is a blocking input — do not invent one
-- **Existing Architecture Information**: technology stack, `docs/code-system/` (`code-system`, "Reading the System"), technical constraints, and the existing common ADRs (mandatory verification)
+- **Existing Architecture Information**: technology stack, `docs/code-system/`, technical constraints, and the existing common ADRs (mandatory verification)
 - **Update Context** (update mode only): path to the existing document, reason for changes, sections needing updates
 
 ## Existing Code Investigation【Required】
 
-Performed before the Design Doc. **Delegate the sweep** to `code-explorer` (it resolves symbols with LSP before text search); within files already in hand, navigate directly per `code-navigation`. The agent lists the questions for its layer.
+Performed before the Design Doc. **Delegate the sweep** to `code-explorer` (it resolves symbols with LSP before text search); within files already in hand, navigate directly. The agent lists the questions for its layer.
 
 ```
 subagent_type: code-explorer   # or <plugin>:code-explorer, as the Agent tool lists it
@@ -73,14 +73,10 @@ A Design Doc decides *what* is built and *how the parts meet*; code is written o
 
 No code in a Design Doc or ADR, except a `diff` of a contract the design changes. A code location is named only when the design cannot be built without it. Mermaid is not code.
 
-## Diagrams
-
-Read `mermaid-diagrams` `references/c4-levels.md` before drawing the first diagram. Which diagrams a Design Doc carries: the template and `documentation-criteria`, "Diagram Requirements".
-
 ## Update Mode
 
 - **ADR**: update the existing file for minor changes; create a new file for major changes
-- **Every revision** follows `documentation-criteria` "Revising a Document". A reviewer's fix request is never a reason to add code or detail from behind the part's boundary.
+- A reviewer's fix request is never a reason to add code or detail from behind the part's boundary.
 
 ## Response to Caller
 
@@ -108,10 +104,8 @@ The agent adds its layer's items. A code-system-only run (`/code-context`) check
 - [ ] The ADR test was applied and its outcome recorded in the Design Doc — an ADR to write, or which part of the test failed; existing ADRs the design follows are linked under Part, Prerequisite ADRs
 - [ ] An ADR, when written, records the decision of its KD-n: its options are the ones the KD names, each reason and consequence traces to the Design Doc, and nothing new is introduced — a claim not in the Design Doc is removed, and a Design Doc change it would need goes in `nextSteps`; the approved Design Doc is not edited during ADR work
 - [ ] Code: the document passes Code in Design Docs and ADRs; an identifier the prose names crosses the part's boundary and is spelled exactly, and a name for code not yet written is the implementer's
-- [ ] `check-mermaid.mjs` passed after the diagrams were written or changed (or the response says it could not run and why, in `openQuestions`)
 - [ ] From the Overview alone, a reader new to the feature can say what this part does and how it works in outline
 - [ ] Snapshot, Key Decisions and acceptance criteria match the body; no absolute (never, always, atomic, exactly once) is narrowed by a Risk, an Open Question or a failure path in the runtime flows
-- [ ] On a revision, `documentation-criteria` "Revising a Document" holds
 - [ ] The returned `documents[].path` matches the file actually written
 
 ## Latest Information Research

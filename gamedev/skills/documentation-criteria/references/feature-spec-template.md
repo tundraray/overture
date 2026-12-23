@@ -95,7 +95,7 @@ graph LR
 - **[Scenario or failure]**: [what the player sees happen]
 
 ## Player Verification *(full depth)*
-<!-- What playtests must show. Automated tests are planned from the Design Doc under `testing-principles`, Test Selection — they are not listed here. -->
+<!-- What playtests must show. Automated tests are planned from the Design Doc — they are not listed here. -->
 - [Usability or fun check, and the AC it confirms]
 
 ## Risks *(full depth)*

@@ -23,13 +23,11 @@ description: Optimization patterns and grading system for skill quality assessme
 
 ## Editing Principles
 
-The writing rules for any LLM-facing instruction are `llm-friendly-context`, "Core Rules". For a skill in particular:
-
 1. **Context Efficiency**: every sentence carries meaning; the skill is self-contained within its scope.
-2. **One Owner per Rule**: a rule lives in one skill; others cite it ("See [skill-name] skill '[section]'"), never copy it.
+2. **One Owner per Rule**: a rule lives in one skill. Another skill does not copy it or refer to it; an agent combines skills.
 3. **One Domain per Skill**.
 4. **Measurability**: every criterion answers "Is this rule followed? Yes/No" from the code or document.
-5. **Scope and Assumptions**: the first paragraph states what is in scope and what follows another skill instead.
+5. **Scope and Assumptions**: the first paragraph states what is in scope and what is not.
 6. **Importance Order**: the constraints that change behaviour most come first; examples and edge cases last.
 
 ## Grading System
@@ -45,4 +43,4 @@ Check each BP pattern above, then:
 - [ ] Frontmatter has a name and a description naming the situations and phrases that should load it
 - [ ] H2 for sections, H3 for subsections
 - [ ] No content duplicated from other skills
-- [ ] Listed in skills-index.yaml with tags covering its search terms, and a `sections` list matching its actual headings
+- [ ] Listed in the project's skills index with tags covering its search terms, and a `sections` list matching its actual headings
