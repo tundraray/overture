@@ -16,7 +16,7 @@ Reader rules: documentation-criteria, "Writing for the Reader".
 
 - **Not included**: [the one or two things a reader would expect here, from Won't Have]
 - **Biggest risk**: [one line]
-- **Open questions**: [a link to Undetermined Items]
+- **Open questions**: [a link to Open Questions]
 
 ## Terms
 
@@ -92,7 +92,7 @@ Each requirement has an ID (`NFR-01`) and states a target that can be checked. A
 
 ### Part Dependency Diagram
 
-<!-- When applicable: three or more parts (with two, the Depends on column already says it). An arrow points from a part to the part whose approved design it consumes. -->
+<!-- When applicable: three or more parts (with two, the Depends on column already says it). An arrow points from a part to the part whose contract it consumes. -->
 
 ```mermaid
 ---
@@ -129,8 +129,8 @@ graph LR
 
 [What the decision rests on that is unconfirmed, and what could make the feature fail its users — each in a sentence]
 
-## Undetermined Items
+## Open Questions
 
 <!-- When applicable: a question is open. -->
 
-- [Question] [The options or what it affects.] It blocks [what]. [Who] resolves it.
+- **OQ-1**: [Question] [The options or what it affects.] It blocks [what]. [Who] resolves it.

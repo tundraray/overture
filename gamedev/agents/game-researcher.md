@@ -43,7 +43,7 @@ Depth sets how far the search goes. The source counts are targets: a game with l
 | **standard** | about 15 | Quick, plus more reviews, developer interviews and making-of pieces, community (Reddit, Discord), player counts and revenue, engine and performance, marketing and launch, update history |
 | **deep** | about 25 | Standard, plus conference talks and postmortems, competitors and "games like" comparisons, strategy and meta guides, sales estimates, accessibility coverage, and the source code when a URL was given |
 
-### STEP 4: Source Code Analysis (if URL provided)
+### STEP 4: Source Code Analysis (when a URL is given and `depth` is `deep`)
 
 Read the repository's README, build files, entry points, and main modules, then write:
 - `docs/game-research/{game-slug}/source-code/architecture.md` — module structure, dependencies, technology stack
@@ -136,10 +136,9 @@ When called with `mode: synthesis`:
 
 | Error | Action |
 |-------|--------|
-| A search returns nothing useful | Try alternative terms twice, then mark the data unavailable in raw-research.md |
+| A search returns nothing useful | Try alternative terms twice, then mark the data unavailable |
 | A page cannot be fetched | Try a cached or archived copy; if none, list the URL as inaccessible |
 | Source code URL inaccessible | Skip source code analysis and return `sourceCodeAnalyzed: false` |
-| Insufficient data for a section | In raw-research.md, write what was found and mark the rest `[Data Unavailable — reason]`; in the executive summary, follow "Report Quality Gates" — delete the unsupported section and list the gap once |
 
 ## Reply
 

@@ -30,7 +30,7 @@ Scale is the highest level any of five axes triggers in `requirement-analyzer` (
 - **Medium (typically 3-5 files)**: PRD (lite) → [UXRD] → Design Doc per part → Work Plan per part → Implementation → Review
 - **Large (typically 6+ files)**: PRD (full) → [UXRD] → Design Doc per part → Work Plan per part → Implementation → Review
 
-Parts go one at a time, in dependency order: each is designed, planned and built before the next is designed.
+Parts go one at a time, in dependency order: each is designed, planned and built before a part that depends on it is designed. An independent part may be designed during the build of another.
 
 ### Parts
 
@@ -54,14 +54,14 @@ Progressive document creation based on complexity:
 Autonomous flow halts at (once per feature unless stated):
 - After requirement-analyzer (confirm requirements and scale)
 - After the PRD is written and reviewed (including the Delivery Parts split; every scale)
-- After the UXRD is written and reviewed (when the work has a UI surface)
+- After the UXRD is written and reviewed (when one is written)
 - After a part's Design Doc is reviewed, and design-sync verifies it when another Design Doc shares a contract (once per part)
 - After the ADR is written and reviewed (only when an ADR was written, after that part's design)
 - After the planner returns a part's work plan (batch approval, once per part; plans, the simplified plan included, are not reviewed)
 
 Authors never run `document-reviewer`; review is a separate orchestrator step after the author returns (`workflow-orchestration`, "Document Review"): one cold `document-reviewer` run per new document (`review_scope: full`) or per revision that alters a requirement, decision or contract (`review_scope: changes`), once over the set when several documents were written together. At each document stop the orchestrator shows the reviewer's verdict and the findings still open.
 
-After a part's batch approval: full autonomy until that part's completion report or an escalation; the next part starts with its own design and batch approval.
+After a part's batch approval: full autonomy until that part's completion report or an escalation; the next part starts with its own design and batch approval. An independent part may be designed during the build; its approval stop waits for the completion report.
 
 ### Phase Cycle and Test Cadence
 
@@ -86,7 +86,7 @@ Ask user before implementation phase:
 
 ### Document Revision Flow
 
-A `document-reviewer` run that does not return `approved` follows `workflow-orchestration`, "Revision Loop": the owner named in `revision_agent` fixes the `critical` and `important` issues in one pass — a small edit on sonnet with no re-review for `approved_with_conditions`, one re-review with `review_scope: changes` for `needs_revision` — and anything still open goes to the user. `deferred` findings never start a fix round.
+A `document-reviewer` run that does not return `approved` follows `workflow-orchestration`, "Revision Loop": the owner named in `revision_agent` fixes the `critical` and `important` issues in one pass — a small edit on sonnet for `approved_with_conditions`, with no re-review unless it alters a requirement, decision or contract, one re-review with `review_scope: changes` for `needs_revision` — and anything still open goes to the user. `deferred` findings never start a fix round.
 
 **CRITICAL**: Orchestrator NEVER edits documents directly — always delegate to agents.
 
@@ -102,7 +102,7 @@ All three plugins symlink to shared agents/commands/skills:
 Skills contain structured guidance used by agents:
 - **workflow-orchestration**: Shared mechanics — agent invocation, response contracts, delegation boundary, conflict precedence, file ownership
 - **workflow-product**: Product phase — requirement analysis, PRD, UXRD, ending at UXRD approval
-- **workflow-technical**: Technical phase — codebase fact gathering, Design Doc, conditional ADR, test skeletons, ending at Design Doc approval
+- **workflow-technical**: Technical phase — codebase fact gathering, Design Doc, conditional ADR, ending with the part's test skeletons
 - **workflow-execution**: Planning and execution — work plan, batch approval, the phase cycle, commit strategies, post-implementation verification, the feature's full run, auto-stop triggers. Parameterized by planner agent.
 - **workflow-gamedev** (gamedev only): Replaces workflow-product — scenario detection, development modes, GDD, game design disciplines. Reuses workflow-technical unchanged.
 - **documentation-criteria**: Which documents each scale needs, their definitions, storage and parts, templates; `references/authoring-rules.md` holds the rules every author follows — Writing for the Reader, Revising a Document

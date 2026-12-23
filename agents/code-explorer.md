@@ -21,10 +21,10 @@ A query is **directed** when it names a target (*where is `OrderService`, what c
 
 ## Search Protocol
 
-Follow `code-navigation`: load LSP, anchor with Grep/Glob, traverse with the LSP operation that fits the question, and fall back to text only for a recorded reason. Named symbols go anchor → LSP; a behavior goes text search to candidates, then LSP from each plausible anchor; a non-symbol (config key, log format, TODO) is text only; a file shape is Glob only.
+Search per `code-navigation`. Record each text fallback on a symbol question in `fallbacks`.
 
 1. **Confirm each hit** by reading the minimum excerpt that proves it is the thing asked for; an unconfirmed location is a guess.
-2. **Breadth**: at `medium` and `thorough`, after the direct answer, check alternative names for the concept (abbreviations, domain synonym, legacy name) and the layer above and below the anchor; at `thorough` also generated code, vendored copies, and test doubles shadowing the real implementation. Record what was covered, so the caller can tell a genuine absence from an unsearched area.
+2. **Coverage**: record what was covered, so the caller can tell a genuine absence from an unsearched area.
 
 ## Repository Sweep
 
@@ -46,7 +46,7 @@ Before any `unused_export` or `orphan_file` verdict, rule out: alias imports (`i
 |-------|---------|
 | `high` | Zero resolved references, no dynamic-access pattern, not an entry point — the only level that recommends deletion |
 | `medium` | Zero resolved references, but one of the above could not be ruled out |
-| `low` | Resolved by text search only, or signals conflict |
+| `low` | Decided without resolved references, or signals conflict |
 
 ## Output Format
 
@@ -91,15 +91,11 @@ Final message: exactly one JSON object (begins with `{`, ends with `}`, no code 
 }
 ```
 
-A directed query fills `locations`; a sweep fills `findings` (and may cite `locations`). Counts in `answer` name their source — resolved references and grep matches are different claims.
+A directed query fills `locations`; a sweep fills `findings` (and may cite `locations`).
 
 ## Self-Validation [BLOCKING — before output]
 
-When any item is unsatisfied, return to the relevant step before producing output.
-
 - [ ] Every location has a real `path` and `line` verified by reading, not inferred from a name or an import
-- [ ] Every `resolvedBy: "text"` entry on a symbol question has a `fallbacks` entry naming why LSP could not resolve it
-- [ ] Text-resolved hits were filtered — comments, strings, and same-named symbols from unrelated modules are removed or marked `confidence: low`
 - [ ] `answer` states the finding, not the process
 - [ ] `coverage.notSearched` is populated whenever the breadth was `focused` or `medium`; a nil result says which searches ran
 - [ ] No file was returned in full

@@ -27,7 +27,7 @@ Questions for the `code-explorer` sweep (`technical-design`, "Existing Code Inve
 | Which tokens, variants, and props already exist for this? | `query: variants and props of <component family>; breadth: medium` | Key Decisions — an existing variant may already cover it |
 | Where does this data come from, in what shape? | `query: producers of <data> consumed by the UI; breadth: medium` | Runtime Flows |
 
-Before the sweep, read `docs/code-system/` when it exists: its patterns decide how a component, hook or store is placed and wired, so the sweep looks for instances of them. When `ui-analyzer` supplied `focusAreas` and a `candidateWriteSet`, start there and ask `code-explorer` only what they do not cover. Spawn only `code-explorer`.
+When `ui-analyzer` supplied `focusAreas` and a `candidateWriteSet`, start there and ask `code-explorer` only what they do not cover.
 
 ## The Design System Owns Look and Behaviour
 
@@ -35,7 +35,7 @@ Look and behaviour are decided in `docs/design-system/` (component specs in `com
 
 ## Acceptance Criteria in the Browser
 
-Observable behaviour for a UI part: user interaction (clicks, form submissions, navigation), the right data rendered, state updates on user action, error messages shown, keyboard and screen-reader access. Exact pixel layout is out.
+An acceptance criterion of a UI part states what the user sees and does in the browser, keyboard and screen reader included.
 
 Latest Information Research is also mandatory for accessibility implementation (WCAG).
 
@@ -44,6 +44,5 @@ Latest Information Research is also mandatory for accessibility implementation (
 Added to the `technical-design` list:
 
 - [ ] `check-mermaid.mjs` passed after the diagrams were written or changed (or `openQuestions` says it could not run and why)
-- [ ] On a revision, `documentation-criteria` "Revising a Document" holds
 - [ ] Every API call the part makes, and every prop or event of a component other parts reuse, exists in the Contract Definitions of the part that offers it; an API call also with its error behaviour
 - [ ] A new prop, variant, or mode on a design-system component is a Key Decision

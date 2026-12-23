@@ -9,16 +9,16 @@ description: This skill provides language-agnostic testing principles including 
 
 **A test is written only when all four hold:**
 
-1. **Unique defect.** It names the concrete bug it catches ("a whitespace-only title is saved"), and no other test — at any level — catches that bug. When two tests catch the same bug, keep the one at the lower level and delete the other.
+1. **Unique defect.** It names the concrete bug it catches ("a whitespace-only title is saved"), and no other test — at any level — catches that bug. When two tests would catch the same bug, write only the one at the lower level. Report an existing redundant test.
 2. **Lowest sufficient level.** A rule is proven once, at the lowest level that can prove it. A pure rule (validation, mapping, calculation) is one table-driven unit test with all its cases as rows. An integration test proves only what a unit test cannot see: the real database, authorization and ownership, persistence, wiring across components. One integration case is enough to prove that a unit-tested rule is wired in; it does not repeat the rule's variants.
 3. **Behaviour, not restatement.** No test asserts a constant's value, an enum's member list, a type's shape, or a mock's call count as the outcome.
-4. **Our code, not the library's.** Do not test that zod trims, that the ORM saves a row, that the framework returns its default error body. Test the project's rule built on top of them — once.
+4. **Our code, not the library's.** Test the project's rule built on a library, not what the library guarantees.
 
-**Traceability.** Every test links to an acceptance criterion or a named risk (in its title or a one-line comment). A test that links to neither and names no unique defect is deleted.
+**Named defect.** Every test names in plain words the defect it catches.
 
-**Budget per part.** Integration tests: at most 3, or up to 5 when each extra test names the defect no other test catches. E2E tests: at most 2, only for the journeys whose failure the user would notice first. Table-driven cases are encouraged. Unit tests: one per unit with branching logic, cases as rows. A plan that needs more states which defect each extra test catches that the budget's tests do not.
+**Budget per part.** Integration tests: at most 3, or up to 5 when each extra test names the defect no other test catches. E2E tests: at most 2, only for the journeys whose failure the user would notice first. Table-driven cases are encouraged. Unit tests: one per unit with branching logic, cases as rows.
 
-**Timing-sensitive checks** (latency, throughput) live in a separate script run on demand, not in the regular suite.
+**Slow checks** (performance, simulation, exhaustive comparison) live in a separate script run on demand, not in the regular suite.
 
 Edge cases (boundaries, invalid input, empty collections) are rows of the rule's table, not separate tests. Every bug fix gets a test that reproduces it — a new row in an existing test when one already exercises that path.
 
@@ -43,7 +43,7 @@ For an invariant over a large input space: roundtrips (`decode(encode(x)) === x`
 
 ## Keep Tests Active
 
-- A failing test that existed before the task is resolved by fixing the implementation; deleting or weakening it — even when it looks wrong — is escalated, never done to get green. A test written in this task is fixed freely
+- When a test that existed before the task fails, fix the implementation. When the phase deletes code, delete its test with it. Escalate any other deletion or weakening, even when the test looks wrong. A test written in this task is fixed freely
 - No commented-out or skipped tests, no debug code in tests
 - No flaky tests: remove timing dependencies, random data and shared state
 - Characterization tests before refactoring untested code that needs a safety net
@@ -53,4 +53,4 @@ For an invariant over a large input space: roundtrips (`decode(encode(x)) === x`
 - **Literal expected values**: hardcoded, worked out independently of the implementation; no loops, conditionals or arithmetic computing the expectation. An expected value equal to a mock's return value unchanged verifies nothing
 - **Result-based verification**: assert return values, output or state changes, not internals or private call order; when verifying a mock, check its arguments
 - **Meaningful assertions**: every test asserts observable behaviour at least once
-- **Mock scope**: in unit tests mock direct external I/O (database, HTTP, file system, time, randomness) at the boundary; internal utilities and business logic run real. Libraries you do not control are wrapped in an adapter and the adapter is mocked. Integration tests use the real database
+- **Mock scope**: in unit tests mock direct external I/O (database, HTTP, file system, time, randomness) at the boundary; internal utilities and business logic run real. Libraries you do not control are wrapped in an adapter and the adapter is mocked. An integration test runs the part's own storage for real and mocks only what lies outside the part

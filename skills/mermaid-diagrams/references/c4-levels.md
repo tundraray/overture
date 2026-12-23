@@ -32,10 +32,10 @@ C1 and C2 run left to right (`flowchart LR`), C3 and C4 top to bottom (`flowchar
 
 ## C3 · Components
 
-- Each diagram is titled `**<container> — <flow>**`.
+- The title is `C3 · Components — <container>, <flow>`.
 - Top to bottom: caller and entry node; the container's components in call order inside a boundary subgraph named after it; stores and external systems in the bottom row.
 - Another container is one black node. A component the flow does not touch is not drawn.
-- No file paths, function names, field tables, or interface lists under the diagram: those are in Contract Definitions.
+- No file paths, function names, field tables, or interface lists under the diagram.
 
 ## C4 · Code flow
 

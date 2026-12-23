@@ -8,6 +8,37 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.30] — 2026-12-23
+
+General rules from two weeks of project sessions. Affects `backend-overture` 0.18.33,
+`frontend-overture` 0.18.33, `fullstack-overture` 0.18.33, `gamedev-overture` 0.20.29.
+
+- **Comments say what the code does; tests name the defect they catch.** Neither carries document IDs. Test skeletons drop the AC and complexity lines.
+- **A replaced thing is deleted.** Compatibility, recovery and limits are designed only when a requirement asks for them.
+- **A change is finished when everything that depends on it is updated**, and an agent cleans up what it started or created.
+- **The user's sample is a requirement**; existing screens and the project's UI library come before a new component.
+- **An executor opens a visible change as the user does**, in gamedev too. Sign-in uses the project's test account.
+- **The user chooses once how the feature ends**: commits, a pull request, or a merge after CI.
+- **The orchestrator answers first and in plain words**, and asks its questions before autonomous work. An independent part may be designed during the build of another; its approval waits for the completion report.
+- **A UXRD is written when what the user can do on a screen changes.** A change of look updates the component specs.
+- **`acProof` covers the PRD criteria too and goes to the planner.**
+- **Contradictions between skills, agents and commands are settled.** A requirement change restarts the flow only when it changes the scale or the parts list. A built part changes through a new plan. A missing skeleton comment or a page nobody can sign in to does not stop a build; any `defense_gap` returns `needs_revision`.
+- **Response fields:** authors return `dependents` (was `nextSteps`), technical designers `adrDecisions` (was `adrWritten`), cleanup-executor `notRemoved` (was `revertedItems`), quality-fixer-frontend `notVerified`.
+- **Shared logic is extracted on its second occurrence**, when both copies change for the same reason.
+- **Acceptance criteria use Given/When/Then** in the PRD, the feature spec and the Design Doc.
+- **`/design` and `/front-design`** design only the parts whose dependencies are built.
+- **gamedev:** `qa-agent` checks the running game after the feature run; Prototype approves the GDD and the feature spec together; the code system template and the backend TypeScript skills ship with the plugin.
+- **`skill-optimization`, `/create-skill` and `/refine-skill`** follow the prompt text rules.
+- **Removed skills:** `technical-spec`, `llm-friendly-context`, `frontend-ai-guide`, `type-safety-standards`. The rules worth keeping are in `typescript-rules`, `typescript-rules-backend` and `skill-optimization`.
+- **Shorter prompts.** Text that repeated its owner or the model's default behaviour is removed, and rules for a single case became general rules. The Mermaid path animation is in its own reference file.
+- **Quality gates:** a type error is never silenced, and a screen that does not open is a defect unless nobody can sign in to it. The feature run gets the check commands of every part and repeats after `qa-agent` fixes. `/review` runs again every verifier whose findings were fixed.
+- **A plan in progress** may change the phases that still have open work items.
+- **A `lite` PRD** holds the Snapshot, the requirements with acceptance criteria, Delivery Parts and Open Questions; another section appears only when a requirement needs it.
+- **A step whose agent the plugin does not ship** names the plugin that does and stops.
+- **`technical-artist` is removed**, and six agents no longer load skills they do not use.
+- **Messages to the user** open with what changes for them, and a needed decision ends the message as one question with a recommendation.
+- **Slow checks of any kind run on demand.**
+
 ## [0.21.29] — 2026-12-23
 
 A skill stands alone. Affects `backend-overture` 0.18.32, `frontend-overture` 0.18.32,

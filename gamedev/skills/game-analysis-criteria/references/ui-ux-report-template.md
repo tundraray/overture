@@ -103,7 +103,7 @@ graph TD
 
 ## Lessons for Our Game
 
-<!-- Observations that transfer to any game. Framing for our game only when /game-analyze passed a project context (game-analysis-criteria, Report Quality Gates); otherwise delete those lines. -->
+<!-- Observations that transfer to any game. Framing for our game only with a project context. -->
 
 ### UX Patterns to Adopt
 

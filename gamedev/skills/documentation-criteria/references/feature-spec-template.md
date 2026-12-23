@@ -18,22 +18,18 @@ Depth: `full` | `lite` — set by scale. Sections marked *(full depth)* are omit
 ## Problem Statement
 [What problem does this feature solve? What player need does it address? A GDD pillar or loop it serves is cited by section heading, not retold.]
 
-## User Stories
-<!-- Optional. -->
-- [who the player is, what they want, and why]
-
 ## Acceptance Criteria
 <!-- Each criterion is one testable statement with one outcome. An outcome that is not decided yet cites its open question (OQ-n) and states nothing else. -->
 ### Must Have
-- **AC-1**: [Specific, testable requirement]
-- **AC-2**: [Specific, testable requirement]
+- **AC-1**: Given [state], when [action], then [what the player observes]
+- **AC-2**: [...]
 
 ### Should Have
 <!-- Only when there is one; otherwise delete the heading. Same for Could Have. -->
-- **AC-3**: [Nice-to-have requirement]
+- **AC-3**: [...]
 
 ### Could Have
-- **AC-4**: [Optional enhancement]
+- **AC-4**: [...]
 
 ## Delivery Parts
 
@@ -48,7 +44,7 @@ Depth: `full` | `lite` — set by scale. Sections marked *(full depth)* are omit
 
 ### Part Dependency Diagram
 
-<!-- When applicable: three or more parts (with two, the Depends on column already says it). An arrow points from a part to the part whose approved design it consumes. -->
+<!-- When applicable: three or more parts (with two, the Depends on column already says it). An arrow points from a part to the part whose contract it consumes. -->
 
 ```mermaid
 ---
@@ -70,9 +66,9 @@ graph LR
 ## Technical Requirements
 ### Performance Constraints *(full depth)*
 <!-- Targets only, and only those this feature adds to the GDD's game-wide targets, which are cited. They are checked by on-demand profiling on the target platform, not by tests in the regular suite. -->
-- **Frame budget**: [e.g., 60 fps on the target platform]
-- **Memory ceiling**: [MB]
-- **Rendering cost**: [draw call or GPU budget]
+- **NFR-01. Frame budget**: [e.g., 60 fps on the target platform]
+- **NFR-02. Memory ceiling**: [MB]
+- **NFR-03. Rendering cost**: [draw call or GPU budget]
 
 ### Game Data *(full depth)*
 [The game data this feature reads or writes, in words — schemas and structures belong to the Design Doc]

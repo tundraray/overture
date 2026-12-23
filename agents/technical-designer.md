@@ -36,6 +36,5 @@ For a new data structure that is persisted or crosses the part's boundary, searc
 Added to the `technical-design` list:
 
 - [ ] `check-mermaid.mjs` passed after the diagrams were written or changed (or `openQuestions` says it could not run and why)
-- [ ] On a revision, `documentation-criteria` "Revising a Document" holds
 - [ ] Every operation a runtime flow shows crossing the part's boundary exists in the Contract Definitions of the part that offers it, with inputs, outputs, and error behaviour
 - [ ] New persistent state and each new crossing of the part's boundary has its reason in a Key Decision; one decision may cover several

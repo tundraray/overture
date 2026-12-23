@@ -1,6 +1,6 @@
 {
   "name": "backend-overture",
-  "version": "0.18.32",
+  "version": "0.18.33",
   "description": "Backend development with orchestrated agents, coding best-practices skills, and MCP integration (context7, playwright)",
   "author": {
     "name": "Mikhail Andreev",
@@ -76,13 +76,11 @@
     "./skills/workflow-product",
     "./skills/workflow-technical",
     "./skills/task-analyzer",
-    "./skills/technical-spec",
     "./skills/testing-principles",
     "./skills/typescript-rules-backend",
     "./skills/typescript-testing-backend",
     "./skills/security-checks",
     "./skills/skill-optimization",
-    "./skills/llm-friendly-context",
     "./skills/mermaid-diagrams",
     "./skills/prose",
     "./skills/code-system",

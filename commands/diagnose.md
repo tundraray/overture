@@ -26,7 +26,7 @@ The JSON must hold `comparisonAnalysis`, a `causalChain` reaching its stop condi
 
 ## Step 3: Verify
 
-`verifier`: `prompt: "Verify the following investigation results. Investigation results: [investigator JSON]"`. Confidence: **high** — no uncertainty that affects the choice or implementation of a solution; **medium** — resolvable by more investigation; **low** — a fundamental gap.
+`verifier`: `prompt: "Verify the following investigation results. Investigation results: [investigator JSON]"`. The verifier sets `confidence`.
 
 ## Step 4: Solve
 

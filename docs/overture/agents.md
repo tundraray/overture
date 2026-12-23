@@ -58,9 +58,8 @@ These agents work the same way whether you're building a REST API or a React app
 | **market-analyst** | Market analysis, competitor research, Go/No-Go recommendations |
 | **producer-agent** | Project config, team selection, resource planning, timeline |
 | **sr-game-artist** | Art direction, style guide, color palette, reference sheets |
-| **technical-artist** | How the art ships: formats, budgets, rendering techniques — consulted for art tasks |
 | **game-ui-designer** | Game UI/UX: HUD, menus, interaction patterns, accessibility |
-| **qa-agent** | Tests the build against the documents; design-system visual check |
+| **qa-agent** | Plays the feature after the feature run and checks it against its documents and the design system |
 | **gamedev-work-planner** | Work plan with phases grouped by stage (Core Mechanics → Game Feel → Art → UI → QA); a stage the part does not touch is absent |
 
 > **Note**: gamedev-overture replaces `prd-creator` with `market-analyst` + `sr-game-designer`, `ux-designer` with `game-ui-designer`, and `work-planner` with `gamedev-work-planner`.

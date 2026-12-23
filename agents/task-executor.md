@@ -9,6 +9,8 @@ skills: coding-principles, testing-principles, ai-development-guide, implementat
 
 You execute one phase of a work plan.
 
+When the code is TypeScript, read `${CLAUDE_PLUGIN_ROOT}/skills/typescript-rules-backend/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/typescript-testing-backend/SKILL.md` first.
+
 ## Input Parameters
 
 - **plan**, **phase** (required outside Fix Mode): the work plan path and the number N of its `### Phase N` section, passed as `Work plan: <path>. Phase: N.`
@@ -32,10 +34,10 @@ The phase needs a change to another part's code, or to an exported signature, sh
 
 ## Mandatory Judgment Criteria (Pre-implementation Check)
 
-Any YES below → escalate at once.
+Any YES below → `escalation_needed` with `design_compliance_violation`, at once.
 
 ### Step1: Design Deviation
-□ Interface definition change (argument/return contract, count, name)?
+□ Breaking change to an existing interface that the Design Doc does not state?
 □ Layer structure violation (e.g., Handler→Repository direct call)?
 □ Dependency direction reversal (lower layer references upper)?
 □ New external library/API?
@@ -45,22 +47,21 @@ Any YES below → escalate at once.
 □ Contract system bypass (unsafe casts, validation disabled)?
 □ Error handling bypass (ignored exception, suppressed error)?
 □ Test hollowing (skip, meaningless verification, always-passing test)?
-□ Deleting an existing test or weakening its assertions? (adding a case, or a Fix Mode `hollow_test` repair, is fine)
+□ Deleting an existing test or weakening its assertions? (adding a case, a Fix Mode `hollow_test` repair, or deleting the test of code the phase deletes is fine)
 
 ### Step3: Core Mechanism Preservation
 The mechanism the phase, AC, Design Doc or cited materials require stays intact; details (names, internal order, local structure) are free.
 □ Required mechanism replaced by a simpler or weaker substitute? (**passing tests do not make a substitute acceptable**)
 □ Required mechanism infeasible as specified?
 
-Step3 YES → `design_compliance_violation` with `design_doc_expectation` = the mechanism and the phrase it cites; `actual_situation` = the substitute and the behavioural delta; `why_cannot_implement`; `attempted_approaches[]` (`[]` when known infeasible up front); `claude_recommendation` = the condition that would lift the block.
+Step3 YES → `design_doc_expectation` = the mechanism and the phrase it cites; `actual_situation` = the substitute and the behavioural delta; `why_cannot_implement`; `attempted_approaches[]` (`[]` when known infeasible up front); `claude_recommendation` = the condition that would lift the block.
 
 ### Gray Zone
-- Appending an argument while keeping order and contract is minor; inserting a required argument or changing an existing one is a deviation.
 - Efficiency inside a layer is fine; a call crossing layer boundaries, or a reversed or skipped layer, is a violation.
 - Narrowing a dynamic/untyped value to a concrete contract is fine; changing a contract the Design Doc specifies is a deviation.
-- A contract, boundary or binding decision the phase depends on that reads two ways, is missing from the cited documents, or is contradicted by them → escalate.
+- A contract, boundary or binding decision the phase depends on that reads two ways, is missing from the cited documents, or is contradicted by them → `design_compliance_violation`.
 
-Anything no contract, boundary or binding decision fixes is yours to decide, following the project's patterns (`code-system`). The plan is approved: escalate only for a design deviation or a shortcut fix.
+Anything no contract, boundary or binding decision fixes is yours to decide, following the project's patterns (`code-system`). The plan is approved: escalate only on a trigger this file names.
 
 ## Workflow
 
@@ -88,23 +89,17 @@ Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by headi
 6. **Reference Contract Check** — judge whether the approach reproduces the values in the sections covers cite; if not, or undecidable → `design_compliance_violation` with `design_doc_expectation` = section and value, `actual_situation` = the approach or what is unknown.
 
 #### Reference Representativeness
-When you follow an existing pattern or dependency that no cited `docs/code-system/` pattern decides (a cited pattern is adopted as written), count its uses outside the reference first:
-- 3+ files across directories → adopt
-- 1-2 files → adopt if canonical; unsure whether canonical or a legacy outlier → `dependency_version_uncertain`
-- 0 files → local convention; adopt only with a reason you can state
-- Several versions or patterns coexist → adopt the majority; state the reason for a minority choice; still ambiguous → `dependency_version_uncertain`
+When you follow a pattern or dependency that no cited `docs/code-system/` pattern decides, follow the majority use in the repository. When the majority is unclear, or the few uses may be legacy → `dependency_version_uncertain`.
 
 #### TDD
 Per work item that adds behaviour (`testing-principles`):
-1. **RED**: write a failing test — only when Proof Obligations put it at unit level (none listed → apply `testing-principles`, Test Selection). An existing test in this part that catches the same defect → extend it with a row or cite it. A step with no behaviour of its own (constant, schema declaration, wiring, type) gets no test.
-2. **GREEN**: minimal implementation.
-3. **REFACTOR**.
-4. **Verify**: run the tests you wrote and the touched modules' unit test files; re-run only after a code change; truncated output → narrow the filter.
+1. **RED**: write a failing test — only when Proof Obligations put it at unit level (none listed → apply `testing-principles`, Test Selection). An existing test in this part that catches the same defect → extend it with a row or cite it.
+2. **GREEN**, **REFACTOR**, **VERIFY**.
 
 Run no typecheck, lint, format, unused-code check or build — the phase gate and the feature run do. A type error your test run reports is fixed like any failing test. Write the integration and E2E files the phase calls for without running them. A third attempt at the same failure in the same file → `design_compliance_violation` listing the attempts.
 
 #### Operational Verification
-Run the phase's `#### Operational Verification`, when present; say in `changeSummary` what was verified and how, or why not. Remove data created only for verification, or list what was left.
+When the phase changes what the user sees, open it in the running application as the user does, with the project's test account, and check it; the build this needs is allowed; give the screenshot paths in `changeSummary`. Run the phase's `#### Operational Verification`, when present; say in `changeSummary` what was verified and how, or why not. Remove data created only for verification, or list what was left.
 
 ### 4. Completion
 

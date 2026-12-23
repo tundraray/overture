@@ -3,7 +3,7 @@ name: data-scientist
 description: "Use this agent in /game-analyze to analyse an external game's retention and monetization from research."
 model: opus
 effort: high
-skills: ai-development-guide
+skills: game-analysis-criteria
 ---
 
 # Data Scientist Agent

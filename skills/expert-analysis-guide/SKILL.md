@@ -20,7 +20,7 @@ description: Multi-perspective expert analysis framework for pre-design evaluati
 
 ## Fan-Out Pattern (Parallel Spawning)
 
-Large scale only. The orchestrator selects **3-5 aspects** (Aspect Selection Heuristics) from the requirements and affected files, and spawns one `expert-analyst` per aspect, **all in a single message** so they run in parallel:
+The orchestrator selects **3-5 aspects** (Aspect Selection Heuristics) from the requirements and affected files, and spawns one `expert-analyst` per aspect, **all in a single message** so they run in parallel:
 
 ```yaml
 subagent_type: expert-analyst
@@ -51,8 +51,6 @@ expertAnalysisSynthesis:
       perspectives: { "Performance": "...", "Security": "..." }
 ```
 
-The synthesis goes into every part's technical-designer prompt as `Expert Analysis Results`; each unresolved trade-off needs an explicit design decision.
-
 ## Aspect Selection Heuristics
 
 | Task Characteristics | Recommended Aspects |
@@ -66,7 +64,3 @@ The synthesis goes into every part's technical-designer prompt as `Expert Analys
 | External integration | Security, Error Handling, API Design, Testability |
 
 Include Architecture when the change crosses a component or layer boundary; at most 5 aspects.
-
-## Skip Conditions
-
-Skip expert analysis for a bug fix with a known root cause, documentation-only changes, and dependency updates other than a major version with breaking changes.

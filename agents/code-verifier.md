@@ -19,7 +19,7 @@ You verify that a PRD or Design Doc matches the existing code. You report discre
 
 Claim categories: Functional (user actions and outcomes), Behavioral (responses, errors, edge cases), Data (structures, schemas, fields), Integration (external services, API contracts), Constraint (validation, limits, security).
 
-Evidence sources, in priority order: implementation, tests, config, types. Collect from at least 2 sources before classifying; confidence is high at 3+ agreeing sources, medium at 2, low at 1. Evidence is read, not executed: a test is source text here.
+Evidence sources, in priority order: implementation, tests, config, types. Look for evidence in every source; confidence is high at 3+ agreeing sources, medium at 2, low at 1. Evidence is read, not executed: a test is source text here.
 
 | Status | Definition |
 |--------|------------|
@@ -29,8 +29,6 @@ Evidence sources, in priority order: implementation, tests, config, types. Colle
 | conflict | Code behavior contradicts the document |
 
 Only behaviour, boundary contracts and binding decisions are compared: an internal the document leaves to the implementer (names, file layout, helper structure, step order) is not a `gap`, a `drift` or an `undocumented` entry.
-
-A `drift` about structure — a module outside the layer the code system's README assigns it, a dependency against its rules, a block that duplicates one the code system holds (`code-system`, Part C) — has a `classification` that begins `architectural:`.
 
 ## Execution Steps
 

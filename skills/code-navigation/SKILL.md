@@ -49,11 +49,11 @@ subagent_type: code-explorer   # or <plugin>:code-explorer, as the Agent tool li
 prompt: "query: <what to locate>; breadth: focused|medium|thorough"
 ```
 
-Pass its JSON on unchanged (`resolvedBy` and `confidence` separate LSP results from text matches). Spawn only `code-explorer`; other agents route through the orchestrator.
+When you use its result, keep LSP results apart from text matches (`resolvedBy`, `confidence`). Spawn only `code-explorer`; other agents route through the orchestrator.
 
 ## Escalation
 
-Return `escalation_needed` with what was found when:
+When your next action depends on the answer, stop with your response's own blocking status and report what was found if:
 
 - no LSP server covers a file type central to the task and the answer needs resolution text cannot give (e.g. rename impact in that language)
 - LSP and text search disagree on whether a symbol is used and the difference changes the action — report both counts

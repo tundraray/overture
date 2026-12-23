@@ -16,13 +16,11 @@ From an approved design (`workflow-technical`) to built code: planning, batch ap
 | Default (backend, frontend, fullstack) | `work-planner` |
 | Game development | `gamedev-work-planner` |
 
-Substitute the domain's agent wherever this skill says **`{planner}`**. Nothing else varies by domain.
+Substitute the domain's agent wherever this skill says **`{planner}`**. Game development also adds a QA check after the feature run ("The Feature Run"); nothing else varies by domain.
 
 ### One part at a time
 
-Planning and execution run **per part**, in the dependency order of the parts list: the part just designed is planned, takes its batch approval and is built through its completion report; then the next part is designed (`workflow-technical`, "Flow"). Every part a plan depends on is built, so the executor builds on code that exists.
-
-Commit strategy is asked once, in the first part's batch approval, and holds for the feature. Batch approval is taken per part: it approves one plan, and one plan covers one part.
+Planning and execution run **per part**, in the dependency order of the parts list: the part just designed is planned, takes its batch approval and is built through its completion report. `workflow-technical`, "Part Sequencing", says when the next part is designed. Every part a plan depends on is built, so the executor builds on code that exists.
 
 ### Flow
 
@@ -56,26 +54,17 @@ Execution resumes at the plan's first `### Phase N` that holds an unticked or `[
 
 Before entering the loop, check that commits are possible; when they are not, escalate before starting. Missing quality tools or test runner are quality-fixer's to detect and escalate.
 
-### Authority Delegation
-
-Batch approval delegates authority to the subagents:
-
-| Agent | Delegated authority |
-|-------|---------------------|
-| task-executor(-frontend) | Implementation — may Edit/Write whatever code in its part the phase's work items require |
-| quality-fixer(-frontend) | Fix authority — automatic quality error fixes |
-
-The orchestrator itself gains no write authority: it still coordinates only.
-
 ## Commit Strategy Selection
 
-**Ask in the batch-approval question**, so the user approves the plan and its commit granularity together; `/build` and `/front-build` started on their own do the same.
+**Ask once per feature, in the first batch-approval question**, so the user approves the plan and its commit granularity together; `/build` and `/front-build` started on their own do the same.
 
 | Strategy | When to Commit |
 |----------|----------------|
 | **per-phase** (default) | After each phase completes |
 | **per-feature** | Single commit after the feature run |
 | **manual** | When the user asks, between phases |
+
+In the same question, ask how the feature ends: with the commits, a pull request, or a merge after CI passes. Do what the user chose after the last part's Final Cleanup. For a pull request or a merge, commit the feature first.
 
 ## The Phase Cycle
 
@@ -101,26 +90,15 @@ flowchart TD
     FIX_QF -->|escalation_needed| U
 ```
 
-The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items test-first and ticks them in the plan. It runs only the unit tests it writes and the unit test files of the modules it touches — no typecheck, lint, format or build (the gate's and the feature run's); the integration and e2e files the phase calls for are written and left for the feature run. Never commit on `stub_detected`: a stub can pass every other check while implementing nothing.
+The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items test-first and ticks them in the plan. `integration-test-reviewer` takes `testFiles`, `designDoc` and `plan: <path>. Phase: N.` Never commit on `stub_detected`: a stub can pass every other check while implementing nothing.
 
 ### Parallel phases
 
-Phases the plan joins with `Parallel with` run as one group. The orchestrator starts their executors in one message, each with its own `Work plan: <path>. Phase: N.`, and waits for all of them. An escalation from any of them is handled first. Then one `quality-fixer` run with `scope: phase` gates the whole group, with `changedFiles` the union of their results. Under `per-phase` each phase is still committed on its own, in number order, with its own files. When two executors report the same file in `filesModified`, the plan's split was wrong: the gate still runs, and the overlap goes to the completion report. A project rule that limits concurrent test runs or builds overrides this, and the group then runs in order.
+Phases the plan joins with `Parallel with` run as one group. The orchestrator starts their executors in one message, each with its own `Work plan: <path>. Phase: N.`, and waits for all of them. An escalation from any of them is handled first. Then one `quality-fixer` run with `scope: phase` gates the whole group, with `changedFiles` the union of their results. Under `per-phase` each phase is still committed on its own, in number order, with its own files. When two executors report the same file, name the overlap in the completion report. A project rule that limits concurrent test runs or builds overrides this, and the group then runs in order.
 
 ### Commit execution by strategy
 
-`quality-fixer` runs at the `scope` the orchestrator passes:
-
-| Scope | When | What runs |
-|-------|------|-----------|
-| `phase` | After every plan phase, and after a verification fix | Static checks (typecheck, lint, format, unused code) plus the unit test files of what changed — no build. The orchestrator passes `changedFiles`: the union of `filesModified` and `testsAdded` from the executor run being gated |
-| `feature` | Once, at the end of the feature — "The Feature Run" | Static checks, the build, the whole unit suite, integration, e2e, coverage |
-
-| Strategy | quality-fixer | Commit |
-|----------|---------------|--------|
-| **per-phase** | `phase` scope at phase end | After `approved: true` |
-| **per-feature** | `phase` scope at each phase end | One commit after the feature run |
-| **manual** | `phase` scope at each phase end | On request between phases, staged changes |
+Run `quality-fixer` with `scope: phase` after every plan phase and after every verification fix, with `changedFiles`: the union of `filesModified` and `testsAdded` from the run it gates. Commit after `approved: true`, when the strategy says; under `manual`, commit the staged changes on request between phases.
 
 ## Post-Implementation Verification
 
@@ -134,7 +112,7 @@ After **all** phase cycles of the part finish — before the completion report �
 | `security-reviewer` | only when the part's files touch authentication, authorization or permissions, an entry point that takes external input (route, handler, form, file upload, webhook), secrets or credentials, crypto, or queries built from input | Design Doc path, the part's file list |
 | `test-auditor` | only at large scale, or when the user asks | `testPaths`: the test files in the part's file list; Design Doc path |
 
-**The part's file list** is the union of `filesModified` and `testsAdded` from this run's phase results, committed or not, plus, for this part's phases completed before this run, the `Files changed:` lists in their Investigation Notes (a resumed `/build` has no earlier results in context). Not a `git diff` against `main`: it misses uncommitted work and, from the second part on, carries the first part's code into a check against the wrong Design Doc.
+**The part's file list** is the union of `filesModified` and `testsAdded` from this run's phase results, committed or not, plus, for this part's phases completed before this run, the `Files changed:` lists in their Investigation Notes (a resumed `/build` has no earlier results in context). Do not take it from a `git diff` against `main`: that misses uncommitted work and carries other parts' code.
 
 **Small scale** (and gamedev Prototype mode) has no Design Doc: the verifiers take the lite PRD (gamedev: the lite feature spec) in its place, and Fix Mode below receives the same path.
 
@@ -153,9 +131,9 @@ After cycle 2, escalate every remaining finding.
 
 ## The Feature Run
 
-Once per feature, after the last part's post-implementation verification and its fix cycle and before that part's Final Cleanup, `quality-fixer` runs with `scope: feature`: static checks, the build, the whole unit suite, integration, e2e, and coverage. The integration and e2e test files written during implementation execute here for the first time. The last part is the one whose plan chain is finished while every other part in the parts list is already built — every work item of its plans ticked.
+Once per feature, after the last part's post-implementation verification and its fix cycle and before that part's Final Cleanup, `quality-fixer` runs with `scope: feature`: static checks, the build, the whole unit suite, integration, e2e, and coverage. Pass it the check commands of every part, from the project manifests. The integration and e2e test files written during implementation execute here for the first time. The last part is the one whose plan chain is finished while every other part in the parts list is already built — every work item of its plans ticked.
 
-- `approved: true` → commit per strategy: the run's fixes, or under `per-feature` the feature's one commit; under `manual` the changes stay in the working tree until the user asks
+- `approved: true` → on gamedev-overture, first run `${CLAUDE_PLUGIN_ROOT}/skills/workflow-gamedev/SKILL.md`, "QA Check". Then commit per strategy: the run's fixes, or under `per-feature` the feature's one commit; under `manual` the changes stay in the working tree until the user asks
 - `stub_detected` → `task-executor` Fix Mode with `incompleteImplementations`, then the feature run again
 - `blocked` → escalate to user
 
@@ -165,9 +143,8 @@ A run that ends on any other part (`/build` on one part) ends without the featur
 
 Before the completion report:
 
-- After the last plan of the part's chain, delete the part's `analysis/` folder — the executors' research deliverables are working state, not a durable artifact (a Bash `rm`, not a document edit)
-- **Preserve** sibling plans — a part may hold several, and only the executed one is finished
-- **Preserve** `prd.md`, `uxrd*.md`, `design-{part}.md`, and everything under `docs/adr/`, `docs/design-system/` and `docs/code-system/` — in gamedev also the GDD, the feature specs and `docs/ui/`
+- After the last plan of the part's chain, delete the part's `analysis/` folder with a Bash `rm`, and nothing else
+- Stop every process the run started, except an application the user wants to see
 
 If deletion fails, report the failure but do not block the completion report.
 
@@ -176,16 +153,14 @@ If deletion fails, report the failure but do not block the completion report.
 ### Conditions that force a stop
 
 1. **Escalation from a subagent** — `status: "escalation_needed"` or `status: "blocked"`
-2. **Requirement change detected** — any match in the requirement-change checklist; stop and re-analyze with integrated requirements via requirement-analyzer
+2. **Requirement change detected** — stop and follow `workflow-orchestration`, "Requirement Change Detection During Flow"
 3. **User explicitly stops** — direct instruction or interruption
 
-**Resuming after a stop that changes documents.** When the user's answer to an escalation changes the PRD, UXRD, a Design Doc, the code system, or the plan, apply it with `workflow-orchestration`, "Revision Loop" → "One change, one round across documents": every owner updates first, one review round over the changed set, one approval. Then the phase cycle resumes at the phase that escalated.
-
-An `out_of_scope_file` escalation means the phase needs a change to another part's code, or to an exported signature, shared type, schema or route that code outside this part consumes and the Design Doc (at `design: none`, the PRD) does not state — the executor makes and records any other change itself — so it goes to the user like any other escalation, with the file and the reason.
+**Resuming after a stop that changes documents.** Apply the change with `workflow-orchestration`, "One change, one round across documents", the work plan included, then resume at its first open phase.
 
 ### Quantitative Auto-Stop Triggers
 
-These numeric thresholds MUST trigger immediate orchestrator action. They are non-negotiable safety boundaries, and they take priority over autonomous mode.
+These thresholds MUST trigger immediate orchestrator action and take priority over autonomous execution.
 
 | Trigger Condition | Required Action |
 |---|---|
@@ -196,9 +171,8 @@ These numeric thresholds MUST trigger immediate orchestrator action. They are no
 
 1. Counters reset at the start of each phase
 2. The orchestrator counts from the subagents' returned JSON (statuses, error reports) — it does not see their individual edits
-3. Auto-stop triggers take priority over autonomous execution
-4. After any auto-stop, present a status report before resuming
-5. A user may override with "continue" — but the stop MUST occur first
+3. After any auto-stop, present a status report before resuming
+4. A user may override with "continue" — but the stop MUST occur first
 
 ## Completion Report
 
@@ -207,6 +181,6 @@ The run ends with a completion report that names every gap:
 - What was built and what was verified; any phase left unticked, uncommitted (under `manual`, and under `per-feature` on a part that is not the last, the changes are in the working tree) or escalated
 - Verification findings still open after cycle 2, and `security-reviewer` notes from an `approved_with_notes` verdict
 - Last part: the feature run's result. Any other part: that the feature run is still to come
-- Acceptance criteria proven only against mocks (no real-dependency check yet) and any verification deferred to another part
+- Acceptance criteria proven only against mocks (no real-dependency check yet), any verification deferred to another part, and the pages in `notVerified`
 - Candidate patterns and architectural drift under one heading, for the user to confirm into the code system — or that there were none
 - The next plan in the part's chain, or the next part to design

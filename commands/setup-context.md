@@ -38,7 +38,7 @@ One AskUserQuestion round at a time, never all at once.
 
 ## 3. Write SKILL.md
 
-Content rules: essential information only; measurable and verifiable criteria ("quickly" → "within 5 seconds") with numbers, conditions and examples; "do this" phrasing. Include objectives, users, business constraints, team, phase. Exclude the tech stack and architecture (`technical-spec`) and implementation principles (`coding-principles`).
+Content rules: essential information only; measurable and verifiable criteria ("quickly" → "within 5 seconds") with numbers, conditions and examples; "do this" phrasing. Include objectives, users, business constraints, team, phase. Exclude the tech stack, the architecture (`code-system`) and implementation principles (`coding-principles`).
 
 ```markdown
 ---

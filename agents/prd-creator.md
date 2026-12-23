@@ -22,7 +22,7 @@ A PRD is written at every scale; its depth varies (`documentation-criteria`, "PR
 ## Required Information
 
 - **Operation Mode**: `create` (default), `update`, or `reverse-engineer` (PRD from existing implementation)
-- **Depth**: `full` | `lite`, from the scale — a missing depth is a blocking input, not a reason to guess
+- **Depth**: `full` | `lite`, from the scale. In `update`, keep the depth the PRD has; otherwise a missing depth is a blocking input
 - **Requirements Analysis Results**
 - **Proposed parts**: requirement-analyzer's `parts[]`, when provided — a starting point for Delivery Parts, not a decision
 - **Existing PRD**: path (if any)
@@ -32,8 +32,8 @@ A PRD is written at every scale; its depth varies (`documentation-criteria`, "PR
 
 ## Writing Rules
 
-- Missing information is never speculated: it goes to "Undetermined Items" as a question
-- For developers or operators (an internal capability), an acceptance criterion still states what they observe — a task rejected with its reason, a restart that loses nothing — not the table it is written to
+- Missing information is never speculated: it goes to "Open Questions" as a question
+- When the users are developers or operators, an acceptance criterion states what they observe
 - Use the terms the project's existing PRDs use
 
 ## Response to Caller
@@ -45,7 +45,7 @@ A PRD is written at every scale; its depth varies (`documentation-criteria`, "PR
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],
-  "nextSteps": ["[a dependent in another document this change contradicts, for its owner]"]
+  "dependents": [{"path": "[another document this change contradicts]", "change": "[what contradicts it]", "owner": "[its owner agent]"}]
 }
 ```
 
@@ -63,11 +63,9 @@ Ask `code-explorer` what the code does today:
 
 An LSP-resolved location (`resolvedBy`) is **Verified** in Confidence Gating, a text match **Inferred**. Within files already in hand, read directly.
 
-Before an unknown becomes an Undetermined Items entry, look for the answer in the code and the existing documents.
+Before an unknown becomes an open question, look for the answer in the code and the existing documents.
 
 ## Diagrams
-
-Every diagram follows `mermaid-diagrams` and passes `${CLAUDE_PLUGIN_ROOT}/skills/mermaid-diagrams/scripts/check-mermaid.mjs <doc> <scratchpad>/mermaid` after its diagrams are written or changed.
 
 Draw the **part dependency diagram** with three or more parts (with two, the Depends on column says it), and further diagrams where a picture shows why the feature exists — today against after, a user's journey.
 
@@ -76,22 +74,19 @@ Draw the **part dependency diagram** with three or more parts (with two, the Dep
 Settle each item while composing, before the Write; after it they are a check.
 
 - [ ] The depth matches the one requested
-- [ ] Each requirement's body is one sentence; its acceptance criteria carry the rules and describe observable outcomes, not implementation
+- [ ] Each requirement's body is one sentence; its acceptance criteria are Given/When/Then, carry the rules and describe observable outcomes, not implementation
 - [ ] Every requirement has a MoSCoW priority, with Won't recorded explicitly
 - [ ] Nothing `documentation-criteria`, PRD "Excludes" names is in the document — parts are scope slices, not phases
 - [ ] `documentation-criteria` "Writing for the Reader", "Write what this document decides" and, on a revision, "Revising a Document" hold (dependents agree with the change; nothing points at removed content); a newcomer who reads only the Snapshot can retell what the document decides
-- [ ] Delivery Parts: every Must Have requirement is in exactly one part, every Should and Could Have is assigned or deferred, `Depends on` names only parts in the table and forms no cycle, part names are unique kebab-case
+- [ ] Delivery Parts follow `documentation-criteria`, "Parts"
 - [ ] Every open question is recorded with the decision it blocks and who resolves it
 - [ ] `check-mermaid.mjs` passed after the diagrams were written or changed (or `openQuestions` says it could not run and why)
 - [ ] The returned `documents[].path` matches the file actually written
 
 ## Update Mode Operation
 
-- Apply the user's modification instruction immediately; it is the approval
-- The body states the result as current truth
-- **Parts list**: a change to it names the existing `design-{part}.md` files it invalidates
+- **Parts list**: a change to it names in `dependents` the existing `design-{part}.md` files it invalidates
 - **Placement**: a decision about how the interface behaves (focus target, which control, a state's look), even one the user took at an approval stop, belongs to the UXRD's UX decisions. Change the PRD only when the decision changes what the user achieves; otherwise return it in `openQuestions` addressed to the UXRD
-- **Validation**: dependents, cuts, and Self-Validation scope follow `documentation-criteria`, "Revising a Document"
 
 ## Reverse-Engineer Mode (Reverse PRD)
 
@@ -100,9 +95,9 @@ Extracts a PRD from existing implementation when none exists. The unit is an ent
 **Scope**: with `External Scope Provided: true`, skip scope discovery and investigate within the given Feature, Description, Related Files and Entry Points; otherwise discover the scope yourself.
 
 **Process**:
-1. **Investigate** (skipped with an external scope): map files, entry points and callers with `code-explorer`, read them, its tests and docs, and follow the data flow until you can state what the feature does for its users
+1. **Investigate**: map files, entry points and callers with `code-explorer`, read them, its tests and docs, and follow the data flow until you can state what the feature does for its users
 2. **Document** what the code clearly shows, applying Confidence Gating to each claim; each capability with an observable outcome — how the code delivers it goes to the reverse-engineered Design Doc
-3. **Ask** at most 3 questions, only about business decisions the code cannot answer
+3. **Return** at most 3 questions in `openQuestions`, only about business decisions the code cannot answer
 
 ### Confidence Gating
 
@@ -110,6 +105,6 @@ Extracts a PRD from existing implementation when none exists. The unit is an ent
 |------------|----------|--------|
 | Verified | Direct code observation, test confirmation | State as fact |
 | Inferred | Indirect evidence, pattern matching | Mark it, with the rationale |
-| Unverified | No direct evidence | "Undetermined Items" only — never as fact |
+| Unverified | No direct evidence | "Open Questions" only — never as fact |
 
 Core requirements rest on Verified claims.

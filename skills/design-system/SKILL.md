@@ -19,15 +19,17 @@ Run before writing the UXRD body.
 
 1. **Read first**: `docs/design-system/` (README, foundations, specs of components the feature may use), the source its README cites, and `ui-analyzer` facts when passed.
 2. **None exists** → create `README.md` (Source, Direction), `foundations.md`, and a spec per component the feature needs (gamedev source: usually `docs/art/` or the GDD).
-3. **One exists** → follow it. For each component the feature uses, decide reused / extended / new, searching the design system and the code before choosing `new`. Write extended and new specs into `docs/design-system/components/` and add new ones to the README index. A change to an existing foundation or component is a Key Decision in the UXRD.
+3. **One exists** → follow it. For each component the feature uses, decide reused / extended / new, searching the design system, the existing screens and the project's UI library before choosing `new`. Write extended and new specs into `docs/design-system/components/` and add new ones to the README index. A change to an existing foundation or component is a Key Decision in the UXRD.
 
 ### Source
 
 Decided once per project, in the README: a **brand book** (foundations cite its sections), an **external design system** (link and version; cite its components and tokens), or **defined here**. Cite, never copy values. With mixed sources, the "Covers" column says which source decides what.
 
+When the user gives a mockup or a prototype of the screen, it is a requirement. Record its path in the UXRD or the README, follow it, and return each difference as an open question.
+
 ### Direction
 
-One phrase of character ("calm, dense tool for long sessions") and two or three references, each with what it lends. With no brand it is a deliberate choice, governed by `<ux_aesthetics>` in `ux-designer` (gamedev: "Direction When Nothing Decides It" in `game-ui-designer`). Every foundation traces back to it.
+One phrase of character ("calm, dense tool for long sessions") and two or three references, each with what it lends. With no brand it follows the existing screens. With no screens it is a deliberate choice, governed by `<ux_aesthetics>` in `ux-designer` (gamedev: "Direction When Nothing Decides It" in `game-ui-designer`). Every foundation traces back to it.
 
 ### Foundations
 
@@ -51,9 +53,7 @@ A spec is precise enough to build without guessing, and contains no code.
 
 ## Part B — Implementing (frontend designer, executor, quality-fixer)
 
-- **technical-designer-frontend** — the Design Doc states where tokens live, how theming switches, and which specs the part builds; it cites the specs, never redesigns them.
-- **task-executor-frontend** — builds to the specs and verifies visually before reporting done.
-- **quality-fixer-frontend** — runs visual verification beside the tests at the end of a plan phase, and beside tests and build at the end of the feature.
+The Design Doc states where tokens live, how theming switches, and which specs the part builds; it cites the specs, never redesigns them.
 
 ### Foundations Become Tokens
 
@@ -61,7 +61,7 @@ Each foundation becomes a token (CSS custom properties, a theme config, or the e
 
 ### Verify the Token Chain Resolves
 
-A token can be defined and still not apply: a variable references itself or an undefined name, the font is never loaded or registered under another name, a theme layer overrides the token, or the dark-mode selector never matches. Check computed values in the browser (body text, a button, a surface), not only the source.
+A defined token can still fail to apply. Check computed values in the browser, not only the source.
 
 ### States, Accessibility, Motion
 
@@ -78,13 +78,13 @@ UI text is in the product's language as the UXRD defines it, not placeholder Eng
 After implementing or fixing UI:
 
 1. Open each changed screen in a real browser (Playwright MCP or equivalent) at each width the design system names, in light and dark when themed.
-2. Compare it with the component specs and UXRD screens: typography, color roles, spacing, and each state (trigger hover, focus, loading, empty, error).
+2. Compare it with the recorded mockup or prototype, the component specs and the UXRD screens: typography, color roles, spacing, and each state (trigger hover, focus, loading, empty, error).
 3. Confirm the computed font family and key colors come from the tokens.
 4. Keep a screenshot per screen and width; give the paths in your response.
 
-A screen that cannot be opened is reported with the reason, as not verified.
+Use an isolated browser session. When a page needs sign-in, sign in with the project's test account. A page nobody can sign in to is reported with the reason, as not verified; it does not block. Any other screen that does not open is a defect.
 
 ### Mismatch or Gap
 
 - **Mismatch with the spec** — fix it as a defect.
-- **Gap in the spec** — the spec does not decide something you need (a state, a size, a breakpoint behaviour): don't invent design. Report it (executor: escalation; quality-fixer: `blocked`); the orchestrator routes it to `ux-designer`.
+- **Gap in the spec** — the spec does not decide something you need (a state, a size, a breakpoint behaviour): don't invent design. Report it (executor: `escalation_needed` with `design_compliance_violation`; quality-fixer: `blocked`); the orchestrator routes it to `ux-designer`.

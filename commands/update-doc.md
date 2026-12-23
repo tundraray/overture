@@ -40,7 +40,7 @@ Several found → **STOP** for the user's pick. None → report and exit.
 
 `$UPDATE_AGENT` is `technical-designer-frontend` when the document's scope is React, components, UI or frontend (component hierarchy, state management, UI interaction sections), otherwise `technical-designer`. For the code system, the serving Design Doc's layer decides.
 
-**Serving document.** A design-system change belongs to the UXRD screen file whose Elements link the changed file; a code-system change to the Design Doc whose Building-block Inventory links the changed pattern (for a candidate pattern from a completion report, the Design Doc of the part that introduced it). When several qualify, ask in Step 3. That document records the change as a Key Decision.
+**Serving document.** A design-system change belongs to the UXRD screen file whose Elements link the changed file; a code-system change to the Design Doc whose Building-block Inventory links the changed pattern (for a candidate pattern from a completion report, the Design Doc of the part that introduced it). When several qualify, ask in Step 3. A UXRD records the change as a Key Decision. A Design Doc records it only until its part is built; after that, only the code system changes.
 
 **gamedev-overture**: names map per `workflow-orchestration`, "Gamedev Substitutions": a feature spec (`docs/mechanics/*/*-spec.md`, `doc_type: FeatureSpec`) → `mid-game-designer`; UXRD and design system → `game-ui-designer`; Design Doc, ADR, code system → `technical-designer`.
 
@@ -60,10 +60,13 @@ prompt: "Operation Mode: update. Update the [type] at [path]. Required changes: 
 Per-type line:
 - Design Doc: "Preserve approved content; modify only the sections the change affects."
 - PRD: "Depth: [current depth]. Preserve the structure and approved sections."
-- Design System / Code System: "Record the change as a Key Decision in [serving UXRD / Design Doc path]."
-- ADR: minor (typo, clarification) → edit in place; moderate (new considerations) → add sections; major (decision reversal) → a new ADR with status "Supersedes ADR-XXX".
+- Design System, and Code System until the part is built: "Record the change as a Key Decision in [serving UXRD / Design Doc path]."
+- Code System after the build: "Change only `docs/code-system/`."
+- ADR: "When the decision stays the same, edit the ADR in place. When it changes, write a new ADR that supersedes it." After the user approves a new ADR, its author sets its status to Accepted.
 
-For a PRD drop "or modify requirements" from the constraint.
+A designer call also passes `Part: [name]`: the part of the document, of its serving Design Doc, or of the design that made the ADR's decision.
+
+For a PRD drop "or modify requirements" from the constraint; for an ADR whose decision changes drop "create new documents or".
 
 ## Step 5: Verify and Review
 
@@ -85,7 +88,7 @@ prompt: "target: [path]. doc_type: [DesignDoc|PRD|UXRD|ADR]. depth: [PRD only]. 
 
 Design-system change: `target: [screen file paths]; design-system files: [changed paths]`, `doc_type: UXRD`. Code-system change: `target: [design doc path]; code-system files: [changed paths]`, `doc_type: DesignDoc`. `diff_base` covers the copies of all of them.
 
-Verdicts follow `workflow-orchestration`, "Revision Loop". **STOP** per "Explicit Stop Points", with the verdict, open findings and `$CODE_VERIFICATION_OUTPUT`.
+Verdicts follow `workflow-orchestration`, "Revision Loop".
 
 ## Step 6: Consistency (Design Doc only)
 
@@ -96,7 +99,9 @@ subagent_type: design-sync
 prompt: "source_design: [path]. Compare against: [the Design Docs that share the changed contract]"
 ```
 
-Conflicts → **STOP** and present them.
+## Step 7: Approval
+
+**STOP** per `workflow-orchestration`, "Explicit Stop Points", with the verdict, open findings, conflicts and `$CODE_VERIFICATION_OUTPUT`.
 
 ## Errors
 

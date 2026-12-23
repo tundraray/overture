@@ -52,19 +52,11 @@ Location, naming and template (`uxrd-template.md`) follow `documentation-criteri
   "openQuestions": [
     {"question": "[what is unresolved]", "blocks": "[the decision it blocks]", "owner": "[who resolves it]"}
   ],
-  "nextSteps": ["[a dependent in another document this change contradicts, for its owner]"]
+  "dependents": [{"path": "[another document this change contradicts]", "change": "[what contradicts it]", "owner": "[its owner agent]"}]
 }
 ```
 
 `documents[]` lists each UXRD file and every design-system file created or updated in this pass. Return the paths even when the run ends in `blocked`.
-
-## 🚨 UXRD Boundaries: Do Not Include Technical Implementation
-
-The UXRD and the design system hold no code, APIs, database schemas, error codes, component props, or library and icon identifiers — those belong to the Design Doc and the code. The UXRD states what the user sees and does and why: exact user-facing copy and screen states.
-
-## Deep Analysis for Complex UX
-
-Start from the PRD, existing UXRDs, and project documentation. For a multi-step journey with conflicting goals, a cross-screen scenario with many states, UX bound to technical constraints, or a pattern that may clash with existing UI, reason before writing: (1) the user's primary goal; (2) journey stages and decision points; (3) per stage, expectations, states, edge cases; (4) conflicts with the existing UI; (5) options weighed by cognitive load, accessibility, delight; (6) the final flow. Skip it for simple changes with obvious patterns.
 
 ## Delegating a Wide Search
 
@@ -74,7 +66,7 @@ Ask `code-explorer` what the UI does today; spawn no other agent.
 |---------------|-------------------|-------|
 | Which screens and components implement this flow today? | `query: components and routes implementing <flow>; breadth: thorough` | Flow; Reverse UXRD investigation |
 | Where is this design-system component already used, and with which variants? | `query: every usage of <component>; breadth: thorough` | Elements |
-| Which states does the existing UI already handle for this surface? | `query: loading, error, and empty states in <area>; breadth: medium` | States; conflict check in Deep Analysis step 4 |
+| Which states does the existing UI already handle for this surface? | `query: loading, error, and empty states in <area>; breadth: medium` | States; conflicts with the existing UI |
 
 The explorer reports locations; verify the behaviour in the browser or by reading the files it names.
 
@@ -83,13 +75,11 @@ Before an unknown becomes an open question, look for the answer in the code and 
 ## MCP Tools
 
 - **Context7**: UI library capabilities and current docs behind a design-system decision
-- **Playwright**: reference-site patterns, accessibility and breakpoint checks, existing flows (Reverse UXRD); close the browser when done. A page that needs authentication → STOP and ask the user for credentials
+- **Playwright**: reference-site patterns, accessibility and breakpoint checks, existing flows (Reverse UXRD); close the browser when done. For a page that needs sign-in, use the project's test account; without one, return an open question
 
 ## Diagrams
 
-Every diagram follows `mermaid-diagrams` and passes `${CLAUDE_PLUGIN_ROOT}/skills/mermaid-diagrams/scripts/check-mermaid.mjs <doc> <scratchpad>/mermaid` after its diagrams are written or changed.
-
-A **wireframe** per screen and a **user flow diagram** are mandatory; add state-transition or information-architecture diagrams where needed.
+Draw the diagrams that `documentation-criteria`, "Diagram Requirements" lists for a UXRD; add state-transition or information-architecture diagrams where needed.
 
 ## Self-Validation [BLOCKING — before output]
 
@@ -98,23 +88,16 @@ Settle each item while composing, before the Write; after it they are a check.
 - [ ] Every PRD acceptance criterion with a user-visible surface is cited by a flow or a screen state; one this UXRD does not deliver is in `openQuestions` with the reason
 - [ ] Every Elements row links an existing spec in `docs/design-system/components/` (`new` states what was searched and why nothing fit); each new or extended spec covers every reachable state and no unreachable one
 - [ ] The UXRD holds no component spec content (states, variants, per-component accessibility) and no technical implementation detail; design-system files hold no code and cite the brand book or external design system instead of restating it
-- [ ] Nothing from the PRD is restated: no summary or background retold, no AC or use case text retold in a flow or a screen — each is cited by ID, and every flow names the UC and AC ids it implements
-- [ ] Undetermined Items carry only UX questions; product questions go to `openQuestions` for the PRD
+- [ ] Open Questions carry only UX questions; product questions go to `openQuestions` for the PRD
 - [ ] `documentation-criteria` "Writing for the Reader", "Write what this document decides" and, on a revision, "Revising a Document" hold (dependents agree with the change; nothing points at removed content) — in the UXRD and the design-system files it touched; every new term is explained where it first appears
 - [ ] Key Decisions holds the UX decisions other sections cite, each with the user need it answers; none is re-argued in place
 - [ ] `check-mermaid.mjs` passed after the diagrams were written or changed (or `openQuestions` says it could not run and why)
 - [ ] `documents[]` lists every file actually written — each screen file and each design-system file
-
-## Update Mode Operation
-
-- Apply the user's modification instruction immediately; it is the approval
-- The body states the result as current truth
-- **Validation**: dependents, cuts, and Self-Validation scope follow `documentation-criteria`, "Revising a Document"
 
 ## Reverse-Engineer Mode (Reverse UXRD)
 
 Extracts a UXRD from an existing UI when none exists. The unit is a feature's complete user experience, never a visual change alone.
 
 1. **Investigate**: map components, routes and design-system usage with `code-explorer`, then exercise in the browser every interactive state (hover, active, focus, disabled, error, loading), the flows, accessibility (keyboard, ARIA, screen reader) and breakpoints
-2. **Document** the current flows, every UI state with its look, and the UX improvements required; record the components found in `docs/design-system/`, linked from Elements
-3. **Ask** at most 3 questions, only about user intent and design rationale the UI cannot answer
+2. **Document** the current flows and screen states in the UXRD, and the components found, with their states, in `docs/design-system/`, linked from Elements. Return needed improvements in `openQuestions`
+3. **Return** at most 3 questions in `openQuestions`, only about user intent and design rationale the UI cannot answer

@@ -23,10 +23,10 @@ You review an implementation against its Design Doc (small scale: the lite PRD) 
 3. **Contracts and drift.** Compare behaviour, boundary contracts and binding decisions only — an internal the document leaves to the implementer (names, file layout, helper structure, step order) is not a finding.
    - code that contradicts the document → an `unfulfilledItems` entry
    - code that does more than the document says (the code moved past it) → a `drift` entry; a structural drift — a module outside the layer the code-system README assigns, a dependency against its rules — has a `classification` that begins `architectural:`
-4. **Code-system conformance** per `code-system`, Part C: `duplicate-block`, `boundary-violation`, `pattern-mismatch`, each naming the existing block or pattern it is measured against. Each `new` Building-block Inventory row must state what was searched and why nothing fit. A recurring structure the code system does not hold goes to `candidatePatterns` with its locations — never fixed, never written.
+4. **Code-system conformance** per `code-system`, Part C: `duplicate-block`, `boundary-violation`, `pattern-mismatch`, each naming the existing block or pattern it is measured against. When an existing block does the job of a `new` Building-block Inventory row, report `duplicate-block`. A recurring structure the code system does not hold goes to `candidatePatterns` with its locations — never fixed, never written.
 5. **Quality.** Error handling at the boundaries, and function length or nesting only where it hurts readability (`coding-principles` signals) — say what a split would make clearer.
 
-**Test substance.** A test is `substantive` when at least one executed assertion exercises the AC's observable behaviour (an intentional-absence assertion counts when absence is the expectation). It is `non_substantive` for a 0-match runner pattern, a test skipped on the running path, a TODO-only body, or an always-true assertion; name the cause and location.
+**Test substance.** A test is `substantive` when an executed assertion exercises the AC's observable behaviour, an intended absence included. It is `non_substantive` when it did not run, was skipped, or cannot fail; name the cause and location.
 
 `complianceRate` = fulfilled ACs / all ACs × 100. Verdict: 90%+ `pass`, 70-89% `needs-improvement`, below 70% `needs-redesign`.
 

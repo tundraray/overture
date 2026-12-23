@@ -1,46 +1,29 @@
 ---
 name: skill-optimization
-description: Optimization patterns and grading system for skill quality assessment. Automatically loaded when creating new skills, evaluating skill quality, reviewing skill content, or when "skill optimization", "skill quality", "BP pattern", "skill grading", or "skill assessment" are mentioned.
+description: Rules for writing a skill and a checklist for assessing one. Automatically loaded when creating new skills, evaluating skill quality, reviewing skill content, or when "skill optimization", "skill quality", "skill review", or "skill assessment" are mentioned.
 ---
 
 # Skill Optimization
 
-## BP Patterns (Best Practice Patterns)
+A skill holds rules for an agent. It is not a tutorial.
 
-**P1 Critical** — must be fixed before the skill is usable:
-- **BP-1 Negative-to-Positive**: prohibitions become actionable instructions.
-- **BP-2 Vague-to-Specific**: ambiguous guidance becomes measurable criteria.
-- **BP-3 Output Format**: a skill used by an agent that produces structured output defines the format.
+## Rules
 
-**P2 High** — fix for production quality:
-- **BP-4 Organized**: general principles before specific patterns, consistent heading hierarchy.
-- **BP-5 Context**: when and why a rule applies, not only what it is.
-- **BP-6 Decomposed**: complex multi-part rules split into independently applicable items.
-
-**P3 Enhancement**:
-- **BP-7 Unbiased Examples**: examples cover failure paths, not only the happy path.
-- **BP-8 Escalation Criteria**: when the agent stops and escalates instead of continuing.
-
-## Editing Principles
-
-1. **Context Efficiency**: every sentence carries meaning; the skill is self-contained within its scope.
-2. **One Owner per Rule**: a rule lives in one skill. Another skill does not copy it or refer to it; an agent combines skills.
-3. **One Domain per Skill**.
-4. **Measurability**: every criterion answers "Is this rule followed? Yes/No" from the code or document.
-5. **Scope and Assumptions**: the first paragraph states what is in scope and what is not.
-6. **Importance Order**: the constraints that change behaviour most come first; examples and edge cases last.
-
-## Grading System
-
-- **A — Production Ready**: all P1 resolved, 80%+ of P2 addressed, no unmeasurable criteria.
-- **B — Usable with Gaps**: all P1 resolved, 1–2 P2 gaps.
-- **C — Requires Revision**: a P1 pattern remains; agents cannot use it reliably.
+1. Write a rule in the EARS form: "When X, do Y". If the rule always applies, write "Do Y".
+2. Write an abstract rule. It covers a class of cases, not one incident.
+3. Write only what changes the default behaviour of the model.
+4. Use one name for one concept.
+5. State the rule itself, in short plain sentences. Do not add examples, exceptions, or pairs of a bad form and its replacement.
+6. Give each rule one owner. Do not copy a rule of another skill or refer to another skill; an agent combines skills. Only a skill that routes work names other skills.
+7. Cover one domain per skill.
+8. State only current behaviour.
+9. Make the trigger and the action clear enough that two readers do the same.
+10. When a skill sets an output, define its format.
+11. When a reader must stop, say when and with which status. When a decision is unknown, name the input that resolves it.
 
 ## Assessment Checklist
 
-Check each BP pattern above, then:
-
-- [ ] Frontmatter has a name and a description naming the situations and phrases that should load it
-- [ ] H2 for sections, H3 for subsections
-- [ ] No content duplicated from other skills
-- [ ] Listed in the project's skills index with tags covering its search terms, and a `sections` list matching its actual headings
+- [ ] The description names the situations and phrases that load the skill
+- [ ] At least one agent or command loads the skill
+- [ ] Every rule in the skill holds to every rule above
+- [ ] The skill is in the skills index, with tags that cover its search terms and `sections` that match its headings

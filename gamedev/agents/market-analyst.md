@@ -44,7 +44,8 @@ When `docs/game-research/{competitor-slug}/executive-summary.md` exists for a co
     "confidence": "high|medium|low",
     "basis": ["the findings the recommendation rests on, one line each"]
   },
-  "openQuestions": []
+  "openQuestions": [],
+  "dependents": [{"path": "[another document this change contradicts]", "change": "[what contradicts it]", "owner": "[its owner agent]"}]
 }
 ```
 

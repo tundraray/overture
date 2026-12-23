@@ -7,8 +7,6 @@ description: This skill governs the product phase for game development — scena
 
 This skill replaces `workflow-product` for game development. Everything after it is unchanged: the technical phase is `workflow-technical`, and planning plus execution is `workflow-execution` (substituting `gamedev-work-planner` for the planner). Shared mechanics — invoking agents, response contracts, delegation boundaries, file ownership — are in `workflow-orchestration`.
 
-A game feature and a service endpoint need the same design rigour, the same codebase fact gathering, and the same verification. What differs is upstream: what "the product" is, who defines it, and how a project starts.
-
 ## Scope
 
 **In scope**: scenario detection, development-mode routing, market analysis, GDD, feature specs, art direction, game UI/UX, and the stop points gating each.
@@ -23,14 +21,14 @@ A game feature and a service endpoint need the same design rigour, the same code
 | **market-analyst** | Market analysis, competitor research, Go/No-Go |
 | **sr-game-designer** | Game vision — GDD (pillars, core loop, list of mechanics) |
 | **mid-game-designer** | Feature specifications derived from GDD systems |
-| **sr-game-artist** | Art direction, style guide, colour palette — *what* |
+| **sr-game-artist** | Art direction, style guide, colour palette |
 | **game-ui-designer** | Game UI/UX — HUD, menus, interaction, accessibility |
+| **qa-agent** | The played feature against its documents, after the feature run |
 
 ### Principles
 
 - **The GDD holds the vision, the core loop and the list of mechanics**; changes to it require the user's approval at the GDD stop. How a mechanic works is in its feature spec.
-- **Art has two owners.** `sr-game-artist` defines what it looks like; `technical-artist` defines how it ships. Consult both before any art-related implementation task — a style decision with no pipeline behind it produces assets the build cannot use.
-- **producer-agent holds scope authority.** When a design decision expands scope or timeline, it routes there rather than being absorbed silently.
+- **producer-agent holds scope authority.** When a design decision expands scope or timeline, ask it for a scope ruling before the document's stop; what it escalates goes to the user.
 
 ## Scenario Detection
 
@@ -44,11 +42,11 @@ scenarioDetection:
   rules:
     - condition: "No project-config.json AND no GDD"
       scenario: "A (New Project)"
-    - condition: "project-config.json exists AND GDD exists"
+    - condition: "GDD exists"
       scenario: "B (Existing Project)"
     - condition: "project-config.json exists AND no GDD"
       scenario: "B (Existing Project, pre-GDD)"
-      note: "Consider creating the GDD first — feature specs derive from it"
+      note: "Ask at the first stop whether to create the GDD first — feature specs derive from it"
 ```
 
 ## Development Mode Routing
@@ -65,7 +63,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
 |------|-------------|-------------------|
 | **Full Development** | Standard scale-based flow | None |
 | **Design Only** | Run the product phase to completion, stop before technical design | Deliver the design package; no implementation |
-| **Prototype** | requirement-analyzer → sr-game-designer (core loop only) → mid-game-designer (lite feature spec, one part, then its review) → [Stop: Feature Spec approval] → simplified plan with `design: none`, at any scale | Skip market analysis, art direction, UI, and the technical phase; the lite spec still exists, so the parts list holds, and the plan's traceability maps to the spec's acceptance criteria |
+| **Prototype** | requirement-analyzer → [Stop: requirements + development mode] → sr-game-designer (core loop only) → mid-game-designer (lite feature spec, one part) → a review of each, the GDD as core loop only → [Stop: GDD and Feature Spec approval] → simplified plan with `design: none`, at any scale | Skip market analysis, art direction, UI, and the technical phase; the lite spec still exists, so the parts list holds, and the plan's traceability maps to the spec's acceptance criteria |
 
 ## Flow
 
@@ -80,11 +78,9 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: GDD approval]**
 5. **mid-game-designer** (`depth: full`) → one feature spec per mechanic in scope, each with its **Delivery Parts** section refining the part proposal, then its review
    **[Stop: Feature Spec approval — includes the parts split]** — once per feature
-6. **sr-game-artist** → art direction, style guide, palette
-7. **game-ui-designer** → UXRD for the game UI (HUD, menus, interaction, accessibility) and the `docs/design-system/` files it touches, then its review
+6. *[When producer-agent's `disciplines` marks it needed]* **sr-game-artist** → art direction, style guide, palette
+7. *[When producer-agent's `disciplines` marks it needed]* **game-ui-designer** → UXRD for the game UI (HUD, menus, interaction, accessibility) and the `docs/design-system/` files it touches, then its review
    **[Stop: UXRD approval]**
-
-**Design Only mode stops here** — deliver the design package.
 
 → hand off to `workflow-technical`, **once per feature spec**: each feature has its own spec, its own parts list, and its own run of the technical and execution phases. The exit gate and handoff below are evaluated per feature.
 
@@ -96,7 +92,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: GDD approval]**
 3. **mid-game-designer** (`depth: full`, or `update` when a spec already covers the feature) → feature spec with Delivery Parts, then its review
    **[Stop: Feature Spec approval — includes the parts split]**
-4. *[Conditional, by feature type]* **sr-game-artist**, **game-ui-designer** (UXRD, its review, **[Stop: UXRD approval]**)
+4. *[Conditional]* **sr-game-artist** (when the art direction changes), **game-ui-designer** (as in "Medium scale", step 4)
 
 → hand off to `workflow-technical`
 
@@ -108,7 +104,7 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: GDD approval]**
 3. **mid-game-designer** (`depth: lite`, or `update` when a spec already covers the feature) → feature spec with Delivery Parts, then its review
    **[Stop: Feature Spec approval — includes the parts split]**
-4. *[Conditional]* **game-ui-designer** (UI work; UXRD, or `update` when one already covers the screen, then its review, then **[Stop: UXRD approval]**)
+4. *[Conditional]* **game-ui-designer** (when what the player can do on a screen changes: UXRD, or `update` when one already covers the screen; when only the look changes: the component specs; then its review, then **[Stop: UXRD approval]**)
 
 → hand off to `workflow-technical`
 
@@ -118,8 +114,10 @@ Detected by the orchestrator from the user's request, after `requirement-analyze
    **[Stop: requirements confirmation]**
 2. **mid-game-designer** (`depth: lite`, or `update` when a spec already covers the feature) → a short feature spec: the change, its acceptance criteria, one part, then its review
    **[Stop: Feature Spec approval]**
+3. *[Only when the look changes and the project has a design system]* **game-ui-designer** → the component specs, then their review
+   **[Stop: approval of the design-system files]**
 
-No technical documents → `workflow-execution` for a simplified plan whose traceability maps to the spec's acceptance criteria.
+No technical documents → `workflow-execution` for a simplified plan, with the design-system files changed, whose traceability maps to the spec's acceptance criteria.
 
 ## Stop Points
 
@@ -129,13 +127,9 @@ No technical documents → `workflow-execution` for a simplified plan whose trac
 | Go/No-Go | market-analyst | Whether the project proceeds at all (Scenario A) |
 | GDD approval | the GDD's review completes | Whether the vision, pillars, and core loop are right (Scenario A and B) |
 | Feature Spec approval | the feature spec's review completes | Whether the acceptance criteria are right, and whether the Delivery Parts split is the right one — every scale |
-| UXRD approval | the UXRD's review completes | Whether the flows, screen states, and accessibility are right, and the design-system files the UXRD created or changed — only when the feature has a UI surface |
+| UXRD approval | the UXRD's review completes | Whether the flows, screen states, and accessibility are right, and the design-system files the UXRD created or changed — only when a UXRD or a design-system file was written |
 
-Each document is reviewed once after its author returns and before its stop, and the stop shows the verdict and the findings still open — see `workflow-orchestration`, "Document Review" and "Explicit Stop Points".
-
-Each stop happens once per feature (Scenario A: once per feature in scope). Per-part stops begin in `workflow-technical`.
-
-The technical phase adds Design Doc approval and, when one is written, ADR approval. Batch approval belongs to `workflow-execution`.
+Each stop happens once per feature (Scenario A: once per feature in scope).
 
 ## Exit Gate [BLOCKING]
 
@@ -162,10 +156,14 @@ Run before handing off to `workflow-technical`. It stands in for `workflow-produ
 | Scale | `{small\|medium\|large}` plus `decidingAxis` |
 | Open questions | List of `question → decision it blocks → owner` |
 
-**Design Only mode terminates here** — deliver the payload as the design package rather than handing off.
+**ENFORCEMENT**: an unchecked item means the phase is not finished.
 
-**ENFORCEMENT**: an unchecked item means the phase is not finished. A discipline left neither produced nor marked N/A becomes an unowned gap that surfaces during implementation.
+## QA Check
 
-## Phase Note for Execution
+When the feature changes what the player sees, run **qa-agent** after the feature run and before Final Cleanup. Pass it the paths of the feature spec, the UXRD, the Design Docs and the GDD that exist, the files the feature changed, and the run command.
 
-The 5 game development stages (Core Mechanics, Game Feel, Art, UI, QA) are stages **within one work plan**, not separate plans. A stage holds one or more plan phases, numbered sequentially through the plan; a plan phase is what one executor run finishes and one commit holds. The `per-phase` commit strategy in `workflow-execution` commits per plan phase, and quality-fixer's `phase` scope runs at the end of each. Reach for a second plan only when a later pass is genuinely deferred — a post-playtest tuning round — rather than to model the stage sequence.
+- `pass` → Final Cleanup.
+- `fail` → `task-executor` Fix Mode with `findings` as `requiredFixes`, under the steps and the limit of `workflow-execution`, "Fix cycle"; then qa-agent checks the fixes. After the last fix, repeat the feature run. What is left after the limit goes to the user.
+- `blocked` → the user.
+
+`notTested` goes to the completion report. Under `per-feature`, the feature's commit waits for this check.

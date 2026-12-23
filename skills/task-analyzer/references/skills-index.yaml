@@ -4,20 +4,16 @@
 
 skills:
   coding-principles:
-    skill: "coding-principles"
     tags: [code-quality, refactoring, clean-code, error-handling, maintainability, readability, function-design, dependency-management, security]
     typical-use: "Language-agnostic code creation, modification, and refactoring principles applicable to all programming languages"
-    size: small
     sections:
       - "Size Signals"
       - "Code Hygiene"
       - "Security Principles"
 
   testing-principles:
-    skill: "testing-principles"
     tags: [testing, tdd, unit-testing, integration-testing, e2e-testing, coverage, mocking, test-design, test-quality]
     typical-use: "Universal testing principles, TDD practice, test quality criteria, test creation and quality assurance for all programming languages"
-    size: medium
     sections:
       - "Test Selection"
       - "Test-Driven Development (TDD)"
@@ -27,24 +23,19 @@ skills:
       - "Test Quality Criteria"
 
   ai-development-guide:
-    skill: "ai-development-guide"
-    tags: [anti-patterns, debugging, fail-fast, technical-decisions, rule-of-three, error-handling]
+    tags: [anti-patterns, debugging, fail-fast, technical-decisions, duplication, error-handling]
     typical-use: "Technical decision criteria, anti-pattern detection, debugging techniques, implementation completeness"
-    size: small
     sections:
       - "Technical Anti-patterns (Red Flag Patterns)"
       - "Fail-Fast Fallback Design Principles"
-      - "Rule of Three - Criteria for Code Duplication"
-      - "Common Failure Patterns and Avoidance Methods"
+      - "Code Duplication"
       - "Debugging Techniques"
       - "Situations Requiring Technical Decisions"
       - "Implementation Completeness Assurance"
 
   documentation-criteria:
-    skill: "documentation-criteria"
     tags: [documentation, prd, uxrd, adr, design-doc, work-plan, decision-matrix, templates, cold-reader, document-revision]
     typical-use: "Document creation criteria and templates, writing for a cold reader, revising a document, ADR/PRD/UXRD/Design Doc/Work Plan standards"
-    size: large
     sections:
       - "Templates"
       - "Creation Decision Matrix"
@@ -54,10 +45,8 @@ skills:
       - "Diagram Requirements"
 
   mermaid-diagrams:
-    skill: "mermaid-diagrams"
     tags: [mermaid, diagrams, c4-model, sequence-diagram, runtime-flow, palette, path-animation, render-check, documentation]
     typical-use: "Drawing and render-checking the Mermaid diagrams in PRD, UXRD, Design Doc, and ADR"
-    size: medium
     sections:
       - "Rendering target"
       - "Diagram first"
@@ -70,10 +59,8 @@ skills:
       - "Revisions"
 
   prose:
-    skill: "prose"
     tags: [prose, readability, plain-language, ai-tells, kantselyarit, canonical-terms, documentation]
     typical-use: "Reading a document as its reader and editing its sentences: ISO 24495-1 plain language, checkable facts, machine-sounding text, technical terms in Russian prose"
-    size: medium
     sections:
       - "Scope"
       - "The reader"
@@ -84,34 +71,25 @@ skills:
       - "Markup"
 
   implementation-approach:
-    skill: "implementation-approach"
     tags: [implementation-strategy, vertical-slice, horizontal-slice, risk-assessment, verification-levels, strangler-pattern]
     typical-use: "Implementation strategy selection, phase breakdown, design decisions, large-scale change planning"
-    size: small
     sections:
       - "Before Selecting"
       - "Implementation Approach Decision"
       - "Verification Level Definitions"
-      - "Integration Point Definitions"
 
   integration-e2e-testing:
-    skill: "integration-e2e-testing"
     tags: [integration-testing, e2e-testing, test-skeleton, test-review, behavior-first, acceptance-testing]
     typical-use: "Integration and E2E test design principles, behavior-first test selection, test skeleton specification"
-    size: medium
     sections:
       - "Test Type Definition"
       - "Behavior-First Principle"
       - "Test Skeleton Specification"
-      - "Criterion Shape Mapping"
       - "Test File Naming Convention"
-      - "Review Criteria"
 
   workflow-orchestration:
-    skill: "workflow-orchestration"
     tags: [orchestration, workflow, subagents, delegation, response-contracts, stop-points, file-ownership]
     typical-use: "Shared orchestration mechanics: agent invocation, response contracts, delegation boundary, conflict precedence, file ownership, stop points"
-    size: large
     sections:
       - "Role: The Orchestrator"
       - "Requirement Change Detection During Flow"
@@ -126,40 +104,22 @@ skills:
       - "Autonomous Execution Mode"
 
   project-context:
-    skill: "project-context"
     tags: [project-context, tech-stack, implementation-policy, customization]
     typical-use: "Understanding project nature and constraints; stack facts come from the project's own manifests"
-    size: small
     sections:
       - "Basic Configuration"
 
-  technical-spec:
-    skill: "technical-spec"
-    tags: [architecture, environment-variables, data-flow, quality-check, security]
-    typical-use: "Technical design, environment configuration, quality check execution"
-    size: small
-    sections:
-      - "Basic Technology Stack Policy"
-      - "Environment Variables"
-      - "Build and Testing"
-
   task-analyzer:
-    skill: "task-analyzer"
-    tags: [task-analysis, skill-selection, scale-estimation, metacognition, tag-matching]
+    tags: [task-analysis, skill-selection, scale-estimation, tag-matching]
     typical-use: "Analyzing task complexity, selecting appropriate skills, estimating work scale"
-    size: medium
     sections:
       - "Skills Index"
       - "Task Analysis Process"
-      - "Output Format"
-      - "Metacognitive Question Design"
 
   # Backend-Specific Skills
   typescript-rules-backend:
-    skill: "typescript-rules-backend"
     tags: [backend, typescript, nestjs, typeorm, type-safety, error-handling, streaming, dependency-injection, api-design]
     typical-use: "Backend TypeScript development rules, NestJS patterns, layered error handling, stream processing, memory management"
-    size: small
     sections:
       - "Basic Principles"
       - "Type Safety"
@@ -168,10 +128,8 @@ skills:
       - "Streaming and Memory Management"
 
   typescript-testing-backend:
-    skill: "typescript-testing-backend"
     tags: [backend, testing, vitest, jest, supertest, fast-check, tdd, coverage, integration-testing, database-testing]
     typical-use: "Backend testing rules, service testing patterns, Supertest API tests, fast-check property tests, database testing"
-    size: small
     sections:
       - "Test Framework"
       - "Basic Testing Policy"
@@ -180,20 +138,16 @@ skills:
 
   # Frontend-Specific Skills
   typescript-rules:
-    skill: "typescript-rules"
-    tags: [frontend, react, typescript, type-safety, component-design, state-management, props-design, error-handling]
+    tags: [frontend, react, typescript, type-safety, runtime-validation, zod, discriminated-unions, branded-types, component-design, state-management, props-design, error-handling]
     typical-use: "Frontend TypeScript development rules, React function components, Props-driven design, type safety, state management patterns"
-    size: small
     sections:
       - "Type Safety"
       - "Coding Conventions"
       - "Error Handling"
 
   typescript-testing:
-    skill: "typescript-testing"
     tags: [frontend, react, testing, vitest, jest, react-testing-library, msw, tdd, coverage, component-testing]
     typical-use: "Frontend testing rules, React Testing Library patterns, MSW for API mocking, coverage targets"
-    size: small
     sections:
       - "Test Framework"
       - "Where to Concentrate Test Rigor"
@@ -203,83 +157,51 @@ skills:
       - "Test Quality Criteria"
       - "Mock Type Safety Enforcement"
 
-  frontend-ai-guide:
-    skill: "frontend-ai-guide"
-    tags: [frontend, react, anti-patterns, debugging, component-quality, fail-fast, rule-of-three]
-    typical-use: "Frontend technical decision criteria, React anti-pattern detection, React debugging"
-    size: large
-    sections:
-      - "Technical Anti-patterns (Red Flag Patterns)"
-      - "Fallback Design Principles"
-      - "Debugging Techniques"
-      - "Situations Requiring Technical Decisions"
-
   design-system:
-    skill: "design-system"
     tags: [design-system, design-tokens, foundations, components, branding, typography, colors, dark-mode, accessibility, wcag, visual-verification, screenshots]
     typical-use: "Designing or extending the project design system, implementing UI from its tokens and component specs, visual verification in a browser"
-    size: medium
     sections:
       - "Reading the System"
       - "Part A — Designing (ux-designer; gamedev: game-ui-designer)"
       - "Part B — Implementing (frontend designer, executor, quality-fixer)"
 
-  llm-friendly-context:
-    skill: "llm-friendly-context"
-    tags: [prompt-quality, handoff, delegation, ambiguity, output-shape, escalation, subagent-prompts]
-    typical-use: "Writing subagent prompts, agent handoffs, or generated instructions"
-    size: small
+  code-system:
+    tags: [code-system, architecture, layers, module-boundaries, patterns, building-blocks, conformance]
+    typical-use: "Designing or extending the project code system, building new code to its patterns, reviewing an implementation for architectural conformance"
     sections:
-      - "Core Rules"
-      - "Rewrite Patterns"
+      - "Reading the System"
+      - "Style"
+      - "Part A — Designing (technical-designer, technical-designer-frontend)"
+      - "Part B — Implementing (task-executor, task-executor-frontend)"
+      - "Part C — Reviewing (code-reviewer)"
 
   expert-analysis-guide:
-    skill: "expert-analysis-guide"
     tags: [expert-analysis, multi-perspective, parallel-analysis, security, api-design, architecture, performance, data-modeling, testability, error-handling, ux-impact]
     typical-use: "Pre-design expert evaluation, parallel expert spawning, aspect selection, synthesis of expert recommendations"
-    size: small
     sections:
       - "Expert Persona Reference Table"
       - "Fan-Out Pattern (Parallel Spawning)"
       - "Fan-In Synthesis (Merging Results)"
       - "Aspect Selection Heuristics"
-      - "Skip Conditions"
 
   security-checks:
-    skill: "security-checks"
     tags: [security, vulnerability, cve, xss, sql-injection, path-traversal, ssrf, credentials, jwt, dependency-audit, owasp]
     typical-use: "Security review, vulnerability detection, security compliance validation, dependency auditing"
-    size: small
     sections:
       - "Stable Detection Patterns"
       - "Trend-Sensitive Patterns"
       - "Severity Classification Guide"
 
   skill-optimization:
-    skill: "skill-optimization"
-    tags: [skill-quality, optimization, grading, bp-patterns, skill-assessment, prompt-engineering, skill-creation]
+    tags: [skill-quality, optimization, ears, skill-assessment, prompt-engineering, prompt-quality, skill-creation]
     typical-use: "Creating new skills, evaluating skill quality, improving existing skills, skill review"
-    size: small
     sections:
-      - "BP Patterns (Best Practice Patterns)"
-      - "Editing Principles"
-      - "Grading System"
+      - "Rules"
       - "Assessment Checklist"
 
-  type-safety-standards:
-    skill: "type-safety-standards"
-    tags: [type-safety, typescript, react, zod, runtime-validation, type-guards, branded-types, discriminated-unions]
-    typical-use: "Ensuring type safety in React components, API boundaries, form handling, and state management"
-    size: small
-    sections:
-      - "Runtime Validation"
-      - "Zod Performance"
-
   workflow-execution:
-    skill: "workflow-execution"
     tags: [work-plan, batch-approval, autonomous-execution, phase-cycle, commit-strategy, auto-stop, post-implementation-verification, feature-run, quality-scope, fix-mode, escalation]
     typical-use: "Work plan creation and review, batch approval, running the implementation loop, whole-implementation verification, the feature-end full test run, auto-stop enforcement"
-    size: medium
     sections:
       - "Planning"
       - "Resolving the Plan to Execute"
@@ -293,10 +215,8 @@ skills:
       - "Completion Report"
 
   workflow-product:
-    skill: "workflow-product"
     tags: [requirements, prd, uxrd, product-scope, user-value, parts, stop-points]
     typical-use: "Requirement analysis, PRD creation and review, UXRD creation and review, product-phase stop points"
-    size: small
     sections:
       - "Scope"
       - "Before the First Agent"
@@ -307,10 +227,8 @@ skills:
       - "Handoff to `workflow-technical`"
 
   workflow-technical:
-    skill: "workflow-technical"
     tags: [technical-design, adr, design-doc, fact-gathering, design-sync, test-skeletons]
-    typical-use: "Codebase fact gathering, Design Doc creation, consistency verification, and a conditional ADR, up to Design Doc approval"
-    size: medium
+    typical-use: "Codebase fact gathering, Design Doc creation, consistency verification, and a conditional ADR"
     sections:
       - "Domain Independence"
       - "Flow"
@@ -319,10 +237,8 @@ skills:
       - "Handoff to `workflow-execution`"
 
   technical-design:
-    skill: "technical-design"
     tags: [technical-design, design-doc, adr, change-impact, contracts, no-code, acceptance-criteria-scoping, update-mode, self-validation]
     typical-use: "Authoring or revising a Design Doc or an ADR: inputs, code investigation, scope agreement, change impact, contracts, the no-code rule, response to the caller"
-    size: medium
     sections:
       - "Documents"
       - "Required Information"
@@ -338,10 +254,8 @@ skills:
       - "Latest Information Research"
 
   work-planning:
-    skill: "work-planning"
     tags: [work-plan, phase-breakdown, phase-design, test-placement, plan-frontmatter, update-mode, self-validation]
     typical-use: "Writing or updating a work plan: what a plan holds, the plan file and its frontmatter, phase design, test placement, response to the caller"
-    size: medium
     sections:
       - "What a Plan Holds"
       - "The Plan File"
@@ -353,10 +267,8 @@ skills:
       - "Update Mode"
 
   code-navigation:
-    skill: "code-navigation"
     tags: [lsp, code-search, symbol-lookup, references, call-hierarchy, rename-impact, grep, navigation]
     typical-use: "Finding where a symbol is defined, finding usages and call sites, assessing rename impact, choosing between semantic and textual lookup"
-    size: small
     sections:
       - "Load LSP First"
       - "The Rule"

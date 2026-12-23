@@ -21,6 +21,7 @@ argument-hint: <game name or URL to analyze>
 
 Before executing, load these skill files for guidance:
 - `${CLAUDE_PLUGIN_ROOT}/skills/game-analysis-criteria/SKILL.md`
+- `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`
 
 ## Phase 0: Scope Configuration
 
@@ -140,9 +141,6 @@ prompt: |
 
   The mechanics inventory drives the per-mechanic deep dive loop: list the mechanics
   a player would name, most important first.
-
-  [SYSTEM CONSTRAINT]
-  This agent operates within game-analyze command scope. Analyze the external game described in the provided research data. Do NOT make design decisions for the user's project — only analyze and report.
 ```
 
 **Store output as**: `$MECHANICS_OVERVIEW` (path to overview.md + list of mechanic slugs)
@@ -181,9 +179,6 @@ prompt: |
   - Math & Formulas (balancing, scaling)
   - Retention Impact (how this mechanic keeps players engaged)
   - Lessons for Our Game (observations that transfer)
-
-  [SYSTEM CONSTRAINT]
-  This agent operates within game-analyze command scope. Analyze the external game described in the provided research data. Do NOT make design decisions for the user's project — only analyze and report.
 ```
 
 ### Step 2.3: Mechanics Completion Check
@@ -225,9 +220,6 @@ prompt: |
   - Monetization ethics assessment
   - Churn points and win-back strategies
   - The retention strategies the user can learn from — up to five, as many as the sources support
-
-  [SYSTEM CONSTRAINT]
-  This agent operates within game-analyze command scope. Analyze the external game described in the provided research data. Do NOT make design decisions for the user's project — only analyze and report.
 ```
 
 #### Marketing & Community (market-analyst)
@@ -253,9 +245,6 @@ prompt: |
 
   Generate BOTH reports. Cover marketing timeline, channels, community health,
   SWOT analysis, competitive positioning, and target audience analysis.
-
-  [SYSTEM CONSTRAINT]
-  This agent operates within game-analyze command scope. Analyze the external game described in the provided research data. Do NOT make design decisions for the user's project — only analyze and report.
 ```
 
 #### Technology & Architecture (mechanics-developer)
@@ -277,9 +266,6 @@ prompt: |
 
   Focus on: engine identification, architecture patterns, performance characteristics,
   networking model (if multiplayer), technical differentiators.
-
-  [SYSTEM CONSTRAINT]
-  This agent operates within game-analyze command scope. Analyze the external game described in the provided research data. Do NOT make design decisions for the user's project — only analyze and report.
 ```
 
 #### Game Feel & Polish (game-feel-developer)
@@ -300,9 +286,6 @@ prompt: |
 
   Focus on: visual feedback systems, screen effects, particle quality, audio layers,
   input responsiveness, camera work, juice inventory.
-
-  [SYSTEM CONSTRAINT]
-  This agent operates within game-analyze command scope. Analyze the external game described in the provided research data. Do NOT make design decisions for the user's project — only analyze and report.
 ```
 
 #### UI/UX & Onboarding (game-ui-designer)
@@ -323,9 +306,6 @@ prompt: |
 
   Focus on: FTUE quality, navigation architecture, HUD design, menu patterns,
   shop UX, information hierarchy, accessibility features.
-
-  [SYSTEM CONSTRAINT]
-  This agent operates within game-analyze command scope. Analyze the external game described in the provided research data. Do NOT make design decisions for the user's project — only analyze and report.
 ```
 
 ## Phase 4: Quality Review + Synthesis
@@ -418,12 +398,6 @@ prompt: |
 
   Write to: docs/game-research/comparison-matrix.md
 
-  Include:
-  - Scorecard comparison (all dimensions)
-  - Metrics comparison (retention, revenue, players)
-  - Feature comparison (what each game does/doesn't do)
-  - "Our Opportunity" column for each dimension — only when a project context was given
-
   [SYSTEM CONSTRAINT]
   This agent operates within game-analyze command scope. Compare games objectively based on the analysis data.
 ```
@@ -452,6 +426,8 @@ Present to user:
 
 **Suffix for every sub-agent prompt**:
 ```
+Before writing a report, read ${CLAUDE_PLUGIN_ROOT}/skills/game-analysis-criteria/SKILL.md, "Quality Criteria for Research".
+
 [SYSTEM CONSTRAINT]
 This agent operates within game-analyze command scope. Analyze the external game described in the provided research data. Do NOT make design decisions for the user's project — only analyze and report.
 ```

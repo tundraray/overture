@@ -28,17 +28,19 @@ prompt: |
   focus_area: frontend (React/TypeScript components, hooks, state management)
 ```
 
-No components → ask the user for hints. Human review on → confirm the components.
+No components → ask the user for hints. Assign each component to the part of the PRD's Delivery Parts that covers it; without a parts list, name one part. One part gets one Design Doc. Human review on → confirm the components and their parts.
 
-## Steps 2-5: Per Component
+## Steps 2-5: Per Part
 
-Finish 2→5 for one component before the next.
+Take the parts in dependency order. Finish 2→5 for one part before the next. `$COMPONENT_*` holds the values of all components of the part.
 
 **Step 2: Generate**
 ```
 subagent_type: technical-designer-frontend
 prompt: |
   Operation Mode: create
+  Part: $PART_NAME
+  Depends on: [Design Doc paths of its dependsOn parts, or none]
   Component: $COMPONENT_NAME
   Responsibility: $COMPONENT_RESPONSIBILITY
   Primary Files: $COMPONENT_PRIMARY_FILES
@@ -72,14 +74,15 @@ prompt: |
 subagent_type: technical-designer-frontend
 prompt: |
   Operation Mode: update
+  Part: $PART_NAME
   Existing Design Doc: $STEP_2_OUTPUT
   Review issues: [critical and important issues from $STEP_4_OUTPUT]
   Discrepancies: [critical and major from $STEP_3_OUTPUT]
 ```
 Re-review and round cap: `workflow-orchestration`, "Revision Loop". A `rejected` verdict, a re-review that is not `approved`, or `consistencyScore` < 50 is flagged for human review, never auto-approved.
 
-A component is done when its verdict is `approved` or `approved_with_conditions` and human review (if on) passed.
+A part is done when its verdict is `approved` or `approved_with_conditions` and human review (if on) passed.
 
 ## Final Report
 
-A table of components (Design Doc path, consistencyScore, verdict), then the critical discrepancies, undocumented features and items flagged for human review. A failed generation is logged, the run continues with the other components, and the failure is listed here.
+A table of parts (Design Doc path, consistencyScore, verdict), then the critical discrepancies, undocumented features and items flagged for human review. A failed generation is logged, the run continues with the other parts, and the failure is listed here.

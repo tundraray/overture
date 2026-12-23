@@ -11,18 +11,18 @@ The main workflow triggered by `/implement`. Analyzes your request, determines c
 1. **requirement-analyzer** parses your request and assesses scale on five axes — files, observable outcomes, contracts/data, boundaries, decision risk. The highest axis wins; file count alone never decides. It also proposes how the feature splits into **parts**
 2. **prd-creator** writes a PRD at every scale — `full` at large, `lite` at medium and small. Its Delivery Parts section is the parts list: which requirements each part covers and which parts it depends on. **document-reviewer** reviews it
 3. Based on scale, the workflow branches:
-   - **Large** — UXRD when there is a UI surface, then a Design Doc per part, then a work plan per part
+   - **Large** — UXRD when what the user can do on a screen changes, then a Design Doc per part, then a work plan per part
    - **Medium** — the same, with a lite PRD
    - **Small** — a lite PRD and a simplified work plan, no Design Doc
-4. **Expert analysis** (optional, once per feature) — for complex tasks, 3-5 expert-analyst agents evaluate the problem in parallel from different perspectives before design begins
-5. **For each part, in dependency order**: **codebase-analyzer** (or **ui-analyzer**) gathers facts, **technical-designer** (or **technical-designer-frontend**) produces `design-{part}.md`, **document-reviewer** and **design-sync** verify it, **acceptance-test-generator** creates that part's test skeletons. The part is then planned and built (step 6) before the next part is designed
+4. **Expert analysis** (once per feature, when decision risk made it large) — 3-5 expert-analyst agents evaluate the problem in parallel from different perspectives before design begins
+5. **For each part, in dependency order**: **codebase-analyzer** (or **ui-analyzer**) gathers facts, **technical-designer** (or **technical-designer-frontend**) produces `design-{part}.md`, **document-reviewer** and **design-sync** verify it, **acceptance-test-generator** creates that part's test skeletons. The part is then planned and built (step 6) before a part that depends on it is designed; an independent part may be designed during the build
 6. **For each part, in dependency order**: **work-planner** breaks the part into phases, each a list of outcomes sized for one commit (plans are not reviewed). Then **task-executor** implements one plan phase per run — it finds the code and decides the how — test-first, running only the unit tests of what it touches; at the end of the phase **quality-fixer** runs static checks and the unit tests of the changed files, and the phase is committed per the commit strategy — autonomously until the part's completion report
 7. **Once per feature**, after the last part: one full run — whole suite, integration, e2e, coverage — before the feature's completion report. Integration and e2e tests are written with the code and first run here
 
 **Stop points** (workflow pauses for your approval):
 - After requirement-analyzer — confirm scope and scale (once)
 - After prd-creator — approve the PRD, including the parts split (once, every scale)
-- After ux-designer — approve the UXRD (once, when there is a UI surface)
+- After ux-designer — approve the UXRD (once, when one is written)
 - After design-sync — approve a part's Design Doc (once per part)
 - After technical-designer — approve an ADR (only when the design produced one)
 - After work-planner returns a part's work plan — batch-approve that part's implementation (once per part)
@@ -41,7 +41,7 @@ graph TB
     UX --> |Yes| UXD[ux-designer → document-reviewer]
     UX --> |No| EX{Expert Analysis?}
     UXD --> EX
-    EX --> |Optional| EA[expert-analyst x3-5 in parallel]
+    EX --> |Decision risk| EA[expert-analyst x3-5 in parallel]
     EX --> |Skip| PART[Next part in dependency order]
     EA --> PART
 
@@ -205,5 +205,6 @@ graph TB
     DR --> WP[gamedev-work-planner → plan]
     WP --> AUTO[task-executor per plan phase → quality-fixer at each phase end]
     AUTO --> FULL[Full run, once per feature]
-    FULL --> DONE[Ready to Commit]
+    FULL --> QA[qa-agent, when the player sees a change]
+    QA --> DONE[Ready to Commit]
 ```

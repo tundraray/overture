@@ -6,6 +6,8 @@ argument-hint: [scope path or keyword]
 
 **Command Context**: Interactive dead-code detection and cleanup. You orchestrate code-explorer → user review → cleanup-executor, passing each step only the previous step's JSON.
 
+Load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`.
+
 Target scope: $ARGUMENTS
 
 ## Step 1: Scan
@@ -49,4 +51,4 @@ Items marked **Deprecate** → task-executor in Fix Mode with `requiredFixes`: o
 
 ## Step 5: Report
 
-The branch; tables of removed, reverted (with reason), deprecated and deferred items (file, category); build and test status; next step: review and merge the branch.
+The branch; tables of removed, not removed (`notRemoved`, with reason), deprecated and deferred items (file, category); build and test status; next step: review and merge the branch.

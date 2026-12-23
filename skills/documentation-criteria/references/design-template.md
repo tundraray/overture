@@ -58,7 +58,7 @@ Follows the [code system](../../code-system/README.md).
 
 ### [Requirement ID]: [short name]
 
-- When the credentials are wrong, the sign-in form shows the invalid-credentials message (`uxrd-sign-in.md` S-2, DC-1).
+- **DC-1**: Given [state], when [action], then [what the user observes] ([ID of the criterion it refines])
 
 ## Design
 
@@ -76,7 +76,7 @@ Follows the [code system](../../code-system/README.md).
 
 ### Runtime Flows
 
-<!-- Answers: what happens, step by step, when the system runs? One flow per acceptance criterion that crosses a container boundary or has a failure path that changes state. -->
+<!-- Answers: what happens, step by step, when the system runs? Each acceptance criterion that crosses a container boundary, or has a failure path that changes state, is delivered by a flow. -->
 
 #### Flow 1: [name]
 
@@ -144,4 +144,4 @@ Follows the [code system](../../code-system/README.md).
 
 <!-- When applicable. Answers: what is not decided yet? -->
 
-- [The question, in a sentence] It blocks [which decision]. [Who] resolves it.
+- **OQ-1**: [The question, in a sentence] It blocks [which decision]. [Who] resolves it.

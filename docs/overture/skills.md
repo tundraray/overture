@@ -2,7 +2,7 @@
 
 Skills are knowledge modules that agents load automatically when relevant.
 
-## backend-overture (11 skills)
+## backend-overture
 
 | Skill | Description |
 |-------|-------------|
@@ -16,21 +16,19 @@ Skills are knowledge modules that agents load automatically when relevant.
 | **project-context** | Project-specific context (customizable via `/setup-context`) |
 | **workflow-orchestration** | Agent coordination rules |
 | **task-analyzer** | Task complexity analysis |
-| **technical-spec** | Technical design rules and build/testing commands |
 | **testing-principles** | TDD, coverage, test patterns |
 
-## frontend-overture (15 skills)
+## frontend-overture
 
 All skills from backend-overture (except integration-e2e-testing) plus:
 
 | Skill | Description |
 |-------|-------------|
 | **design-system** | Design and implement the project design system in `docs/design-system/` (brand via `/brand-context`) |
-| **frontend-ai-guide** | React-specific AI development patterns |
 | **typescript-rules** | TypeScript best practices for React |
 | **typescript-testing** | React Testing Library patterns |
 
-## gamedev-overture (13 skills)
+## gamedev-overture
 
 All shared skills from backend-overture (except typescript-rules-backend, typescript-testing-backend) plus:
 
@@ -39,4 +37,3 @@ All shared skills from backend-overture (except typescript-rules-backend, typesc
 | **workflow-gamedev** | Gamedev-specific agent coordination with 4 flows, scenario detection, development modes |
 | **documentation-criteria** | Extended with GDD, feature spec and market analysis templates |
 | **design-system** | Design system: foundations, component specs, tokens, visual verification |
-| **type-safety-standards** | Type safety patterns and standards |

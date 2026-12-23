@@ -40,12 +40,12 @@ A pattern file is precise enough to build a new instance from, and contains no c
 
 ## Part B — Implementing (task-executor, task-executor-frontend)
 
-The plan phase's `#### Patterns` section carries the patterns its Design Doc cites. Read each and its Reference, and build the new instance to that shape: same layer, dependency direction, and part names. The Building-block Inventory decides reused / extended / new; an executor does not reopen it. Where the catalogue is silent, follow the code around the change.
+The plan phase's `#### Patterns` section carries the patterns its Design Doc cites. Read each and its Reference, and build the new instance to that shape: same layer, dependency direction, and part names. The Building-block Inventory decides reused / extended / new; an executor does not reopen it. Where the catalogue is silent, follow the project's convention.
 
 ### Mismatch or Gap
 
 - **Mismatch with the pattern** (or its Reference) — fix it as a defect.
-- **Gap in the catalogue** — no pattern and no surrounding convention decides something the phase needs (a boundary crossing, a module shape, where a shared piece belongs): don't invent architecture. Report it as an escalation; the orchestrator routes it to the technical designer.
+- **Gap in the catalogue** — no pattern and no project convention decides something the phase needs (a boundary crossing, a module shape, where a shared piece belongs): don't invent architecture. Report it as `escalation_needed` with `design_compliance_violation`; the orchestrator routes it to the technical designer.
 
 ## Part C — Reviewing (code-reviewer)
 
@@ -56,4 +56,4 @@ Conformance is a review axis beside Design Doc compliance and acceptance criteri
 - **A new way where a canonical one exists** — an instance of a catalogued problem solved differently from its pattern; the finding names the pattern.
 - **Candidate pattern** — a new structure the catalogue does not hold that is, or will plainly be, used in more than one place. Reported with its locations, not written: the catalogue changes only through its owner.
 
-What the user confirms from the completion report, the technical designer records through `/update-doc`, as a Key Decision in the Design Doc it serves.
+What the user confirms from the completion report, the technical designer records through `/update-doc`.

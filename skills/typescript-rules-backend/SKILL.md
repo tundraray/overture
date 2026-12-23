@@ -24,13 +24,15 @@ description: This skill provides backend TypeScript development rules including 
 
 **TypeORM**: schema changes only through migrations, never `synchronize: true` in production; repository methods first, QueryBuilder for complex joins/aggregations; relations explicitly lazy or eager, no N+1 queries.
 
+**Scripts**: run the project's own scripts with the package manager that `packageManager` in package.json names.
+
 ## Error Handling
 
 1. **API layer** (controllers/middleware): maps service errors to HTTP status codes in one consistent error format, and logs the error once with request context (method, path, user ID, correlation ID) through the project's structured logger
 2. **Service layer**: throws domain errors (ValidationError, NotFoundError, ConflictError) with context: what was being done, with what data
 3. **Repository layer**: converts database errors to domain errors; retries a transient failure only where the Design Doc specifies it
 
-No log-and-rethrow: add context and propagate with `{ cause: error }`. Error classes extend an `AppError(message, code, statusCode = 500, options)` base that passes `options.cause` to `Error`: ValidationError(400), NotFoundError(404), ConflictError(409), ApiError(502).
+Error classes extend an `AppError(message, code, statusCode = 500, options)` base that passes `options.cause` to `Error`: ValidationError(400), NotFoundError(404), ConflictError(409), ApiError(502).
 
 ## Streaming and Memory Management
 
