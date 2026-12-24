@@ -4,17 +4,17 @@ description: Inject project-specific context into project-context skill SKILL.md
 argument-hint: (no arguments - interactive setup)
 ---
 
-**Command Context**: Collect project-specific context and write it into `skills/project-context/SKILL.md`. Technology choices belong to other skills.
+**Command Context**: Collect project-specific context and write it into the project's `.claude/skills/project-context/SKILL.md`. Technology choices belong to other skills.
 
 ## 1. Current State
 
 ```bash
-cat skills/project-context/SKILL.md
+cat .claude/skills/project-context/SKILL.md 2>/dev/null
 cat package.json 2>/dev/null | grep -E '"name":|"description":'
 ls -la src/ 2>/dev/null | head -10
 ```
 
-- Contains `<!-- configured: false -->` → fresh setup (rounds 1-3)
+- Absent, or contains `<!-- configured: false -->` → fresh setup (rounds 1-3)
 - Otherwise → show the current context and ask: **overwrite** (rounds 1-3) or **update** (ask which sections, change only those)
 
 ## 2. Collect in Three Rounds

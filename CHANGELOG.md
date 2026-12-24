@@ -8,6 +8,12 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.31] — 2026-12-24
+
+Agents check their work in the running project, look for bugs, and know the threat model. Affects
+`backend-overture` 0.18.34, `frontend-overture` 0.18.34, `fullstack-overture` 0.18.34, `gamedev-overture` 0.20.30.
+- **`/setup-context` writes to `.claude/skills/project-context/`**, the copy that agents load.
+
 ## [0.21.30] — 2026-12-23
 
 General rules from two weeks of project sessions. Affects `backend-overture` 0.18.33,
