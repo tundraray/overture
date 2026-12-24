@@ -11,6 +11,7 @@ Depth: `full` | `lite` — set by scale. Sections marked *(full depth)* are omit
 
 **Overview.** [three to five plain sentences — what the mechanic gives the player and how it plays; the game's concept, pillars and loops are the GDD's: cite them, don't retell them]
 
+- **Request**: "[the request that started this change and the user's corrections to it, verbatim]"
 - **Parts**: [part names]
 - **Biggest risk**: [one phrase]
 - **Open questions**: [a link to Open Questions]

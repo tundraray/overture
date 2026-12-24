@@ -16,8 +16,6 @@ Requirements: $ARGUMENTS
 
 ## 1. Requirement Analysis
 
-First clarify with the user: the user problem, target users and needs, expected outcomes, relation to existing UI patterns, accessibility level (WCAG). Then:
-
 ```yaml
 subagent_type: requirement-analyzer
 prompt: "Requirements: [user requirements]. Analyze with focus on UX/UI scope: UXRD necessity, affected user flows, components, interaction patterns. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope. Focus analysis on UX impact, user interaction patterns, and accessibility requirements."
@@ -31,7 +29,7 @@ Mode: `create` (new), `update` (an existing UXRD), or `reverse-engineer` (from e
 
 ```yaml
 subagent_type: ux-designer
-prompt: "Create UXRD based on the following confirmed requirements: [requirement-analyzer output]. PRD Reference: docs/features/[feature]/prd.md. Design System: docs/design-system/ (create if absent). Operation mode: [create|update|reverse-engineer]. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope. Create UX Requirement Documentation only — do not include technical implementation details."
+prompt: "Create UXRD based on the following confirmed requirements: [requirement-analyzer output]. Request, answers and corrections: [verbatim]. PRD Reference: docs/features/[feature]/prd.md. Design System: docs/design-system/ (create if absent). Operation mode: [create|update|reverse-engineer]. [SYSTEM CONSTRAINT] This agent operates within /uxdoc command scope. Create UX Requirement Documentation only — do not include technical implementation details."
 ```
 
 ## 3. Review and Approval

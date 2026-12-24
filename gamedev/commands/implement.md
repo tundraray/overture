@@ -40,11 +40,10 @@ Assess the current situation:
 | New Requirements | No existing work on this request, new game feature/project request | Start with requirement-analyzer |
 | Flow Continuation | Docs or a work plan for this request present, continuation directive | Identify next step in workflow-gamedev flow |
 | Quality Errors | Error detection, test failures, build errors | Execute quality-fixer |
-| Ambiguous | Intent unclear, multiple interpretations possible | Confirm with user |
 
 #### Direct Change
 
-1. `code-explorer` finds the place and any document that states the current behaviour. Show the user the exact edit and the reason for it.
+1. `code-explorer` finds the place and any document or test that states the current behaviour. Show the user the exact edit, tests included, and the reason for it.
    **[Stop: approval of the edit and its commit]**
 2. Run `task-executor` and `quality-fixer`: the executor in Fix Mode with the approved edit as `requiredFixes`, then the quality-fixer with `scope: phase` and the executor's files as `changedFiles`. Then commit.
 
@@ -82,57 +81,11 @@ prompt_includes:
 
 Run the product phase from `workflow-gamedev`, "Flow", for the detected scenario and scale — its agents, their order, and its stops. What this command adds:
 
-- **mid-game-designer** receives `depth` (`full` at large scale, `lite` at medium and small) and the `parts[]` proposal from requirement-analyzer. The approved Delivery Parts are the parts list for every later phase
+- **mid-game-designer** receives `depth` (`full` at large scale, `lite` at medium and small), the request with its answers and corrections, and the `parts[]` proposal from requirement-analyzer. The approved Delivery Parts are the parts list for every later phase
 - **Document reviews** (`workflow-orchestration`, "Document Review") use `doc_type: GDD`, `doc_type: FeatureSpec` with the spec's `depth`, and `doc_type: UXRD` over the UXRD and the design-system files it touched
 - **Handoffs**: each agent's prompt names the paths of the documents it builds on — the GDD for the feature spec, the feature spec and art direction for the UXRD, every approved document for the Design Doc
 
-### 3. Scope Change Detection
-
-After requirement-analyzer returns, evaluate scope implications before proceeding:
-
-#### Scope Dependency Analysis
-
-requirement-analyzer reports a top-level `confidence` (`confirmed` | `provisional`) and, when provisional, the questions whose answers would move the scale:
-
-```yaml
-confidence: provisional
-scopeDependencies:
-  - question: "Does this change the save-file format?"
-    impact: { if_yes: "large", if_no: "medium" }
-    reason: "a persisted-data migration routes as Large regardless of file count"
-  - question: "Does this touch the networked game-state contract?"
-    impact: { if_yes: "large", if_no: "medium" }
-    reason: "a breaking contract change is a Large-scale axis"
-```
-
-#### Decision Rules
-
-| Condition | Action |
-|---|---|
-| `confidence: provisional` and any `scopeDependencies[].impact.if_yes` is a higher scale than the reported `scale` | **STOP** — Present the question with its `reason` at the requirements stop; a "yes" re-runs requirement-analyzer with the answer |
-| `confidence: provisional` and no answer changes the scale | Proceed, carrying the questions into the feature spec's open items |
-| `confidence: confirmed` | Proceed normally |
-| `scaleRationale.decidingAxis` is not `files` | State it at the stop |
-
-#### Scope Change Report (presented to user at stop points)
-
-```
-## Scope Change Detection Report
-
-### Scale-Changing Questions Requiring an Answer:
-1. [question] — if yes: [scale], if no: [scale]
-   Reason: [why this matters and what could go wrong]
-
-### Confirmed Scope Items:
-- [items with high confidence that will proceed]
-
-### Recommendation:
-[proceed / stop for clarification / rescope]
-```
-
-Run this check before any document is created: a scope change found after a Design Doc is written wastes the document.
-
-### 4. Next Action Execution
+### 3. Next Action Execution
 
 Per the `workflow-gamedev` skill:
 - Verify scale-based flow (Large/Medium/Small scale)

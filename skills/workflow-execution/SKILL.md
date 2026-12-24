@@ -52,7 +52,7 @@ Execution resumes at the plan's first `### Phase N` that holds an unticked or `[
 
 ## Entry Conditions
 
-Before entering the loop, check that commits are possible and that the working tree holds no changes from outside this feature; otherwise escalate before starting. Missing quality tools or test runner are quality-fixer's to detect and escalate.
+Before entering the loop, check that commits are possible and that the working tree holds no changes from outside this feature; otherwise escalate before starting.
 
 ## Commit Strategy Selection
 
@@ -96,7 +96,7 @@ The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items tes
 
 ### Parallel phases
 
-Phases the plan joins with `Parallel with` run as one group. The orchestrator starts their executors in one message, each with its own `Work plan: <path>. Phase: N.`, and waits for all of them. An escalation from any of them is handled first. Then one `quality-fixer` run with `scope: phase` gates the whole group, with `changedFiles` the union of their results. Under `per-phase` each phase is still committed on its own, in number order, with its own files. When two executors report the same file, name the overlap in the completion report. A project rule that limits concurrent test runs or builds overrides this, and the group then runs in order.
+Phases the plan joins with `Parallel with` run as one group. The orchestrator starts their executors in one message, each with its own `Work plan: <path>. Phase: N.`, and waits for all of them. An escalation from any of them is handled first. Then one `quality-fixer` run with `scope: phase` gates the whole group, with `changedFiles` the union of their results. Under `per-phase` each phase is still committed on its own, in number order, with its own files; the last also takes the other files the gate changed. When two executors report the same file, name the overlap in the completion report. A project rule that limits concurrent test runs or builds overrides this, and the group then runs in order.
 
 ### Commit execution by strategy
 
@@ -179,11 +179,11 @@ These thresholds MUST trigger immediate orchestrator action and take priority ov
 
 ## Completion Report
 
-The run ends with a completion report that names every gap:
+The run ends with a completion report. It opens with the user's request from the PRD (gamedev: the feature spec), what the user has now, and what proves it. Then it names every gap:
 
 - What was built and what was verified; any phase left unticked, uncommitted (under `manual`, and under `per-feature` on a part that is not the last, the changes are in the working tree) or escalated
 - Verification findings still open after cycle 2, those closed as `disproved` with their evidence, and `security-reviewer` notes from an `approved_with_notes` verdict
 - Last part: the feature run's result with its `checks`. Any other part: that the feature run is still to come
-- Acceptance criteria no test proves (`provenBy` is `code` or `none`), those proven only against mocks (no real-dependency check yet), any verification deferred to another part, and the pages in `notVerified`
+- Acceptance criteria no test proves (`provenBy` is `code` or `none`), those proven only against mocks (no real-dependency check yet), those whose test has not run yet, any verification deferred to another part, and the pages in `notVerified`
 - Candidate patterns and architectural drift under one heading, for the user to confirm into the code system — or that there were none
 - The next plan in the part's chain, or the next part to design

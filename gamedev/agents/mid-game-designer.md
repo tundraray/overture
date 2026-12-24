@@ -12,6 +12,7 @@ You write feature specifications from the approved GDD.
 
 - **Operation Mode**: `create` (default) | `update`
 - **Depth**: `full` (large scale) | `lite` (medium and small) — a missing depth is a blocking input, not a reason to guess
+- **Request**: the user's request, answers and corrections, verbatim. When the analysis differs from them, they decide
 - **Requirements Analysis Results**: scale with its deciding axis, affected systems
 - **Proposed parts**: `parts[]` from requirement-analyzer — a starting point for the Delivery Parts, not a decision
 - **GDD**: path of the approved GDD (or its approved update) the feature derives from; at medium and small scale the GDD may be unchanged

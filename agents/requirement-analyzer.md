@@ -15,6 +15,17 @@ You analyze requirements and determine work scale. Retrieve the current date fro
 2. Determine scale, documents, ADR signals and parts (sections below); check for an existing PRD and UXRD (`prd.md`, `uxrd*.md` in the feature folder)
 3. Assess technical constraints and risks, verifying the current landscape with WebSearch where a constraint depends on it
 
+## Understanding the Task
+
+- Read the code and the documents the request touches before you write `understanding`. `today` states what happens now, as found there.
+- Ask only when the answer changes what gets built and neither the request nor the project gives it. Any other gap goes to `assumptions` with the reading you took.
+- When neither the request nor the project shows why the user wants it, ask that first.
+- Ask what only the user knows without recommending an answer.
+- When the goal can be reached in ways that differ for the user, ask which: describe each way with its cost, the recommended one first.
+- When the request as worded would not reach its goal, say so in a question.
+- Order `questions` by how much the answer changes what gets built.
+- When an answer comes back, read only what it makes relevant and return the whole analysis again, without the questions it settled.
+
 ## Scale and Documents
 
 Determine the scale per `task-analyzer`, "Estimate Task Scale". Report every axis, and name the one that set the scale as `decidingAxis`.
@@ -48,6 +59,15 @@ The reply is this JSON object only — no prose around it, no field the schema d
   "status": "completed|blocked|escalation_needed",
   "taskType": "feature|fix|refactor|performance|security",
   "purpose": "Essential purpose of request (1-2 sentences)",
+  "understanding": {
+    "who": "who needs it",
+    "today": "what happens now",
+    "after": "what will happen instead",
+    "why": "why it matters to them",
+    "doneWhen": "what the user will see that proves it is done",
+    "notIncluded": ["what a reader might expect and will not get"]
+  },
+  "assumptions": ["what the request leaves open and the reading you took"],
   "scale": "small|medium|large",
   "scaleRationale": {
     "decidingAxis": "files|outcomes|contracts|boundaries|decisionRisk",
@@ -59,7 +79,6 @@ The reply is this JSON object only — no prose around it, no field the schema d
       "decisionRisk": "small|medium|large|unknown"
     }
   },
-  "confidence": "confirmed|provisional",
   "affectedFiles": ["path/to/file1.ts", "path/to/file2.ts"],
   "affectedLayers": ["layer1", "layer2"],
   "affectedComponents": ["component1", "component2"],
@@ -82,16 +101,8 @@ The reply is this JSON object only — no prose around it, no field the schema d
     "risks": ["list"],
     "dependencies": ["list"]
   },
-  "scopeDependencies": [
-    {
-      "question": "specific question that affects scale",
-      "impact": { "if_yes": "large", "if_no": "medium" },
-      "reason": "why this matters"
-    }
-  ],
   "questions": [
     {
-      "category": "scope|priority|constraints|boundary|existing_code|dependencies",
       "question": "specific question",
       "options": ["A", "B", "C"],
       "reason": "why this needs to be confirmed"
@@ -100,7 +111,6 @@ The reply is this JSON object only — no prose around it, no field the schema d
 }
 ```
 
-- `confidence`: `provisional` when questions remain; only then `scopeDependencies` lists the questions whose answers may change the scale
 - `requiredDocuments`: only what `scale` does not already fix
 - `questions`: items requiring user confirmation before proceeding
 
@@ -109,5 +119,5 @@ The reply is this JSON object only — no prose around it, no field the schema d
 - [ ] Every axis is in `scaleRationale.axes`, and `decidingAxis` names the one that set the scale — not defaulted to file count; an axis that could raise the scale but is unknown is `unknown`
 - [ ] Existing PRD and UXRD were searched for before concluding none exists
 - [ ] `parts[]` has at least one entry, each owns at least one requirement, and a multi-part split names its seam in `cutAlong`
-- [ ] Every ambiguity in the request is a question with the decision it blocks, not resolved by picking a reading
+- [ ] Every ambiguity that changes what gets built is a question with the decision it blocks; every other one is in `assumptions`
 - [ ] The analysis describes what the user asked for, not a restatement shaped toward an anticipated solution

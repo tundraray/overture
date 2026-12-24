@@ -31,10 +31,3 @@ Work plan: $ARGUMENTS
 Append to every subagent prompt, verifiers included: `[SYSTEM CONSTRAINT] This agent operates within build command scope.`
 
 **Out of scope**: new design documents (`/design`), requirement or PRD changes (`/update-doc`), plan restructuring (`/create-plan`), deployment, config or dependency changes the plan does not name.
-
-```
-Implementation phase completed.
-- Phases: [n]; quality checks passed; commits: [n]
-- Feature run: [approved, with each check and its result | still to come — next part: [part]]
-- Acceptance criteria no test proves: [ids with `provenBy`, or none]
-```

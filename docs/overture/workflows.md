@@ -22,7 +22,7 @@ The main workflow triggered by `/implement`. Analyzes your request, determines c
 7. **Once per feature**, after the last part: one full run — whole suite, integration, e2e, coverage — before the feature's completion report. Integration and e2e tests are written with the code and first run here
 
 **Stop points** (workflow pauses for your approval):
-- After requirement-analyzer — confirm scope and scale (once)
+- After requirement-analyzer — correct how the task was understood, confirm the scale (once)
 - After prd-creator — approve the PRD, including the parts split (once, every scale)
 - After ux-designer — approve the UXRD (once, when one is written)
 - After design-sync — approve a part's Design Doc (once per part)

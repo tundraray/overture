@@ -55,7 +55,7 @@ Progressive document creation based on complexity:
 ### Explicit Stop Points for User Approval
 
 Autonomous flow halts at (once per feature unless stated):
-- After requirement-analyzer (confirm requirements and scale)
+- After requirement-analyzer (correct how the task was understood, confirm the scale)
 - After the PRD is written and reviewed (including the Delivery Parts split; every scale)
 - After the UXRD is written and reviewed (when one is written)
 - After a part's Design Doc is reviewed, and design-sync verifies it when another Design Doc shares a contract (once per part)

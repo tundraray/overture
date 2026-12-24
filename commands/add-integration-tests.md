@@ -19,8 +19,8 @@ Design Doc path: $ARGUMENTS
    - `approved` → step 5
    - `needs_revision` → task-executor `prompt: "requiredFixes: [requiredFixes]. Design Doc: [path]."`, then step 4 again; after two cycles, report what is left to the user, with the evidence of each `disproved` item, and stop
    - `blocked` → stop and give the user the reason
-5. **quality-fixer**: `prompt: "scope: feature. Execute final quality checks; the new test files are: [generatedFiles]"` → `approved`
-6. **Commit** the test files: `test: add integration tests for [feature name]`
+5. **quality-fixer**: `prompt: "scope: feature. Execute final quality checks; the new test files are: [generatedFiles]"` → `approved`: step 6; any other status: stop and give the user the reason
+6. **Commit** the test files and quality-fixer's `filesModified`: `test: add integration tests for [feature name]`
 
 Append to every subagent prompt: `[SYSTEM CONSTRAINT] This agent operates within add-integration-tests command scope.`
 

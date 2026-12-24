@@ -20,7 +20,7 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 **Overview.** [Three to five plain sentences: the order of the phases and why that order.]
 
 - **Open questions**: [each question and who resolves it]
-- **Design items no phase covers**: [each item, why it is left out, and that the user confirmed it]
+- **Design items no phase covers**: [each item and why it is left out]
 
 ## Implementation Phases
 
