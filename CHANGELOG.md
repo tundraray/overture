@@ -18,6 +18,7 @@ Agents check their work in the running project, look for bugs, and know the thre
 - **Checks in the running project.** Executors and quality-fixers take the start steps and the test account from the project's `verify` or `run` skill; Operational Verification runs against the running application or service.
 - **`/diagnose` reads logs, errors and metrics** through the tools the session has, and reports the sources it could not reach.
 - **No quotas in `/diagnose`**: only plausible hypotheses and solutions worth choosing between.
+- **`/game-analyze`** gives the five analyses one prompt; agents read the research file themselves.
 
 ## [0.21.30] — 2026-12-23
 
