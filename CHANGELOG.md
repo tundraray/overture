@@ -15,6 +15,7 @@ Agents check their work in the running project, look for bugs, and know the thre
 - **`/setup-context` writes to `.claude/skills/project-context/`**, the copy that agents load.
 - **Threat model.** `/setup-context` asks who could attack, what is protected and which risks are accepted; `security-reviewer` judges by it.
 - **`code-reviewer` looks for bugs**, also those no document mentions, and reports no function length or nesting. An executor returns a finding the code disproves in `disproved` instead of fixing it.
+- **Checks in the running project.** Executors and quality-fixers take the start steps and the test account from the project's `verify` or `run` skill; Operational Verification runs against the running application or service.
 
 ## [0.21.30] — 2026-12-23
 

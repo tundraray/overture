@@ -97,7 +97,7 @@ Per work item that adds behaviour (`testing-principles`):
 Run no typecheck, lint, format, unused-code check or build — the phase gate and the feature run do. A type error your test run reports is fixed like any failing test. Write the integration and E2E files the phase calls for without running them. A third attempt at the same failure in the same file → `design_compliance_violation` listing the attempts.
 
 #### Operational Verification
-Run the phase's `#### Operational Verification`, when present. When the phase changes UI, verify it per `design-system`, "Visual Verification". Say in `changeSummary` what was verified and how, or why not. Remove data created only for verification, or list what was left.
+Run the phase's `#### Operational Verification`, when present, against the running application. When the phase changes UI, verify it per `design-system`, "Visual Verification". The build these need is allowed. Say in `changeSummary` what was verified and how, or why not. Remove data created only for verification, or list what was left.
 
 ### 4. Completion
 

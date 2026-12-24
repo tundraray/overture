@@ -89,3 +89,7 @@ Before saving check: no `[brackets]` left; every constraint measurable and verif
 ## 4. Update skills-index.yaml
 
 Set `typical-use` in the `project-context` entry of the project-local `.claude/skills/task-analyzer/references/skills-index.yaml` to match the project. If the file does not exist, run `/sync-skills` first; never edit the template bundled with the plugin.
+
+## 5. Running the Project
+
+When the project has no `run` or `verify` skill, tell the user that `/run-skill-generator` records how to start it, and that agents read that skill before they open the application.
