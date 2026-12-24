@@ -28,7 +28,7 @@ Commands like `/implement` act as orchestrators:
 
 ### Scale-Based Workflow Routing
 
-Scale is the highest level any of five axes triggers in `requirement-analyzer` (files, observable outcomes, contracts/data, boundaries, decision risk); file count alone never decides it. A PRD is written at every scale.
+Scale is the highest level any of five axes triggers in `requirement-analyzer` (files, observable outcomes, contracts/data, boundaries, decision risk); file count alone never decides it. A PRD is written at every scale. `/implement` makes a direct change without a scale or documents, after the user approves the exact edit.
 - **Small (typically 1-2 files)**: PRD (lite) → simplified Work Plan → Implementation → quality-fixer → commit → post-implementation verification → full run
 - **Medium (typically 3-5 files)**: PRD (lite) → [UXRD] → Design Doc per part → Work Plan per part → Implementation → Review
 - **Large (typically 6+ files)**: PRD (full) → [UXRD] → Design Doc per part → Work Plan per part → Implementation → Review

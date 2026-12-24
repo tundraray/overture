@@ -36,10 +36,19 @@ Assess the current situation:
 
 | Situation Pattern | Decision Criteria | Next Action |
 |------------------|------------------|-------------|
-| New Requirements | No existing work, new game feature/project request | Start with requirement-analyzer |
-| Flow Continuation | Existing docs or a work plan present, continuation directive | Identify next step in workflow-gamedev flow |
+| Direct Change | The request leaves nothing to decide, the whole edit fits in one message, and it changes no contract, stored data, access rule or documented requirement | "Direct Change" below |
+| New Requirements | No existing work on this request, new game feature/project request | Start with requirement-analyzer |
+| Flow Continuation | Docs or a work plan for this request present, continuation directive | Identify next step in workflow-gamedev flow |
 | Quality Errors | Error detection, test failures, build errors | Execute quality-fixer |
 | Ambiguous | Intent unclear, multiple interpretations possible | Confirm with user |
+
+#### Direct Change
+
+1. `code-explorer` finds the place and any document that states the current behaviour. Show the user the exact edit and the reason for it.
+   **[Stop: approval of the edit and its commit]**
+2. Run `task-executor` and `quality-fixer`: the executor in Fix Mode with the approved edit as `requiredFixes`, then the quality-fixer with `scope: phase` and the executor's files as `changedFiles`. Then commit.
+
+When an agent does not complete its step, or the change grows beyond the approved edit, stop and tell the user. When the edit no longer meets the signal, start with requirement-analyzer.
 
 ### 2. Progress Verification for Continuation
 

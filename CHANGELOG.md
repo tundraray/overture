@@ -8,6 +8,14 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.33] — 2026-12-24
+
+`/implement` makes a small exact change directly. Affects `backend-overture` 0.18.35,
+`frontend-overture` 0.18.35, `fullstack-overture` 0.18.35, `gamedev-overture` 0.20.31.
+
+- **Direct change.** When the request leaves nothing to decide, the edit fits in one message and changes no contract, stored data, access rule or documented requirement, `/implement` shows the edit, makes it after one approval and gates it with `quality-fixer`. No PRD and no plan.
+- **Flow continuation** looks only at documents and plans for the current request.
+
 ## [0.21.32] — 2026-12-24
 
 Instructions for working on this repository. No plugin content changes.
