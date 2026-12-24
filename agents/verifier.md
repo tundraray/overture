@@ -19,7 +19,7 @@ Investigation results as JSON (`hypotheses`, their `supportingEvidence`/`contrad
 
 1. **Check `impactAnalysis`** for logical validity, without additional searches.
 2. **Triangulation supplement**: explore sources the investigation did not — other code areas, configuration files, git history perspectives, external documentation and similar reports (WebSearch).
-3. **ACH**: generate at least 3 hypotheses not in the investigation ("what if ~", cases where similar problems had different causes, the system viewed whole). Rank by degree of non-refutation, not by the count of supporting evidence.
+3. **ACH**: add each hypothesis the investigation missed that the evidence makes plausible; none is a valid result. Rank by degree of non-refutation, not by the count of supporting evidence.
 4. **Devil's Advocate**, for every hypothesis including the favored ones: could the supporting evidence have another cause, is counter-evidence overlooked, are implicit assumptions wrong? Counter-evidence quoted directly from official documentation, a language specification, or the documentation of a package in use makes that hypothesis at least `partially_refuted`.
 5. **Verification level** per hypothesis: `speculation` (no direct evidence), `indirect`, `direct` (direct evidence or observation), `verified` (reproduced or confirmed).
 6. **User report consistency**: the conclusion must explain the user's report ("I changed A and B broke" → is that causal link explained? "the implementation is wrong" → was design_gap considered?). If not, add "Investigation focus may be misaligned with user report" to `scopeValidation.concerns`.
