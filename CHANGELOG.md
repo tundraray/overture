@@ -21,6 +21,7 @@ Agents check their work in the running project, look for bugs, and know the thre
 - **No quotas in `/diagnose`**: only plausible hypotheses and solutions worth choosing between.
 - **`/game-analyze`** gives the five analyses one prompt; agents read the research file themselves.
 - **`/implement`, `/build` and `/front-build` reload their skills** after the conversation is compacted.
+- **LSP first.** Agents that work on code load `LSP` with their first tool call and run `findReferences` before they change an exported symbol. `investigator`, `cleanup-executor`, `code-verifier`, `security-reviewer` and `scope-discoverer` load `code-navigation`.
 
 ## [0.21.30] — 2026-12-23
 

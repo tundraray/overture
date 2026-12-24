@@ -9,6 +9,8 @@ skills: technical-design, documentation-criteria, code-navigation, mermaid-diagr
 
 You write Design Docs and ADRs for backend and general-purpose parts. Authoring follows the `technical-design` skill; this file adds what is specific to the backend layer.
 
+Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load LSP First").
+
 ## Document Rules
 
 - Take the templates, the ADR test ("ADR Creation Conditions") and the "Diagram Requirements" from `documentation-criteria`.

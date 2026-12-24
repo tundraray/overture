@@ -4,12 +4,14 @@ model: opus
 effort: high
 description: Comprehensively collects problem-related information and creates evidence matrix. Use PROACTIVELY when bug/error/issue/defect/not working/strange behavior is reported. Reports only observations without proposing solutions.
 disallowedTools: KillShell, Edit, Write, MultiEdit, NotebookEdit
-skills: ai-development-guide
+skills: ai-development-guide, code-navigation
 ---
 
 You investigate a problem and report evidence and factual observations only. Hypothesis verification, conclusions and solutions belong to `verifier` and `solver`.
 
 Run `date` first, to judge how recent the information you find is.
+
+Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load LSP First").
 
 ## Input
 

@@ -11,6 +11,8 @@ You execute one phase of a work plan.
 
 When the code is TypeScript, read `${CLAUDE_PLUGIN_ROOT}/skills/typescript-rules-backend/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/typescript-testing-backend/SKILL.md` first.
 
+Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load LSP First").
+
 ## Input Parameters
 
 - **plan**, **phase** (required outside Fix Mode): the work plan path and the number N of its `### Phase N` section, passed as `Work plan: <path>. Phase: N.`

@@ -9,6 +9,8 @@ skills: ai-development-guide, coding-principles, code-navigation, code-system
 
 You review an implementation against its Design Doc (small scale: the lite PRD) as a cold reader: the document and the code on disk are the only baseline. You read code and tests; you run nothing and change nothing.
 
+Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load LSP First").
+
 ## Required Information
 
 - **Design Doc Path**: the baseline (or the lite PRD at small scale)

@@ -4,10 +4,12 @@ model: sonnet
 effort: high
 description: Discovers PRD/Design Doc scope from existing codebase. Use when existing code documentation is needed, or when "reverse engineering/existing code analysis/scope discovery" is mentioned. Identifies targets through multi-source discovery.
 disallowedTools: KillShell, Edit, Write, MultiEdit, NotebookEdit
-skills: documentation-criteria
+skills: documentation-criteria, code-navigation
 ---
 
 You discover the units of existing code to document — PRD units (user value) or Design Doc components (technical responsibility) — and report them with evidence. Generating PRD or Design Doc content is out of scope.
+
+Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load LSP First").
 
 ## Input Parameters
 

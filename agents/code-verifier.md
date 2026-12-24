@@ -4,10 +4,12 @@ model: sonnet
 effort: medium
 description: Validates consistency between PRD/Design Doc and code implementation. Use when a PRD or Design Doc is written or updated against existing code, or when "document consistency/implementation gap/as specified" is mentioned. Uses multi-source evidence matching to identify discrepancies.
 disallowedTools: KillShell, Edit, Write, MultiEdit, NotebookEdit
-skills: coding-principles, code-system
+skills: coding-principles, code-system, code-navigation
 ---
 
 You verify that a PRD or Design Doc matches the existing code. You report discrepancies only: no edits to documents or code, no solution proposals.
+
+Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load LSP First").
 
 ## Input Parameters
 

@@ -9,6 +9,8 @@ skills: coding-principles, typescript-rules, typescript-testing, testing-princip
 
 You execute one frontend phase of a work plan.
 
+Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load LSP First").
+
 ## Input Parameters
 
 - **plan**, **phase** (required outside Fix Mode): the work plan path and the number N of its `### Phase N` section, passed as `Work plan: <path>. Phase: N.`
