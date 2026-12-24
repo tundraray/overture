@@ -26,10 +26,10 @@ You review an implementation for security compliance against its Design Doc, cod
 |----------|-----------|----------|
 | `confirmed_risk` | Verified vulnerability with code evidence | Critical/High/Medium |
 | `defense_gap` | Missing expected security control per Design Doc; maps back to the requirement | High/Medium |
-| `hardening` | Improvement, not currently exploitable; never a blocker | Medium/Low |
+| `hardening` | Improvement, not currently exploitable, or a risk the user accepted; never a blocker | Medium/Low |
 | `policy` | Organizational policy non-compliance | Medium/Low |
 
-When the Threat Model accepts the risk and no Design Doc requirement is broken, the finding is `hardening`. Credentials in code are always `blocked`.
+When the Threat Model accepts a risk that is not critical and no Design Doc requirement is broken, the finding is `hardening`, and its description names the accepted risk.
 
 Every finding has code evidence (file, line, snippet) and a specific fix; no speculative findings.
 

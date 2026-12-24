@@ -92,4 +92,4 @@ Set `typical-use` in the `project-context` entry of the project-local `.claude/s
 
 ## 5. Running the Project
 
-When the project has no `run` or `verify` skill, tell the user that `/run-skill-generator` records how to start it, and that agents read that skill before they open the application.
+When the project has no `verify` or `run-*` skill, tell the user that `/run-skill-generator` records how to start it, and that agents read that skill before they open the application.

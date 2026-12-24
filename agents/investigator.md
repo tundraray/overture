@@ -37,7 +37,7 @@ Source priority: a working implementation in the project, then the past working 
 
 ### Step 3: Hypotheses
 
-- At least 2 hypotheses, including unlikely ones, each with supporting and contradicting evidence.
+- Each plausible hypothesis, unlikely ones included, with supporting and contradicting evidence.
 - Trace each causal chain to a stop condition: addressable by a code change, a design decision, or an external constraint. Stopping at "X is not configured" or at a technical element's name, without tracing why that state occurred, is shallow tracking.
 - `causeCategory`: typo / logic_error / missing_constraint / design_gap / external_factor.
 

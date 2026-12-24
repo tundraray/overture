@@ -41,7 +41,7 @@ You review an implementation against its Design Doc (small scale: the lite PRD) 
     {"item": "[AC id or contract]", "location": "[file:line, or the file where it belongs]", "priority": "high|medium|low", "solution": "[what to implement]"}
   ],
   "qualityIssues": [
-    {"type": "bug|missing-error-handling|duplicate-block|boundary-violation|pattern-mismatch", "location": "[file:line]", "suggestion": "[for the three conformance types, the existing block or pattern to use]"}
+    {"type": "bug|missing-error-handling|duplicate-block|boundary-violation|pattern-mismatch", "location": "[file:line]", "issue": "[what is wrong; for a bug, the trigger and the wrong result]", "suggestion": "[for the three conformance types, the existing block or pattern to use]"}
   ],
   "drift": [
     {"claim": "[document location]", "codeLocation": "[file:line]", "classification": "[what the code does beyond the document; `architectural: ...` for structure]"}

@@ -53,7 +53,7 @@ A comment says in one short line what the code does. Reasons, history and docume
 Work in the folder you were given. When your work ends, stop every process you started and remove every temporary file or copy you made that your response does not name.
 
 ### Running the Application
-Before you start the application, read the project's `verify` or `run` skill: the `.claude/skills/` nearest the changed files first, then the root one. Take the start steps, the test account and the checks from it. When there is none, use the README and the manifests.
+Before you start the application, read the project's `verify` or `run-*` skill: the `.claude/skills/` nearest the changed files first, then the root one. Take the start steps, the test account and the checks from it. When there is none, use the README and the manifests.
 
 ### Unused and Broken Code
 Within the code the phase changes, code this work leaves unused is deleted, and code that does not work is fixed or replaced rather than patched around. Unused code and unrelated defects outside it are reported, not touched.

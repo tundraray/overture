@@ -90,6 +90,8 @@ flowchart TD
     FIX_QF -->|escalation_needed| U
 ```
 
+A finding that the executor returned in `disproved` and `integration-test-reviewer` reports again goes to the user with the evidence.
+
 The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items test-first and ticks them in the plan. `integration-test-reviewer` takes `testFiles`, `designDoc` and `plan: <path>. Phase: N.` Never commit on `stub_detected`: a stub can pass every other check while implementing nothing.
 
 ### Parallel phases
@@ -125,9 +127,9 @@ After **all** phase cycles of the part finish — before the completion report �
 **Fix cycle** (maximum 2 cycles; a `security-reviewer` `blocked` goes to the user; when the findings hold nothing to fix, skip it and report them):
 
 1. `task-executor` in **Fix Mode** with `requiredFixes`, as returned: code-reviewer's `unfulfilledItems` and its `bug`, `duplicate-block`, `boundary-violation` and `pattern-mismatch` issues, and security-reviewer's `confirmed_risk` and `defense_gap` findings — every other finding goes to the completion report, and a finding with no code location goes to the user. With them, `Design Doc: [path]` (small scale: the lite PRD or feature spec) — no plan phase; Fix Mode takes its file scope from the fix locations and ticks nothing. A fix that changes no interface or contract runs as a small edit (`workflow-orchestration`, "Model for Small Edits")
-2. `quality-fixer` with `phase` scope and `changedFiles` = the files the fix changed → commit per strategy. Then re-run a verifier only on the fix locations, and only where the fix changed behaviour; a rename or a moved block needs no second look
+2. When the fix changed files, `quality-fixer` with `phase` scope and `changedFiles` = the files the fix changed → commit per strategy. Then re-run a verifier only on the fix locations, and only where the fix changed behaviour; a rename or a moved block needs no second look
 
-A finding the executor returns in `disproved` is closed. After cycle 2, escalate every remaining finding.
+Run its verifier again on each finding in `disproved`, with the evidence; a finding it no longer reports is closed. After cycle 2, escalate every remaining finding.
 
 ## The Feature Run
 
@@ -179,7 +181,7 @@ These thresholds MUST trigger immediate orchestrator action and take priority ov
 The run ends with a completion report that names every gap:
 
 - What was built and what was verified; any phase left unticked, uncommitted (under `manual`, and under `per-feature` on a part that is not the last, the changes are in the working tree) or escalated
-- Verification findings still open after cycle 2, those in `disproved` with their evidence, and `security-reviewer` notes from an `approved_with_notes` verdict
+- Verification findings still open after cycle 2, those closed as `disproved` with their evidence, and `security-reviewer` notes from an `approved_with_notes` verdict
 - Last part: the feature run's result. Any other part: that the feature run is still to come
 - Acceptance criteria proven only against mocks (no real-dependency check yet), any verification deferred to another part, and the pages in `notVerified`
 - Candidate patterns and architectural drift under one heading, for the user to confirm into the code system — or that there were none

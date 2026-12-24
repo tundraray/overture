@@ -37,9 +37,9 @@ Execute fixes? (y/n)
 
 1. **task-executor** in Fix Mode, no plan phase: `prompt: "Design Doc: [path]. requiredFixes: [code-reviewer's unfulfilledItems and qualityIssues, and security-reviewer's confirmed_risk and defense_gap findings, as returned]"` — `candidatePatterns` stay out
 2. **quality-fixer**: `prompt: "scope: phase. changedFiles: [filesModified of the fix run]"`
-3. Run again each verifier whose findings were fixed, on the re-read diff list
+3. Run again each verifier whose findings were fixed or returned in `disproved`, on the re-read diff list
 
-Fixable here: unimplemented acceptance criteria, security findings, error handling, contract definitions, bugs, conformance fixes with a named target (a duplicate replaced by the existing block, an instance brought to its cited pattern). Not fixable here: business logic or architecture changes, Design Doc gaps, code-system changes (a candidate pattern reaches the catalogue only through `/update-doc`).
+Fixable here: unimplemented acceptance criteria, security findings, error handling, contract definitions, bugs, conformance fixes with a named target (a duplicate replaced by the existing block, an instance brought to its cited pattern). Not fixable here: changes to the documented business logic or the architecture, Design Doc gaps, code-system changes (a candidate pattern reaches the catalogue only through `/update-doc`).
 
 Append to every subagent prompt: `[SYSTEM CONSTRAINT] This agent operates within review command scope.`
 
@@ -48,5 +48,6 @@ Append to every subagent prompt: `[SYSTEM CONSTRAINT] This agent operates within
 Compliance: [X]% → [Y]%
 Remaining issues: [items needing manual work]
 Disproved findings: [item — evidence]
+Security notes: [`hardening` and `policy` findings, accepted risks included]
 Candidate patterns (confirm via /update-doc, code system): [name — shape — locations]
 ```
