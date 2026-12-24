@@ -36,5 +36,5 @@ Append to every subagent prompt, verifiers included: `[SYSTEM CONSTRAINT] This a
 Implementation phase completed.
 - Phases: [n]; quality checks passed; commits: [n]
 - Feature run: [approved, with each check and its result | still to come — next part: [part]]
-- Acceptance criteria no test proves: [ids with the reason, or none]
+- Acceptance criteria no test proves: [ids with `provenBy`, or none]
 ```

@@ -72,7 +72,7 @@ Return the path even when the run ends in `blocked`.
 Settle each item while composing, before the Write; after the Write they are a check. The planner adds its own items.
 
 - [ ] Every Design Doc item is cited by a work item's "covers", or listed under the Snapshot's "Design items no phase covers" with its reason
-- [ ] Every acceptance criterion of the part is covered by a work item or a proof obligation, or listed there with its reason
+- [ ] Every acceptance criterion of the part is covered in one of the part's plans, or listed there with its reason
 - [ ] Frontmatter is complete; with more than one plan in the part, `plan: N of M` matches the count
 - [ ] Phases and tests follow Phase Design and Placing Tests
 - [ ] The returned `documents[].path` matches the file actually written

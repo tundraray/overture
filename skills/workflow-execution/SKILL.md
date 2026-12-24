@@ -135,7 +135,7 @@ Run its verifier again on each finding in `disproved`, with the evidence; a find
 
 Once per feature, after the last part's post-implementation verification and its fix cycle and before that part's Final Cleanup, `quality-fixer` runs with `scope: feature`: static checks, the build, the whole unit suite, integration, e2e, and coverage. Pass it the check commands of every part, from the project manifests. The integration and e2e test files written during implementation execute here for the first time. The last part is the one whose plan chain is finished while every other part in the parts list is already built — every work item of its plans ticked.
 
-- `approved: true` with code or tests in `filesModified` → `code-reviewer` on those files; when its findings lead to a fix ("Fix cycle"), the feature run again
+- `approved: true` with code or tests in `filesModified` → once per feature, `code-reviewer` on those files, with the Design Doc of each part they belong to; when its findings lead to a fix ("Fix cycle"), the feature run again
 - `approved: true` → on gamedev-overture, first run `${CLAUDE_PLUGIN_ROOT}/skills/workflow-gamedev/SKILL.md`, "QA Check". Then commit per strategy: the run's fixes, or under `per-feature` the feature's one commit; under `manual` the changes stay in the working tree until the user asks
 - `stub_detected` → `task-executor` Fix Mode with `incompleteImplementations`, then the feature run again
 - `blocked` → escalate to user

@@ -49,7 +49,7 @@ Fix every technically solvable problem; block only when a check cannot run, or w
 
 | Condition | Example |
 |-----------|---------|
-| A check cannot run: its tool, service or environment does not start | E2E needs a database that does not start |
+| A check the project has cannot run: its tool, service or environment does not start | E2E needs a database that does not start |
 | Test and implementation contradict, both technically valid | Test: "500 error", implementation: "400 error" |
 | An external system's expectation cannot be identified | External API supports several response formats |
 | Implementation options differ in business value | Discount "from tax-included" vs "from tax-excluded" |
@@ -76,6 +76,6 @@ One JSON object and nothing else; the orchestrator branches on `status` and `app
 }
 ```
 
-`filesModified` lists every file this run changed; `checks` lists every check the scope calls for. `scope` echoes the scope that ran. `stub_detected` and `blocked` set `approved: false` and add:
+`filesModified` lists every file this run changed; `checks` lists every check of the scope that the project has. `scope` echoes the scope that ran. `stub_detected` and `blocked` set `approved: false` and add:
 - `stub_detected` — `incompleteImplementations`: `[{"type": "hollow_test | missing_logic", "location": "order.test.ts:42", "description": "always-true assertion"}]`
 - `blocked` — `reason`; `blockingIssues`: `[{"type": "specification_conflict", "details": "...", "test_expects": "500 error", "implementation_behavior": "400 error"}]`; `attemptedFixes`; `needsUserDecision`: the question for the user
