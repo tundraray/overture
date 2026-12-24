@@ -52,7 +52,7 @@ Execution resumes at the plan's first `### Phase N` that holds an unticked or `[
 
 ## Entry Conditions
 
-Before entering the loop, check that commits are possible; when they are not, escalate before starting. Missing quality tools or test runner are quality-fixer's to detect and escalate.
+Before entering the loop, check that commits are possible and that the working tree holds no changes from outside this feature; otherwise escalate before starting. Missing quality tools or test runner are quality-fixer's to detect and escalate.
 
 ## Commit Strategy Selection
 
@@ -110,11 +110,11 @@ After **all** phase cycles of the part finish — before the completion report �
 
 | Verifier | Runs | Inputs |
 |----------|------|--------|
-| `code-reviewer` | always | `Design Doc Path`, `Implementation Files`: the part's file list, `Code System Path: docs/code-system/` when it exists — acceptance criteria, contracts, drift, code-system conformance |
+| `code-reviewer` | always | `Design Doc Path`, `Implementation Files`: the part's file list, `Work Plan Path`: the part's plans, `Code System Path: docs/code-system/` when it exists — acceptance criteria, contracts, drift, code-system conformance |
 | `security-reviewer` | only when the part's files touch authentication, authorization or permissions, an entry point that takes external input (route, handler, form, file upload, webhook), secrets or credentials, crypto, or queries built from input | Design Doc path, the part's file list |
 | `test-auditor` | only at large scale, or when the user asks | `testPaths`: the test files in the part's file list; Design Doc path |
 
-**The part's file list** is the union of `filesModified` and `testsAdded` from this run's phase results, committed or not, plus, for this part's phases completed before this run, the `Files changed:` lists in their Investigation Notes (a resumed `/build` has no earlier results in context). Do not take it from a `git diff` against `main`: that misses uncommitted work and carries other parts' code.
+**The part's file list** is the union of `filesModified` and `testsAdded` from this run's phase results, quality-fixer's included, committed or not, plus, for this part's phases completed before this run, the `Files changed:` lists in their Investigation Notes (a resumed `/build` has no earlier results in context). Do not take it from a `git diff` against `main`: that misses uncommitted work and carries other parts' code.
 
 **Small scale** (and gamedev Prototype mode) has no Design Doc: the verifiers take the lite PRD (gamedev: the lite feature spec) in its place, and Fix Mode below receives the same path.
 
@@ -135,6 +135,7 @@ Run its verifier again on each finding in `disproved`, with the evidence; a find
 
 Once per feature, after the last part's post-implementation verification and its fix cycle and before that part's Final Cleanup, `quality-fixer` runs with `scope: feature`: static checks, the build, the whole unit suite, integration, e2e, and coverage. Pass it the check commands of every part, from the project manifests. The integration and e2e test files written during implementation execute here for the first time. The last part is the one whose plan chain is finished while every other part in the parts list is already built — every work item of its plans ticked.
 
+- `approved: true` with code or tests in `filesModified` → `code-reviewer` on those files; when its findings lead to a fix ("Fix cycle"), the feature run again
 - `approved: true` → on gamedev-overture, first run `${CLAUDE_PLUGIN_ROOT}/skills/workflow-gamedev/SKILL.md`, "QA Check". Then commit per strategy: the run's fixes, or under `per-feature` the feature's one commit; under `manual` the changes stay in the working tree until the user asks
 - `stub_detected` → `task-executor` Fix Mode with `incompleteImplementations`, then the feature run again
 - `blocked` → escalate to user
@@ -182,7 +183,7 @@ The run ends with a completion report that names every gap:
 
 - What was built and what was verified; any phase left unticked, uncommitted (under `manual`, and under `per-feature` on a part that is not the last, the changes are in the working tree) or escalated
 - Verification findings still open after cycle 2, those closed as `disproved` with their evidence, and `security-reviewer` notes from an `approved_with_notes` verdict
-- Last part: the feature run's result. Any other part: that the feature run is still to come
-- Acceptance criteria proven only against mocks (no real-dependency check yet), any verification deferred to another part, and the pages in `notVerified`
+- Last part: the feature run's result with its `checks`. Any other part: that the feature run is still to come
+- Acceptance criteria no test proves (`provenBy` is `code` or `none`), those proven only against mocks (no real-dependency check yet), any verification deferred to another part, and the pages in `notVerified`
 - Candidate patterns and architectural drift under one heading, for the user to confirm into the code system — or that there were none
 - The next plan in the part's chain, or the next part to design

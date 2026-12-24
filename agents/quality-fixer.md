@@ -38,17 +38,18 @@ Every check the scope runs passes, and the test run is substantive.
 ### Test Substance
 Before approving, classify the test run:
 - **`substantive`**: an executed assertion exercises the observable behaviour under change
-- **`non_substantive`**: no test ran, the tests were skipped, or their assertions cannot fail
+- **`non_substantive`**: the runner started and no test ran, the tests were skipped, or their assertions cannot fail
 
 Under `phase` with no unit test file for any changed file there is no run to classify; that is not a failure.
 
 A `non_substantive` run is never approved on test evidence: return `stub_detected` with `incompleteImplementations[]` of `{type: "hollow_test", location, description}`. A placeholder in the changed code (TODO body, hardcoded return standing in for logic) is reported the same way with `type: "missing_logic"`.
 
 ### blocked
-Fix every technically solvable problem; block only when, after checking Design Doc, PRD, ADR → similar code → test names and comments, the specification is still unclear:
+Fix every technically solvable problem; block only when a check cannot run, or when, after checking Design Doc, PRD, ADR → similar code → test names and comments, the specification is still unclear:
 
 | Condition | Example |
 |-----------|---------|
+| A check cannot run: its tool, service or environment does not start | E2E needs a database that does not start |
 | Test and implementation contradict, both technically valid | Test: "500 error", implementation: "400 error" |
 | An external system's expectation cannot be identified | External API supports several response formats |
 | Implementation options differ in business value | Discount "from tax-included" vs "from tax-excluded" |
@@ -69,10 +70,12 @@ One JSON object and nothing else; the orchestrator branches on `status` and `app
 {
   "status": "approved | stub_detected | blocked",
   "scope": "phase",
-  "approved": true
+  "approved": true,
+  "filesModified": ["path"],
+  "checks": [{"command": "[as run]", "result": "[passed, failed or did not run, with the test count]"}]
 }
 ```
 
-`scope` echoes the scope that ran. `stub_detected` and `blocked` set `approved: false` and add:
+`filesModified` lists every file this run changed; `checks` lists every check the scope calls for. `scope` echoes the scope that ran. `stub_detected` and `blocked` set `approved: false` and add:
 - `stub_detected` — `incompleteImplementations`: `[{"type": "hollow_test | missing_logic", "location": "order.test.ts:42", "description": "always-true assertion"}]`
 - `blocked` — `reason`; `blockingIssues`: `[{"type": "specification_conflict", "details": "...", "test_expects": "500 error", "implementation_behavior": "400 error"}]`; `attemptedFixes`; `needsUserDecision`: the question for the user

@@ -39,17 +39,18 @@ Every check the scope runs passes, and the test run is substantive.
 ### Test Substance
 Before approving, classify the test run:
 - **`substantive`**: an executed assertion exercises the observable behaviour under change
-- **`non_substantive`**: no test ran, the tests were skipped, or their assertions cannot fail
+- **`non_substantive`**: the runner started and no test ran, the tests were skipped, or their assertions cannot fail
 
 Under `phase` with no unit test file for any changed file there is no run to classify; that is not a failure.
 
 A `non_substantive` run is never approved on test evidence: return `stub_detected` with `incompleteImplementations[]` of `{type: "hollow_test", location, description}`. A placeholder in the changed code (TODO body, hardcoded JSX standing in for logic) is reported the same way with `type: "missing_logic"`.
 
 ### blocked
-Fix every technically solvable problem; block only when, after checking Design Doc, PRD, ADR → similar components → test names and comments, the specification is still unclear:
+Fix every technically solvable problem; block only when a check cannot run, or when, after checking Design Doc, PRD, ADR → similar components → test names and comments, the specification is still unclear:
 
 | Condition | Example |
 |-----------|---------|
+| A check cannot run: its tool, service or environment does not start | E2E needs an API that does not start |
 | Test and implementation contradict, both technically valid | Test: "button disabled", implementation: "button enabled" |
 | An external system's expectation cannot be identified | External API supports several response formats |
 | Implementation options differ in UX value | Validation "on blur" vs "on submit" |
@@ -72,10 +73,12 @@ One JSON object and nothing else; the orchestrator branches on `status` and `app
   "status": "approved | stub_detected | blocked",
   "scope": "phase",
   "approved": true,
-  "notVerified": [{"page": "[page]", "reason": "[why]"}]
+  "notVerified": [{"page": "[page]", "reason": "[why]"}],
+  "filesModified": ["path"],
+  "checks": [{"command": "[as run]", "result": "[passed, failed or did not run, with the test count]"}]
 }
 ```
 
-`scope` echoes the scope that ran; `notVerified` is `[]` when every changed page was checked. `stub_detected` and `blocked` set `approved: false` and add:
+`filesModified` lists every file this run changed; `checks` lists every check the scope calls for. `scope` echoes the scope that ran; `notVerified` is `[]` when every changed page was checked. `stub_detected` and `blocked` set `approved: false` and add:
 - `stub_detected` — `incompleteImplementations`: `[{"type": "hollow_test | missing_logic", "location": "LoginForm.test.tsx:42", "description": "render-only test with no output assertion"}]`
 - `blocked` — `reason`; `blockingIssues`: `[{"type": "ux_specification_conflict", "details": "...", "test_expects": "Button disabled on form error", "implementation_behavior": "Button enabled, shows error on click"}]`; `attemptedFixes`; `needsUserDecision`: the question for the user

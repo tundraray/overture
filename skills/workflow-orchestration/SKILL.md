@@ -178,7 +178,7 @@ Each subagent replies in JSON with only what the flow acts on: the status, the p
 - **technical-designer(-frontend)**: also adrDecisions — the KD ids that pass the ADR test
 - **acceptance-test-generator**: status, generatedFiles, acProof
 - **task-executor**: status, filesModified, testsAdded, requiresTestReview, disproved
-- **quality-fixer**: status, approved, incompleteImplementations; quality-fixer-frontend also `notVerified: [{page, reason}]`, which goes to the completion report
+- **quality-fixer**: status, approved, filesModified, checks, incompleteImplementations; quality-fixer-frontend also `notVerified: [{page, reason}]`, which goes to the completion report
 - **document-reviewer**: status, revision_agent, issues, deferred
 - **design-sync**: syncStatus, conflicts (with revision_agent)
 - **integration-test-reviewer**: status, requiredFixes
