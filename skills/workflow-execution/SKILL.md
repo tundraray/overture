@@ -41,7 +41,7 @@ Small scale, and gamedev Prototype mode at any scale: `{planner}` writes a simpl
 
 A command that resumes execution (`/build`, `/front-build`) finds its plan this way:
 
-- **A plan path was given**: use it
+- **A plan path was given**: use it, or the next open plan of its chain when it is finished
 - **No path**: read the plans in the part folders of every feature folder and take the one that holds an unticked or `[🔄]` work item and whose `depends-on` plans are fully ticked. A plan with every work item ticked is finished
 - **Several plans qualify**: take the most recently modified plan file — the executor ticks work items in it — and report the choice and the alternatives
 - **No plan found**: stop — "No work plan found. Pass a work plan path, or complete the planning phase first."
@@ -64,7 +64,7 @@ Before entering the loop, check that commits are possible and that the working t
 | **per-feature** | Single commit after the feature run |
 | **manual** | When the user asks, between phases |
 
-In the same question, ask how the feature ends: with the commits, a pull request, or a merge after CI passes. Do what the user chose after the last part's Final Cleanup. For a pull request or a merge, commit the feature first. The pull request text is the completion report without its security findings. Merge only when checks ran on the last pushed commit and all of them passed; otherwise leave the branch unmerged and say so in the completion report.
+In the same question, ask how the feature ends: with the commits, a pull request, or a merge after CI passes. Do what the user chose after the last part's Final Cleanup. For a pull request or a merge, commit the feature first. The pull request text is the completion report without its security findings. Merge only when checks ran on the last pushed commit and all of them passed; otherwise leave the branch unmerged and tell the user.
 
 ## The Phase Cycle
 
@@ -127,7 +127,7 @@ After **all** phase cycles of the part finish — before the completion report �
 **Fix cycle** (maximum 2 cycles; a `security-reviewer` `blocked` goes to the user; when the findings hold nothing to fix, skip it and report them):
 
 1. `task-executor` in **Fix Mode** with `requiredFixes`, as returned: code-reviewer's `unfulfilledItems` and its `bug`, `duplicate-block`, `boundary-violation` and `pattern-mismatch` issues, and security-reviewer's `confirmed_risk` and `defense_gap` findings — every other finding goes to the completion report, and a finding with no code location goes to the user. With them, `Design Doc: [path]` (small scale: the lite PRD or feature spec) — no plan phase; Fix Mode takes its file scope from the fix locations and ticks nothing. A fix that changes no interface or contract runs as a small edit (`workflow-orchestration`, "Model for Small Edits")
-2. When the fix changed files, `quality-fixer` with `phase` scope and `changedFiles` = the files the fix changed → commit per strategy. Then re-run a verifier only on the fix locations and the callers of what the fix changed, and only where the fix changed behaviour; a rename or a moved block needs no second look
+2. When the fix changed files, `quality-fixer` with `phase` scope and `changedFiles` = the files the fix changed → commit per strategy. Then re-run a verifier only on the fix locations, told to read the callers of what the fix changed, and only where the fix changed behaviour; a rename or a moved block needs no second look
 
 Run its verifier again on each finding in `disproved`, with the evidence; a finding it no longer reports is closed. After cycle 2, escalate every remaining finding.
 
@@ -182,7 +182,7 @@ These thresholds MUST trigger immediate orchestrator action and take priority ov
 The run ends with a completion report. It opens with the user's request from the PRD (gamedev: the feature spec), what the user has now, and what proves it. Then it names every gap:
 
 - What was built and what was verified; any check the change loosened, with its reason; any phase left unticked, uncommitted (under `manual`, and under `per-feature` on a part that is not the last, the changes are in the working tree) or escalated
-- The choices the documents left open that an executor made and the user would notice
+- The choices the documents left open that an executor made and the user would notice, from `changeSummary` and the phases' Investigation Notes
 - Verification findings still open after cycle 2, those closed as `disproved` with their evidence, and `security-reviewer` notes from an `approved_with_notes` verdict
 - Last part: the feature run's result with its `checks`. Any other part: that the feature run is still to come
 - Acceptance criteria no test proves (`provenBy` is `code` or `none`), those proven only against mocks (no real-dependency check yet), those whose test has not run yet, any verification deferred to another part, and the pages in `notVerified`

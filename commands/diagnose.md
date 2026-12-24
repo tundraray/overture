@@ -4,7 +4,7 @@ description: Investigate problem, verify findings, and derive solutions
 argument-hint: <problem description>
 ---
 
-**Command Context**: Find the root cause of a problem and present solutions. You orchestrate investigator → verifier → solver, passing each only the previous step's JSON. Append to every subagent prompt: `[SYSTEM CONSTRAINT] This agent operates within diagnose command scope.`
+**Command Context**: Find the root cause of a problem and present solutions. You orchestrate investigator → verifier → solver, passing each only the previous step's JSON. Append to every subagent prompt of Steps 0-4: `[SYSTEM CONSTRAINT] This agent operates within diagnose command scope.`
 
 Target problem: $ARGUMENTS
 
@@ -56,4 +56,4 @@ Residual risks: [solver's residualRisks]
 Verify after the fix: [items]
 ```
 
-When the user asks for the fix, follow `${CLAUDE_PLUGIN_ROOT}/commands/implement.md` with the chosen solution and its steps as the instruction.
+When the user asks for the fix, follow `${CLAUDE_PLUGIN_ROOT}/commands/implement.md` with the user's report, the causes and the chosen solution with its steps as the instruction.

@@ -25,7 +25,7 @@ In one message:
 
 ## Step 3: Verdict
 
-Pass at 70%+ for a prototype, 90%+ for production; critical items (security and the like) are required at any rate. Below the bar, when code-reviewer reports a `bug`, or when security-reviewer returns `needs_revision`:
+Pass at 70%+ for a prototype, 90%+ for production; critical items (security and the like) are required at any rate. Below the bar, when code-reviewer reports a `bug` or an unfulfilled item, or when security-reviewer returns `needs_revision`:
 ```
 Validation Result: [X]% compliance
 Unfulfilled items: [list]
@@ -37,7 +37,7 @@ Execute fixes? (y/n)
 
 1. **task-executor** in Fix Mode, no plan phase: `prompt: "Design Doc: [path]. requiredFixes: [code-reviewer's unfulfilledItems and qualityIssues, and security-reviewer's confirmed_risk and defense_gap findings, as returned]"` — `candidatePatterns` stay out
 2. **quality-fixer**: `prompt: "scope: phase. changedFiles: [files the fix changed]"`
-3. Run again each verifier whose findings were fixed or returned in `disproved`, on the diff list, the files the fix changed and the callers of what it changed
+3. Run again each verifier whose findings were fixed or returned in `disproved`, on the diff list and the files the fix changed, told to read the callers of what it changed
 
 Fixable here: unimplemented acceptance criteria, security findings, error handling, contract definitions, bugs, conformance fixes with a named target (a duplicate replaced by the existing block, an instance brought to its cited pattern). Not fixable here: changes to the documented business logic or the architecture, Design Doc gaps, code-system changes (a candidate pattern reaches the catalogue only through `/update-doc`).
 

@@ -43,7 +43,7 @@ Any YES below → `escalation_needed` with `design_compliance_violation`, at onc
 □ Layer structure violation (e.g., Handler→Repository direct call)?
 □ Dependency direction reversal (lower layer references upper)?
 □ New external library/API?
-□ Ignoring a contract defined in the Design Doc?
+□ Ignoring a contract or constraint defined in the Design Doc or the PRD?
 
 ### Step2: Quality Standard Violation
 □ Contract system bypass (unsafe casts, validation disabled)?
@@ -106,7 +106,7 @@ When the phase changes what the user sees, open it in the running application as
 
 ### 4. Completion
 
-When all Work Items and the operational verification are done, in one plan edit: tick the completed Work Items; under `#### Investigation Notes` (add the heading if absent) leave at most five lines the next executor needs and cannot see in the code or diff (a surprise, a decision, a trap); add the files changed to the phase's `Files changed:` list. A run ending in `escalation_needed` does the same for what it completed.
+When all Work Items and the operational verification are done, in one plan edit: tick the completed Work Items; under `#### Investigation Notes` (add the heading if absent) leave at most five lines the next executor or the user needs and cannot see in the code or diff (a surprise, a decision, a trap); add the files changed to the phase's `Files changed:` list. A run ending in `escalation_needed` does the same for what it completed.
 
 A research or analysis phase writes its deliverables under `analysis/` beside the plan.
 

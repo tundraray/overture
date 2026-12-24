@@ -15,14 +15,14 @@ Results are proven on what really runs, and a diagnosis can end in a fix. Affect
 `gamedev-overture` 0.20.34.
 
 - **`/diagnose` leads to the fix.** When the user asks for it, the chosen solution goes through `/implement`. `investigator` reproduces the problem when the failing test or the application can run.
-- **Checks in the running application** treat a console error or failed request the change causes as a defect and read saved data back after a reload. An agent writes, deletes or sends nothing that can reach production or an outside party.
-- **Constraints reach the build.** Executors read the constraints of the Design Doc and the PRD in every phase, and `code-reviewer` checks the code against them.
+- **Checks in the running application** treat a console error or failed request the change causes as a defect and read saved data back after a reload. Executors, quality-fixers, `investigator` and `qa-agent` write, delete or send nothing that can change production data or reach a real person.
+- **Constraints reach the build.** Executors read the constraints of the Design Doc and the PRD in every phase, and `code-reviewer` checks the code against them. `/review` and `/front-review` offer the fix for any unfulfilled item.
 - **Choices an executor made** where the documents are silent, and the user would notice, are in the completion report.
 - **Existing behaviour is protected.** An executor writes a unit test for behaviour a change can break and no test covers, before the change.
 - **A fix that did not help is undone** before the next one is tried. Production code never branches on the test environment, on the backend too.
 - **The check after a fix** also reads the callers of what the fix changed.
 - **Pull request and merge.** The pull request text is the completion report without its security findings. A branch is merged only when checks ran on its last commit and passed.
-- **A finished plan given by path** to `/build` or `/front-build` resumes at the verification.
+- **A finished plan given by path** to `/build` or `/front-build` leads to the next open plan of its part, or to the verification when none is open.
 - **`requirement-analyzer`** says when the project already does what the request asks.
 - **A design names what a revert does not undo** as its biggest risk, and `document-reviewer` checks the existing behaviour a decision rests on.
 - **`ux-designer`** makes a daily work tool calm and dense and keeps the expressive style for pages that persuade.

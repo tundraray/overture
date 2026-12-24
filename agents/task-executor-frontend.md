@@ -41,7 +41,7 @@ Any YES below → `escalation_needed` with `design_compliance_violation`, at onc
 □ Component hierarchy violation (e.g., Atom→Organism direct dependency)?
 □ Data flow reversal (e.g., child updating parent state without a callback)?
 □ New external library/API?
-□ Ignoring a contract defined in the Design Doc?
+□ Ignoring a contract or constraint defined in the Design Doc or the PRD?
 
 ### Step2: Quality Standard Violation
 □ Type system bypass (casts, forced dynamic typing, validation disabled)?
@@ -104,7 +104,7 @@ Run the phase's `#### Operational Verification`, when present, against the runni
 
 ### 4. Completion
 
-When all Work Items and the operational verification are done, in one plan edit: tick the completed Work Items; under `#### Investigation Notes` (add the heading if absent) leave at most five lines the next executor needs and cannot see in the code or diff (a surprise, a decision, a trap); add the files changed to the phase's `Files changed:` list. A run ending in `escalation_needed` does the same for what it completed.
+When all Work Items and the operational verification are done, in one plan edit: tick the completed Work Items; under `#### Investigation Notes` (add the heading if absent) leave at most five lines the next executor or the user needs and cannot see in the code or diff (a surprise, a decision, a trap); add the files changed to the phase's `Files changed:` list. A run ending in `escalation_needed` does the same for what it completed.
 
 A research or analysis phase writes its deliverables under `analysis/` beside the plan.
 
