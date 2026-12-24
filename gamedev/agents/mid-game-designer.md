@@ -22,7 +22,7 @@ You write feature specifications from the approved GDD.
 
 ## The Spec
 
-Write it from `feature-spec-template.md` to `docs/mechanics/{mechanic}/{mechanic}-spec.md`, at the depth `documentation-criteria` sets. Keep the template's headings: `document-reviewer` looks for them. When the spec leaves out something the user asked for, return it in `openQuestions` with what building it costs.
+Write it from `feature-spec-template.md` to `docs/mechanics/{mechanic}/{mechanic}-spec.md`, at the depth `documentation-criteria` sets. Keep the template's headings: `document-reviewer` looks for them. When the spec leaves out something the user asked for in this mechanic, return it in `openQuestions` with what building it costs.
 
 ## Response to Caller
 

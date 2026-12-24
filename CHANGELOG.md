@@ -14,12 +14,12 @@ Safer defaults during the build, and fewer silent decisions before an approval. 
 `backend-overture` 0.18.37, `frontend-overture` 0.18.37, `fullstack-overture` 0.18.37,
 `gamedev-overture` 0.20.33.
 
-- **No commit to the default branch unasked.** The build and a direct change start a feature branch when the session is on the default branch.
+- **No commit to the default branch unasked.** The build, a direct change and `/add-integration-tests` work on a feature branch when the session is on the default branch.
 - **Uncommitted work is kept.** Executors and quality-fixers run no git command that discards or moves uncommitted changes.
-- **A check is never relaxed to pass.** A looser check the change itself calls for is named with its reason.
+- **A check's configuration is never loosened to pass.** A looser setting the change itself calls for is named with its reason, in the completion report too.
 - **`quality-fixer`** treats an error as caused by the change when the cause is unclear.
 - **Autonomous request** takes a step that leaves the machine or cannot be undone only when the user named it.
-- **Open questions come before the review.** The orchestrator asks the user the author's `openQuestions` that are theirs to answer and sends the answers to the author.
+- **Open questions come before the review.** The orchestrator asks the user the author's `openQuestions` that are theirs to answer and sends each answer to the owner of the document it changes. An autonomous request leaves them in the documents and lists them in the completion report.
 - **Nothing the user asked for is left out silently.** `prd-creator` and `mid-game-designer` return it as an open question with its cost.
 - **A finding whose fix would change what the user asked for** goes to the stop instead of the owner.
 
