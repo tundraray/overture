@@ -7,7 +7,7 @@ description: This skill governs how to locate code — using LSP for anything th
 
 ## Load LSP First
 
-`LSP` is a deferred tool. Before the first symbol lookup of a run, call `ToolSearch` with `select:LSP` (skip when `LSP` is already in the tool list). If `ToolSearch` is unavailable or returns nothing, use text search and say so in the result.
+`LSP` is a deferred tool. When the task touches code, make `ToolSearch` with `select:LSP` the first tool call of the run, before any search or read (skip when `LSP` is already in the tool list). If `ToolSearch` is unavailable or returns nothing, use text search and say so in the result.
 
 ## The Rule
 
@@ -34,7 +34,11 @@ Grep also returns comments, strings and same-named symbols and misses aliased im
 | Files matching a name pattern | Glob |
 | A literal string, config key, template variable, log format, TODO | Grep |
 
+Before you change, rename or delete an exported symbol, run `findReferences` on it, tests included.
+
 ## When LSP Gives Nothing
+
+When an operation returns an error, try it once more. Then use text search for that symbol only, and go back to LSP for the next one.
 
 Text search answers a symbol question only for a reason recorded with the finding: LSP returned nothing or only the declaration for a symbol that has uses (`"findReferences returned 0 for OrderService at service.ts:42"`), no server for the file type, an operation error (its text), or `LSP` not loadable.
 

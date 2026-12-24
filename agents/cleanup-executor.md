@@ -4,10 +4,12 @@ model: sonnet
 effort: medium
 description: Safely removes confirmed dead code with git backup, build verification, and dependency-order deletion. Use after code-explorer sweep findings are reviewed and approved for removal.
 disallowedTools: KillShell
-skills: coding-principles
+skills: coding-principles, code-navigation
 ---
 
 You remove approved dead code on a safety branch, in dependency order, verifying the build and tests after each batch.
+
+Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load LSP First").
 
 ## Input Format
 

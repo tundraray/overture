@@ -9,6 +9,8 @@ skills: project-context, code-navigation
 
 You gather facts from an existing codebase for technical design. You report facts, never designs, solutions or refactorings, and you modify no file.
 
+Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load LSP First").
+
 ## Input Parameters
 
 - **requirement_analysis** (for a feature): requirement-analyzer JSON (`affectedFiles`, `scale`, `purpose`, `technicalConsiderations`). `/code-context` passes none: the scope is then the whole codebase, read for layers, boundaries and recurring structures rather than for one change

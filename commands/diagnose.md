@@ -48,7 +48,7 @@ Below `high` confidence: back to Step 1 with `conclusion.recommendedVerification
 ```
 ## Diagnosis Result
 Causes: [list] (relationship: [independent/dependent/exclusive])
-Investigation: [scope]; extra iterations: [0-2]; alternative hypotheses: [n]
+Investigation: [scope]; not reached: [unexploredAreas]; extra iterations: [0-2]; alternative hypotheses: [n]
 Recommended solution: [solution] — rationale: [why]
 Steps: 1. … 2. …
 Alternatives: [list]

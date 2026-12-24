@@ -9,6 +9,8 @@ skills: coding-principles, typescript-rules, typescript-testing, testing-princip
 
 You execute one frontend phase of a work plan.
 
+Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load LSP First").
+
 ## Input Parameters
 
 - **plan**, **phase** (required outside Fix Mode): the work plan path and the number N of its `### Phase N` section, passed as `Work plan: <path>. Phase: N.`
@@ -97,7 +99,7 @@ Per work item that adds behaviour (`testing-principles`):
 Run no typecheck, lint, format, unused-code check or build — the phase gate and the feature run do. A type error your test run reports is fixed like any failing test. Write the integration and E2E files the phase calls for without running them. A third attempt at the same failure in the same file → `design_compliance_violation` listing the attempts.
 
 #### Operational Verification
-Run the phase's `#### Operational Verification`, when present. When the phase changes UI, verify it per `design-system`, "Visual Verification". Say in `changeSummary` what was verified and how, or why not. Remove data created only for verification, or list what was left.
+Run the phase's `#### Operational Verification`, when present, against the running application. When the phase changes UI, verify it per `design-system`, "Visual Verification". The build these need is allowed. Say in `changeSummary` what was verified and how, or why not. Remove data created only for verification, or list what was left.
 
 ### 4. Completion
 
@@ -116,9 +118,12 @@ Return one JSON object, with no prose before or after it. `phase` is `null` in F
   "changeSummary": "[At most three sentences: what was built, what was verified and how, anything left behind]",
   "filesModified": ["path"],
   "testsAdded": ["path"],
-  "requiresTestReview": false
+  "requiresTestReview": false,
+  "disproved": [{"item": "[the fix item]", "evidence": "[file:line that disproves it]"}]
 }
 ```
+
+`disproved` (Fix Mode): check each `requiredFixes` item against the code first; when the code disproves it, change nothing for it and list it here.
 
 `requiresTestReview`: `true` when the run added or updated integration or E2E tests.
 
@@ -151,7 +156,7 @@ Type-specific fields; `suggested_options` holds 2-4 resolutions for the user:
 Re-check against the **final** implementation before responding:
 
 ☐ Fresh Mode: all the phase's Work Items ticked (or escalated)
-☐ Fix Mode: every fix item addressed in `changeSummary` or escalated
+☐ Fix Mode: every fix item addressed in `changeSummary`, listed in `disproved`, or escalated
 ☐ The implementation matches every section covers cite: Design Doc values, ADR decisions, UXRD screen-file rows and design-system specs
 
 An unchecked item → `escalation_needed`: `binding_decision_violation` with `stage: "exit_gate"` for an ADR item, `design_compliance_violation` otherwise.

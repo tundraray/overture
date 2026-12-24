@@ -195,117 +195,23 @@ prompt: |
 
 ### Agent Invocations by Focus Area
 
-**For each focus area selected in Phase 0**, invoke the corresponding agent:
+Run one agent per focus area selected in Phase 0:
 
-#### Retention & Monetization (data-scientist)
+| Focus area | subagent_type | Template → report |
+|---|---|---|
+| Retention & Monetization | data-scientist | `retention-report-template.md` → `retention-analysis.md` |
+| Marketing & Community | market-analyst | `marketing-report-template.md` → `marketing-analysis.md`; `market-position-report-template.md` → `market-position.md` |
+| Technology & Architecture | mechanics-developer | `technology-report-template.md` → `technology-analysis.md` |
+| Game Feel & Polish | game-feel-developer | `game-feel-report-template.md` → `game-feel-analysis.md` |
+| UI/UX & Onboarding | game-ui-designer | `ui-ux-report-template.md` → `ui-ux-analysis.md` |
 
 ```
-subagent_type: data-scientist
-description: "Retention analysis for {game_name}"
+description: "{focus area} analysis for {game_name}"
 prompt: |
-  Analyze retention mechanics and monetization for the following game.
-
-  Game: {game_name}
-  Raw Research: [Include raw-research.md content]
-  Mechanics Overview: [Include mechanics/overview.md content, if it exists — Phase 2 runs only when mechanics are in focus]
-
-  Use the retention report template at:
-  ${CLAUDE_PLUGIN_ROOT}/skills/game-analysis-criteria/references/retention-report-template.md
-
-  Write the analysis to: docs/game-research/{game_slug}/retention-analysis.md
-
-  Special focus on:
-  - Short/Mid/Long-term retention mechanisms
-  - Habit loop identification
-  - Monetization ethics assessment
-  - Churn points and win-back strategies
-  - The retention strategies the user can learn from — up to five, as many as the sources support
-```
-
-#### Marketing & Community (market-analyst)
-
-```
-subagent_type: market-analyst
-description: "Marketing analysis for {game_name}"
-prompt: |
-  Analyze marketing strategy and community for the following game.
-
-  Game: {game_name}
-  Raw Research: [Include raw-research.md content]
-
-  Use the marketing report template at:
-  ${CLAUDE_PLUGIN_ROOT}/skills/game-analysis-criteria/references/marketing-report-template.md
-
-  Write to: docs/game-research/{game_slug}/marketing-analysis.md
-
-  Also use the market position template at:
-  ${CLAUDE_PLUGIN_ROOT}/skills/game-analysis-criteria/references/market-position-report-template.md
-
-  Write to: docs/game-research/{game_slug}/market-position.md
-
-  Generate BOTH reports. Cover marketing timeline, channels, community health,
-  SWOT analysis, competitive positioning, and target audience analysis.
-```
-
-#### Technology & Architecture (mechanics-developer)
-
-```
-subagent_type: mechanics-developer
-description: "Technology analysis for {game_name}"
-prompt: |
-  Analyze the technology stack and architecture for the following game.
-
-  Game: {game_name}
-  Raw Research: [Include raw-research.md content]
-  Source Code Notes: [If available, include source-code/*.md content]
-
-  Use the technology report template at:
-  ${CLAUDE_PLUGIN_ROOT}/skills/game-analysis-criteria/references/technology-report-template.md
-
-  Write to: docs/game-research/{game_slug}/technology-analysis.md
-
-  Focus on: engine identification, architecture patterns, performance characteristics,
-  networking model (if multiplayer), technical differentiators.
-```
-
-#### Game Feel & Polish (game-feel-developer)
-
-```
-subagent_type: game-feel-developer
-description: "Game feel analysis for {game_name}"
-prompt: |
-  Analyze game feel, polish, and audio design for the following game.
-
-  Game: {game_name}
-  Raw Research: [Include raw-research.md content]
-
-  Use the game feel report template at:
-  ${CLAUDE_PLUGIN_ROOT}/skills/game-analysis-criteria/references/game-feel-report-template.md
-
-  Write to: docs/game-research/{game_slug}/game-feel-analysis.md
-
-  Focus on: visual feedback systems, screen effects, particle quality, audio layers,
-  input responsiveness, camera work, juice inventory.
-```
-
-#### UI/UX & Onboarding (game-ui-designer)
-
-```
-subagent_type: game-ui-designer
-description: "UI/UX analysis for {game_name}"
-prompt: |
-  Analyze UI/UX design and onboarding for the following game.
-
-  Game: {game_name}
-  Raw Research: [Include raw-research.md content]
-
-  Use the UI/UX report template at:
-  ${CLAUDE_PLUGIN_ROOT}/skills/game-analysis-criteria/references/ui-ux-report-template.md
-
-  Write to: docs/game-research/{game_slug}/ui-ux-analysis.md
-
-  Focus on: FTUE quality, navigation architecture, HUD design, menu patterns,
-  shop UX, information hierarchy, accessibility features.
+  Analyze the {focus area} of {game_name}, so that the user learns what works, what fails and why.
+  Research: read docs/game-research/{game_slug}/raw-research.md, and mechanics/overview.md and source-code/ beside it when they exist.
+  Write each report from its template:
+  ${CLAUDE_PLUGIN_ROOT}/skills/game-analysis-criteria/references/{template} → docs/game-research/{game_slug}/{report}
 ```
 
 ## Phase 4: Quality Review + Synthesis

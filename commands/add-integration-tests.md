@@ -17,7 +17,7 @@ Design Doc path: $ARGUMENTS
 3. **task-executor** in Fix Mode, no plan phase (skeleton cases are hollow tests): `prompt: "incompleteImplementations: [one {type: hollow_test, location: <skeleton file>, description: 'implement every test case in this skeleton; skip a case an existing test already catches (testing-principles, Test Selection) and say so'} per generatedFiles path]. Design Doc: [path]."` → `status`, `changeSummary` (`testsAdded` may be empty: the skeleton files already exist)
 4. **integration-test-reviewer**: `prompt: "testFiles: [generatedFiles]. designDoc: [path]"`
    - `approved` → step 5
-   - `needs_revision` → task-executor `prompt: "requiredFixes: [requiredFixes]. Design Doc: [path]."`, then step 4 again; after two cycles, report what is left to the user and stop
+   - `needs_revision` → task-executor `prompt: "requiredFixes: [requiredFixes]. Design Doc: [path]."`, then step 4 again; after two cycles, report what is left to the user, with the evidence of each `disproved` item, and stop
    - `blocked` → stop and give the user the reason
 5. **quality-fixer**: `prompt: "scope: feature. Execute final quality checks; the new test files are: [generatedFiles]"` → `approved`
 6. **Commit** the test files: `test: add integration tests for [feature name]`

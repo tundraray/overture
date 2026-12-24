@@ -8,6 +8,21 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.31] — 2026-12-24
+
+Agents check their work in the running project, look for bugs, and know the threat model. Affects
+`backend-overture` 0.18.34, `frontend-overture` 0.18.34, `fullstack-overture` 0.18.34, `gamedev-overture` 0.20.30.
+
+- **`/setup-context` writes to `.claude/skills/project-context/`**, the copy that agents load.
+- **Threat model.** `/setup-context` asks who could attack, what is protected and which risks are accepted; `security-reviewer` judges by it.
+- **`code-reviewer` looks for bugs**, also those no document mentions, and reports no function length or nesting. An executor returns a finding the code disproves in `disproved` instead of fixing it, and the verifier checks that again.
+- **Checks in the running project.** Executors and quality-fixers take the start steps and the test account from the project's `verify` or `run-*` skill; Operational Verification runs against the running application or service.
+- **`/diagnose` reads logs, errors and metrics** through the tools the session has, and reports the sources it could not reach.
+- **No quotas in `/diagnose`**: only plausible hypotheses and solutions worth choosing between.
+- **`/game-analyze`** gives the five analyses one prompt; agents read the research file themselves.
+- **`/implement`, `/build` and `/front-build` reload their skills** after the conversation is compacted.
+- **LSP first.** Agents that work on code load `LSP` with their first tool call and run `findReferences` before they change an exported symbol. `investigator`, `cleanup-executor`, `code-verifier`, `security-reviewer` and `scope-discoverer` load `code-navigation`.
+
 ## [0.21.30] — 2026-12-23
 
 General rules from two weeks of project sessions. Affects `backend-overture` 0.18.33,

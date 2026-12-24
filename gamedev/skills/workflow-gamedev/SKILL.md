@@ -163,7 +163,7 @@ Run before handing off to `workflow-technical`. It stands in for `workflow-produ
 When the feature changes what the player sees, run **qa-agent** after the feature run and before Final Cleanup. Pass it the paths of the feature spec, the UXRD, the Design Docs and the GDD that exist, the files the feature changed, and the run command.
 
 - `pass` → Final Cleanup.
-- `fail` → `task-executor` Fix Mode with `findings` as `requiredFixes`, under the steps and the limit of `workflow-execution`, "Fix cycle"; then qa-agent checks the fixes. After the last fix, repeat the feature run. What is left after the limit goes to the user.
+- `fail` → `task-executor` Fix Mode with `findings` as `requiredFixes`, under the steps and the limit of `workflow-execution`, "Fix cycle"; then qa-agent checks the fixes and the findings in `disproved`. After the last fix, repeat the feature run. What is left after the limit goes to the user.
 - `blocked` → the user.
 
 `notTested` goes to the completion report. Under `per-feature`, the feature's commit waits for this check.
