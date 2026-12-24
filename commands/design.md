@@ -15,8 +15,6 @@ Load before starting:
 
 Requirements: $ARGUMENTS
 
-When the problem, the expected outcome or the relation to existing systems is unclear, ask first; then run requirement-analyzer.
-
 ## Flow
 
 Run `workflow-product`, "Flow", then `workflow-technical`, "Flow", for every part in the PRD's Delivery Parts whose dependencies are built, stopping at each `[Stop: ...]`. Never skip prd-creator, acceptance-test-generator or a stop. Review, revision and stops: `workflow-orchestration`, "Document Review", "Revision Loop", "Explicit Stop Points".

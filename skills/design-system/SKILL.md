@@ -86,5 +86,5 @@ Use an isolated browser session. When a page needs sign-in, sign in with the pro
 
 ### Mismatch or Gap
 
-- **Mismatch with the spec** — fix it as a defect.
+- **Mismatch with the spec** in what the change touches — fix it as a defect.
 - **Gap in the spec** — the spec does not decide something you need (a state, a size, a breakpoint behaviour): don't invent design. Report it (executor: `escalation_needed` with `design_compliance_violation`; quality-fixer: `blocked`); the orchestrator routes it to `ux-designer`.

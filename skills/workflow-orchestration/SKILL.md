@@ -19,7 +19,7 @@ Before the first action in a new session, load the project-context skill.
 
 ## Requirement Change Detection During Flow
 
-When a user response may change the scale or the parts list, stop the flow and restart from requirement-analyzer, with the initial and the added requirements passed together as full sentences. Any other requirement change goes to the document's owner ("One change, one round across documents").
+When a user response after the requirement stop may change the scale or the parts list, return to that stop. Any other requirement change goes to the document's owner ("One change, one round across documents").
 
 ## Gamedev Substitutions
 
@@ -68,7 +68,7 @@ The user's instruction decides first. An approved document decides what is inten
 
 ### Orchestrator Never Writes Directly
 
-All document and code operations go through agents. The orchestrator uses only Agent/Task (subagents), AskUserQuestion (confirmations), Bash (the shell steps the flow names) and Read (deliverables, to bridge information between subagents).
+All document and code operations go through agents. The orchestrator uses only Agent/Task and SendMessage (subagents), AskUserQuestion (confirmations), Bash (the shell steps the flow names) and Read (deliverables, to bridge information between subagents).
 
 ### File Ownership by Agent
 
@@ -100,22 +100,24 @@ A hook enforces the document rows; a denied write goes to the owner agent. Human
 
 ## Explicit Stop Points
 
-Autonomous execution stops and waits for the user at these points, asked through **AskUserQuestion**:
+Autonomous execution stops and waits for the user at these points. Ask for approvals through **AskUserQuestion**:
 
 | Phase | Stop Point | Once per | User Action Required |
 |-------|------------|----------|---------------------|
-| Product | After requirement-analyzer completes | feature | Confirm requirements and scale / answer questions |
+| Product | After requirement-analyzer completes | feature | Correct how the task was understood, confirm the scale / answer questions |
 | Product | After prd-creator returns the PRD and its review ("Document Review") completes | feature | Approve PRD, including the Delivery Parts split — every scale |
 | Product | After ux-designer (gamedev: game-ui-designer) returns a UXRD or design-system files and their review completes | feature | Approve UXRD, with the design-system files it created or changed |
 | Technical | After the Design Doc's review, and design-sync when it runs (`workflow-technical`), complete | part | Approve that part's Design Doc, with the code-system files it created or changed |
 | Technical | After technical-designer(-frontend) returns the ADR and its review completes (only when an ADR was written) | ADR | Approve ADR |
 | Execution | After the planner returns the work plan (small scale and gamedev Prototype: the simplified plan); plans are not reviewed | part | Batch approval for that part's implementation |
 
-**At a document stop** the orchestrator shows the document path, the reviewer's verdict, what the owner pass fixed, and the findings still open in plain words, and asks: approve, or request changes (one owner pass in `mode: update` with the user's instruction verbatim, reviewed per "Document Review", then the same stop). **At the plan stop** it shows the plan path and asks batch approval. Questions offer concrete options.
+**At the requirement stop** the orchestrator retells `understanding` in the user's words, lists the `assumptions` and asks the first of `questions`, one at a time. It sends each answer or correction verbatim to the same requirement-analyzer run with `SendMessage`; when that run is gone, a new one gets the request and all answers. Repeat with each new analysis, telling the user only what changed, until `questions` is empty; then ask the user to confirm the understanding. When the user wants no more questions, the open ones become assumptions. The PRD's author gets the request, the answers and the corrections verbatim.
 
-**Talking to the user.** Reply in the user's language and in plain words. When the user asks, answer first. Say what changes for the user before paths and details. When you need the user's decision, end with one clear question and your recommendation. A stop message also gives the document's path, the verdict and the open findings. Between stops the orchestrator starts the next step without writing to the user — at most a one-line status on a long chain.
+**At a document stop** the orchestrator shows the document path, the reviewer's verdict, what the owner pass fixed, and the findings still open in plain words, and asks: approve, or request changes (one owner pass in `mode: update` with the user's instruction verbatim, reviewed per "Document Review", then the same stop). **At the plan stop** it shows the plan path and what the plan leaves uncovered, and asks batch approval. Questions offer concrete options.
 
-**Autonomous request.** When the user tells you to work without them, ask every open question first. Then take the recommended option at each approval stop that has no open `critical` or `important` finding, and list these decisions in the completion report.
+**Talking to the user.** Reply in the user's language and in plain words. When the user asks, answer first. Say what changes for the user before paths and details. When the user chooses between options, end with one clear question and your recommendation. A stop message also gives the document's path, the verdict and the open findings. Between stops the orchestrator starts the next step without writing to the user — at most a one-line status on a long chain.
+
+**Autonomous request.** When the user tells you to work without them, finish the requirement stop first. Then take the recommended option at each approval stop that has no open `critical` or `important` finding, and list these decisions in the completion report.
 
 **After batch approval**: autonomous execution runs without stops until the current part's completion report or an escalation. `workflow-technical`, "Part Sequencing", says when the next part is designed. `/build` and `/front-build` started on their own take the batch approval as their first question; a plan already approved in this session is not asked again.
 
@@ -173,19 +175,19 @@ The orchestrator never accepts a reviewer finding on its own authority and never
 ## Structured Response Specification
 
 Each subagent replies in JSON with only what the flow acts on: the status, the paths it wrote, the findings a fix or a decision needs. No prose summary of the work. The orchestrator hands paths to the next agent and forwards findings as returned. The fields the flow keys on:
-- **requirement-analyzer**: status, scale, scaleRationale.decidingAxis, confidence, parts, requiredDocuments, scopeDependencies, questions
+- **requirement-analyzer**: status, understanding, assumptions, scale, scaleRationale.decidingAxis, parts, requiredDocuments, questions
 - **document authors** (every agent that writes a document, the planner and the gamedev authors included): status, documents[].path, openQuestions, `dependents: [{path, change, owner}]` — other documents this change contradicts; send each to its owner
 - **technical-designer(-frontend)**: also adrDecisions — the KD ids that pass the ADR test
 - **acceptance-test-generator**: status, generatedFiles, acProof
-- **task-executor**: status, filesModified, testsAdded, requiresTestReview, disproved
-- **quality-fixer**: status, approved, incompleteImplementations; quality-fixer-frontend also `notVerified: [{page, reason}]`, which goes to the completion report
+- **task-executor**: status, filesModified, testsAdded, changeSummary, requiresTestReview, disproved
+- **quality-fixer**: status, approved, filesModified, checks, incompleteImplementations; quality-fixer-frontend also `notVerified: [{page, reason}]`, which goes to the completion report
 - **document-reviewer**: status, revision_agent, issues, deferred
 - **design-sync**: syncStatus, conflicts (with revision_agent)
 - **integration-test-reviewer**: status, requiredFixes
 - **code-reviewer**, **security-reviewer**, **test-auditor**: the verdict and findings `workflow-execution`, "Post-Implementation Verification", reads
 - **code-verifier** (documents against existing code): status, discrepancies
 - **cleanup-executor**: status, branchName, filesRemoved, notRemoved, buildVerified, testsVerified
-- **qa-agent** (gamedev): status, verdict (`pass` or `fail`), findings, notTested
+- **qa-agent** (gamedev): status, verdict (`pass` or `fail`), findings, notTested, screenshots
 
 ## Workflow Phases
 

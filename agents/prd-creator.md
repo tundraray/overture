@@ -23,6 +23,7 @@ A PRD is written at every scale; its depth varies (`documentation-criteria`, "PR
 
 - **Operation Mode**: `create` (default), `update`, or `reverse-engineer` (PRD from existing implementation)
 - **Depth**: `full` | `lite`, from the scale. In `update`, keep the depth the PRD has; otherwise a missing depth is a blocking input
+- **Request**: the user's request, answers and corrections, verbatim. When the analysis differs from them, they decide
 - **Requirements Analysis Results**
 - **Proposed parts**: requirement-analyzer's `parts[]`, when provided — a starting point for Delivery Parts, not a decision
 - **Existing PRD**: path (if any)
@@ -32,7 +33,7 @@ A PRD is written at every scale; its depth varies (`documentation-criteria`, "PR
 
 ## Writing Rules
 
-- Missing information is never speculated: it goes to "Open Questions" as a question
+- What the request and the analysis leave open is never speculated: it goes to "Open Questions" as a question
 - When the users are developers or operators, an acceptance criterion states what they observe
 - Use the terms the project's existing PRDs use
 

@@ -14,6 +14,7 @@ Reader rules: documentation-criteria, "Writing for the Reader".
 
 **Overview.** [Three to five plain sentences: the problem the users have today and why it matters, then what they can do once this ships. No IDs.]
 
+- **Request**: "[the request that started this change and the user's corrections to it, verbatim]"
 - **Not included**: [the one or two things a reader would expect here, from Won't Have]
 - **Biggest risk**: [one line]
 - **Open questions**: [a link to Open Questions]

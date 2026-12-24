@@ -123,7 +123,7 @@ No technical documents → `workflow-execution` for a simplified plan, with the 
 
 | Stop | After | What the user decides |
 |------|-------|----------------------|
-| Requirements + mode | requirement-analyzer | Scope, scale, which development mode applies; a first look at the proposed parts |
+| Requirements + mode | requirement-analyzer | Scope, scale with a `decidingAxis` other than `files`, which development mode applies; a first look at the proposed parts |
 | Go/No-Go | market-analyst | Whether the project proceeds at all (Scenario A) |
 | GDD approval | the GDD's review completes | Whether the vision, pillars, and core loop are right (Scenario A and B) |
 | Feature Spec approval | the feature spec's review completes | Whether the acceptance criteria are right, and whether the Delivery Parts split is the right one — every scale |

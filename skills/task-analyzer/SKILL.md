@@ -29,7 +29,7 @@ The scale is the **highest** level any axis triggers; file count alone never dec
 
 Record the axis that set the scale in `scaleRationale.decidingAxis`. A file count inflated only by mechanical generated-file updates may be discounted when repository evidence shows one behavior and one verification path — record that evidence.
 
-An axis that cannot be assessed is `unknown`; take the highest scale the observed evidence supports. When an unknown could raise the scale **and** change the required workflow, stop and ask for the exact evidence or user decision — assuming the lower scale skips required documents.
+An axis that cannot be assessed is `unknown`; take the highest scale the observed evidence supports. When an unknown could raise the scale **and** change the required workflow, return a question for the exact evidence or user decision — assuming the lower scale skips required documents.
 
 ### 3. Identify Task Type
 

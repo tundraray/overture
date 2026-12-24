@@ -8,6 +8,27 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.34] — 2026-12-24
+
+The task is talked through before it is built, and the result comes with proof. Affects
+`backend-overture` 0.18.36, `frontend-overture` 0.18.36, `fullstack-overture` 0.18.36,
+`gamedev-overture` 0.20.32.
+
+- **Requirement stop is a conversation.** `requirement-analyzer` returns how it understood the task and what it assumed. The orchestrator retells it, asks one question at a time, sends each answer verbatim to the same analyzer run, and asks the user to confirm the understanding.
+- **The user's words are kept.** The PRD's author gets the request, answers and corrections verbatim, and the PRD and the feature spec quote the request in the Snapshot.
+- **The completion report opens with the request**: what the user asked, what they have now and what proves it. It lists the checks that ran and the criteria no test proves.
+- **`quality-fixer`** returns the files it changed and every check with its result, and `blocked` when a check the project has cannot run.
+- **`quality-fixer` fixes what the change broke.** It leaves an error the change did not cause, unless it keeps the build or a check from running, and names it in `checks`. It approves a sound test run that does not cover the change.
+- **`code-reviewer`** returns what proves each acceptance criterion and checks the work items the plan marks as done.
+- **Execution starts from a clean working tree.** Code changed by the feature's full run is reviewed.
+- **`work-planning`** checks that the plans of a part cover each of its acceptance criteria; the plan stop shows what a plan leaves uncovered.
+- **One queue of questions.** `requirement-analyzer` returns no `confidence` and no `scopeDependencies`; `/implement`, `/design`, `/front-design` and `/uxdoc` ask nothing before the analysis.
+- **A project without a test runner** passes through the executor and the quality gate.
+- **Direct change** also looks for the tests that state the current behaviour.
+- **Commits are complete.** A part's first commit takes its documents; `/add-integration-tests` commits the code the executor fixed.
+- **`/review` and `/front-review`** check again the files the fix created.
+- **`/build` and `/front-build`** end with the completion report of `workflow-execution`.
+
 ## [0.21.33] — 2026-12-24
 
 `/implement` makes a small exact change directly. Affects `backend-overture` 0.18.35,

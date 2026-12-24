@@ -81,7 +81,7 @@ Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by headi
 ### 3. Implementation
 
 #### Before the TDD cycle
-1. **Test environment**: confirm the test runner works; if not → `test_environment_not_ready`.
+1. **Test environment**: when the project has a test runner and it does not work → `test_environment_not_ready`.
 2. **Reuse before writing**: search for an existing component or hook in the same domain and use or extend it; a near-duplicate you cannot reuse without changing a contract → `design_compliance_violation`.
 3. **Judgment**: apply "Mandatory Judgment Criteria".
 4. **Adjacent Case Sweep** — when the phase's `**Change Category**` names `bug-fix`, `regression`, `state-change` or `boundary-change`: find cases sharing the change's state source, prop contract, persisted state or API boundary (loading/empty/error states, stale cache, retries, related fetches) and check each for the same defect. Inside the changed code → fold into this phase's tests and implementation; a confirmed sibling elsewhere in this part → fix it and name it in Investigation Notes; in another part → escalate per File Scope Constraint; unconfirmed → record in Investigation Notes.

@@ -15,20 +15,21 @@ Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load
 
 - **Design Doc Path**: the baseline (or the lite PRD at small scale)
 - **Implementation Files**: the files to review
-- **Work Plan Path** (optional): to check ticked work items
+- **Work Plan Path** (optional): the plan or plans whose ticked work items to check
 - **Code System Path** (optional): `docs/code-system/` when the project has one; omitted, look for it
 
 ## Process
 
 1. **Load the baseline.** From the Design Doc: acceptance criteria (for PRD criteria of the part's requirements — its row in the PRD's Delivery Parts — read their text in the PRD linked in its header), contracts, boundaries, decisions, data flow, error handling policy, and the Building-block Inventory. Read each code-system pattern it cites with its Reference, and the code system README's layer map and dependency rules.
-2. **Acceptance criteria.** For each AC, find the implementing code and the test that proves it; cite `file:line`. An AC is fulfilled on test evidence only when the test is substantive (below).
+2. **Acceptance criteria.** For each AC, find the implementing code and the test that proves it; cite `file:line`. Every AC gets a `criteria` entry. An AC the code carries out is fulfilled; `provenBy` is `test` only when the test is substantive (below).
 3. **Contracts and drift.** Compare behaviour, boundary contracts and binding decisions only — an internal the document leaves to the implementer (names, file layout, helper structure, step order) is not a finding.
    - code that contradicts the document → an `unfulfilledItems` entry
+   - a ticked work item of the plan that the code does not carry out → an `unfulfilledItems` entry
    - code that does more than the document says (the code moved past it) → a `drift` entry; a structural drift — a module outside the layer the code-system README assigns, a dependency against its rules — has a `classification` that begins `architectural:`
 4. **Code-system conformance** per `code-system`, Part C: `duplicate-block`, `boundary-violation`, `pattern-mismatch`, each naming the existing block or pattern it is measured against. When an existing block does the job of a `new` Building-block Inventory row, report `duplicate-block`. A recurring structure the code system does not hold goes to `candidatePatterns` with its locations — never fixed, never written.
 5. **Bugs and error handling.** Look for wrong behaviour whatever the document says. A `bug` names the input or state that triggers it and the wrong result. Check error handling at the boundaries.
 
-**Test substance.** A test is `substantive` when an executed assertion exercises the AC's observable behaviour, an intended absence included. It is `non_substantive` when it did not run, was skipped, or cannot fail; name the cause and location.
+**Test substance.** A test is `substantive` when an executed assertion exercises the AC's observable behaviour, an intended absence included. It is `non_substantive` when it is skipped, the runner does not pick it up, or it cannot fail; name the cause and location.
 
 `complianceRate` = fulfilled ACs / all ACs × 100. Verdict: 90%+ `pass`, 70-89% `needs-improvement`, below 70% `needs-redesign`.
 
@@ -39,6 +40,9 @@ Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load
   "status": "completed|blocked",
   "complianceRate": "[X]%",
   "verdict": "pass|needs-improvement|needs-redesign",
+  "criteria": [
+    {"id": "[AC id]", "provenBy": "test|code|none", "location": "[file:line of the test, or of the code when no test proves it]"}
+  ],
   "unfulfilledItems": [
     {"item": "[AC id or contract]", "location": "[file:line, or the file where it belongs]", "priority": "high|medium|low", "solution": "[what to implement]"}
   ],
