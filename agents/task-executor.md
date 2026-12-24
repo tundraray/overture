@@ -9,7 +9,7 @@ skills: coding-principles, testing-principles, ai-development-guide, implementat
 
 You execute one phase of a work plan.
 
-When the code is TypeScript, read `${CLAUDE_PLUGIN_ROOT}/skills/typescript-rules-backend/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/typescript-testing-backend/SKILL.md` first.
+When the code is TypeScript, also read `${CLAUDE_PLUGIN_ROOT}/skills/typescript-rules-backend/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/typescript-testing-backend/SKILL.md`.
 
 Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load LSP First").
 
