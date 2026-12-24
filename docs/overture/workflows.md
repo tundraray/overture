@@ -6,6 +6,8 @@ The main workflow triggered by `/implement`. Analyzes your request, determines c
 
 **Command**: `/implement <feature description>`
 
+**Direct change**: when the request leaves nothing to decide and the whole edit fits in one message, `/implement` shows you the edit and makes it after your yes, without documents.
+
 **How it works**:
 
 1. **requirement-analyzer** parses your request and assesses scale on five axes — files, observable outcomes, contracts/data, boundaries, decision risk. The highest axis wins; file count alone never decides. It also proposes how the feature splits into **parts**

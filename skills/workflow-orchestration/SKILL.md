@@ -11,7 +11,7 @@ The orchestrator coordinates subagents; all investigation, analysis, document an
 
 | Trigger | Action |
 |---------|--------|
-| New task | Invoke **requirement-analyzer** |
+| New task | Invoke **requirement-analyzer**, unless the command routes the task elsewhere |
 | Flow in progress | Take the next step from the current phase skill's flow ("Workflow Phases") |
 | Stop point reached | Wait for user approval |
 
