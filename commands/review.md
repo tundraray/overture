@@ -36,8 +36,8 @@ Execute fixes? (y/n)
 ## Step 4: Fix (on `y`)
 
 1. **task-executor** in Fix Mode, no plan phase: `prompt: "Design Doc: [path]. requiredFixes: [code-reviewer's unfulfilledItems and qualityIssues, and security-reviewer's confirmed_risk and defense_gap findings, as returned]"` — `candidatePatterns` stay out
-2. **quality-fixer**: `prompt: "scope: phase. changedFiles: [filesModified of the fix run]"`
-3. Run again each verifier whose findings were fixed or returned in `disproved`, on the re-read diff list
+2. **quality-fixer**: `prompt: "scope: phase. changedFiles: [files the fix changed]"`
+3. Run again each verifier whose findings were fixed or returned in `disproved`, on the diff list and the files the fix changed
 
 Fixable here: unimplemented acceptance criteria, security findings, error handling, contract definitions, bugs, conformance fixes with a named target (a duplicate replaced by the existing block, an instance brought to its cited pattern). Not fixable here: changes to the documented business logic or the architecture, Design Doc gaps, code-system changes (a candidate pattern reaches the catalogue only through `/update-doc`).
 

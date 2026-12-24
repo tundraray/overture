@@ -22,7 +22,7 @@ Work plan: $ARGUMENTS
 2. **Phase cycle** from the first phase with an unticked or `[🔄]` item ("The Phase Cycle"):
    - task-executor: `prompt: "Work plan: [plan path]. Phase: N."`
    - integration-test-reviewer when `requiresTestReview`: `prompt: "testFiles: [integration and E2E files of that executor run]. designDoc: [path, if any]. plan: [plan path]. Phase: N."`
-   - quality-fixer: `prompt: "scope: phase. changedFiles: [filesModified and testsAdded of that executor run]"`
+   - quality-fixer: `prompt: "scope: phase. changedFiles: [filesModified and testsAdded of the phase's executor runs]"`
    - commit per strategy
 3. **Post-Implementation Verification** on the part's file list, with its fix cycles
 4. **Feature run** (`scope: feature`) when this plan ends its part's chain and every other part in the PRD's Delivery Parts is built; otherwise the report says it is still to come and names the next part to design
