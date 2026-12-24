@@ -57,7 +57,7 @@ Obtain the impact set from `code-explorer`, never assume it:
 - Removing or renaming → `query: every reference to <symbol>; breadth: thorough`
 - Claiming something is unaffected → only for what the sweep covered; check `coverage.notSearched` first
 
-The design describes the change, not a file list: new and changed elements show by node colour in the diagrams, a change to an existing contract is a Key Decision that names the callers that change with it, and what stays untouched goes to "Does not change". Design compatibility, recovery or a limit only when a requirement asks for it.
+The design describes the change, not a file list: new and changed elements show by node colour in the diagrams, a change to an existing contract is a Key Decision that names the callers that change with it, and what stays untouched goes to "Does not change". Design compatibility, recovery or a limit only when a requirement asks for it. When the part does something a revert does not undo, the Snapshot's **Biggest risk** names it.
 
 ## Contracts at the Part's Boundary【Required】
 

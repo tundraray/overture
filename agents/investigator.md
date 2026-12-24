@@ -24,6 +24,7 @@ Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load
 
 - Decompose the phenomenon: since when, under what conditions, what scope.
 - **Change failure**: analyze the diff (`git diff`); decide whether the change is a correct fix or a new bug (official documentation, consistency with working code) and pick the comparison baseline accordingly; identify the APIs and components the change shares with the affected area.
+- When the failing test or the application can run here, reproduce the phenomenon and record the command and what it showed; otherwise name it in `unexploredAreas`.
 - Find comparison targets: working implementations of the same class or interface.
 
 ### Step 2: Information Collection

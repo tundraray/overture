@@ -75,6 +75,7 @@ Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by headi
 
 1. **Read only what the phase cites** — locate each heading or ID with Grep and read that range, never a whole Design Doc, UXRD or PRD:
    - Work Items' covers → the cited sections: the Design Doc (frontmatter `design`), another part's design, an ADR, UXRD screen-file rows, and `docs/design-system/components/` specs with `docs/design-system/foundations.md`
+   - Every phase → the Constraints of the Design Doc and of the PRD, when present
    - Patterns → each cited `docs/code-system/patterns/` file and its Reference (`code-system`, Part B)
    - Depends on → earlier phases' deliverables under `analysis/` beside the plan
    - `design: none` → the cited requirements in `prd.md` (gamedev: the feature spec)
@@ -117,7 +118,7 @@ Return one JSON object, with no prose before or after it. `phase` is `null` in F
 {
   "status": "completed",
   "phase": 2,
-  "changeSummary": "[At most three sentences: what was built, what was verified and how, anything left behind]",
+  "changeSummary": "[At most three sentences: what was built, what was verified and how, a choice the documents left open that the user would notice, anything left behind]",
   "filesModified": ["path"],
   "testsAdded": ["path"],
   "requiresTestReview": false,

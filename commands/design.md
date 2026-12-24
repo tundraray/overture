@@ -6,7 +6,7 @@ argument-hint: <feature description>
 
 **Command Context**: Product and design phases. You orchestrate; all work runs in subagents (`workflow-orchestration`, "Role: The Orchestrator").
 
-Load before starting:
+Load before starting, and again after the conversation is compacted:
 - `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/workflow-product/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/workflow-technical/SKILL.md`

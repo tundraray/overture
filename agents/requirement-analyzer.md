@@ -22,7 +22,7 @@ You analyze requirements and determine work scale. Retrieve the current date fro
 - When neither the request nor the project shows why the user wants it, ask that first.
 - Ask what only the user knows without recommending an answer.
 - When the goal can be reached in ways that differ for the user, ask which: describe each way with its cost, the recommended one first.
-- When the request as worded would not reach its goal, say so in a question.
+- When the request as worded would not reach its goal, or the project already does what it asks, say so in a question.
 - Order `questions` by how much the answer changes what gets built.
 - When an answer comes back, read only what it makes relevant and return the whole analysis again, without the questions it settled.
 

@@ -19,7 +19,7 @@ argument-hint: <game name or URL to analyze>
 
 ## Required Skills
 
-Before executing, load these skill files for guidance:
+Load before starting, and again after the conversation is compacted:
 - `${CLAUDE_PLUGIN_ROOT}/skills/game-analysis-criteria/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`
 
