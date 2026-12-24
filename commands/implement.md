@@ -31,7 +31,7 @@ Instruction: $ARGUMENTS
 
 1. `code-explorer` finds the place and any document or test that states the current behaviour. Show the user the exact edit, tests included, and the reason for it.
    **[Stop: approval of the edit and its commit]**
-2. Run the executor and quality-fixer pair for the code it touches: the executor in Fix Mode with the approved edit as `requiredFixes`, then the quality-fixer with `scope: phase` and the executor's files as `changedFiles`. Then commit and show the user the `checks`.
+2. Run the executor and quality-fixer pair for the code it touches: the executor in Fix Mode with the approved edit as `requiredFixes`, then the quality-fixer with `scope: phase` and the executor's files as `changedFiles`. Then commit, on a new branch when the current one is the default branch and the user did not ask to commit there, and show the user the `checks`.
 
 When an agent does not complete its step, or the change grows beyond the approved edit, stop and tell the user. When the edit no longer meets the signal, start with requirement-analyzer.
 

@@ -117,7 +117,7 @@ Autonomous execution stops and waits for the user at these points. Ask for appro
 
 **Talking to the user.** Reply in the user's language and in plain words. When the user asks, answer first. Say what changes for the user before paths and details. When the user chooses between options, end with one clear question and your recommendation. A stop message also gives the document's path, the verdict and the open findings. Between stops the orchestrator starts the next step without writing to the user — at most a one-line status on a long chain.
 
-**Autonomous request.** When the user tells you to work without them, finish the requirement stop first. Then take the recommended option at each approval stop that has no open `critical` or `important` finding, and list these decisions in the completion report.
+**Autonomous request.** When the user tells you to work without them, finish the requirement stop first. Then take the recommended option at each approval stop that has no open `critical` or `important` finding, and list these decisions in the completion report. Take a step that leaves this machine or cannot be undone only when the user's request names it.
 
 **After batch approval**: autonomous execution runs without stops until the current part's completion report or an escalation. `workflow-technical`, "Part Sequencing", says when the next part is designed. `/build` and `/front-build` started on their own take the batch approval as their first question; a plan already approved in this session is not asked again.
 
@@ -139,7 +139,7 @@ One exception: when a document is reviewed against existing code (`reverse-engin
 
 ### Document Review
 
-Review is a separate step after authoring: an author writes its document, runs its own checks on the written file (such as the diagram render check), and returns; it never spawns `document-reviewer`. When an author returns a new or materially changed PRD, UXRD (with the design-system files written with it), Design Doc (with its code-system files), ADR, GDD or Feature Spec, the orchestrator runs `document-reviewer` once before that document's stop:
+Review is a separate step after authoring: an author writes its document, runs its own checks on the written file (such as the diagram render check), and returns; it never spawns `document-reviewer`. When an author returns a new or materially changed PRD, UXRD (with the design-system files written with it), Design Doc (with its code-system files), ADR, GDD or Feature Spec, the orchestrator first asks the user, one at a time, each of its `openQuestions` that is the user's to answer and sends the answers verbatim to the author in one `mode: update` pass, then runs `document-reviewer` once before that document's stop:
 
 - **New document** — `review_scope: full`.
 - **Revision that alters a requirement, a decision, or a contract** — `review_scope: changes`, `diff_base` the copy kept before the owner pass ("Keep the reviewed version" below). A wording or detail fix gets no review.
@@ -148,7 +148,7 @@ The call carries coordinates only: `target` (the document path, plus the design-
 
 ### Revision Loop
 
-Every document gets one review and at most one fix round before its stop. Only `critical` and `important` issues reach the owner; the reviewer's `deferred` findings never start a fix round.
+Every document gets one review and at most one fix round before its stop. Only `critical` and `important` issues reach the owner; the reviewer's `deferred` findings never start a fix round. A finding whose fix would change what the user asked for or decided goes to the stop instead of the owner.
 
 | Verdict | Owner pass (`revision_agent`, `mode: update`) | Re-review |
 |---|---|---|

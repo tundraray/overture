@@ -52,7 +52,7 @@ Execution resumes at the plan's first `### Phase N` that holds an unticked or `[
 
 ## Entry Conditions
 
-Before entering the loop, check that commits are possible and that the working tree holds no changes from outside this feature; otherwise escalate before starting.
+Before entering the loop, check that commits are possible and that the working tree holds no changes from outside this feature; otherwise escalate before starting. When the current branch is the default branch and the user did not ask to commit there, create a feature branch before the first commit and name it in the completion report.
 
 ## Commit Strategy Selection
 

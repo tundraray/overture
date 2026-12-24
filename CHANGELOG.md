@@ -8,6 +8,21 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.35] — 2026-12-24
+
+Safer defaults during the build, and fewer silent decisions before an approval. Affects
+`backend-overture` 0.18.37, `frontend-overture` 0.18.37, `fullstack-overture` 0.18.37,
+`gamedev-overture` 0.20.33.
+
+- **No commit to the default branch unasked.** The build and a direct change start a feature branch when the session is on the default branch.
+- **Uncommitted work is kept.** Executors and quality-fixers run no git command that discards or moves uncommitted changes.
+- **A check is never relaxed to pass.** A looser check the change itself calls for is named with its reason.
+- **`quality-fixer`** treats an error as caused by the change when the cause is unclear.
+- **Autonomous request** takes a step that leaves the machine or cannot be undone only when the user named it.
+- **Open questions come before the review.** The orchestrator asks the user the author's `openQuestions` that are theirs to answer and sends the answers to the author.
+- **Nothing the user asked for is left out silently.** `prd-creator` and `mid-game-designer` return it as an open question with its cost.
+- **A finding whose fix would change what the user asked for** goes to the stop instead of the owner.
+
 ## [0.21.34] — 2026-12-24
 
 The task is talked through before it is built, and the result comes with proof. Affects

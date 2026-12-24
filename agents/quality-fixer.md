@@ -57,7 +57,7 @@ Fix every technically solvable problem the change caused; block only when a chec
 
 ## Rules
 
-- Resolve every error and warning the change caused or the caller names. Leave any other, unless it keeps the build or a check from running; name it in that check's `result` and do not block approval on it.
+- Resolve every error and warning the change caused or the caller names. Leave any other, unless it keeps the build or a check from running; name it in that check's `result` and do not block approval on it. When it is unclear whether the change caused an error, treat it as caused by the change.
 - Understand an existing test's intent; never rewrite it to pass. A failing test is fixed in the implementation, or in the test when this feature added it; an existing test that contradicts the change is `blocked`. Deleting an existing test is `blocked`, unless the change deletes the code it tests.
 - Never silence a type error. Silence a lint rule only with a stated reason.
 - Install what the dependency manifest declares; a new package is `blocked`.
