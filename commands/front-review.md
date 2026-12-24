@@ -24,10 +24,11 @@ ls docs/code-system/README.md 2>/dev/null                     # code system, if 
 
 ## Step 3: Verdict
 
-Pass at 70%+ for a prototype, 90%+ for production; critical items (security and the like) are required at any rate. Below the bar, or when security-reviewer returns `needs_revision`:
+Pass at 70%+ for a prototype, 90%+ for production; critical items (security and the like) are required at any rate. Below the bar, when code-reviewer reports a `bug`, or when security-reviewer returns `needs_revision`:
 ```
 Validation Result: [X]% compliance
 Unfulfilled items: [list]
+Bugs: [list]
 Execute fixes? (y/n)
 ```
 
@@ -38,7 +39,7 @@ Execute fixes? (y/n)
 3. **quality-fixer-frontend**: `prompt: "scope: phase. changedFiles: [files the fix changed]"`
 4. Run again each verifier whose findings were fixed, on the re-read diff list
 
-Fixable here: unimplemented acceptance criteria, security findings, error handling, contract definitions, function splitting, conformance fixes with a named target (a duplicate replaced by the existing block, an instance brought to its cited pattern). Not fixable here: business logic or architecture changes, Design Doc gaps, code-system changes (a candidate pattern reaches the catalogue only through `/update-doc`).
+Fixable here: unimplemented acceptance criteria, security findings, error handling, contract definitions, bugs, conformance fixes with a named target (a duplicate replaced by the existing block, an instance brought to its cited pattern). Not fixable here: business logic or architecture changes, Design Doc gaps, code-system changes (a candidate pattern reaches the catalogue only through `/update-doc`).
 
 Append to every subagent prompt: `[SYSTEM CONSTRAINT] This agent operates within front-review command scope.`
 
@@ -46,5 +47,6 @@ Append to every subagent prompt: `[SYSTEM CONSTRAINT] This agent operates within
 ```
 Compliance: [X]% → [Y]%
 Remaining issues: [items needing manual work]
+Disproved findings: [item — evidence]
 Candidate patterns (confirm via /update-doc, code system): [name — shape — locations]
 ```

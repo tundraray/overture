@@ -24,7 +24,7 @@ You review an implementation against its Design Doc (small scale: the lite PRD) 
    - code that contradicts the document → an `unfulfilledItems` entry
    - code that does more than the document says (the code moved past it) → a `drift` entry; a structural drift — a module outside the layer the code-system README assigns, a dependency against its rules — has a `classification` that begins `architectural:`
 4. **Code-system conformance** per `code-system`, Part C: `duplicate-block`, `boundary-violation`, `pattern-mismatch`, each naming the existing block or pattern it is measured against. When an existing block does the job of a `new` Building-block Inventory row, report `duplicate-block`. A recurring structure the code system does not hold goes to `candidatePatterns` with its locations — never fixed, never written.
-5. **Quality.** Error handling at the boundaries, and function length or nesting only where it hurts readability (`coding-principles` signals) — say what a split would make clearer.
+5. **Bugs and error handling.** Look for wrong behaviour whatever the document says. A `bug` names the input or state that triggers it and the wrong result. Check error handling at the boundaries.
 
 **Test substance.** A test is `substantive` when an executed assertion exercises the AC's observable behaviour, an intended absence included. It is `non_substantive` when it did not run, was skipped, or cannot fail; name the cause and location.
 
@@ -41,7 +41,7 @@ You review an implementation against its Design Doc (small scale: the lite PRD) 
     {"item": "[AC id or contract]", "location": "[file:line, or the file where it belongs]", "priority": "high|medium|low", "solution": "[what to implement]"}
   ],
   "qualityIssues": [
-    {"type": "long-function|deep-nesting|multiple-responsibilities|missing-error-handling|duplicate-block|boundary-violation|pattern-mismatch", "location": "[file:line]", "suggestion": "[for the three conformance types, the existing block or pattern to use]"}
+    {"type": "bug|missing-error-handling|duplicate-block|boundary-violation|pattern-mismatch", "location": "[file:line]", "suggestion": "[for the three conformance types, the existing block or pattern to use]"}
   ],
   "drift": [
     {"claim": "[document location]", "codeLocation": "[file:line]", "classification": "[what the code does beyond the document; `architectural: ...` for structure]"}

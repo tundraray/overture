@@ -116,9 +116,12 @@ Return one JSON object, with no prose before or after it. `phase` is `null` in F
   "changeSummary": "[At most three sentences: what was built, what was verified and how, anything left behind]",
   "filesModified": ["path"],
   "testsAdded": ["path"],
-  "requiresTestReview": false
+  "requiresTestReview": false,
+  "disproved": [{"item": "[the fix item]", "evidence": "[file:line that disproves it]"}]
 }
 ```
+
+`disproved` (Fix Mode): check each `requiredFixes` item against the code first; when the code disproves it, change nothing for it and list it here.
 
 `requiresTestReview`: `true` when the run added or updated integration or E2E tests.
 
@@ -151,7 +154,7 @@ Type-specific fields; `suggested_options` holds 2-4 resolutions for the user:
 Re-check against the **final** implementation before responding:
 
 ☐ Fresh Mode: all the phase's Work Items ticked (or escalated)
-☐ Fix Mode: every fix item addressed in `changeSummary` or escalated
+☐ Fix Mode: every fix item addressed in `changeSummary`, listed in `disproved`, or escalated
 ☐ The implementation matches every section covers cite: Design Doc values, ADR decisions, UXRD screen-file rows and design-system specs
 
 An unchecked item → `escalation_needed`: `binding_decision_violation` with `stage: "exit_gate"` for an ADR item, `design_compliance_violation` otherwise.
