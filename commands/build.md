@@ -6,7 +6,7 @@ argument-hint: [work plan path - defaults to the plan with open work items]
 
 **Command Context**: Build one approved work plan in autonomous mode with `task-executor` and `quality-fixer`; ends when every phase is committed or an escalation stops it. You orchestrate; all work runs in subagents (`workflow-orchestration`, "Role: The Orchestrator").
 
-Load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/workflow-execution/SKILL.md`.
+Before starting, and again after the conversation is compacted, load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/workflow-execution/SKILL.md`.
 
 Work plan: $ARGUMENTS
 
