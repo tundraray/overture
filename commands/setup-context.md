@@ -30,6 +30,7 @@ One AskUserQuestion round at a time, never all at once.
 1. Up to 3 critical business constraints (e.g. "7-year audit log retention", "HIPAA compliance")
 2. Performance requirements, if any (e.g. "API response under 200ms")
 3. External integrations, if any (e.g. "Salesforce API", "designs live in a Figma file, read through the Figma MCP")
+4. Who could attack it, what must be protected, and which risks do you accept?
 
 **Round 3 — development context**
 1. Team: individual, or team of how many?
@@ -66,6 +67,12 @@ description: [Project-specific description]
 
 1. [Measurable constraint with specific threshold]
 2. [Verifiable requirement with acceptance criteria]
+
+## Threat Model
+
+- **Attackers**: [who, and what access they start with]
+- **Protected**: [data and actions]
+- **Accepted risks**: [attacker and harm the user chose not to defend against, or none]
 
 ## Performance Requirements
 
