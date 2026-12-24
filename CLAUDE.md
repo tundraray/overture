@@ -6,10 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This repository contains [Claude Code plugins](https://docs.claude.ai/en/docs/claude-code/plugins) — extensions that add agents, commands, and skills to Claude Code CLI.
 
-Overture is a plugin marketplace providing three companion plugins:
+Overture is a plugin marketplace. Four of its plugins are workflow plugins built from the shared agents, commands and skills:
 - **backend-overture**: Backend and general-purpose development
 - **frontend-overture**: React/TypeScript specialized workflows
 - **fullstack-overture**: Full-stack development combining both
+- **gamedev-overture**: Game development, with its own agents and commands beside the shared ones
+
+The marketplace also holds `strategy-overture` and five expert plugins; `.claude-plugin/marketplace.json` lists them all.
 
 The framework implements an **agentic orchestration pattern** where specialized sub-agents coordinate through commands (orchestrators) to handle complex software development tasks.
 
@@ -82,20 +85,20 @@ Ask user before implementation phase:
 - **per-feature**: Single commit at the end
 - **manual**: User decides when to commit
 
-**CRITICAL**: No skipping escalation checks, no skipping quality-fixer.
+Never skip the escalation check or quality-fixer.
 
 ### Document Revision Flow
 
 A `document-reviewer` run that does not return `approved` follows `workflow-orchestration`, "Revision Loop": the owner named in `revision_agent` fixes the `critical` and `important` issues in one pass — a small edit on sonnet for `approved_with_conditions`, with no re-review unless it alters a requirement, decision or contract, one re-review with `review_scope: changes` for `needs_revision` — and anything still open goes to the user. `deferred` findings never start a fix round.
 
-**CRITICAL**: Orchestrator NEVER edits documents directly — always delegate to agents.
+The orchestrator never edits documents directly; it delegates to the agent that owns the document. `hooks/document-guard.mjs` denies its edits.
 
 ## Symlink Architecture
 
-All three plugins symlink to shared agents/commands/skills:
+The backend, frontend, fullstack and gamedev plugins symlink to shared agents/commands/skills:
 - Single source of truth for shared components
-- Plugin-specific exclusions configured in respective plugin.json
-- Changes to shared files propagate to all plugins
+- Each plugin's `.claude-plugin/plugin.json` lists the agents, commands and skills it registers
+- Changes to a shared file reach every plugin that links it
 
 ## Skills (Knowledge Base)
 
@@ -134,7 +137,7 @@ This holds regardless of what the agent produces. What varies is what goes *in* 
 }
 ```
 
-Reviewers are the one exception to the `status` enum: `document-reviewer` returns its verdict as the top-level `status` (`approved | approved_with_conditions | needs_revision | rejected`) together with `revision_agent`, because the orchestrator's revision loop keys on exactly those two fields.
+Agents whose verdict the orchestrator branches on return it as the top-level `status` instead: `integration-test-reviewer`, `security-reviewer`, `quality-fixer` and `quality-fixer-frontend` each define their own values, and `document-reviewer` returns its verdict as the top-level `status` (`approved | approved_with_conditions | needs_revision | rejected`) together with `revision_agent`, because the orchestrator's revision loop keys on exactly those two fields.
 
 **Agents that produce documents** — prd-creator, technical-designer, work-planner, ux-designer:
 
@@ -175,7 +178,7 @@ Immediate escalation required:
 
 Agent, skill and command texts state only current behaviour: no "previously", "now", "no longer", "replaced", "renamed", version notes or rationale about past behaviour. History goes only into `CHANGELOG.md`.
 
-**IMPORTANT**: Rules are short, plain sentences. No noise, no details, no lists of examples, no exceptions. A new wish becomes one sentence in one place, or a deletion — not a new marker, section or check.
+Rules are short, plain sentences. No noise, no details, no lists of examples, no exceptions. A new wish becomes one sentence in one place, or a deletion — not a new marker, section or check.
 
 - Three texts have three standards. Skills, agents and commands follow EARS. Acceptance criteria follow Given/When/Then. Documents for people follow ISO 24495-1 (Plain language), which `prose` holds.
 - Write a rule in the EARS form (Easy Approach to Requirements Syntax): "When X, do Y". If the rule always applies, write "Do Y".
@@ -188,31 +191,57 @@ Agent, skill and command texts state only current behaviour: no "previously", "n
 - Only the `workflow-*` skills and `task-analyzer` name other skills, because they route the work.
 - In a document, cite another place only when the reader must open it to understand the text.
 
+### Adding a Plugin
+
+1. Create `{plugin}/.claude-plugin/plugin.json` with `name`, `version`, `description` and the `commands`, `agents` and `skills` lists. Paths start at the plugin directory: `./agents/{name}.md`, `./commands/{name}.md`, `./skills/{name}`.
+2. Put a component that several plugins ship in the root `agents/`, `commands/` or `skills/`, and symlink it into each plugin. Put a component of one plugin in that plugin's own directory.
+3. Add the plugin's `name`, `source` and `description` to `plugins` in `.claude-plugin/marketplace.json`.
+
 ### Adding/Modifying Agents
 
-1. Edit or create agent file in `/agents/`
-2. Agent must output mandatory JSON format
-3. Register agent in both `backend/.claude-plugin/plugin.json` and `frontend/.claude-plugin/plugin.json` (or just one if plugin-specific)
-4. Create symlinks in `backend/agents/` and `frontend/agents/`
+1. Write `agents/{name}.md`. The frontmatter holds `name` (same as the file name), a single-line `description` that says what the agent does and when to use it, `model`, `effort`, `disallowedTools` and `skills`.
+2. Give an agent one job. In the body, state its input, its steps, when it stops, and the JSON it returns.
+3. Put knowledge that several agents need in a skill and list it in `skills:`; the agent gets the skill's text at start.
+4. When an agent only reads, deny it `Edit, Write, MultiEdit, NotebookEdit`.
+5. Register the agent in the `.claude-plugin/plugin.json` of each plugin that ships it (`backend`, `frontend`, `fullstack`, `gamedev`), and create a symlink in its `agents/`.
 
 ### Adding/Modifying Commands
 
-1. Edit or create command file in `/commands/`
-2. Command must act as orchestrator (delegate to agents)
-3. Include mandatory constraint suffix in sub-agent calls
-4. Register in appropriate plugin.json
-5. Create symlinks in plugin directories
+1. Write `commands/{name}.md`. The frontmatter holds `name` (same as the file name), `description` and `argument-hint`.
+2. A command orchestrates: it names the agent for each step, what that agent receives, and what to do with each status it returns.
+3. Load the skills the command needs by path: `${CLAUDE_PLUGIN_ROOT}/skills/{name}/SKILL.md`.
+4. Append the constraint suffix to every sub-agent prompt.
+5. Register the command in the `.claude-plugin/plugin.json` of each plugin that ships it, and create a symlink in its `commands/`.
 
 ### Adding/Modifying Skills
 
-1. Edit or create skill in `/skills/` directory
-2. Skills are loaded automatically by agents based on configuration
-3. Register in plugin.json if needed
+`.claude/commands/create-skill.md` and `.claude/commands/refine-skill.md` hold the full procedures; `skills/skill-optimization/SKILL.md` holds the writing rules and the checklist.
+
+1. Write `skills/{name}/SKILL.md`. The frontmatter holds `name` and a single-line `description` that names the situations and phrases that load the skill.
+2. Move a topic that only some readers need to a file in `references/`.
+3. Add the skill to `skills:` in the frontmatter of each agent that loads it, and to `skills/task-analyzer/references/skills-index.yaml`.
+4. Register the skill in the `.claude-plugin/plugin.json` of each plugin that ships it, and create a symlink in its `skills/`.
+
+### Symlinks
+
+- Links are relative: `../../agents/{name}.md`, `../../skills/{name}`.
+- On Windows, create them with `mklink` (`mklink /d` for a skill). `ln -s` in Git Bash makes a copy.
+- `gamedev` keeps its own `commands/implement.md` and `skills/documentation-criteria`. When you change the shared version, check whether the gamedev one needs the change too.
+
+### Validation
+
+After any change, run `node scripts/validate-plugins.mjs`. It checks registration, symlinks, frontmatter and versions; CI runs it on every pull request.
 
 ### Version Updates
 
-**MANDATORY**: Every pull request must include a version bump. Bump patch version in:
+Every pull request must include a version bump. Bump patch version in:
 - `/.claude-plugin/marketplace.json` (always)
-- The affected plugin's `.claude-plugin/plugin.json` (e.g., `strategy/.claude-plugin/plugin.json`)
+- The `.claude-plugin/plugin.json` of each affected plugin; a change to a shared file affects every plugin that registers it
 
 Only one bump per PR — if the version was already bumped in this branch, do not bump again.
+
+Describe the change in `CHANGELOG.md` under the new marketplace version.
+
+### CLAUDE.md and AGENTS.md
+
+The two files hold the same instructions, for Claude Code and for Codex. When you change one, make the same change in the other.

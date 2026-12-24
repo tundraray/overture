@@ -8,6 +8,15 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.32] — 2026-12-24
+
+Instructions for working on this repository. No plugin content changes.
+
+- **`CLAUDE.md` explains how to write a plugin, an agent, a command and a skill**, how to link shared files, and how to validate the result.
+- **`CLAUDE.md` matches the repository**: ten plugins, four of them built from shared files, and the agents that define their own `status` values.
+- **`AGENTS.md`** gives Codex the same instructions.
+- **`/create-skill`** starts without registering its steps in a task list.
+
 ## [0.21.31] — 2026-12-24
 
 Agents check their work in the running project, look for bugs, and know the threat model. Affects

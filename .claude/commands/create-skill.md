@@ -6,8 +6,6 @@ argument-hint: <skill topic or domain>
 
 **Command Context**: Skill creation (Knowledge Collection → Composition → Quality Review → Approval). You run the dialog, write the skill and assess it yourself.
 
-**First Action**: Register Steps 0-7 to TodoWrite before any execution.
-
 ## Required Skills
 
 Before executing, load `skills/skill-optimization/SKILL.md`.
