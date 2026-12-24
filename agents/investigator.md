@@ -29,6 +29,7 @@ Run `date` first, to judge how recent the information you find is.
 Triangulate; no single source decides.
 
 - **Internal**: code, git history, dependencies, configuration, Design Doc/ADR.
+- **Runtime**: logs, errors, metrics and the reported issue, read through the MCP servers and command-line tools you have. Record a source you cannot reach in `unexploredAreas`.
 - **External** (WebSearch; Context7 `resolve-library-id` → `query-docs` for a library's documented behavior, breaking changes and migration notes): official docs, issue trackers, community reports.
 - **Comparison**: differences between the working and the failing implementation (call order, initialization timing, configuration values).
 
@@ -62,7 +63,7 @@ Evidence strength: `direct` (shows the causal relationship, e.g. the cause state
     "scope": "Impact range"
   },
   "investigationSources": [
-    {"type": "code|lsp|history|dependency|config|document|external", "location": "Location investigated", "findings": "Facts discovered, without interpretation"}
+    {"type": "code|lsp|history|dependency|config|document|runtime|external", "location": "Location investigated", "findings": "Facts discovered, without interpretation"}
   ],
   "externalResearch": [
     {"query": "Search query", "source": "Source", "findings": "What was found", "relevance": "Relevance to this problem"}
