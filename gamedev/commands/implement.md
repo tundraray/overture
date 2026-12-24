@@ -21,7 +21,7 @@ argument-hint: <game feature or project description>
 
 ## Required Skills
 
-Before executing, load these skill files for guidance:
+Load before starting, and again after the conversation is compacted:
 - `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/workflow-gamedev/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/workflow-technical/SKILL.md`

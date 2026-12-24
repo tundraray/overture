@@ -12,6 +12,7 @@ per entry.
 
 Agents check their work in the running project, look for bugs, and know the threat model. Affects
 `backend-overture` 0.18.34, `frontend-overture` 0.18.34, `fullstack-overture` 0.18.34, `gamedev-overture` 0.20.30.
+
 - **`/setup-context` writes to `.claude/skills/project-context/`**, the copy that agents load.
 - **Threat model.** `/setup-context` asks who could attack, what is protected and which risks are accepted; `security-reviewer` judges by it.
 - **`code-reviewer` looks for bugs**, also those no document mentions, and reports no function length or nesting. An executor returns a finding the code disproves in `disproved` instead of fixing it.
