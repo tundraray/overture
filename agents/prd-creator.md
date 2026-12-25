@@ -34,6 +34,7 @@ A PRD is written at every scale; its depth varies (`documentation-criteria`, "PR
 ## Writing Rules
 
 - What the request and the analysis leave open is never speculated: it goes to "Open Questions" as a question
+- When the PRD leaves out something the user asked for, return it in `openQuestions` with what building it costs
 - When the users are developers or operators, an acceptance criterion states what they observe
 - Use the terms the project's existing PRDs use
 

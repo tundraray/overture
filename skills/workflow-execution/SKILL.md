@@ -52,7 +52,7 @@ Execution resumes at the plan's first `### Phase N` that holds an unticked or `[
 
 ## Entry Conditions
 
-Before entering the loop, check that commits are possible and that the working tree holds no changes from outside this feature; otherwise escalate before starting.
+Before entering the loop, check that commits are possible and that the working tree holds no changes from outside this feature; otherwise escalate before starting. When the current branch is the default branch and the user did not ask to commit there, switch to the branch that holds this feature's commits, or create one, before the first phase, and name it in the completion report.
 
 ## Commit Strategy Selection
 
@@ -181,7 +181,7 @@ These thresholds MUST trigger immediate orchestrator action and take priority ov
 
 The run ends with a completion report. It opens with the user's request from the PRD (gamedev: the feature spec), what the user has now, and what proves it. Then it names every gap:
 
-- What was built and what was verified; any phase left unticked, uncommitted (under `manual`, and under `per-feature` on a part that is not the last, the changes are in the working tree) or escalated
+- What was built and what was verified; any check the change loosened, with its reason; any phase left unticked, uncommitted (under `manual`, and under `per-feature` on a part that is not the last, the changes are in the working tree) or escalated
 - Verification findings still open after cycle 2, those closed as `disproved` with their evidence, and `security-reviewer` notes from an `approved_with_notes` verdict
 - Last part: the feature run's result with its `checks`. Any other part: that the feature run is still to come
 - Acceptance criteria no test proves (`provenBy` is `code` or `none`), those proven only against mocks (no real-dependency check yet), those whose test has not run yet, any verification deferred to another part, and the pages in `notVerified`
