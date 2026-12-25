@@ -76,8 +76,8 @@ Built in 1.5 days - Complete creative tool with multi-image blending and charact
 # 1. Investigator collects evidence from code, logs, git history
 # 2. Builds evidence matrix with multiple hypotheses
 # 3. Verifier validates findings with ACH and Devil's Advocate
-# 4. Solver generates solutions with tradeoff analysis
-# 5. Presents actionable implementation steps
+# 4. Shows the diagnosis and asks whether you want solutions
+# 5. On yes, solver generates solutions with tradeoffs and implementation steps
 ```
 
 ### Codebase Audit (All Plugins)

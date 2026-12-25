@@ -69,17 +69,16 @@ graph TB
 
 ## The Diagnosis Workflow
 
-Root cause analysis for bugs, errors, and unexpected behavior. Uses a multi-agent investigation pipeline that gathers evidence before proposing solutions.
+Root cause analysis for bugs, errors, and unexpected behavior. It finds and verifies the cause, shows the diagnosis, and derives solutions only when you ask for them.
 
 **Command**: `/diagnose <problem description>`
 
 **How it works**:
 
 1. **investigator** examines the codebase, logs, and error messages to build an evidence matrix — a structured collection of facts, hypotheses, and confidence levels
-2. Based on complexity, the workflow branches:
-   - **Complex problems** — **verifier** independently validates the investigator's conclusions, eliminating false leads and confirming root causes
-   - **Simple problems** — Skip directly to solver
-3. **solver** takes the validated conclusions and produces actionable solutions with step-by-step implementation guidance
+2. **verifier** independently validates the investigator's conclusions, eliminating false leads and confirming root causes
+3. You see the diagnosis — causes, confidence, what is affected, where the same pattern repeats — and choose: derive solutions, investigate further, or leave it
+4. **solver** runs only when you ask for solutions, and produces them with step-by-step implementation guidance
 
 **When to use**:
 - Bugs that aren't obvious from the stack trace
@@ -90,10 +89,10 @@ Root cause analysis for bugs, errors, and unexpected behavior. Uses a multi-agen
 ```mermaid
 graph LR
     P[Problem] --> INV[investigator]
-    INV --> |Evidence Matrix| ASS{Complex?}
-    ASS --> |Yes| VER[verifier]
-    ASS --> |No| SOL[solver]
-    VER --> |Validated Conclusion| SOL
+    INV --> |Evidence Matrix| VER[verifier]
+    VER --> |Diagnosis| ASK{Worth fixing?}
+    ASK --> |Leave it| END[Diagnosis only]
+    ASK --> |Derive solutions| SOL[solver]
     SOL --> |Solutions + Steps| R[Report]
 ```
 
