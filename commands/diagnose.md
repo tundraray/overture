@@ -1,10 +1,10 @@
 ---
 name: diagnose
-description: Investigate problem, verify findings, and derive solutions
+description: Find and verify the cause of a problem, then derive solutions when the user wants a fix
 argument-hint: <problem description>
 ---
 
-**Command Context**: Find the root cause of a problem and present solutions. You orchestrate investigator → verifier → solver, passing each only the previous step's JSON. Append to every subagent prompt of Steps 0-4: `[SYSTEM CONSTRAINT] This agent operates within diagnose command scope.`
+**Command Context**: Find the root cause of a problem, show the diagnosis, and derive solutions only when the user asks for them. You orchestrate investigator → verifier → solver, passing each only the previous step's JSON. Append to every subagent prompt of Steps 0-5: `[SYSTEM CONSTRAINT] This agent operates within diagnose command scope.`
 
 Target problem: $ARGUMENTS
 
@@ -22,13 +22,30 @@ Target problem: $ARGUMENTS
 
 The JSON must hold `comparisonAnalysis`, a `causalChain` reaching its stop condition and a `causeCategory` per hypothesis, and cover every `investigationFocus` item. Missing → re-run the investigator naming the gaps.
 
-`causeCategory: design_gap` or `recurrenceRisk: high` → before the verifier, ask (AskUserQuestion) "A design-level issue was detected. How should we proceed?" — A: fix within the current design; B: include design reconsideration (then `includeRedesign: true` to the solver).
-
 ## Step 3: Verify
 
 `verifier`: `prompt: "Verify the following investigation results. Investigation results: [investigator JSON]"`. The verifier sets `confidence`.
 
-## Step 4: Solve
+Below `high` confidence: back to Step 1 with `conclusion.recommendedVerification` as `investigationFocus`, at most 2 more iterations; then go on at the current confidence.
+
+## Step 4: Show the Diagnosis and Stop
+
+```
+## Diagnosis
+Problem: [phenomenon] — affects: [problemSummary.scope]
+Causes: [list with status] (relationship: [independent/dependent/exclusive])
+Confidence: [confidence] — [confidenceRationale]
+Same pattern elsewhere: [impactScope]; recurrence risk: [recurrenceRisk]
+Investigation: [scope]; not reached: [unexploredAreas]; extra iterations: [0-2]; alternative hypotheses: [n]
+```
+
+Ask the user (AskUserQuestion) what to do with it:
+- **Derive solutions** → Step 5.
+- **Derive solutions with design reconsideration**, offered when `causeCategory` is `design_gap` or `recurrenceRisk` is `high` → Step 5 with `includeRedesign: true`.
+- **Investigate further**, offered below `high` confidence → Step 1 with `conclusion.recommendedVerification` as `investigationFocus`.
+- **Leave it** → the command ends with the diagnosis.
+
+## Step 5: Solve
 
 ```
 subagent_type: solver
@@ -38,17 +55,13 @@ Causes relationship: [causesRelationship]
 Confidence: [confidence]
 User report: [user's report]
 Impact analysis: [investigator's impactAnalysis]
-includeRedesign: [true if the user chose B]
+includeRedesign: [true when the user chose design reconsideration]
 ```
 
-Below `high` confidence: back to Step 1 with `conclusion.recommendedVerification` as `investigationFocus`, at most 2 more iterations; then ask the user whether to keep investigating or act at the current confidence.
-
-## Step 5: Report
+## Step 6: Report
 
 ```
-## Diagnosis Result
-Causes: [list] (relationship: [independent/dependent/exclusive])
-Investigation: [scope]; not reached: [unexploredAreas]; extra iterations: [0-2]; alternative hypotheses: [n]
+## Solutions
 Recommended solution: [solution] — rationale: [why]
 Steps: 1. … 2. …
 Alternatives: [list]

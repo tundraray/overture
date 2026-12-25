@@ -8,6 +8,14 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.37] — 2026-12-25
+
+`/diagnose` stops after the diagnosis. Affects `backend-overture` 0.18.39,
+`frontend-overture` 0.18.39, `fullstack-overture` 0.18.39, `gamedev-overture` 0.20.35.
+
+- **`/diagnose` shows the diagnosis before any solution.** After the verifier, the user sees the causes, the confidence, what is affected and where the same pattern repeats, and chooses: derive solutions, investigate further, or leave it. `solver` runs only when solutions are asked for.
+- **One question in place of three.** The design-reconsideration choice and the choice to keep investigating are options of this stop.
+
 ## [0.21.36] — 2026-12-24
 
 Results are proven on what really runs, and a diagnosis can end in a fix. Affects
