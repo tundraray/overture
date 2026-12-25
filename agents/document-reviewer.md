@@ -80,7 +80,7 @@ Section names are the template headings. Gate 0 checks only that the sections li
 **UXRD**: each user-visible PRD (gamedev: feature spec) acceptance criterion is delivered by a flow or a screen state; every Elements row links a spec that exists in `docs/design-system/components/`.
 
 **Design Doc**:
-- **Part scope**: the design covers exactly the requirements its part owns in the PRD's Delivery Parts — a sibling part's requirement appears only as a consumed contract, never redesigned
+- **Part scope**: the design covers exactly the requirements its part owns in the PRD's Delivery Parts — a sibling part's requirement appears only as a consumed contract, never redesigned, and a contract or stored element no requirement of the part needs is a finding
 - **Upstream contracts**: resolve each design file in the header's `Depends on` to its part, and confirm that this design links its contract section and does not alter it
 - **Building-block Inventory** (when `docs/code-system/` exists): a `reused` or `extended` row links a pattern that exists in `docs/code-system/patterns/`, and a `new` row names what was searched. An existing block with no catalogued pattern has no row
 - A unit that does not exist yet, named by its role on a diagram, is correct; its name and step order are not checked as commitments

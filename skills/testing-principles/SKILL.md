@@ -45,7 +45,7 @@ For an invariant over a large input space: roundtrips (`decode(encode(x)) === x`
 
 - When a test that existed before the task fails, fix the implementation. When the phase deletes code, delete its test with it. Escalate any other deletion or weakening, even when the test looks wrong. A test written in this task is fixed freely
 - No commented-out or skipped tests, no debug code in tests
-- No flaky tests: remove timing dependencies, random data and shared state
+- No flaky tests: remove timing dependencies, random data and shared state; wait for a condition, never for a fixed time
 - When a change can break existing behaviour that no test covers, first write a unit test that passes on the current code
 
 ## Test Quality Criteria
@@ -53,4 +53,4 @@ For an invariant over a large input space: roundtrips (`decode(encode(x)) === x`
 - **Literal expected values**: hardcoded, worked out independently of the implementation; no loops, conditionals or arithmetic computing the expectation. An expected value equal to a mock's return value unchanged verifies nothing
 - **Result-based verification**: assert return values, output or state changes, not internals or private call order; when verifying a mock, check its arguments
 - **Meaningful assertions**: every test asserts observable behaviour at least once
-- **Mock scope**: in unit tests mock direct external I/O (database, HTTP, file system, time, randomness) at the boundary; internal utilities and business logic run real. Libraries you do not control are wrapped in an adapter and the adapter is mocked. An integration test runs the part's own storage for real and mocks only what lies outside the part
+- **Mock scope**: in unit tests mock direct external I/O (database, HTTP, file system, time, randomness) at the boundary; internal utilities and business logic run real. Libraries you do not control are wrapped in an adapter and the adapter is mocked. A mock returns what the declared contract of what it replaces returns. An integration test runs the part's own storage for real and mocks only what lies outside the part
