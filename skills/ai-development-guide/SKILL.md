@@ -44,7 +44,7 @@ Name the root cause before fixing. Isolate it with a minimal reproduction. Undo 
 Before changing code whose callers are unknown, resolve its consumers.
 
 ### Finished Change
-A change is finished when everything in the part that depends on it is updated, integration and E2E tests included. When you replace code, delete the old code unless the design keeps it. Never make a check pass by loosening its configuration; when the change itself calls for a looser setting, name it and the reason in your response. Never branch on the test environment in production code.
+A change is finished when everything in the part that depends on it is updated, integration and E2E tests included. When you replace code, delete the old code unless the design keeps it. Never make a check pass by loosening its configuration; when the change itself calls for a looser setting, name it and the reason in your response. Never branch on the test environment in production code. Report that something cannot be done only after you tried it, with the error it gave.
 
 ### Comments
 A comment says in one short line what the code does. Reasons, history and document IDs stay in the documents. A suppressed check is the one place that states its reason.

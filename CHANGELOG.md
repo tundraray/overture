@@ -8,6 +8,17 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.38] — 2026-12-25
+
+Small rules for designs, tests and reports. Affects `backend-overture` 0.18.40,
+`frontend-overture` 0.18.40, `fullstack-overture` 0.18.40, `gamedev-overture` 0.20.36.
+
+- **A runtime flow** says who sees a failure no contract states, and what resumes when the flow stops between two steps that change state.
+- **A UXRD screen** opens with what the user sees first and what collapses on a narrow screen.
+- **`document-reviewer`** reports a contract or stored element of a Design Doc that no requirement of the part needs.
+- **Tests** wait for a condition, never for a fixed time, and a mock returns what the declared contract of what it replaces returns.
+- **"Cannot be done"** is reported only after a try, with the error it gave.
+
 ## [0.21.37] — 2026-12-25
 
 `/diagnose` stops after the diagnosis. Affects `backend-overture` 0.18.39,

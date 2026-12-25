@@ -84,7 +84,7 @@ Follows the [code system](../../code-system/README.md).
 
 [`sequenceDiagram`]
 
-[Only what the diagram cannot show: what is persisted, and a failure no contract states.]
+[Only what the diagram cannot show: what is persisted, who sees a failure no contract states, and what resumes when the flow stops between two steps that change state.]
 
 ### Contract Definitions
 

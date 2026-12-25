@@ -8,7 +8,7 @@ Later documents cite a row by its ID: KD-n, E-n, S-n, OQ-n.
 |---|---|
 | YYYY-MM-DD | [prd.md](./prd.md) |
 
-[Two or three plain sentences: what the user sees and does on this screen.]
+[Two or three plain sentences: what the user sees first and does on this screen, and what collapses on a narrow one.]
 
 ## Key Decisions
 
