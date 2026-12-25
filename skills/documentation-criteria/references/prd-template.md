@@ -27,7 +27,7 @@ Reader rules: documentation-criteria, "Writing for the Reader".
 
 ## Background
 
-<!-- What exists today and why now — only what the Overview does not say. Market context, an existing feature or document is linked, not retold. -->
+<!-- When applicable: the Overview leaves it unsaid. What exists today and why now. Market context, an existing feature or document is linked, not retold. -->
 
 [What exists today and why this is needed now]
 
@@ -73,7 +73,7 @@ IDs: requirements `FR-01`, their criteria `AC-01.1`, `AC-01.2`; later documents 
 
 ## Non-Functional Requirements
 
-<!-- Only thresholds no acceptance criterion states — performance, reliability, security, scalability, accessibility and responsiveness; delete the rest.
+<!-- When applicable: a threshold no acceptance criterion states — performance, reliability, security, scalability, accessibility and responsiveness; delete the rest.
 Each requirement has an ID (`NFR-01`) and states a target that can be checked. Accessibility and responsiveness give the target level only ("WCAG 2.1 AA", "usable from 360 px width"). -->
 
 ### [Category]

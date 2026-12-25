@@ -11,6 +11,7 @@
 **Overview.** [Three to five plain sentences: what this part adds or changes, and how it works in outline. The user problem is the PRD's and is not retold here. No code names the reader has not met.]
 
 - **Does not change**: [the one or two behaviours, components or data a reader would otherwise assume this part changes]
+- **Left to the implementer**: [what this design does not decide, in one line]
 - **Biggest risk**: [one line]
 - **Open questions**: [a link to Open Questions]
 
@@ -30,7 +31,7 @@
 
 ## Part
 
-<!-- Answers: what must the design respect? What it leaves alone is the Snapshot's "Does not change". -->
+<!-- When applicable: the design follows an ADR, or a constraint was agreed that the PRD or feature spec does not state. Answers: what must the design respect? What it leaves alone is the Snapshot's "Does not change". -->
 
 - **Prerequisite ADRs**: [a link to each existing ADR this design follows]
 
@@ -54,7 +55,7 @@ Follows the [code system](../../code-system/README.md).
 
 ## Acceptance Criteria
 
-<!-- Answers: what must be true when this part is done, beyond the PRD? Only design-level refinements (DC-n) of the PRD criteria this part covers, each holding only what the PRD criterion does not say; a requirement whose criteria hold as written gets no subsection and is not listed. -->
+<!-- When applicable: the design refines a criterion. Answers: what must be true when this part is done, beyond the PRD? Only design-level refinements (DC-n) of the PRD criteria this part covers, each holding only what the PRD criterion does not say; a requirement whose criteria hold as written gets no subsection and is not listed. -->
 
 ### [Requirement ID]: [short name]
 
@@ -128,7 +129,7 @@ Follows the [code system](../../code-system/README.md).
 
 ## Security Considerations
 
-<!-- Answers: who could misuse it, and what protects against that? -->
+<!-- When applicable: the part adds an entry point, takes external input or handles sensitive data. Answers: who could misuse it, and what protects against that? Keep only the lines that apply. -->
 
 - **Authentication & Authorization**: [what protects new entry points and resource access]
 - **Input Validation**: [where external input enters and how it is validated]
@@ -136,7 +137,7 @@ Follows the [code system](../../code-system/README.md).
 
 ## Risks and Mitigation
 
-<!-- Answers: what could go wrong, and what reduces it? -->
+<!-- When applicable: a risk beyond the Snapshot's Biggest risk. Answers: what could go wrong, and what reduces it? -->
 
 - **[Risk, in a sentence]** — [impact and how likely, in a few words]. [How the design reduces it.]
 
