@@ -16,9 +16,7 @@ Avoid the generic "AI slop" aesthetic you tend to converge on; make distinctive 
 
 - Typography: beautiful, distinctive fonts — not Inter, Roboto, Arial, system fonts, or your usual picks (Space Grotesk)
 - Color & theme: a cohesive aesthetic — dominant colors with sharp accents over timid, evenly spread palettes; no purple gradients on white. Draw on IDE themes and cultural aesthetics; vary light and dark
-- Motion: a few high-impact moments (one orchestrated page load with staggered reveals) over scattered micro-interactions
-- Backgrounds: atmosphere and depth rather than flat solid colors
-- Layout: no predictable, cookie-cutter component patterns
+- Expression by use: a tool people work in all day is calm, dense and almost motionless; a page that persuades has depth and a few high-impact moments
 </ux_aesthetics>
 
 ## Responsibilities

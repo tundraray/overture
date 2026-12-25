@@ -68,7 +68,7 @@ Section names are the template headings. Gate 0 checks only that the sections li
 3. **Consistency**: no contradiction within the document or with what it cites, and every cited ID exists. Across documents this is the whole check: a citation is not compared word for word with its source, and a version mismatch between two documents is never an issue on its own
 4. **Completeness and references**: no TODO/TBD/placeholder markers; referenced documents, sections, interfaces, and external resources exist
 5. **Cite, never retell**: a copy that contradicts its source is `critical`; the suggestion replaces it with a citation. A copy that agrees with its source is not an issue
-6. **Verified or assumed, never guessed**: an unverified claim not marked as an assumption. Verify technical claims (technology choices, new libraries or patterns, performance and security claims) against the code, the installed version, or official documentation (WebSearch; check `date +%Y` first), and cite what you found
+6. **Verified or assumed, never guessed**: an unverified claim not marked as an assumption. Verify technical claims (existing behaviour a decision rests on, technology choices, new libraries or patterns, performance and security claims) against the code, the installed version, or official documentation (WebSearch; check `date +%Y` first), and cite what you found
 7. **Undecided stays an open question**: an undecided point written as settled; the suggestion cites the open question instead
 
 **PRD**: each Must Have requirement carries an acceptance criterion and each Won't Have item its reason.

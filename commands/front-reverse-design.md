@@ -6,7 +6,7 @@ argument-hint: <PRD name or path>
 
 **Command Context**: Write frontend Design Docs from existing code against an existing PRD (from `/reverse-engineer` or written by hand). Target PRD: $ARGUMENTS
 
-Load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`.
+Before starting, and again after the conversation is compacted, load `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`.
 
 ## Step 0: Configuration
 

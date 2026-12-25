@@ -47,7 +47,7 @@ Assess the current situation:
    **[Stop: approval of the edit and its commit]**
 2. Run `task-executor` and `quality-fixer`: the executor in Fix Mode with the approved edit as `requiredFixes`, then the quality-fixer with `scope: phase` and the executor's files as `changedFiles`. Then commit, on a new branch when the current one is the default branch and the user did not ask to commit there, and show the user the branch and the `checks`.
 
-When an agent does not complete its step, or the change grows beyond the approved edit, stop and tell the user. When the edit no longer meets the signal, start with requirement-analyzer.
+When an agent does not complete its step, or the change, a new test aside, grows beyond the approved edit, stop and tell the user. When the edit no longer meets the signal, start with requirement-analyzer.
 
 ### 2. Progress Verification for Continuation
 

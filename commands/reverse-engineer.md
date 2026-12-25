@@ -6,7 +6,7 @@ argument-hint: <target path or module scope>
 
 **Command Context**: Write documentation from existing code. Target: $ARGUMENTS
 
-Load `${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`.
+Before starting, and again after the conversation is compacted, load `${CLAUDE_PLUGIN_ROOT}/skills/documentation-criteria/SKILL.md` and `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`.
 
 **gamedev-overture**: no agent writes a feature spec from code, so Phase 1 is skipped, Step 0 offers Design Docs only, and Phase 2 runs against the existing feature spec (`docs/mechanics/{mechanic}/{mechanic}-spec.md`) wherever a step says PRD (`workflow-orchestration`, "Gamedev Substitutions"). No feature spec for the target → stop and ask the user to write one first.
 

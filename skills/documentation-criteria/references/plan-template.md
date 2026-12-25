@@ -50,7 +50,7 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 - [what to verify — the observable outcome that proves it]
 
 #### Investigation Notes
-<!-- Added by the executor: at most five lines the next executor needs and the code does not show (a surprise, a decision, a trap) — no code tour, no test list — and a `Files changed:` list. -->
+<!-- Added by the executor: at most five lines the next executor or the user needs and the code does not show (a surprise, a decision, a trap) — no code tour, no test list — and a `Files changed:` list. -->
 
 ## Notes
 

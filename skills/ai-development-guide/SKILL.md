@@ -32,7 +32,7 @@ Before implementing, search for similar functionality by domain and responsibili
 
 ## Debugging Techniques
 
-Name the root cause before fixing. Isolate it with a minimal reproduction.
+Name the root cause before fixing. Isolate it with a minimal reproduction. Undo a fix that did not help before you try the next one.
 
 ## Situations Requiring Technical Decisions
 
@@ -44,7 +44,7 @@ Name the root cause before fixing. Isolate it with a minimal reproduction.
 Before changing code whose callers are unknown, resolve its consumers.
 
 ### Finished Change
-A change is finished when everything in the part that depends on it is updated, integration and E2E tests included. When you replace code, delete the old code unless the design keeps it. Never make a check pass by loosening its configuration; when the change itself calls for a looser setting, name it and the reason in your response.
+A change is finished when everything in the part that depends on it is updated, integration and E2E tests included. When you replace code, delete the old code unless the design keeps it. Never make a check pass by loosening its configuration; when the change itself calls for a looser setting, name it and the reason in your response. Never branch on the test environment in production code.
 
 ### Comments
 A comment says in one short line what the code does. Reasons, history and document IDs stay in the documents. A suppressed check is the one place that states its reason.
@@ -53,7 +53,7 @@ A comment says in one short line what the code does. Reasons, history and docume
 Work in the folder you were given. When your work ends, stop every process you started and remove every temporary file or copy you made that your response does not name. Undo your own work by editing it; run no git command that discards or moves uncommitted changes.
 
 ### Running the Application
-Before you start the application, read the project's `verify` or `run-*` skill: the `.claude/skills/` nearest the changed files first, then the root one. Take the start steps, the test account and the checks from it. When there is none, use the README and the manifests.
+Before you start the application, read the project's `verify` or `run-*` skill: the `.claude/skills/` nearest the changed files first, then the root one. Take the start steps, the test account and the checks from it. When there is none, use the README and the manifests. Before you write, delete or send through the application, check where the data goes; when it can change production data or reach a real person, do not do it and say so. While you check a change there, a console error or failed request the change causes is a defect. When the change saves data, read it back after a reload.
 
 ### Unused and Broken Code
 Within the code the phase changes, code this work leaves unused is deleted, and code that does not work is fixed or replaced rather than patched around. Unused code and unrelated defects outside it are reported, not touched.

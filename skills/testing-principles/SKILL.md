@@ -46,7 +46,7 @@ For an invariant over a large input space: roundtrips (`decode(encode(x)) === x`
 - When a test that existed before the task fails, fix the implementation. When the phase deletes code, delete its test with it. Escalate any other deletion or weakening, even when the test looks wrong. A test written in this task is fixed freely
 - No commented-out or skipped tests, no debug code in tests
 - No flaky tests: remove timing dependencies, random data and shared state
-- Characterization tests before refactoring untested code that needs a safety net
+- When a change can break existing behaviour that no test covers, first write a unit test that passes on the current code
 
 ## Test Quality Criteria
 

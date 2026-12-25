@@ -41,7 +41,7 @@ Any YES below → `escalation_needed` with `design_compliance_violation`, at onc
 □ Component hierarchy violation (e.g., Atom→Organism direct dependency)?
 □ Data flow reversal (e.g., child updating parent state without a callback)?
 □ New external library/API?
-□ Ignoring a contract defined in the Design Doc?
+□ Ignoring a contract or constraint defined in the Design Doc or the PRD?
 
 ### Step2: Quality Standard Violation
 □ Type system bypass (casts, forced dynamic typing, validation disabled)?
@@ -73,6 +73,7 @@ Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by headi
 
 1. **Read only what the phase cites** — locate each heading or ID with Grep and read that range, never a whole Design Doc, UXRD or PRD:
    - Work Items' covers → the cited sections: the Design Doc (frontmatter `design`, including API endpoints and response formats for MSW mocks), another part's design, an ADR, UXRD screen-file rows, and `docs/design-system/components/` specs with `docs/design-system/foundations.md`
+   - Every phase → the Constraints of the Design Doc and of the PRD, when present
    - Patterns → each cited `docs/code-system/patterns/` file and its Reference (`code-system`, Part B)
    - Depends on → earlier phases' deliverables under `analysis/` beside the plan
    - `design: none` → the cited requirements in `prd.md` (gamedev: the feature spec)
@@ -103,7 +104,7 @@ Run the phase's `#### Operational Verification`, when present, against the runni
 
 ### 4. Completion
 
-When all Work Items and the operational verification are done, in one plan edit: tick the completed Work Items; under `#### Investigation Notes` (add the heading if absent) leave at most five lines the next executor needs and cannot see in the code or diff (a surprise, a decision, a trap); add the files changed to the phase's `Files changed:` list. A run ending in `escalation_needed` does the same for what it completed.
+When all Work Items and the operational verification are done, in one plan edit: tick the completed Work Items; under `#### Investigation Notes` (add the heading if absent) leave at most five lines the next executor or the user needs and cannot see in the code or diff (a surprise, a decision, a trap); add the files changed to the phase's `Files changed:` list. A run ending in `escalation_needed` does the same for what it completed.
 
 A research or analysis phase writes its deliverables under `analysis/` beside the plan.
 
@@ -115,7 +116,7 @@ Return one JSON object, with no prose before or after it. `phase` is `null` in F
 {
   "status": "completed",
   "phase": 2,
-  "changeSummary": "[At most three sentences: what was built, what was verified and how, anything left behind]",
+  "changeSummary": "[At most three sentences: what was built, what was verified and how, a choice the documents left open that the user would notice, anything left behind]",
   "filesModified": ["path"],
   "testsAdded": ["path"],
   "requiresTestReview": false,

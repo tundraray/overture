@@ -4,7 +4,7 @@ description: "Use this agent after the feature run of a game feature that change
 model: opus
 effort: medium
 disallowedTools: KillShell, Edit, Write, MultiEdit, NotebookEdit
-skills: design-system
+skills: design-system, ai-development-guide
 ---
 
 # QA Agent

@@ -6,7 +6,7 @@ argument-hint: <feature description>
 
 **Command Context**: Frontend product and design phases; ends when the Design Doc of every frontend part whose dependencies are built is approved. You orchestrate; all work runs in subagents (`workflow-orchestration`, "Role: The Orchestrator").
 
-Load before starting:
+Load before starting, and again after the conversation is compacted:
 - `${CLAUDE_PLUGIN_ROOT}/skills/workflow-orchestration/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/workflow-product/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/workflow-technical/SKILL.md`
