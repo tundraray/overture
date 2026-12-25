@@ -8,6 +8,16 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.39] — 2026-12-25
+
+Lighter Design Doc and PRD templates. Affects `backend-overture` 0.18.41,
+`frontend-overture` 0.18.41, `fullstack-overture` 0.18.41, `gamedev-overture` 0.20.37.
+
+- **Design Doc sections written only when they apply**: Part, Acceptance Criteria, Security Considerations, Risks and Mitigation.
+- **PRD sections written only when they apply**: Background, Non-Functional Requirements.
+- **The Design Doc Snapshot** names what is left to the implementer.
+- **A work plan** is not several times longer than the documents it implements.
+
 ## [0.21.38] — 2026-12-25
 
 Small rules for designs, tests and reports. Affects `backend-overture` 0.18.40,

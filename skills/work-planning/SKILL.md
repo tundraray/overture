@@ -75,6 +75,7 @@ Settle each item while composing, before the Write; after the Write they are a c
 - [ ] Every acceptance criterion of the part is covered in one of the part's plans, or listed there with its reason
 - [ ] Frontmatter is complete; with more than one plan in the part, `plan: N of M` matches the count
 - [ ] Phases and tests follow Phase Design and Placing Tests
+- [ ] The plan is not several times longer than the documents it implements
 - [ ] The returned `documents[].path` matches the file actually written
 
 ## Update Mode
