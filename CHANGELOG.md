@@ -8,6 +8,19 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.40] — 2026-12-26
+
+Tests run once, at the end of the feature; phases are built in parallel by default. Affects
+`backend-overture` 0.18.42, `frontend-overture` 0.18.42, `fullstack-overture` 0.18.42,
+`gamedev-overture` 0.20.38.
+
+- **No test runs during the build.** Executors write tests with the code and do not run them; the phase gate is static checks only. The feature run executes every test for the first time.
+- **The test-first cycle is removed** from the executors and `testing-principles`, and so is the `test_environment_not_ready` escalation.
+- **Integration and e2e tests are reviewed once per part**, with the other verifiers after its last phase, not after each phase. The executors' `requiresTestReview` field is removed.
+- **Parallel phases are the default.** The planner cuts phases to be built at the same time and moves what they share into an earlier phase. A project limit on concurrent test runs does not put a group back in order.
+- **Tests are chosen by importance.** Test Selection opens with a new rule: the defect would cost the user data, money, access or a main scenario. Limits are ceilings, not targets, and a unit with branching logic no longer gets a test for that alone. `test-auditor` drops tests that fail the rule.
+- **`scope: change`** in `quality-fixer` and `quality-fixer-frontend`: static checks and the unit tests of the changed files, for `/review`, `/front-review` and a direct change, which have no feature run.
+
 ## [0.21.39] — 2026-12-25
 
 Lighter Design Doc and PRD templates. Affects `backend-overture` 0.18.41,

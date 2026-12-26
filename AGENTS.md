@@ -69,14 +69,14 @@ After a part's batch approval: full autonomy until that part's completion report
 ### Phase Cycle and Test Cadence
 
 Each plan phase follows the cycle:
-1. task-executor → Implements the whole phase test-first (TDD), running only the unit tests of the units it touches (no typecheck, lint or build); it writes the phase's integration and e2e test files without running them
+1. task-executor → Writes the phase's code and its tests, unit, integration and e2e; it runs no tests, typecheck, lint or build
 2. Escalation judgment → Check status
-3. quality-fixer (`scope: phase`) → Static checks (typecheck, lint, format, unused code) and the unit tests of the files the phase changed; no build
+3. quality-fixer (`scope: phase`) → Static checks (typecheck, lint, format, unused code); no tests, no build
 4. git commit → Based on selected commit strategy
 
-Phases the plan joins with `Parallel with` run as one group: their executors start together, one quality-fixer run gates the group, and each phase is still committed on its own.
+The planner cuts phases to be built in parallel wherever their code allows. Phases the plan joins with `Parallel with` run as one group: their executors start together, one quality-fixer run gates the group, and each phase is still committed on its own.
 
-One full run (`scope: feature`) — static checks, build, whole unit suite, integration, e2e, coverage — happens once per feature, after the last part's post-implementation verification and before the completion report.
+One full run (`scope: feature`) — static checks, build, whole unit suite, integration, e2e, coverage — happens once per feature, after the last part's post-implementation verification and before the completion report. No test runs before it. A fix or direct change outside a work plan is gated with `scope: change`: static checks and the unit tests of the changed files.
 
 ### Commit Strategy (User Choice)
 
@@ -115,7 +115,7 @@ Skills contain structured guidance used by agents:
 - **work-planning**: The part `work-planner` and `gamedev-work-planner` share — the plan file, phase design, test placement, response to caller, update mode
 - **mermaid-diagrams**: How every document diagram is drawn and checked — C1–C4 levels (drawn per task) and runtime flow diagrams for the Design Doc, palette, redraw test, path animation, `check-mermaid.mjs` render check
 - **coding-principles**: Language-agnostic code quality standards
-- **testing-principles**: Test Selection (which tests earn their place), TDD practices, test patterns
+- **testing-principles**: Test Selection (which tests earn their place), when tests are written and run, test patterns
 - **ai-development-guide**: Anti-patterns, error handling principles, fail-fast design
 - **typescript-rules**: TypeScript-first development (frontend)
 - **typescript-testing**: React Testing Library patterns (frontend)

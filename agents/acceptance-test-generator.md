@@ -26,10 +26,10 @@ Skip an AC that is not user-observable ([IMPLEMENTATION_DETAIL]), needs no syste
 Per remaining AC: the happy path (possibly a row of a shared table-driven skeleton), a user-visible error, an edge case only when its business impact is high. Classify each as integration (feature-level interaction) or E2E (complete journey). An invariant over a large input space becomes a property test (`testing-principles`, "Property-Based Testing"), recorded as `provenAt: unit`.
 
 ### 3. Select
-Keep the candidates that pass `testing-principles`, "Test Selection". Drop a behaviour that an existing test covers (Grep). Record a pure rule as `provenAt: unit`. Merge candidates on one rule, route family or boundary into one table-driven skeleton. Rank first the failures the user would notice first.
+Keep the candidates that pass `testing-principles`, "Test Selection". Drop a behaviour that an existing test covers (Grep). Record a pure rule as `provenAt: unit`. Merge candidates on one rule, route family or boundary into one table-driven skeleton. Rank first the failures that cost the user most.
 
 ### 4. Enforce the budget
-Take ranked candidates until the per-part limits of `testing-principles`, "Test Selection" are spent. The budget counts tests, not ACs.
+Take ranked candidates up to the per-part limits of `testing-principles`, "Test Selection"; fewer is fine. The budget counts tests, not ACs.
 
 ## Skeleton Format
 

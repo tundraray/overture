@@ -205,7 +205,7 @@ For quick changes — bug fixes, parameter tweaks, single-file additions. Same a
 1. requirement-analyzer determines scope
 2. mid-game-designer writes a short lite feature spec, or edits the spec that already covers the mechanic — the change, its acceptance criteria, one part — and you approve it
 3. A simplified plan is generated from the spec and you batch-approve it
-4. Direct implementation, then quality-fixer runs the static checks and the unit tests of what changed, and one full run closes the feature
+4. Direct implementation, then quality-fixer runs the static checks, and one full run with all tests closes the feature
 
 **When to use**: Bug fixes, config changes, balancing tweaks, single scene modifications, adding a simple sound effect.
 
@@ -244,7 +244,7 @@ graph LR
 
 ### Stage Dependencies
 
-Stages don't always run strictly sequentially. Some can overlap based on their actual dependencies:
+Phases run in parallel wherever their code allows, across stages too:
 
 - **Stage 2 (Game Feel)** depends on Stage 1 — needs game systems to attach feedback to
 - **Stage 3 (Art)** can partially parallel Stage 1 — asset pipeline setup is independent of game logic
@@ -275,19 +275,19 @@ graph TB
 
 Every plan phase goes through the same cycle. This is the shared overture pattern — identical across backend, frontend, and gamedev.
 
-The executor implements one plan phase per run, test-first, running only the unit tests of what it touches. At the end of the phase, quality-fixer runs the static checks and the unit tests of the changed files, then the phase is committed per the commit strategy. Integration and e2e tests are written with the code and run once, in the full run — whole suite, integration, e2e, coverage — at the end of the feature.
+The executor implements one plan phase per run and writes its tests without running them. Phases that do not depend on each other are built in parallel. At the end of the phase or parallel group, quality-fixer runs the static checks, then each phase is committed per the commit strategy. All tests run once, in the full run — whole suite, integration, e2e, coverage — at the end of the feature.
 
 **Cycle for each phase**:
 
-1. **task-executor** implements the phase's work items test-first, following the Design Doc and the phase section of the work plan
+1. **task-executor** writes the code and tests of the phase's work items, following the Design Doc and the phase section of the work plan
 2. **Escalation check** — if the phase requires design deviations (interface changes, new dependencies, layer violations), execution stops and escalates to the user
-3. **quality-fixer** — static checks and the unit tests of the changed files. If anything fails, it fixes the issues automatically. If fixes fail, the phase loops back to task-executor
+3. **quality-fixer** — static checks. If anything fails, it fixes the issues automatically. If fixes fail, the phase loops back to task-executor
 4. **git commit** — on success, the work is committed (strategy chosen by user: per-phase by default, or per-feature, manual)
 5. Move to the next phase; after the feature's last part, the full run, the QA check when the player sees a change, then the completion report
 
 ```mermaid
 graph LR
-    TE[task-executor: one plan phase] --> ESC{Escalation?}
+    TE[task-executor: one per phase, parallel phases together] --> ESC{Escalation?}
     ESC --> |No| QF[quality-fixer]
     ESC --> |Yes| USER[Escalate to User]
     QF --> |approved| COMMIT[git commit per strategy]

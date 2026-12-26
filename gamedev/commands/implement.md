@@ -45,7 +45,7 @@ Assess the current situation:
 
 1. `code-explorer` finds the place and any document or test that states the current behaviour. Show the user the exact edit, tests included, and the reason for it.
    **[Stop: approval of the edit and its commit]**
-2. Run `task-executor` and `quality-fixer`: the executor in Fix Mode with the approved edit as `requiredFixes`, then the quality-fixer with `scope: phase` and the executor's files as `changedFiles`. Then commit, on a new branch when the current one is the default branch and the user did not ask to commit there, and show the user the branch and the `checks`.
+2. Run `task-executor` and `quality-fixer`: the executor in Fix Mode with the approved edit as `requiredFixes`, then the quality-fixer with `scope: change` and the executor's files as `changedFiles`. Then commit, on a new branch when the current one is the default branch and the user did not ask to commit there, and show the user the branch and the `checks`.
 
 When an agent does not complete its step, or the change, a new test aside, grows beyond the approved edit, stop and tell the user. When the edit no longer meets the signal, start with requirement-analyzer.
 
@@ -125,7 +125,7 @@ This agent operates within implement command scope. Use orchestrator-provided ru
 The parts list confirmed in the product phase — the feature spec's Delivery Parts section, at every scale — drives one loop in the list's dependency order. For each part:
 
 1. **Technical phase**: design the part — `workflow-technical`, "Flow". `[Stop: Design Doc approval — part X]`.
-2. **Execution phase**: plan → batch approval → execute phase by phase → post-implementation verification → Final Cleanup — `workflow-execution`, "One part at a time". The last part runs the feature run and the QA check (`workflow-gamedev`, "QA Check") between its verification and its cleanup.
+2. **Execution phase**: plan → batch approval → phase cycle, parallel phases together → post-implementation verification → Final Cleanup — `workflow-execution`, "One part at a time". The last part runs the feature run and the QA check (`workflow-gamedev`, "QA Check") between its verification and its cleanup.
 
 Then the next part.
 

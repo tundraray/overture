@@ -23,11 +23,11 @@ The executor gets the plan and a phase number and reads that phase cold; nothing
 
 1. **Phase size**: one committable outcome that a single executor run finishes. More work means more phases
 2. **Work items**: each is one outcome the phase must leave true — a behaviour, capability or state — derived from the Design Doc and stated in its and the PRD's terms, in the order they are done, ending with what it covers: the AC or Design Doc section, and another document's ID when it rests on one. It names no file, function, signature or implementation step; a design decision is cited by its section, not restated
-3. **Built-in Quality**: a work item's unit tests are written test-first with it; the phase's Proof Obligations say which ACs they prove
+3. **Built-in Quality**: a work item's unit tests are written with it and run in the feature's one full run; the phase's Proof Obligations say which ACs they prove
 
 **Implementation approach**: select it, and divide the work into phases by that approach and the dependencies the Design Doc's components and contracts show.
 
-**Dependencies**: phases run in number order; a phase carries `Depends on` only when it reads an earlier phase's deliverable. Phases that can be built at the same time carry `Parallel with` and run together as one group, numbered next to each other; a phase joins only when it needs no code or deliverable from another phase in the group, changes different modules, and shares no schema, migration, shared type or config file with them — when unsure, leave it out. Each phase leaves the code working and committable.
+**Dependencies**: phases run in number order; a phase carries `Depends on` only when it reads an earlier phase's deliverable. Cut the phases so that as many as possible are built at the same time: put the schema, migration, shared types and config that several phases need in an earlier phase. Phases that need no code or deliverable from each other and change different files carry `Parallel with` and run together as one group, numbered next to each other. Each phase leaves the code working and committable.
 
 **Operational verification**: each integration point — where new code joins existing code, from the Design Doc's flows and contracts — gets its verification in the phase that completes it; a phase that completes none has no such section.
 
@@ -38,13 +38,13 @@ The executor gets the plan and a phase number and reads that phase cold; nothing
 **Test budget**: when the skeletons exceed the per-part limits, merge them before you place them.
 
 **Test classification**:
-- Integration and E2E tests → written in the phase whose code they exercise (E2E: the phase completing its journey). No phase runs them; the feature's one full run does
+- Integration and E2E tests → written in the phase whose code they exercise (E2E: the phase completing its journey). The feature's one full run executes them
 - Non-functional checks (performance, latency, frame budget, memory) → final phase, as profiling or measurement scripts run on demand, outside the regular suite
 - High-risk or "required" items → earlier phases
 
 **Property-based tests** go in the phase that builds the rule they prove; each names the property that must hold.
 
-**Proof Obligations** (per phase): each entry maps an AC or risk to its proof level (unit / integration / e2e), the skeleton path where one exists, and the regression it turns red on. An AC is proven once; ACs on one rule share one entry.
+**Proof Obligations** (per phase): each entry maps an AC or risk to its proof level (unit / integration / e2e), the skeleton path where one exists, and the regression it turns red on. An AC is proven once; ACs on one rule share one entry. An AC whose failure costs the user little gets no entry.
 
 **Patterns** (when `docs/code-system/` exists): a phase that touches a block in the Building-block Inventory names its pattern path (`reused` / `extended` → `docs/code-system/patterns/{name}.md`; `new` → the Key Decision and pattern path, when one was created).
 

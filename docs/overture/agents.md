@@ -26,11 +26,11 @@ These agents work the same way whether you're building a REST API or a React app
 | **prd-creator** | Writes product requirement docs for complex features |
 | **technical-designer** | Plans architecture and tech stack decisions |
 | **acceptance-test-generator** | Creates E2E and integration test scaffolds from requirements |
-| **integration-test-reviewer** | Reviews integration/E2E tests for skeleton compliance and quality |
+| **integration-test-reviewer** | Reviews integration/E2E tests for skeleton compliance and quality, once per part |
 | **codebase-analyzer** | Read-only fact gathering before design — reads the affected code and what calls it, emits only the focus areas the designer must address |
 | **code-explorer** | Read-only code search — where something is and what touches it, or an undirected sweep for unused code across 7 categories; resolves symbols with LSP before text search |
-| **task-executor** | Implements one plan phase per run — finds the code and decides the how — test-first, running only the unit tests of what it touches |
-| **quality-fixer** | Static checks and the changed code's unit tests at each phase end, the full suite once per feature - and fixes what the change broke |
+| **task-executor** | Implements one plan phase per run — finds the code and decides the how — and writes its tests without running them |
+| **quality-fixer** | Static checks at each phase end, all tests once at the end of the feature - and fixes what the change broke |
 | **rule-advisor** | Picks the best coding rules for your current task |
 
 ## Frontend-Specific Agents (frontend-overture)

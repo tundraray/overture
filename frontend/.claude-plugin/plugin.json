@@ -1,6 +1,6 @@
 {
   "name": "frontend-overture",
-  "version": "0.18.41",
+  "version": "0.18.42",
   "description": "React/TypeScript frontend with orchestrated agents, component design skills, and MCP integration (context7, playwright)",
   "author": {
     "name": "Mikhail Andreev",
@@ -17,7 +17,6 @@
     "testing",
     "quality",
     "sub-agents",
-    "tdd",
     "react-testing-library",
     "best-practices"
   ],

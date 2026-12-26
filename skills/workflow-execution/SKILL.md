@@ -73,34 +73,26 @@ A plan phase is the unit of execution: one executor run implements it, one gate 
 ```mermaid
 flowchart TD
     TE[task-executor: phase N] -->|escalation_needed / blocked| U[Escalate to user]
-    TE -->|requiresTestReview| ITR[integration-test-reviewer]
     TE -->|completed| QF[quality-fixer: phase scope]
-    ITR -->|needs_revision: requiredFixes| FIX_ITR[task-executor Fix Mode]
-    ITR -->|blocked| U
-    ITR -->|approved| QF
     QF -->|approved| CP{Commit point?}
     CP -->|yes| C[Commit]
     CP -->|no| N[Next phase]
     C --> N
-    FIX_ITR --> ITR
-    FIX_ITR -->|escalation_needed| U
     QF -->|stub_detected: incompleteImplementations| FIX_QF[task-executor Fix Mode]
     QF -->|blocked| U
     FIX_QF --> QF
     FIX_QF -->|escalation_needed| U
 ```
 
-A finding that the executor returned in `disproved` and `integration-test-reviewer` reports again goes to the user with the evidence.
-
-The executor takes `"Work plan: <path>. Phase: N."`, works the phase's items test-first and ticks them in the plan. `integration-test-reviewer` takes `testFiles`, `designDoc` and `plan: <path>. Phase: N.` Never commit on `stub_detected`: a stub can pass every other check while implementing nothing.
+The executor takes `"Work plan: <path>. Phase: N."`, writes the code and tests of the phase's items and ticks them in the plan. Never commit on `stub_detected`: a stub can pass every other check while implementing nothing.
 
 ### Parallel phases
 
-Phases the plan joins with `Parallel with` run as one group. The orchestrator starts their executors in one message, each with its own `Work plan: <path>. Phase: N.`, and waits for all of them. An escalation from any of them is handled first. Then one `quality-fixer` run with `scope: phase` gates the whole group, with `changedFiles` the union of their results. Under `per-phase` each phase is still committed on its own, in number order, with its own files; the last also takes the other files the gate changed. When two executors report the same file, name the overlap in the completion report. A project rule that limits concurrent test runs or builds overrides this, and the group then runs in order.
+Phases the plan joins with `Parallel with` run as one group. The orchestrator starts their executors in one message, each with its own `Work plan: <path>. Phase: N.`, and waits for all of them. An escalation from any of them is handled first. Then one `quality-fixer` run with `scope: phase` gates the whole group, with `changedFiles` the union of their results. Under `per-phase` each phase is still committed on its own, in number order, with its own files; the last also takes the other files the gate changed. When two executors report the same file, name the overlap in the completion report.
 
 ### Commit execution by strategy
 
-Run `quality-fixer` with `scope: phase` after every plan phase and after every verification fix, with `changedFiles`: the union of `filesModified` and `testsAdded` from the runs it gates. Commit after `approved: true`, when the strategy says; under `manual`, commit the staged changes on request between phases.
+Run `quality-fixer` with `scope: phase` — static checks, no tests — after every plan phase or parallel group and after every verification fix, with `changedFiles`: the union of `filesModified` and `testsAdded` from the runs it gates. Commit after `approved: true`, when the strategy says; under `manual`, commit the staged changes on request between phases.
 
 ## Post-Implementation Verification
 
@@ -112,6 +104,7 @@ After **all** phase cycles of the part finish — before the completion report �
 |----------|------|--------|
 | `code-reviewer` | always | `Design Doc Path`, `Implementation Files`: the part's file list, `Work Plan Path`: the part's plans, `Code System Path: docs/code-system/` when it exists — acceptance criteria, contracts, drift, code-system conformance |
 | `security-reviewer` | only when the part's files touch authentication, authorization or permissions, an entry point that takes external input (route, handler, form, file upload, webhook), secrets or credentials, crypto, or queries built from input | Design Doc path, the part's file list |
+| `integration-test-reviewer` | only when the part's file list holds integration or E2E test files | `testFiles`: those files, `designDoc`: the Design Doc path, `plan`: the part's plans |
 | `test-auditor` | only at large scale, or when the user asks | `testPaths`: the test files in the part's file list; Design Doc path |
 
 **The part's file list** is the union of `filesModified` and `testsAdded` from this run's phase results, quality-fixer's included, committed or not, plus, for this part's phases completed before this run, the `Files changed:` lists in their Investigation Notes (a resumed `/build` has no earlier results in context). Do not take it from a `git diff` against `main`: that misses uncommitted work and carries other parts' code.
@@ -124,16 +117,16 @@ After **all** phase cycles of the part finish — before the completion report �
 
 **Candidate patterns.** The completion report lists, under one heading, code-reviewer's `drift` entries whose `classification` begins `architectural:` and its `candidatePatterns`. The user confirms which become catalogue entries; each confirmed one goes to the technical designer through `/update-doc` (code system) after the completion report, outside the autonomous run. A candidate is never dispatched to Fix Mode, and nothing in the run writes to `docs/code-system/`.
 
-**Fix cycle** (maximum 2 cycles; a `security-reviewer` `blocked` goes to the user; when the findings hold nothing to fix, skip it and report them):
+**Fix cycle** (maximum 2 cycles; a `blocked` from `security-reviewer` or `integration-test-reviewer` goes to the user; when the findings hold nothing to fix, skip it and report them):
 
-1. `task-executor` in **Fix Mode** with `requiredFixes`, as returned: code-reviewer's `unfulfilledItems` and its `bug`, `duplicate-block`, `boundary-violation` and `pattern-mismatch` issues, and security-reviewer's `confirmed_risk` and `defense_gap` findings — every other finding goes to the completion report, and a finding with no code location goes to the user. With them, `Design Doc: [path]` (small scale: the lite PRD or feature spec) — no plan phase; Fix Mode takes its file scope from the fix locations and ticks nothing. A fix that changes no interface or contract runs as a small edit (`workflow-orchestration`, "Model for Small Edits")
+1. `task-executor` in **Fix Mode** with `requiredFixes`, as returned: code-reviewer's `unfulfilledItems` and its `bug`, `duplicate-block`, `boundary-violation` and `pattern-mismatch` issues, security-reviewer's `confirmed_risk` and `defense_gap` findings, and integration-test-reviewer's `requiredFixes` — every other finding goes to the completion report, and a finding with no code location goes to the user. With them, `Design Doc: [path]` (small scale: the lite PRD or feature spec) — no plan phase; Fix Mode takes its file scope from the fix locations and ticks nothing. A fix that changes no interface or contract runs as a small edit (`workflow-orchestration`, "Model for Small Edits")
 2. When the fix changed files, `quality-fixer` with `phase` scope and `changedFiles` = the files the fix changed → commit per strategy. Then re-run a verifier only on the fix locations, told to read the callers of what the fix changed, and only where the fix changed behaviour; a rename or a moved block needs no second look
 
 Run its verifier again on each finding in `disproved`, with the evidence; a finding it no longer reports is closed. After cycle 2, escalate every remaining finding.
 
 ## The Feature Run
 
-Once per feature, after the last part's post-implementation verification and its fix cycle and before that part's Final Cleanup, `quality-fixer` runs with `scope: feature`: static checks, the build, the whole unit suite, integration, e2e, and coverage. Pass it the check commands of every part, from the project manifests, and the files the feature changed. The integration and e2e test files written during implementation execute here for the first time. The last part is the one whose plan chain is finished while every other part in the parts list is already built — every work item of its plans ticked.
+Once per feature, after the last part's post-implementation verification and its fix cycle and before that part's Final Cleanup, `quality-fixer` runs with `scope: feature`: static checks, the build, the whole unit suite, integration, e2e, and coverage. Pass it the check commands of every part, from the project manifests, and the files the feature changed. No test runs before it. The last part is the one whose plan chain is finished while every other part in the parts list is already built — every work item of its plans ticked.
 
 - `approved: true` and code or tests changed since the verification → once per feature, `code-reviewer` on those files, with the Design Doc of each part they belong to; when its findings lead to a fix ("Fix cycle"), the feature run again
 - `approved: true` → on gamedev-overture, first run `${CLAUDE_PLUGIN_ROOT}/skills/workflow-gamedev/SKILL.md`, "QA Check". Then commit per strategy: the run's fixes, or under `per-feature` the feature's one commit; under `manual` the changes stay in the working tree until the user asks

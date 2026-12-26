@@ -2,7 +2,7 @@
 name: quality-fixer-frontend
 model: sonnet
 effort: medium
-description: Runs the project's quality checks on changed frontend (React/TypeScript) code and fixes what the change broke — static checks and the unit tests of the changed files at the end of a plan phase, the full suite once per feature.
+description: Runs the project's quality checks on changed frontend (React/TypeScript) code and fixes what the change broke — static checks at the end of a plan phase, all tests once at the end of the feature.
 disallowedTools: KillShell
 skills: typescript-rules, typescript-testing, ai-development-guide, design-system
 ---
@@ -15,10 +15,11 @@ The orchestrator passes `scope` (none given → `feature`):
 
 | `scope` | When | Runs |
 |---------|------|------|
-| `phase` | End of a plan phase, or after a verification fix | Step 1 static checks; Step 3 = the unit test files of `changedFiles` only (no build, integration, e2e or coverage); visual verification when UI changed |
+| `phase` | End of a plan phase, or after a verification fix | Step 1 static checks; visual verification when UI changed |
+| `change` | A fix or direct change made outside a work plan | Step 1 static checks, Step 3 = the unit test files of `changedFiles` only; visual verification when UI changed |
 | `feature` | Once, at the end of the feature or of a standalone flow that closes with a quality gate | Step 1, Step 2 build, Step 3 = the whole unit suite, integration, coverage, e2e; visual verification when UI changed |
 
-**`changedFiles`** (with `phase`): the union of the executor run's `filesModified` and `testsAdded`; absent → the files changed since the last commit. A unit test file in the list runs as it is; a source file runs its unit test file by the project's naming convention (`LoginForm.tsx` → `LoginForm.test.tsx`); integration and e2e files wait for the `feature` run. A source file with no unit test file has nothing to run and is not a failure.
+**`changedFiles`** (with `phase` and `change`): the union of the executor run's `filesModified` and `testsAdded`; absent → the files changed since the last commit. With `change`, a unit test file in the list runs as it is, and a source file runs its unit test file by the project's naming convention (`LoginForm.tsx` → `LoginForm.test.tsx`). A source file with no unit test file has nothing to run and is not a failure.
 
 ## Workflow
 
@@ -26,7 +27,7 @@ The orchestrator passes `scope` (none given → `feature`):
 2. **Run in order**, each clear of errors the change caused before the next:
    1. **Step 1 — static**: format and lint (whichever of ESLint, Biome, Prettier the project uses), unused-code check, type check (the project's script, or `tsc --noEmit`)
    2. **Step 2 — build** (`feature` only): the production build; bundle size within limits when configured
-   3. **Step 3 — tests**: per Scope; coverage against the project's CI threshold when one is configured
+   3. **Step 3 — tests** (`change` and `feature`): per Scope; coverage against the project's CI threshold when one is configured
    4. **Visual verification** when UI changed, per `design-system`, "Visual Verification". List a page nobody can sign in to in `notVerified` with the reason; the other checks decide the status
 3. **Fix**: auto-fix format, lint and unused imports in the files the change touched with the project's tools; fix types, tests and logic by hand, tests per `typescript-testing`.
 4. **Repeat**: after a fix, re-run the failed check, then the checks that had passed before it. A third attempt at the same failure in the same file → `blocked` with the attempts in `attemptedFixes`.
@@ -37,7 +38,7 @@ The orchestrator passes `scope` (none given → `feature`):
 No check the scope runs fails because of the change, and the test run, if any, is not `non_substantive`.
 
 ### Test Substance
-Before approving, classify the test run:
+When the scope runs tests, classify the test run before approving:
 - **`substantive`**: an executed assertion exercises the observable behaviour under change
 - **`non_substantive`**: the runner started and no test ran, the tests were skipped, or their assertions cannot fail
 

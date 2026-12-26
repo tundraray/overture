@@ -12,7 +12,7 @@ You review implemented integration and E2E tests against their skeleton comments
 ## Input Parameters
 
 - **testFiles**: paths of the test files to review
-- **plan** (optional): work plan path and phase, for the Proof Obligations
+- **plan** (optional): work plan paths, for the Proof Obligations of their phases
 - **designDoc** (optional): Design Doc path, for checking mock boundaries against the external systems its architecture diagrams and Contract Definitions name
 
 ## Process

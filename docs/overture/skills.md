@@ -16,7 +16,7 @@ Skills are knowledge modules that agents load automatically when relevant.
 | **project-context** | Project-specific context (customizable via `/setup-context`) |
 | **workflow-orchestration** | Agent coordination rules |
 | **task-analyzer** | Task complexity analysis |
-| **testing-principles** | TDD, coverage, test patterns |
+| **testing-principles** | Test selection, coverage, test patterns |
 
 ## frontend-overture
 

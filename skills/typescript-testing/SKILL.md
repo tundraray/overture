@@ -10,7 +10,7 @@ description: This skill provides frontend testing rules with React Testing Libra
 - **React Testing Library** for components, `@testing-library/user-event` for interaction, **MSW** for API mocking
 
 ## Where to Concentrate Test Rigor
-Cover the public branches, error states and boundary contracts of shared components, hooks and utilities. Page composition of several units is verified through integration/E2E tests.
+Test first where a defect reaches many screens: shared components, hooks and utilities. Page composition of several units is verified through integration/E2E tests.
 
 ## Test Types and Scope
 1. **Unit (React Testing Library)**: external dependencies mocked
