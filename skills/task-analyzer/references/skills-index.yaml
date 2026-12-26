@@ -12,11 +12,11 @@ skills:
       - "Security Principles"
 
   testing-principles:
-    tags: [testing, tdd, unit-testing, integration-testing, e2e-testing, coverage, mocking, test-design, test-quality]
-    typical-use: "Universal testing principles, TDD practice, test quality criteria, test creation and quality assurance for all programming languages"
+    tags: [testing, unit-testing, integration-testing, e2e-testing, coverage, mocking, test-design, test-quality]
+    typical-use: "Universal testing principles, test selection, test quality criteria, test creation and quality assurance for all programming languages"
     sections:
       - "Test Selection"
-      - "Test-Driven Development (TDD)"
+      - "Writing and Running Tests"
       - "Coverage Standards"
       - "Property-Based Testing"
       - "Keep Tests Active"
@@ -128,7 +128,7 @@ skills:
       - "Streaming and Memory Management"
 
   typescript-testing-backend:
-    tags: [backend, testing, vitest, jest, supertest, fast-check, tdd, coverage, integration-testing, database-testing]
+    tags: [backend, testing, vitest, jest, supertest, fast-check, coverage, integration-testing, database-testing]
     typical-use: "Backend testing rules, service testing patterns, Supertest API tests, fast-check property tests, database testing"
     sections:
       - "Test Framework"
@@ -146,7 +146,7 @@ skills:
       - "Error Handling"
 
   typescript-testing:
-    tags: [frontend, react, testing, vitest, jest, react-testing-library, msw, tdd, coverage, component-testing]
+    tags: [frontend, react, testing, vitest, jest, react-testing-library, msw, coverage, component-testing]
     typical-use: "Frontend testing rules, React Testing Library patterns, MSW for API mocking, coverage targets"
     sections:
       - "Test Framework"

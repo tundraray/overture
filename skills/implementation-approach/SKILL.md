@@ -22,5 +22,5 @@ The work plan's Overview records the approach, its reason and the order in one l
 Each phase's completion is verified at the highest level that applies (L1 > L2 > L3):
 
 - **L1: Functional Operation Verification** — works as an end-user feature (e.g. search runs)
-- **L2: Test Operation Verification** — the unit tests proving the phase's obligations pass (those files, not the suite)
+- **L2: Test Verification** — the tests proving the phase's obligations are written; the feature run executes them
 - **L3: Static Verification** — the phase gate's static checks pass (run by quality-fixer, not the executor)

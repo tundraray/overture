@@ -1,6 +1,6 @@
 {
   "name": "gamedev-overture",
-  "version": "0.20.37",
+  "version": "0.20.38",
   "description": "Game development orchestration with specialized agents for design, engineering, art, QA, and production — built on the overture framework",
   "author": {
     "name": "Mikhail Andreev",

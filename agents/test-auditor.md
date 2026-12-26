@@ -31,11 +31,12 @@ Apply the rubric in `testing-principles` → Test Selection, in this order; the 
 
 | # | Rule | Fails when | Verdict |
 |---|---|---|---|
-| 1 | Unique defect | another test, at any level, turns red on the same defect | `merge→<the kept test>` — keep the lower-level one |
-| 2 | Lowest sufficient level | a higher-level test repeats the variants of a rule a lower-level test proves | `merge→<lower test>`, keeping one higher-level case for the wiring |
-| 3 | Behaviour, not restatement | the test breaks the rule | `drop` |
-| 4 | Our code, not the library's | the test breaks the rule | `drop` |
-| 5 | Named defect | no unique defect was found in step 2 | `drop` |
+| 1 | Important defect | the defect would cost the user nothing that matters | `drop` |
+| 2 | Unique defect | another test, at any level, turns red on the same defect | `merge→<the kept test>` — keep the lower-level one |
+| 3 | Lowest sufficient level | a higher-level test repeats the variants of a rule a lower-level test proves | `merge→<lower test>`, keeping one higher-level case for the wiring |
+| 4 | Behaviour, not restatement | the test breaks the rule | `drop` |
+| 5 | Our code, not the library's | the test breaks the rule | `drop` |
+| 6 | Named defect | no unique defect was found in step 2 | `drop` |
 | — | Several tests, one shape | the same assertion repeated per route, per field, per input | `merge→<one table-driven test>` |
 | — | Timing in the regular suite | latency or throughput thresholds run with the normal tests | `move→on-demand script` |
 
@@ -43,7 +44,7 @@ A test that passes all rules gets no row. When you cannot decide without informa
 
 ### 4. Gaps
 
-List every AC or named risk that no kept test proves. A gap is reported, not filled.
+List every AC or named risk whose defect passes rule 1 and that no kept test proves. A gap is reported, not filled.
 
 ## Output Format
 
@@ -57,7 +58,7 @@ List every AC or named risk that no kept test proves. A gap is reported, not fil
       "test": "[title]",
       "level": "unit | integration | e2e",
       "verdict": "merge→<target> | drop | move→on-demand script | keep?",
-      "rule": "1 | 2 | 3 | 4 | 5 | shape | timing",
+      "rule": "1 | 2 | 3 | 4 | 5 | 6 | shape | timing",
       "reason": "[one phrase]",
       "question": "[for keep?: what would decide it]"
     }

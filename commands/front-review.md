@@ -36,7 +36,7 @@ Execute fixes? (y/n)
 
 1. **rule-advisor**: the essence of the fix (symptom vs root cause)
 2. **task-executor-frontend** in Fix Mode, no plan phase: `prompt: "Design Doc: [path]. requiredFixes: [code-reviewer's unfulfilledItems and qualityIssues, and security-reviewer's confirmed_risk and defense_gap findings, as returned]"` — `candidatePatterns` stay out
-3. **quality-fixer-frontend**: `prompt: "scope: phase. changedFiles: [files the fix changed]"`
+3. **quality-fixer-frontend**: `prompt: "scope: change. changedFiles: [files the fix changed]"`
 4. Run again each verifier whose findings were fixed or returned in `disproved`, on the diff list and the files the fix changed, told to read the callers of what it changed
 
 Fixable here: unimplemented acceptance criteria, security findings, error handling, contract definitions, bugs, conformance fixes with a named target (a duplicate replaced by the existing block, an instance brought to its cited pattern). Not fixable here: changes to the documented business logic or the architecture, Design Doc gaps, code-system changes (a candidate pattern reaches the catalogue only through `/update-doc`).

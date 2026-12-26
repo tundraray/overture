@@ -97,7 +97,7 @@ The plugin analyzes your request and scales the workflow to match complexity:
 ### Key Advantages
 
 - **Fresh context per agent** — Each agent starts clean, avoiding context exhaustion in long sessions
-- **Automated quality gates** — Each plan phase is implemented test-first, running only the unit tests of what it touches, and ends with static checks and the unit tests of the changed files; one full run — whole suite, integration, e2e, coverage — closes the feature. Failures are auto-fixed
+- **Automated quality gates** — Each plan phase is written with its tests and ends with static checks; phases that do not depend on each other are built in parallel; one full run — whole suite, integration, e2e, coverage — closes the feature. Failures are auto-fixed
 - **Document-driven development** — Requirements and design docs keep implementation aligned across agents
 - **Explicit stop points** — Autonomous work pauses for your approval at critical decisions
 

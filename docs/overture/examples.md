@@ -23,10 +23,10 @@ Built in 1.5 days - Complete creative tool with multi-image blending and charact
 # 1. Analyzes your requirements
 # 2. Creates design documents
 # 3. Breaks the work into plan phases
-# 4. Implements each phase test-first, running the unit tests of what it touches
-# 5. Checks each phase: static checks and the unit tests of the changed files, then commits
+# 4. Implements the phases with their tests, independent phases in parallel
+# 5. Runs static checks on each phase, then commits
 # 6. Reviews against design docs
-# 7. Runs the whole suite once — unit, integration, e2e, coverage — and fixes issues
+# 7. Runs all tests once — unit, integration, e2e, coverage — and fixes issues
 ```
 
 ### Frontend Feature Development
@@ -142,7 +142,7 @@ Built in 1.5 days - Complete creative tool with multi-image blending and charact
 # 6. Sr Game Artist defines art direction
 # 7. Game UI Designer designs HUD, menus, game flow
 # 8. Per part: Technical Designer creates the Design Doc, Gamedev Work Planner the plan
-# 9. Autonomous execution: task-executor per plan phase → quality-fixer at each phase end
+# 9. Autonomous execution: task-executor per plan phase, independent phases in parallel → static checks at each phase end
 # 10. One full test run at the end of the feature, then the QA agent plays it when the player sees a change
 ```
 

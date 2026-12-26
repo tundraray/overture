@@ -179,7 +179,7 @@ Each subagent replies in JSON with only what the flow acts on: the status, the p
 - **document authors** (every agent that writes a document, the planner and the gamedev authors included): status, documents[].path, openQuestions, `dependents: [{path, change, owner}]` — other documents this change contradicts; send each to its owner
 - **technical-designer(-frontend)**: also adrDecisions — the KD ids that pass the ADR test
 - **acceptance-test-generator**: status, generatedFiles, acProof
-- **task-executor**: status, filesModified, testsAdded, changeSummary, requiresTestReview, disproved
+- **task-executor**: status, filesModified, testsAdded, changeSummary, disproved
 - **quality-fixer**: status, approved, filesModified, checks, incompleteImplementations; quality-fixer-frontend also `notVerified: [{page, reason}]`, which goes to the completion report
 - **document-reviewer**: status, revision_agent, issues, deferred
 - **design-sync**: syncStatus, conflicts (with revision_agent)

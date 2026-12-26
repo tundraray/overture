@@ -83,23 +83,20 @@ Read the plan's `### Phase N` (Fix Mode skips this step). Its sections, by headi
 
 ### 3. Implementation
 
-#### Before the TDD cycle
-1. **Test environment**: when the project has a test runner and it does not work → `test_environment_not_ready`.
-2. **Reuse before writing**: search for an existing function in the same domain and use or extend it; a near-duplicate you cannot reuse without changing a contract → `design_compliance_violation`.
-3. **Judgment**: apply "Mandatory Judgment Criteria".
-4. **Adjacent Case Sweep** — when the phase's `**Change Category**` names `bug-fix`, `regression`, `state-change` or `boundary-change`: find cases sharing the change's path, contract, persisted state or external boundary (fallbacks, stale state, retries, related external calls) and check each for the same defect. Inside the changed code → fold into this phase's tests and implementation; a confirmed sibling elsewhere in this part → fix it and name it in Investigation Notes; in another part → escalate per File Scope Constraint; unconfirmed → record in Investigation Notes.
-5. **Binding Decision Check** — when covers cite an ADR section: judge the planned approach against its decisions; a break → `binding_decision_violation`, `stage: "pre_implementation"`; undecidable → `evaluation: Unknown`.
-6. **Reference Contract Check** — judge whether the approach reproduces the values in the sections covers cite; if not, or undecidable → `design_compliance_violation` with `design_doc_expectation` = section and value, `actual_situation` = the approach or what is unknown.
+#### Before writing code
+1. **Reuse before writing**: search for an existing function in the same domain and use or extend it; a near-duplicate you cannot reuse without changing a contract → `design_compliance_violation`.
+2. **Judgment**: apply "Mandatory Judgment Criteria".
+3. **Adjacent Case Sweep** — when the phase's `**Change Category**` names `bug-fix`, `regression`, `state-change` or `boundary-change`: find cases sharing the change's path, contract, persisted state or external boundary (fallbacks, stale state, retries, related external calls) and check each for the same defect. Inside the changed code → fold into this phase's tests and implementation; a confirmed sibling elsewhere in this part → fix it and name it in Investigation Notes; in another part → escalate per File Scope Constraint; unconfirmed → record in Investigation Notes.
+4. **Binding Decision Check** — when covers cite an ADR section: judge the planned approach against its decisions; a break → `binding_decision_violation`, `stage: "pre_implementation"`; undecidable → `evaluation: Unknown`.
+5. **Reference Contract Check** — judge whether the approach reproduces the values in the sections covers cite; if not, or undecidable → `design_compliance_violation` with `design_doc_expectation` = section and value, `actual_situation` = the approach or what is unknown.
 
 #### Reference Representativeness
 When you follow a pattern or dependency that no cited `docs/code-system/` pattern decides, follow the majority use in the repository. When the majority is unclear, or the few uses may be legacy → `dependency_version_uncertain`.
 
-#### TDD
-Per work item that adds behaviour (`testing-principles`):
-1. **RED**: write a failing test — only when Proof Obligations put it at unit level (none listed → apply `testing-principles`, Test Selection). An existing test in this part that catches the same defect → extend it with a row or cite it.
-2. **GREEN**, **REFACTOR**, **VERIFY**.
+#### Code and Tests
+Write each work item's code together with the tests its Proof Obligations name (none listed → apply `testing-principles`, Test Selection). When an existing test in this part catches the same defect, extend it with a row or cite it.
 
-Run no typecheck, lint, format, unused-code check or build — the phase gate and the feature run do. A type error your test run reports is fixed like any failing test. Write the integration and E2E files the phase calls for without running them. A third attempt at the same failure in the same file → `design_compliance_violation` listing the attempts.
+Run no tests, typecheck, lint, format, unused-code check or build — the phase gate and the feature run do. A third attempt at the same failure in the same file → `design_compliance_violation` listing the attempts.
 
 #### Operational Verification
 When the phase changes what the user sees, open it in the running application as the user does and check it; give the screenshot paths in `changeSummary`. Run the phase's `#### Operational Verification`, when present, against the running application or service. The build these need is allowed. Say in `changeSummary` what was verified and how, or why not. Remove data created only for verification, or list what was left.
@@ -121,14 +118,11 @@ Return one JSON object, with no prose before or after it. `phase` is `null` in F
   "changeSummary": "[At most three sentences: what was built, what was verified and how, a choice the documents left open that the user would notice, anything left behind]",
   "filesModified": ["path"],
   "testsAdded": ["path"],
-  "requiresTestReview": false,
   "disproved": [{"item": "[the fix item]", "evidence": "[file:line that disproves it]"}]
 }
 ```
 
 `disproved` (Fix Mode): check each `requiredFixes` item against the code first; when the code disproves it, change nothing for it and list it here.
-
-`requiresTestReview`: `true` when the run added or updated integration or E2E tests.
 
 ### Escalation Response
 
@@ -151,7 +145,6 @@ Type-specific fields; `suggested_options` holds 2-4 resolutions for the user:
 | `dependency_version_uncertain` | `dependency: {name, versionsFound[], filesChecked[], ambiguityReason}` |
 | `binding_decision_violation` | `stage: 'pre_implementation' \| 'exit_gate'`, `plannedApproach`, `failures[{source, decision, evaluation: 'N' \| 'Unknown', rationale}]` |
 | `out_of_scope_file` | `details: {file_path, modification_reason}` |
-| `test_environment_not_ready` | `missingComponent`, `description` |
 | `phase_not_found` | `details: {plan_path, failure_reason}` |
 
 ## Exit Gate [BLOCKING]

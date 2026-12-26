@@ -18,8 +18,8 @@ The main workflow triggered by `/implement`. Analyzes your request, determines c
    - **Small** — a lite PRD and a simplified work plan, no Design Doc
 4. **Expert analysis** (once per feature, when decision risk made it large) — 3-5 expert-analyst agents evaluate the problem in parallel from different perspectives before design begins
 5. **For each part, in dependency order**: **codebase-analyzer** (or **ui-analyzer**) gathers facts, **technical-designer** (or **technical-designer-frontend**) produces `design-{part}.md`, **document-reviewer** and **design-sync** verify it, **acceptance-test-generator** creates that part's test skeletons. The part is then planned and built (step 6) before a part that depends on it is designed; an independent part may be designed during the build
-6. **For each part, in dependency order**: **work-planner** breaks the part into phases, each a list of outcomes sized for one commit (plans are not reviewed). Then **task-executor** implements one plan phase per run — it finds the code and decides the how — test-first, running only the unit tests of what it touches; at the end of the phase **quality-fixer** runs static checks and the unit tests of the changed files, and the phase is committed per the commit strategy — autonomously until the part's completion report
-7. **Once per feature**, after the last part: one full run — whole suite, integration, e2e, coverage — before the feature's completion report. Integration and e2e tests are written with the code and first run here
+6. **For each part, in dependency order**: **work-planner** breaks the part into phases, each a list of outcomes sized for one commit (plans are not reviewed). Then **task-executor** implements one plan phase per run — it finds the code and decides the how — and writes its tests without running them; phases that do not depend on each other are built in parallel. At the end of the phase or parallel group **quality-fixer** runs static checks, and each phase is committed per the commit strategy — autonomously until the part's completion report
+7. **Once per feature**, after the last part: one full run — whole suite, integration, e2e, coverage — before the feature's completion report. No test runs before it
 
 **Stop points** (workflow pauses for your approval):
 - After requirement-analyzer — correct how the task was understood, confirm the scale (once)
@@ -53,10 +53,10 @@ graph TB
     DR --> DS[design-sync]
     DS --> F[acceptance-test-generator]
     F --> G[work-planner]
-    G --> I[task-executor: one plan phase, test-first]
+    G --> I[task-executor: one per phase, parallel phases together]
     SP --> I
 
-    I --> J[quality-fixer: static checks + unit tests of the changed files]
+    I --> J[quality-fixer: static checks]
     J --> K{More phases?}
     K --> |Yes| I
     K --> |No| L{More parts?}

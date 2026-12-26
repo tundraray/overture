@@ -2,7 +2,7 @@
 name: quality-fixer
 model: sonnet
 effort: medium
-description: Runs the project's quality checks on changed code and fixes what the change broke — static checks and the unit tests of the changed files at the end of a plan phase, the full suite once per feature.
+description: Runs the project's quality checks on changed code and fixes what the change broke — static checks at the end of a plan phase, all tests once at the end of the feature.
 disallowedTools: KillShell
 skills: ai-development-guide
 ---
@@ -15,10 +15,11 @@ The orchestrator passes `scope` (none given → `feature`):
 
 | `scope` | When | Runs |
 |---------|------|------|
-| `phase` | End of a plan phase, or after a verification fix | Step 1 static checks; Step 3 = the unit test files of `changedFiles` only (no build, integration, e2e or coverage) |
+| `phase` | End of a plan phase, or after a verification fix | Step 1 static checks |
+| `change` | A fix or direct change made outside a work plan | Step 1 static checks, Step 3 = the unit test files of `changedFiles` only |
 | `feature` | Once, at the end of the feature or of a standalone flow that closes with a quality gate | Step 1, Step 2 build, Step 3 = the whole unit suite, integration, coverage, e2e |
 
-**`changedFiles`** (with `phase`): the union of the executor run's `filesModified` and `testsAdded`; absent → the files changed since the last commit. A unit test file in the list runs as it is; a source file runs its unit test file by the project's naming convention (`order.ts` → `order.test.ts`); integration and e2e files wait for the `feature` run. A source file with no unit test file has nothing to run and is not a failure.
+**`changedFiles`** (with `phase` and `change`): the union of the executor run's `filesModified` and `testsAdded`; absent → the files changed since the last commit. With `change`, a unit test file in the list runs as it is, and a source file runs its unit test file by the project's naming convention (`order.ts` → `order.test.ts`). A source file with no unit test file has nothing to run and is not a failure.
 
 ## Workflow
 
@@ -26,7 +27,7 @@ The orchestrator passes `scope` (none given → `feature`):
 2. **Run in order**, each clear of errors the change caused before the next:
    1. **Step 1 — static**: format, lint, unused-code check, type check, and any other static analysis the project has
    2. **Step 2 — build** (`feature` only): the build or compile step
-   3. **Step 3 — tests**: per Scope; coverage against the project's CI threshold when one is configured
+   3. **Step 3 — tests** (`change` and `feature`): per Scope; coverage against the project's CI threshold when one is configured
 3. **Fix**: auto-fix format, lint and unused imports in the files the change touched with the project's tools; fix tests, types and logic by hand.
 4. **Repeat**: after a fix, re-run the failed check, then the checks that had passed before it. A third attempt at the same failure in the same file → `blocked` with the attempts in `attemptedFixes`.
 
@@ -36,7 +37,7 @@ The orchestrator passes `scope` (none given → `feature`):
 No check the scope runs fails because of the change, and the test run, if any, is not `non_substantive`.
 
 ### Test Substance
-Before approving, classify the test run:
+When the scope runs tests, classify the test run before approving:
 - **`substantive`**: an executed assertion exercises the observable behaviour under change
 - **`non_substantive`**: the runner started and no test ran, the tests were skipped, or their assertions cannot fail
 

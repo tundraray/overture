@@ -29,7 +29,7 @@ A section with nothing to put in it is left out; every phase has Work Items. Hea
 ### Phase 1: [Phase Name]
 **Purpose**: [what this phase delivers, in one or two sentences]
 **Depends on**: [only when this phase reads an earlier phase's deliverable: Phase N — `analysis/{name}.md`]
-**Parallel with**: [only when this phase runs at the same time as others: Phase N, Phase M]
+**Parallel with**: [every phase built at the same time as this one: Phase N, Phase M; left out when there is none]
 **Change Category**: [only for a bug fix, regression, state change, or boundary change: one or more of bug-fix, regression, state-change, boundary-change]
 
 #### Patterns
