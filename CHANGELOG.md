@@ -8,6 +8,16 @@ and the plugins adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 Versions below are the marketplace version; affected plugin versions are noted
 per entry.
 
+## [0.21.41] — 2026-12-31
+
+`test-auditor` reviews the tests of every part. Affects `backend-overture` 0.18.43,
+`frontend-overture` 0.18.43, `fullstack-overture` 0.18.43, `gamedev-overture` 0.20.39.
+
+- **`test-auditor` runs at every scale** when the part has test files, and in `/review`, `/front-review` and `/add-integration-tests`. It ran only at large scale before.
+- **Excess new tests are removed.** Findings on tests the feature added go to the fix cycle. Findings on existing tests go to the report for the user to decide.
+- **The per-part test budget is checked**, and a test that proves several independent behaviours counts as that many.
+- **Tests that assert a component's HTML structure or styles** fail Test Selection.
+
 ## [0.21.40] — 2026-12-26
 
 Tests run once, at the end of the feature; phases are built in parallel by default. Affects

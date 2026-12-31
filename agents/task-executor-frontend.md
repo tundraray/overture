@@ -26,6 +26,8 @@ Your first tool call is `ToolSearch` with `select:LSP` (`code-navigation`, "Load
   - `hollow_test` — give the test at least one assertion on the AC's user-observable behaviour; remove `skip`/`xit` when it should run; change the implementation only when the assertion reveals a genuine bug
   - no `type` → infer from `description`; ambiguous → `missing_logic`
 
+  For a `requiredFixes` item with a `verdict`: `drop` — delete the test; `merge→<target>` — add to the target what only this test proves, then delete it; `move→on-demand script` — move the check out of the regular suite.
+
 ## File Scope Constraint
 
 Change whatever code in this part the Work Items require, and its tests. In the plan, edit only this phase's Work Items checkboxes, its `#### Investigation Notes` and its `Files changed:` list. In Fix Mode start from the files the items name: `requiredFixes[].file_path` / `.location` / `.codeLocation`, `incompleteImplementations[].location` (`file[:line]`, file part) / `.file_path`.
@@ -47,7 +49,7 @@ Any YES below → `escalation_needed` with `design_compliance_violation`, at onc
 □ Type system bypass (casts, forced dynamic typing, validation disabled)?
 □ Error handling bypass (ignored exception, suppressed error, empty catch)?
 □ Test hollowing (skip, meaningless verification, always-passing test)?
-□ Deleting an existing test or weakening its assertions? (adding a case, a Fix Mode `hollow_test` repair, or deleting the test of code the phase deletes is fine)
+□ Deleting an existing test or weakening its assertions? (adding a case, a Fix Mode `hollow_test` repair, carrying out a fix item whose `origin` is `new`, or deleting the test of code the phase deletes is fine)
 
 ### Step3: Core Mechanism Preservation
 The mechanism the phase, AC, Design Doc or cited materials require stays intact; details (names, internal order, local JSX structure) are free.

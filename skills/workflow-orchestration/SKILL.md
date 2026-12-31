@@ -131,7 +131,7 @@ When the plugin ships only one agent of a backend and frontend pair, use that on
 
 ### Reviewers Are Cold Readers
 
-A reviewer call (`document-reviewer`, `design-sync`, `code-verifier`, `code-reviewer`, `security-reviewer`, `integration-test-reviewer`) carries the artifact's **coordinates and nothing else**: the document path (or directory scope), its `doc_type` / `mode`, and on a re-review `review_scope: changes`, the `diff_base` (a git ref, or a copy of the reviewed version), and the previous verdict's `issues` list verbatim.
+A reviewer call (`document-reviewer`, `design-sync`, `code-verifier`, `code-reviewer`, `security-reviewer`, `integration-test-reviewer`, `test-auditor`) carries the artifact's **coordinates and nothing else**: the document path (or directory scope), its `doc_type` / `mode`, and on a re-review `review_scope: changes`, the `diff_base` (a git ref, or a copy of the reviewed version), and the previous verdict's `issues` list verbatim.
 
 Never passed to a reviewer: the author's rationale, another reviewer's verdict, the orchestrator's opinion or expected verdict, or a `SendMessage` resume of an earlier reviewer run — every review is a fresh `Agent` call. The document on disk is the only thing under review.
 
