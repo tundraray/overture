@@ -21,25 +21,27 @@ ls docs/code-system/README.md 2>/dev/null                     # code system, if 
 
 - **code-reviewer**: `prompt: "Design Doc Path: [path]. Implementation Files: [diff list]. Code System Path: docs/code-system/ (when found)"`
 - **security-reviewer**, in the same message, only under `workflow-execution`'s condition for it ("Post-Implementation Verification"): `prompt: "Review security compliance for [diff list]. Design Doc: [path]"`. A `blocked` verdict makes the result `needs-redesign` whatever the compliance rate
+- **test-auditor**, in the same message, only when the diff list holds test files: `prompt: "testPaths: [test files of the diff list]. designDoc: [path]. codePaths: [the other files of the diff list]"`
 
 ## Step 3: Verdict
 
-Pass at 70%+ for a prototype, 90%+ for production; critical items (security and the like) are required at any rate. Below the bar, when code-reviewer reports a `bug` or an unfulfilled item, or when security-reviewer returns `needs_revision`:
+Pass at 70%+ for a prototype, 90%+ for production; critical items (security and the like) are required at any rate. Below the bar, when code-reviewer reports a `bug` or an unfulfilled item, when security-reviewer returns `needs_revision`, or when test-auditor reports a `merge`, `drop` or `move` on a `new` test:
 ```
 Validation Result: [X]% compliance
 Unfulfilled items: [list]
 Bugs: [list]
+Excess tests: [test — verdict — reason]
 Execute fixes? (y/n)
 ```
 
 ## Step 4: Fix (on `y`)
 
 1. **rule-advisor**: the essence of the fix (symptom vs root cause)
-2. **task-executor-frontend** in Fix Mode, no plan phase: `prompt: "Design Doc: [path]. requiredFixes: [code-reviewer's unfulfilledItems and qualityIssues, and security-reviewer's confirmed_risk and defense_gap findings, as returned]"` — `candidatePatterns` stay out
+2. **task-executor-frontend** in Fix Mode, no plan phase: `prompt: "Design Doc: [path]. requiredFixes: [code-reviewer's unfulfilledItems and qualityIssues, security-reviewer's confirmed_risk and defense_gap findings, and test-auditor's merge, drop and move findings on new tests, as returned]"` — `candidatePatterns` stay out
 3. **quality-fixer-frontend**: `prompt: "scope: change. changedFiles: [files the fix changed]"`
 4. Run again each verifier whose findings were fixed or returned in `disproved`, on the diff list and the files the fix changed, told to read the callers of what it changed
 
-Fixable here: unimplemented acceptance criteria, security findings, error handling, contract definitions, bugs, conformance fixes with a named target (a duplicate replaced by the existing block, an instance brought to its cited pattern). Not fixable here: changes to the documented business logic or the architecture, Design Doc gaps, code-system changes (a candidate pattern reaches the catalogue only through `/update-doc`).
+Fixable here: unimplemented acceptance criteria, excess new tests, security findings, error handling, contract definitions, bugs, conformance fixes with a named target (a duplicate replaced by the existing block, an instance brought to its cited pattern). Not fixable here: changes to the documented business logic or the architecture, Design Doc gaps, code-system changes (a candidate pattern reaches the catalogue only through `/update-doc`).
 
 Append to every subagent prompt: `[SYSTEM CONSTRAINT] This agent operates within front-review command scope.`
 
@@ -48,6 +50,7 @@ Append to every subagent prompt: `[SYSTEM CONSTRAINT] This agent operates within
 Compliance: [X]% → [Y]%
 Remaining issues: [items needing manual work]
 Disproved findings: [item — evidence]
+Existing tests to merge, drop or move (your decision): [test — verdict — reason]
 Security notes: [`hardening` and `policy` findings, accepted risks included]
 Candidate patterns (confirm via /update-doc, code system): [name — shape — locations]
 ```

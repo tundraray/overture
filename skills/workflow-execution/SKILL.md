@@ -105,13 +105,13 @@ After **all** phase cycles of the part finish — before the completion report �
 | `code-reviewer` | always | `Design Doc Path`, `Implementation Files`: the part's file list, `Work Plan Path`: the part's plans, `Code System Path: docs/code-system/` when it exists — acceptance criteria, contracts, drift, code-system conformance |
 | `security-reviewer` | only when the part's files touch authentication, authorization or permissions, an entry point that takes external input (route, handler, form, file upload, webhook), secrets or credentials, crypto, or queries built from input | Design Doc path, the part's file list |
 | `integration-test-reviewer` | only when the part's file list holds integration or E2E test files | `testFiles`: those files, `designDoc`: the Design Doc path, `plan`: the part's plans |
-| `test-auditor` | only at large scale, or when the user asks | `testPaths`: the test files in the part's file list; Design Doc path |
+| `test-auditor` | only when the part's file list holds test files | `testPaths`: those files, `designDoc`: the Design Doc path, `codePaths`: the part's other files |
 
 **The part's file list** is the union of `filesModified` and `testsAdded` from this run's phase results, quality-fixer's included, committed or not, plus, for this part's phases completed before this run, the `Files changed:` lists in their Investigation Notes (a resumed `/build` has no earlier results in context). Do not take it from a `git diff` against `main`: that misses uncommitted work and carries other parts' code.
 
 **Small scale** (and gamedev Prototype mode) has no Design Doc: the verifiers take the lite PRD (gamedev: the lite feature spec) in its place, and Fix Mode below receives the same path.
 
-**`test-auditor` is advisory, never a gate.** Its findings are never dispatched to `task-executor`: deleting or merging an existing test is the user's decision. A `bloated` verdict goes into the completion report as `merge` / `drop` / `move` rows with their reasons, plus the `gaps` list.
+**`test-auditor` findings.** The `merge`, `drop` and `move` findings on `new` tests go to the fix cycle. When a test is dropped or merged, leave out every other fix for it. Findings on `existing` tests, `keep?` findings and `gaps` go to the completion report: deleting an existing test is the user's decision.
 
 **Drift** (code-reviewer's `drift`: the code moved past the document) goes to the completion report, not to the executor. A document is updated for it only under `workflow-orchestration`, "One change, one round across documents".
 
@@ -119,7 +119,7 @@ After **all** phase cycles of the part finish — before the completion report �
 
 **Fix cycle** (maximum 2 cycles; a `blocked` from `security-reviewer` or `integration-test-reviewer` goes to the user; when the findings hold nothing to fix, skip it and report them):
 
-1. `task-executor` in **Fix Mode** with `requiredFixes`, as returned: code-reviewer's `unfulfilledItems` and its `bug`, `duplicate-block`, `boundary-violation` and `pattern-mismatch` issues, security-reviewer's `confirmed_risk` and `defense_gap` findings, and integration-test-reviewer's `requiredFixes` — every other finding goes to the completion report, and a finding with no code location goes to the user. With them, `Design Doc: [path]` (small scale: the lite PRD or feature spec) — no plan phase; Fix Mode takes its file scope from the fix locations and ticks nothing. A fix that changes no interface or contract runs as a small edit (`workflow-orchestration`, "Model for Small Edits")
+1. `task-executor` in **Fix Mode** with `requiredFixes`, as returned: code-reviewer's `unfulfilledItems` and its `bug`, `duplicate-block`, `boundary-violation` and `pattern-mismatch` issues, security-reviewer's `confirmed_risk` and `defense_gap` findings, integration-test-reviewer's `requiredFixes`, and test-auditor's findings on `new` tests — every other finding goes to the completion report, and a finding with no code location goes to the user. With them, `Design Doc: [path]` (small scale: the lite PRD or feature spec) — no plan phase; Fix Mode takes its file scope from the fix locations and ticks nothing. A fix that changes no interface or contract runs as a small edit (`workflow-orchestration`, "Model for Small Edits")
 2. When the fix changed files, `quality-fixer` with `phase` scope and `changedFiles` = the files the fix changed → commit per strategy. Then re-run a verifier only on the fix locations, told to read the callers of what the fix changed, and only where the fix changed behaviour; a rename or a moved block needs no second look
 
 Run its verifier again on each finding in `disproved`, with the evidence; a finding it no longer reports is closed. After cycle 2, escalate every remaining finding.
@@ -178,6 +178,7 @@ The run ends with a completion report. It opens with the user's request from the
 - The choices the documents left open that an executor made and the user would notice, from `changeSummary` and the phases' Investigation Notes
 - Verification findings still open after cycle 2, those closed as `disproved` with their evidence, and `security-reviewer` notes from an `approved_with_notes` verdict
 - Last part: the feature run's result with its `checks`. Any other part: that the feature run is still to come
+- The tests `test-auditor` had removed, merged or moved, as a count, and its findings on existing tests with their reasons
 - Acceptance criteria no test proves (`provenBy` is `code` or `none`), those proven only against mocks (no real-dependency check yet), those whose test has not run yet, any verification deferred to another part, and the pages in `notVerified`
 - Candidate patterns and architectural drift under one heading, for the user to confirm into the code system — or that there were none
 - The next plan in the part's chain, or the next part to design

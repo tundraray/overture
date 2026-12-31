@@ -18,6 +18,7 @@ These agents work the same way whether you're building a REST API or a React app
 | **solver** | Generates solutions with tradeoff analysis and implementation steps |
 | **scope-discoverer** | Discovers PRD/Design Doc targets from codebase for reverse engineering |
 | **code-verifier** | Validates consistency between documentation and code implementation |
+| **test-auditor** | Reviews the tests of every part and finds the ones to drop, merge or move |
 
 ## Backend-Specific Agents (backend-overture)
 

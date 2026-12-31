@@ -12,12 +12,12 @@ description: This skill provides language-agnostic testing principles including 
 1. **Important defect.** The defect would cost the user: lost or wrong data, money, access or security, or a main scenario that stops working. Write the tests for the costliest defects first.
 2. **Unique defect.** It names the concrete bug it catches ("a whitespace-only title is saved"), and no other test — at any level — catches that bug. When two tests would catch the same bug, write only the one at the lower level. Report an existing redundant test.
 3. **Lowest sufficient level.** A rule is proven once, at the lowest level that can prove it. A pure rule (validation, mapping, calculation) is one table-driven unit test with all its cases as rows. An integration test proves only what a unit test cannot see: the real database, authorization and ownership, persistence, wiring across components. One integration case is enough to prove that a unit-tested rule is wired in; it does not repeat the rule's variants.
-4. **Behaviour, not restatement.** No test asserts a constant's value, an enum's member list, a type's shape, or a mock's call count as the outcome.
+4. **Behaviour, not restatement.** No test asserts a constant's value, an enum's member list, a type's shape, the HTML structure or styles a component renders, or a mock's call count as the outcome.
 5. **Our code, not the library's.** Test the project's rule built on a library, not what the library guarantees.
 
 **Named defect.** Every test names in plain words the defect it catches.
 
-**Budget per part.** Integration tests: at most 3, or up to 5 when each extra test names the defect no other test catches. E2E tests: at most 2, only for the journeys whose failure the user would notice first. Table-driven cases are encouraged. Unit tests: at most one per rule, cases as rows. A limit is a ceiling, not a target.
+**Budget per part.** Integration tests: at most 3, or up to 5 when each extra test names the defect no other test catches. E2E tests: at most 2, only for the journeys whose failure the user would notice first. A test that proves several independent behaviours counts as that many. Table-driven cases are encouraged. Unit tests: at most one per rule, cases as rows. A limit is a ceiling, not a target.
 
 **Slow checks** (performance, simulation, exhaustive comparison) live in a separate script run on demand, not in the regular suite.
 
@@ -38,7 +38,7 @@ For an invariant over a large input space: roundtrips (`decode(encode(x)) === x`
 
 ## Keep Tests Active
 
-- When a test that existed before the task fails, fix the implementation. When the phase deletes code, delete its test with it. Escalate any other deletion or weakening, even when the test looks wrong. A test written in this task is fixed freely
+- When a test that existed before the task fails, fix the implementation. When the phase deletes code, delete its test with it. Escalate any other deletion or weakening, even when the test looks wrong. A test this feature added is fixed or removed freely
 - No commented-out or skipped tests, no debug code in tests
 - No flaky tests: remove timing dependencies, random data and shared state; wait for a condition, never for a fixed time
 - When a change can break important existing behaviour that no test covers, write a unit test of that behaviour
